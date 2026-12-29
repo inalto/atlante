@@ -24,6 +24,13 @@ pub const SYNONYMS: &[(&str, &str)] = &[
     // Whole organs (mesh-less groups over Z-Anatomy's parts).
     ("brain", "Cervello"),
     ("kidney", "Reni"),
+    // Hand and elbow.
+    ("bicipital aponeurosis", "Lacerto fibroso"),
+    ("bicipital aponeurosis", "Lacertus fibrosus"),
+    ("extensor expansion of hand", "Cuffia degli estensori"),
+    ("extensor expansion of hand", "Cappuccio degli estensori"),
+    ("annular part of fibrous sheath", "Pulegge dei flessori"),
+    ("palmar metacarpophalangeal ligaments", "Placche volari"),
     // Common clinical names of ligaments.
     ("patellar ligament", "Tendine rotuleo"),
     ("medial meniscus", "Menisco interno"),
@@ -861,6 +868,10 @@ mod tests {
             "Primo interosseo dorsale della mano",
         ),
         ("sesamoide tibiale", "Osso sesamoide mediale dell'alluce"),
+        ("lacerto fibroso", "Aponeurosi bicipitale"),
+        ("cuffia degli estensori", "Espansione degli estensori"),
+        ("puleggia a2 indice", "Puleggia A2 dell'indice"),
+        ("placche volari", "Legamenti palmari"),
     ];
 
     #[test]
@@ -928,6 +939,27 @@ mod tests {
             vec!["ankle", "subtalar"]
         );
         assert!(joints("anterior cruciate ligament").contains(&"knee".to_string()));
+        // Original hand models: named in Italian, grouped, linked to a joint.
+        for (key, name, group, joint) in [
+            (
+                "a2 pulley of index finger",
+                "Puleggia A2 dell'indice",
+                "annular part of fibrous sheath",
+                "finger_ip",
+            ),
+            (
+                "extensor expansion of ring finger",
+                "Espansione degli estensori dell'anulare",
+                "extensor expansion of hand",
+                "finger_mcp",
+            ),
+        ] {
+            let s = one(key);
+            assert_eq!(s.name_it, name);
+            let parent = c.structure(s.parent.expect("gruppo")).expect("gruppo");
+            assert_eq!(parent.key, group);
+            assert!(joints(key).iter().any(|j| j == joint), "{key}");
+        }
         for j in &c.joints {
             for k in &j.ligaments {
                 assert!(!c.structures_by_key(k).is_empty(), "{}: {k}", j.id);

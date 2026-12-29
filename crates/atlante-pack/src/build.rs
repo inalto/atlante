@@ -270,6 +270,12 @@ pub fn run(args: &BuildArgs) -> anyhow::Result<()> {
         };
         let mut s = names.structure(structures.len() as u32, &key, &base, sys);
         s.side = Side::from_raw(o.side.as_deref());
+        if let Some(n) = &o.name_it {
+            names.replace_name(&mut s, n);
+        }
+        if let Some(n) = &o.name_la {
+            s.name_la = n.clone();
+        }
         if let Some(note) = o.note_it.as_deref().filter(|n| !n.trim().is_empty()) {
             if s.desc_it.is_none() {
                 s.desc_it = Some(note.to_string());
@@ -325,7 +331,8 @@ pub fn run(args: &BuildArgs) -> anyhow::Result<()> {
             continue;
         };
         let key = structures[si].key.clone();
-        let Some(pk) = keys::parent_key(&key, sys, &o.collections, &known) else {
+        let named = o.group.as_deref().map(normalize_key);
+        let Some(pk) = named.or_else(|| keys::parent_key(&key, sys, &o.collections, &known)) else {
             continue;
         };
         let gi = get_or_create_group(
@@ -817,6 +824,7 @@ struct Names<'a> {
 enum NameSource {
     Card,
     Split,
+    Export,
     Ta2,
     Translated,
     Latin,
@@ -828,6 +836,7 @@ impl NameSource {
         match self {
             NameSource::Card => "card",
             NameSource::Split => "split_table",
+            NameSource::Export => "raw_export",
             NameSource::Ta2 => "ta2_italian",
             NameSource::Translated => "translated",
             NameSource::Latin => "latin_fallback",
@@ -837,6 +846,26 @@ impl NameSource {
 }
 
 impl Names<'_> {
+    /// Gives a new structure the Italian name written in the raw export, and
+    /// moves its entry in the statistics accordingly.
+    fn replace_name(&self, s: &mut Structure, name_it: &str) {
+        let system = s.system.name_it();
+        let mut src = self.sources.borrow_mut();
+        for list in src.values_mut() {
+            if let Some(i) = list
+                .iter()
+                .rposition(|(n, sy)| *n == s.name_it && *sy == system)
+            {
+                list.remove(i);
+                break;
+            }
+        }
+        src.entry(NameSource::Export)
+            .or_default()
+            .push((name_it.to_string(), system));
+        s.name_it = name_it.to_string();
+    }
+
     /// New structure with names filled from curated cards / TA2 / the
     /// translation tables / Latin / English (in that order).
     fn structure(&self, id: u32, key: &str, base: &str, system: System) -> Structure {

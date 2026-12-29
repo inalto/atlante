@@ -225,6 +225,15 @@ pub const FIX_IT: &[(&str, &str)] = &[
         "Opponente del quindo dito del piede",
         "Opponente del quinto dito del piede",
     ),
+    // The TA2 term calls the aponeurosis a "sheath" (Aponeurosis extensoria).
+    (
+        "Guaina fibrosa dei muscoli estensori della mano",
+        "Espansione degli estensori della mano",
+    ),
+    (
+        "Parte anulare della guaina fibrosa",
+        "Parte anulare della guaina fibrosa delle dita (pulegge anulari)",
+    ),
     // Wrong gender/term in TA2; standard Italian names of the deltoid parts.
     (
         "Legamento tibioastragalica anteriore",

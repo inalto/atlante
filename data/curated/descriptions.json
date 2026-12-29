@@ -246,5 +246,17 @@
   {
     "key": "annular ligament of radius",
     "desc_it": "Anello fibroso attaccato ai margini dell'incisura radiale dell'ulna che circonda la testa del radio. La tiene contro l'ulna lasciandola ruotare nella prono-supinazione; nel bambino la testa del radio può sfuggirne (pronazione dolorosa)."
+  },
+  {
+    "key": "annular part of fibrous sheath",
+    "desc_it": "Anelli fibrosi che trattengono i tendini flessori contro le falangi, come i passanti di una canna da pesca. Nelle dita dal secondo al quinto sono cinque (A1–A5): le dispari stanno davanti alle articolazioni, le pari sulle falangi. A2 e A4 sono le più importanti; senza di esse il tendine si allontana dall'osso e il dito perde forza e flessione."
+  },
+  {
+    "key": "palmar metacarpophalangeal ligaments",
+    "desc_it": "Placche di fibrocartilagine davanti alle articolazioni metacarpofalangee. Impediscono l'iperestensione, fanno da fondo al canale dei tendini flessori e sono unite tra loro dal legamento metacarpale trasverso profondo."
+  },
+  {
+    "key": "extensor expansion of hand",
+    "desc_it": "Lamina fibrosa sul dorso di ogni dito in cui confluiscono il tendine estensore, gli interossei e i lombricali. La parte centrale raggiunge la falange media; le due bande laterali raggiungono la falange distale. Coordina l'estensione delle interfalangee con la flessione della metacarpofalangea."
   }
 ]

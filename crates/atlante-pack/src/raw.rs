@@ -41,6 +41,15 @@ pub struct RawObject {
     /// Attribution of the geometry / note (source, licence).
     #[serde(default)]
     pub note_source: Option<String>,
+    /// Names of structures that no terminology file has (original models);
+    /// they replace the TA2 / translated ones.
+    #[serde(default)]
+    pub name_it: Option<String>,
+    #[serde(default)]
+    pub name_la: Option<String>,
+    /// English name of the mesh-less group this object belongs to.
+    #[serde(default)]
+    pub group: Option<String>,
 }
 
 impl RawObject {
@@ -293,6 +302,9 @@ mod tests {
             regions: Vec::new(),
             note_it: None,
             note_source: None,
+            name_it: None,
+            name_la: None,
+            group: None,
         }
     }
 

@@ -1252,7 +1252,9 @@
       "ligaments": [
         "articular capsules of metacarpophalangeal joints",
         "collateral metacarpophalangeal ligaments",
-        "deep transverse metacarpal ligament"
+        "deep transverse metacarpal ligament",
+        "palmar metacarpophalangeal ligaments",
+        "extensor expansion of hand"
       ],
       "movements": [
         {
@@ -1351,7 +1353,9 @@
         "articular capsules of proximal interphalangeal joints",
         "articular capsules of distal interphalangeal joints",
         "collateral interphalangeal ligaments of hand",
-        "palmar interphalangeal ligaments"
+        "palmar interphalangeal ligaments",
+        "annular part of fibrous sheath",
+        "extensor expansion of hand"
       ],
       "movements": [
         {
@@ -1425,7 +1429,8 @@
         "distal phalanx of hand"
       ],
       "ligaments": [
-        "articular capsule of metacarpophalangeal joint of thumb"
+        "articular capsule of metacarpophalangeal joint of thumb",
+        "palmar plate of metacarpophalangeal joint of thumb"
       ],
       "movements": [
         {

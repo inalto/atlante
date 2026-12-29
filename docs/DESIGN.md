@@ -78,7 +78,8 @@ Da Blender (Z su, anteriore −Y): `app = (x, z, −y)`.
 `build-data/raw/meshes.raw`: per oggetto, a `offset`: posizioni `f32 LE ×3×vcount`,
 normali `f32×3×vcount`, indici `u32×3×tcount`. Coordinate Blender mondo, triangolato.
 Campi facoltativi: `note_it` / `note_source` (descrizione italiana e attribuzione della geometria, usati
-per le parti importate da altre fonti). Esportazioni aggiuntive con lo stesso contratto (es.
+per le parti importate da altre fonti); `name_it` / `name_la` / `group` (nomi e gruppo senza mesh delle
+strutture che nessuna terminologia elenca singolarmente, es. le pulegge). Esportazioni aggiuntive con lo stesso contratto (es.
 `build-data/raw_bp3d`) vengono unite dal packer (`--extra-raw`). Il packer divide in strutture
 separate gli oggetti elencati in `crates/atlante-pack/src/split.rs` (parti staccate di uno stesso oggetto).
 

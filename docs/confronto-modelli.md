@@ -2190,4 +2190,15 @@ Per decisione del proprietario i 54 oggetti della collezione "Cranial nerves" di
 
 Sono modelli schematici, non scansioni; la scheda lo dichiara. La cartella `meshes/` non è stata usata, nemmeno come riferimento: `meshes/models` è estratta da un'app commerciale e `meshes/improved` ne conserva i vertici, aggiungendo suddivisioni.
 
-Ancora mancanti fra le priorità 1 e 2: fascicoli longitudinali del crociato, legamenti atlanto-assiali, capsule atlanto-occipitali, atlanto-assiali e zigapofisarie, legamenti radiolunati e sternocostali raggiati, cartilagini delle altre articolazioni, aponeurosi bicipitale, espansioni degli estensori, placche volari MCF, pulegge A1-A5. La frase «Nessuna struttura è stata ricostruita a mano» qui sopra è superata.
+Ancora mancanti fra le priorità 1 e 2: fascicoli longitudinali del crociato, legamenti atlanto-assiali, capsule atlanto-occipitali, atlanto-assiali e zigapofisarie, legamenti radiolunati e sternocostali raggiati, cartilagini delle altre articolazioni, pulegge ed espansione degli estensori del pollice. La frase «Nessuna struttura è stata ricostruita a mano» qui sopra è superata.
+
+### Secondo gruppo del 29/12/2026: mano e gomito (30 modelli)
+
+`tools/model_hand.py`, eseguito da `model_original.py`, aggiunge 30 strutture (60 mesh contando i due lati), con le stesse regole:
+
+- **Pulegge anulari A1-A5** delle dita dal secondo al quinto: ogni anello segue il percorso più corto attorno alla sezione reale dei tendini flessori e si fissa ai due lati dell'osso.
+- **Placche palmari metacarpofalangee** delle cinque dita (quelle interfalangee erano già in Z-Anatomy).
+- **Espansioni degli estensori** delle dita dal secondo al quinto: cappuccio, due bande laterali e tendine terminale. La banda centrale è il tendine estensore di Z-Anatomy.
+- **Aponeurosi bicipitale**: dal tendine del bicipite alla fascia dell'avambraccio.
+
+Semplificazioni: A1, A3 e A5 sono fissate all'osso accanto alla placca, non alla placca stessa; le pulegge crociate restano quelle di Z-Anatomy.

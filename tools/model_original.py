@@ -32,6 +32,9 @@ import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import model_hand  # noqa: E402
+
 HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 LIG = [0.7998, 1.0, 0.9749]
 CART = [0.6235, 0.8, 0.8]
@@ -353,8 +356,9 @@ def band(rails, thick, bones, ends, outward, rows=36, cols=17, clearance=0.15, s
     def frame(m):
         du = np.gradient(m, axis=0)
         dv = np.gradient(m, axis=1)
+        # One sign for the whole band: on a ring the sides face away from `outward`.
         n = unit(np.cross(du, dv))
-        return np.where((n * outward).sum(-1, keepdims=True) < 0, -n, n)
+        return -n if (n * outward).sum() < 0 else n
 
     free = np.ones(rows, bool)
     free[:2] = free[-2:] = False
@@ -402,7 +406,8 @@ def band(rails, thick, bones, ends, outward, rows=36, cols=17, clearance=0.15, s
     raw_n = unit(np.cross(mid[1:, :-1] - mid[:-1, :-1], mid[:-1, 1:] - mid[:-1, :-1]))
     turn = min((raw_n[1:] * raw_n[:-1]).sum(-1).min(), (raw_n[:, 1:] * raw_n[:, :-1]).sum(-1).min())
     fold = math.degrees(math.acos(max(-1.0, min(1.0, float(turn)))))
-    att = [float(np.max(ends[e].dist(mid[r]))) for e, r in ((0, 0), (1, -1))]
+    # Free ends (snap off) are not attachments.
+    att = [float(np.max(ends[e].dist(mid[r]))) if snap[e] else 0.0 for e, r in ((0, 0), (1, -1))]
     length = float(np.linalg.norm(np.diff(mid[:, cols // 2], axis=0), axis=1).sum())
     return v, f, {"attach_max_mm": [round(a, 2) for a in att], "length_mm": round(length, 1), "fold_deg": round(fold)}
 
@@ -420,13 +425,13 @@ def build(R, only=None):
     cc = [occ, atl, axi]
     out = []
 
-    def add(name, mesh, like, desc, side=None, color=LIG):
+    def add(name, mesh, like, desc, side=None, color=LIG, keepout=(), **names):
         if only and not any(w in name.lower() for w in only):
             return
         t0 = time.time()
         mesh = mesh()
         print("%5.1f s  %s" % (time.time() - t0, name), flush=True)
-        out.append(dict(name=name, mesh=mesh, like=like, desc=desc, side=side, color=color))
+        out.append(dict(name=name, mesh=mesh, like=like, desc=desc, side=side, color=color, keepout=keepout, names=names))
 
     X, Y, Z = np.eye(3)
     PLL = "Posterior longitudinal ligament"
@@ -618,6 +623,7 @@ def build(R, only=None):
          "Tibiocalcaneal ligament.l",
          "Riveste la faccia inferiore della tibia e la faccia laterale del malleolo mediale, a contatto con la "
          "troclea dell'astragalo.")
+    model_hand.build(R, add, sys.modules[__name__])
     return out
 
 
@@ -628,14 +634,19 @@ def check(p, bones):
     area = np.linalg.norm(np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]), axis=1) / 2
     vol = volume(v, f)
     smp = v[::max(1, len(v) // 1500)]
-    deep = 0.0
-    for q in smp:
-        for b in bones:
-            d = b.near(q)[2]
-            if d > deep and b.inside(q):
-                deep = d
+
+    def deepest(surfs):
+        deep = 0.0
+        for b in surfs:
+            lo, hi = b.v.min(0), b.v.max(0)
+            for q in smp[((smp > lo) & (smp < hi)).all(1)]:
+                d = b.near(q)[2]
+                if d > deep and b.inside(q):
+                    deep = d
+        return round(deep, 2)
     return {"triangles": len(f), "open_edges": int((cnt == 1).sum()), "nonmanifold_edges": int((cnt > 2).sum()),
-            "degenerate": int((area < 1e-7).sum()), "volume_mm3": round(vol, 1), "deepest_in_bone_mm": round(deep, 2)}
+            "degenerate": int((area < 1e-7).sum()), "volume_mm3": round(vol, 1), "deepest_in_bone_mm": deepest(bones),
+            "deepest_in_tendon_mm": deepest(p["keepout"])}
 
 
 def main():
@@ -646,7 +657,14 @@ def main():
     a = ap.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
     R = Raw(a.raw)
     bones = [R.surf(n) for n in ("Occipital bone", "Atlas (C1)", "Axis (C2)", "Femur.l", "Tibia.l", "Patella.l",
-                                 "Fibula.l", "Talus.l", "Hip bone.l", "Humerus.l", "Scapula.l")]
+                                 "Fibula.l", "Talus.l", "Hip bone.l", "Humerus.l", "Scapula.l", "Radius.l", "Ulna.l")]
+    bones += [R.surf(n) for n in R.by if n.endswith(".l") and "of hand" in n and "phalanx of" in n
+              or n.endswith(" metacarpal bone.l")]
+    for n in [k for k in R.cache if k.endswith(".l")]:
+        lv, rv = R.surf(n).v, R.mesh(n[:-1] + "r")[0]
+        rv = rv * [-1, 1, 1]
+        if np.abs(np.sort(lv, 0) - np.sort(rv, 0)).max() > .01 if len(lv) == len(rv) else True:
+            print("not a mirror image:", n)
     parts = build(R, a.only)
     os.makedirs(a.out, exist_ok=True)
     objects, report, offset, bad = [], [], 0, []
@@ -658,6 +676,7 @@ def main():
             print("%-52s %s" % (p["name"], info))
             report.append(dict(name=p["name"], **info))
             if c["open_edges"] or c["nonmanifold_edges"] or c["volume_mm3"] <= 0 or c["deepest_in_bone_mm"] > 2.0 \
+                    or c["deepest_in_tendon_mm"] > 1.0 \
                     or max(info.get("attach_max_mm", [0])) > 0.6 or info.get("fold_deg", 0) > 60:
                 bad.append(p["name"])
             like = R.by[p["like"]]
@@ -678,7 +697,7 @@ def main():
                     "collections": coll, "parent": None, "attach_of": None, "color": p["color"],
                     "vcount": len(w), "tcount": len(g), "offset": offset, "definition": None,
                     "material": "Cartilage" if p["color"] is CART else "Ligament", "regions": regions,
-                    "note_it": p["desc"] + " " + NOTE, "note_source": SOURCE})
+                    "note_it": p["desc"] + " " + NOTE, "note_source": SOURCE, **p["names"]})
                 offset += len(w) * 24 + len(g) * 12
     with open(os.path.join(a.out, "manifest.json"), "w", encoding="utf-8") as fh:
         json.dump({"units": "m", "axes": "blender", "objects": objects}, fh, ensure_ascii=False, indent=1)

@@ -21,7 +21,7 @@ state compilate (vedi la tabella di verifica).
 | Brevi testi introduttivi | Wikipedia (it) | CC BY-SA 4.0 |
 | Brevi descrizioni in inglese (definizioni incluse in Z-Anatomy) | Wikipedia (en) | CC BY-SA 3.0 |
 | Schede muscolo, cinesiologia (con capsule e legamenti di ogni articolazione), descrizioni di legamenti, capsule e parti di muscolo, glossario | scritti per Atlante (`data/curated/`) | CC BY-SA 4.0 |
-| 18 modelli 3D originali: legamenti cranio-cervicali, cartilagini articolari di anca, spalla, ginocchio e caviglia, tre legamenti di ginocchio e caviglia (schematici, non da scansione) | costruiti per Atlante sulle ossa di Z-Anatomy (`tools/model_original.py`) | CC BY-SA 4.0 |
+| 48 modelli 3D originali: legamenti cranio-cervicali, cartilagini articolari di anca, spalla, ginocchio e caviglia, tre legamenti di ginocchio e caviglia, pulegge A1–A5, placche palmari, espansioni degli estensori, aponeurosi bicipitale (schematici, non da scansione) | costruiti per Atlante sulle ossa e sui tendini di Z-Anatomy (`tools/model_original.py`, `tools/model_hand.py`) | CC BY-SA 4.0 |
 | Caratteri Inter e Source Serif 4 | — | SIL OFL 1.1 |
 | Icone dell'interfaccia (parte dell'app, non del pack) | Phosphor Icons via `egui-phosphor` | MIT |
 
@@ -169,8 +169,8 @@ in `build-data/ui-shots/final/`. `ATLANTE_BIN=<eseguibile>` usa un'altra build (
 
 ## Stato della verifica
 
-**29 dicembre 2026**, dopo l'aggiunta dei 18 modelli originali (stessa macchina): pack con 3380 strutture e 3933 mesh, 0 problemi
-di validazione, 131/131 capsule, legamenti e cartilagini delle articolazioni risolti; 190 test superati, 0 falliti; `clippy`
+**29 dicembre 2026**, dopo l'aggiunta dei 48 modelli originali (stessa macchina): pack con 3446 strutture e 3993 mesh, 0 problemi
+di validazione, 136/136 capsule, legamenti e cartilagini delle articolazioni risolti; 190 test superati, 0 falliti; `clippy`
 senza avvisi; nuove parti controllate a vista in alcune schermate dell'app. La matrice completa di screenshot non è stata
 rigenerata. La tabella riporta le prove dell'8 e 9 dicembre.
 
@@ -217,9 +217,9 @@ Limiti noti:
   del nervo accessorio resta fuori dal tronco encefalico: Z-Anatomy lo mette nel midollo spinale, come la
   Terminologia Anatomica, anche se la sua mesh si trova all'altezza del midollo allungato. Sinonimi comuni non presenti nei nomi si aggiungono a
   mano in `SYNONYMS` (`atlante-core/src/search.rs`): tendine di Achille, cervello → encefalo, reni, tendine rotuleo,
-  menischi interno/esterno, collaterali di ginocchio e gomito, legamento di Bertin, sesamoidi tibiale/peroneale.
-  Termini di strutture che il pack non ha (cuffia degli estensori, pulegge A1–A5, lacerto
-  fibroso) non trovano nulla.
+  menischi interno/esterno, collaterali di ginocchio e gomito, legamento di Bertin, sesamoidi tibiale/peroneale,
+  lacerto fibroso, cuffia degli estensori, placche volari. Le pulegge e l'espansione degli estensori del pollice
+  non sono modellate.
 * Le capsule e i legamenti delle articolazioni (`ligaments` in `kinesiology.json`) coprono 19 articolazioni su 20:
   la trapezio-metacarpale
   del pollice non ha una capsula propria nel modello.

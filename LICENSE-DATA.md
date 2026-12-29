@@ -29,8 +29,10 @@ commerciale o senza licenza chiara: orecchio interno, rene, sostanza bianca cere
 
 Altre modifiche alla geometria:
 
-* **Modelli originali aggiunti** (`tools/model_original.py`): 18 strutture assenti in Z-Anatomy (legamenti
-  cranio-cervicali, cartilagini articolari, tre legamenti di ginocchio e caviglia), costruite sulle ossa di Z-Anatomy.
+* **Modelli originali aggiunti** (`tools/model_original.py`, `tools/model_hand.py`): 48 strutture assenti in Z-Anatomy (legamenti
+  cranio-cervicali, cartilagini articolari, tre legamenti di ginocchio e caviglia,
+  pulegge anulari A1–A5, placche palmari metacarpofalangee, espansioni degli estensori, aponeurosi bicipitale),
+  costruite sulle ossa e sui tendini di Z-Anatomy.
   Sono opere derivate di Z-Anatomy, con licenza CC BY-SA 4.0. Sono schematiche e non derivano da una scansione.
 
 * **Suddivisione di oggetti Z-Anatomy in parti separate** (`crates/atlante-pack/src/split.rs`): gli
