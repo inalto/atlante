@@ -61,6 +61,18 @@ pub const COMPOSITE: &[(&str, &str)] = &[
     ("xiphoid process", "sternum"),
     ("atlas (c1)", "cervical vertebrae"),
     ("axis (c2)", "cervical vertebrae"),
+    // heart
+    ("conducting system of heart", "heart"),
+    ("fibrous skeleton of heart", "heart"),
+    ("pericardium", "heart"),
+];
+
+/// Groups of the whole body: one group over the parts of every side.
+pub const ONE_GROUP: &[&str] = &[
+    "skin",
+    "subcutaneous tissue",
+    "red bone marrow",
+    "yellow bone marrow",
 ];
 
 /// Spelling variants in Z-Anatomy object names that denote one structure

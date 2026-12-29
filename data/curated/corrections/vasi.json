@@ -1,0 +1,529 @@
+[
+ {
+  "object": "Inferior vein of left ventricle",
+  "why": "La curva segue il margine sinistro del cuore e coincide con la vena marginale sinistra di BodyParts3D; la vera vena inferiore è l'altro oggetto dal nome quasi uguale.",
+  "base": "Left marginal vein of heart",
+  "name_it": "Vena marginale sinistra del cuore",
+  "name_la": "Vena marginalis sinistra cordis",
+  "set": {
+   "desc_it": "Sale lungo il margine sinistro del cuore, accanto al ramo marginale sinistro dell'arteria circonflessa, e termina nella vena cardiaca magna o nel seno coronario.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Inferior vein of left ventricle (//Posterior '')",
+  "why": "È la vena della faccia diaframmatica del ventricolo sinistro: la Terminologia Anatomica la chiama vena inferiore, il nome 'posteriore' è il vecchio sinonimo.",
+  "base": "Inferior vein of left ventricle",
+  "name_it": "Vena inferiore del ventricolo sinistro",
+  "name_la": "Vena inferior ventriculi sinistri",
+  "set": {
+   "desc_it": "Percorre la faccia diaframmatica del ventricolo sinistro e sbocca nel seno coronario. Era chiamata vena posteriore del ventricolo sinistro.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "(Deep branch of transverse cervical artery).l",
+  "why": "Il vaso scende lungo il margine mediale della scapola e coincide con l'arteria dorsale della scapola di BodyParts3D (distanza mediana 1,1 mm).",
+  "base": "Dorsal scapular artery",
+  "name_it": "Arteria dorsale della scapola",
+  "name_la": "Arteria dorsalis scapulae",
+  "set": {
+   "desc_it": "Scende lungo il margine mediale della scapola, sotto l'elevatore della scapola e i romboidi, e li irrora. Qui nasce dall'arteria trasversa del collo; in molte persone nasce invece dall'arteria succlavia.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "(Deep branch of transverse cervical artery).r",
+  "why": "Il vaso scende lungo il margine mediale della scapola e coincide con l'arteria dorsale della scapola di BodyParts3D (distanza mediana 1,1 mm).",
+  "base": "Dorsal scapular artery",
+  "name_it": "Arteria dorsale della scapola",
+  "name_la": "Arteria dorsalis scapulae",
+  "set": {
+   "desc_it": "Scende lungo il margine mediale della scapola, sotto l'elevatore della scapola e i romboidi, e li irrora. Qui nasce dall'arteria trasversa del collo; in molte persone nasce invece dall'arteria succlavia.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Anterior spinal artery.l",
+  "why": "I due oggetti sono solo le brevi radici che nascono dalle arterie vertebrali; l'arteria spinale anteriore è il tronco unico sulla linea mediana, ora presente come struttura propria.",
+  "base": "Anterior spinal branch of vertebral artery",
+  "name_it": "Ramo spinale anteriore dell'arteria vertebrale",
+  "name_la": "Ramus spinalis anterior arteriae vertebralis",
+  "parent": "Vertebral artery.l",
+  "set": {
+   "desc_it": "Breve ramo dell'arteria vertebrale nel cranio. Si unisce a quello dell'altro lato davanti al bulbo e forma l'arteria spinale anteriore.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Anterior spinal artery.r",
+  "why": "I due oggetti sono solo le brevi radici che nascono dalle arterie vertebrali; l'arteria spinale anteriore è il tronco unico sulla linea mediana, ora presente come struttura propria.",
+  "base": "Anterior spinal branch of vertebral artery",
+  "name_it": "Ramo spinale anteriore dell'arteria vertebrale",
+  "name_la": "Ramus spinalis anterior arteriae vertebralis",
+  "parent": "Vertebral artery.r",
+  "set": {
+   "desc_it": "Breve ramo dell'arteria vertebrale nel cranio. Si unisce a quello dell'altro lato davanti al bulbo e forma l'arteria spinale anteriore.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Obturator artery.l",
+  "why": "L'arteria otturatoria di sinistra era assegnata alla divisione anteriore dell'arteria iliaca interna di destra.",
+  "parent": "Anterior division of internal iliac artery.l"
+ },
+ {
+  "object": "Obturator artery.r",
+  "why": "L'arteria otturatoria di sinistra era assegnata alla divisione anteriore dell'arteria iliaca interna di destra.",
+  "parent": "Anterior division of internal iliac artery.r"
+ },
+ {
+  "object": "Descending branch of lateral circumflex femoral artery",
+  "why": "L'oggetto senza suffisso sta a destra (x da -127 a -78). Il nome italiano era incompleto: senza il vaso di origine è ambiguo.",
+  "side": "r",
+  "name_it": "Ramo discendente dell'arteria circonflessa laterale del femore"
+ },
+ {
+  "object": "Descending branch of lateral circumflex femoral artery.l",
+  "why": "La regola precedente vale per tutti gli oggetti con questo nome: qui si ripristina il lato di quello sinistro.",
+  "side": "l"
+ },
+ {
+  "object": "Anterior basal segmental artery of left lung",
+  "why": "L'arteria sta nel lobo inferiore del polmone sinistro, non nell'addome.",
+  "set": {
+   "region": "Torace"
+  }
+ },
+ {
+  "object": "Lateral thoracic vein",
+  "why": "Vena della parete del torace, come l'arteria omonima.",
+  "set": {
+   "region": "Torace"
+  }
+ },
+ {
+  "object": "Deep dorsal vein of penis",
+  "why": "I vasi del pene appartengono alla regione pelvica e perineale, come le arterie corrispondenti.",
+  "set": {
+   "region": "Pelvi"
+  }
+ },
+ {
+  "object": "Superficial dorsal veins of penis",
+  "why": "I vasi del pene appartengono alla regione pelvica e perineale, come le arterie corrispondenti.",
+  "set": {
+   "region": "Pelvi"
+  }
+ },
+ {
+  "object": "Axillary artery",
+  "why": "Stessa regione della vena ascellare, che le decorre accanto.",
+  "set": {
+   "region": "Arto superiore"
+  }
+ },
+ {
+  "object": "Vertebral artery",
+  "why": "L'arteria decorre soprattutto nel collo, accanto alla vena vertebrale.",
+  "set": {
+   "region": "Collo"
+  }
+ },
+ {
+  "object": "Hemi-azygos vein",
+  "why": "La vena sale nel mediastino posteriore, come le vene azygos ed emiazygos accessoria.",
+  "set": {
+   "region": "Torace"
+  }
+ },
+ {
+  "object": "Median sacral nodes",
+  "why": "I linfonodi del promontorio sono un altro gruppo, fra gli iliaci comuni.",
+  "name_it": "Linfonodi sacrali mediani"
+ },
+ {
+  "object": "Occipital nodes",
+  "why": "Il nome latino è Nodi occipitales; \"suboccipitali\" indica un'altra sede.",
+  "name_it": "Linfonodi occipitali"
+ },
+ {
+  "object": "Dorsal digital arteries of hand",
+  "why": "Le arterie sono sulle dita, non sul carpo.",
+  "name_it": "Arterie digitali dorsali della mano"
+ },
+ {
+  "object": "Perforating branches of plantar metatarsal arteries",
+  "why": "Errore di ortografia (\"perfornati\").",
+  "name_it": "Rami perforanti delle arterie metatarsali plantari"
+ },
+ {
+  "object": "Superior anorectal artery",
+  "why": "Nome italiano antiquato (emorroidaria).",
+  "name_it": "Arteria rettale superiore"
+ },
+ {
+  "object": "Suprascapular vein",
+  "why": "Nome antiquato e diverso da quello dell'arteria omonima.",
+  "name_it": "Vena soprascapolare"
+ },
+ {
+  "object": "Splenic artery",
+  "why": "Uniformato alla vena splenica.",
+  "name_it": "Arteria splenica"
+ },
+ {
+  "object": "Left subcostal vein",
+  "why": "Uniformato alla vena di destra.",
+  "name_it": "Vena sottocostale sinistra"
+ },
+ {
+  "object": "Apicoposterior vein of left lung",
+  "why": "Nome italiano errato (\"posteriore apicale\").",
+  "name_it": "Vena apicoposteriore del polmone sinistro"
+ },
+ {
+  "object": "Lingual vein",
+  "why": "La struttura è una sola vena: il plurale era errato.",
+  "name_it": "Vena linguale"
+ },
+ {
+  "object": "Plantar arch",
+  "why": "Il nome ufficiale è Arcus plantaris, senza \"profonda\".",
+  "name_it": "Arcata plantare"
+ },
+ {
+  "object": "Infraclavicular nodes",
+  "why": "Due sinonimi latini scritti di seguito.",
+  "name_la": "Nodi infraclaviculares"
+ },
+ {
+  "object": "Anterior axillary nodes",
+  "why": "Due sinonimi latini scritti di seguito.",
+  "name_la": "Nodi axillares anteriores"
+ },
+ {
+  "object": "Posterior axillary nodes",
+  "why": "Due sinonimi latini scritti di seguito.",
+  "name_la": "Nodi axillares posteriores"
+ },
+ {
+  "object": "Inferior thyroid artery",
+  "why": "Due grafie latine scritte di seguito.",
+  "name_la": "Arteria thyroidea inferior"
+ },
+ {
+  "object": "Transverse cervical artery",
+  "why": "Due sinonimi latini scritti di seguito.",
+  "name_la": "Arteria transversa colli"
+ },
+ {
+  "object": "(Superficial branch of transverse cervical artery).l",
+  "why": "Nome latino con un errore o incompleto nella fonte.",
+  "name_la": "Ramus superficialis arteriae transversae colli"
+ },
+ {
+  "object": "(Superficial branch of transverse cervical artery).r",
+  "why": "Nome latino con un errore o incompleto nella fonte.",
+  "name_la": "Ramus superficialis arteriae transversae colli"
+ },
+ {
+  "object": "Ascending branch of left colic artery",
+  "why": "Nome latino con un errore o incompleto nella fonte.",
+  "name_la": "Ramus ascendens arteriae colicae sinistrae"
+ },
+ {
+  "object": "Coeliac trunk",
+  "why": "Nome latino con un errore o incompleto nella fonte.",
+  "name_la": "Truncus coeliacus"
+ },
+ {
+  "object": "External carotid artery",
+  "why": "Nome latino con un errore o incompleto nella fonte.",
+  "name_la": "Arteria carotis externa"
+ },
+ {
+  "object": "Internal carotid artery",
+  "why": "Nome latino con un errore o incompleto nella fonte.",
+  "name_la": "Arteria carotis interna"
+ },
+ {
+  "object": "Left common carotid artery",
+  "why": "Nome latino con un errore o incompleto nella fonte.",
+  "name_la": "Arteria carotis communis sinistra"
+ },
+ {
+  "object": "Right common carotid artery",
+  "why": "Nome latino con un errore o incompleto nella fonte.",
+  "name_la": "Arteria carotis communis dextra"
+ },
+ {
+  "object": "Deep external pudendal artery",
+  "why": "Nome latino con un errore o incompleto nella fonte.",
+  "name_la": "Arteria pudenda externa profunda"
+ },
+ {
+  "object": "Superficial external pudendal artery",
+  "why": "Nome latino con un errore o incompleto nella fonte.",
+  "name_la": "Arteria pudenda externa superficialis"
+ },
+ {
+  "object": "Internal pudendal artery",
+  "why": "Nome latino con un errore o incompleto nella fonte.",
+  "name_la": "Arteria pudenda interna"
+ },
+ {
+  "object": "Internal pudendal vein",
+  "why": "Nome latino con un errore o incompleto nella fonte.",
+  "name_la": "Vena pudenda interna"
+ },
+ {
+  "object": "External pudendal veins",
+  "why": "Nome latino con un errore o incompleto nella fonte.",
+  "name_la": "Venae pudendae externae"
+ },
+ {
+  "object": "Frontal branch of superficial temporal artery",
+  "why": "Nome latino con un errore o incompleto nella fonte.",
+  "name_la": "Ramus frontalis arteriae temporalis superficialis"
+ },
+ {
+  "object": "Frontal branches of callosomarginal artery",
+  "why": "Nome latino con un errore o incompleto nella fonte.",
+  "name_la": "Rami frontales arteriae callosomarginalis"
+ },
+ {
+  "object": "Inferior pancreaticoduodenal artery",
+  "why": "Nome latino con un errore o incompleto nella fonte.",
+  "name_la": "Arteria pancreaticoduodenalis inferior"
+ },
+ {
+  "object": "Left renal artery",
+  "why": "Nome latino con un errore o incompleto nella fonte.",
+  "name_la": "Arteria renalis sinistra"
+ },
+ {
+  "object": "Right renal artery",
+  "why": "Nome latino con un errore o incompleto nella fonte.",
+  "name_la": "Arteria renalis dextra"
+ },
+ {
+  "object": "Musculophrenic artery",
+  "why": "Nome latino con un errore o incompleto nella fonte.",
+  "name_la": "Arteria musculophrenica"
+ },
+ {
+  "object": "Orbitofrontal branches of anterior cerebral artery",
+  "why": "Nome latino con un errore o incompleto nella fonte.",
+  "name_la": "Rami orbitofrontales arteriae cerebri anterioris"
+ },
+ {
+  "object": "Palmar carpal branch of radial artery",
+  "why": "Nome latino con un errore o incompleto nella fonte.",
+  "name_la": "Ramus carpeus palmaris arteriae radialis"
+ },
+ {
+  "object": "Parietal branches of middle cerebral artery",
+  "why": "Nome latino con un errore o incompleto nella fonte.",
+  "name_la": "Rami parietales arteriae mediae cerebri"
+ },
+ {
+  "object": "Parieto-occipital artery",
+  "why": "Nome latino con un errore o incompleto nella fonte.",
+  "name_la": "Arteria parietooccipitalis"
+ },
+ {
+  "object": "Posterior division of internal iliac artery",
+  "why": "Nome latino con un errore o incompleto nella fonte.",
+  "name_la": "Divisio posterior arteriae iliacae internae"
+ },
+ {
+  "object": "Septal branches of anterior interventricular artery",
+  "why": "Nome latino con un errore o incompleto nella fonte.",
+  "name_la": "Rami septales arteriae interventricularis anterioris"
+ },
+ {
+  "object": "Thyrocervical trunk",
+  "why": "Nome latino con un errore o incompleto nella fonte.",
+  "name_la": "Truncus thyrocervicalis"
+ },
+ {
+  "object": "Thyroid nodes",
+  "why": "Nome latino con un errore o incompleto nella fonte.",
+  "name_la": "Nodi thyroidei"
+ },
+ {
+  "object": "Superior thyroid vein",
+  "why": "Nome latino con un errore o incompleto nella fonte.",
+  "name_la": "Vena thyroidea superior"
+ },
+ {
+  "object": "Inferior deep lateral cervical nodes",
+  "why": "Nome latino con un errore o incompleto nella fonte.",
+  "name_la": "Nodi cervicales laterales profundi inferiores"
+ },
+ {
+  "object": "Lateral common iliac nodes",
+  "why": "Nome latino con un errore o incompleto nella fonte.",
+  "name_la": "Nodi iliaci communes laterales"
+ },
+ {
+  "object": "Lateral pericardial nodes",
+  "why": "Nome latino con un errore o incompleto nella fonte.",
+  "name_la": "Nodi pericardiaci laterales"
+ },
+ {
+  "object": "Lateral sacral nodes",
+  "why": "Nome latino con un errore o incompleto nella fonte.",
+  "name_la": "Nodi sacrales laterales"
+ },
+ {
+  "object": "Lateral vesical nodes",
+  "why": "Nome latino con un errore o incompleto nella fonte.",
+  "name_la": "Nodi vesicales laterales"
+ },
+ {
+  "object": "Paratracheal cervical nodes",
+  "why": "Nome latino con un errore o incompleto nella fonte.",
+  "name_la": "Nodi paratracheales colli"
+ },
+ {
+  "object": "Superficial lateral cervical nodes",
+  "why": "Nome latino con un errore o incompleto nella fonte.",
+  "name_la": "Nodi cervicales laterales superficiales"
+ },
+ {
+  "object": "Prepericardial nodes",
+  "why": "Nome latino con un errore o incompleto nella fonte.",
+  "name_la": "Nodi prepericardiaci"
+ },
+ {
+  "object": "Right gastric nodes",
+  "why": "Nome latino con un errore o incompleto nella fonte.",
+  "name_la": "Nodi gastrici dextri"
+ },
+ {
+  "object": "Juxta-intestinal mesenteric nodes",
+  "why": "Grafia italiana e nome latino incompleti.",
+  "name_it": "Linfonodi mesenterici iuxtaintestinali",
+  "name_la": "Nodi mesenterici juxtaintestinales"
+ },
+ {
+  "object": "Juxta-oesophageal nodes",
+  "why": "Grafia italiana uniformata.",
+  "name_it": "Linfonodi iuxtaesofagei"
+ },
+ {
+  "object": "Anterior division of retromandibular vein",
+  "why": "Nome latino con un errore o incompleto nella fonte.",
+  "name_la": "Divisio anterior venae retromandibularis"
+ },
+ {
+  "object": "Anterior jugular vein",
+  "why": "Nome latino con un errore o incompleto nella fonte.",
+  "name_la": "Vena jugularis anterior"
+ },
+ {
+  "object": "External jugular vein",
+  "why": "Nome latino con un errore o incompleto nella fonte.",
+  "name_la": "Vena jugularis externa"
+ },
+ {
+  "object": "Lateral circumflex femoral veins",
+  "why": "Nome latino con un errore o incompleto nella fonte.",
+  "name_la": "Venae circumflexae laterales femoris"
+ },
+ {
+  "object": "Medial circumflex femoral veins",
+  "why": "Nome latino con un errore o incompleto nella fonte.",
+  "name_la": "Venae circumflexae mediales femoris"
+ },
+ {
+  "object": "Lateral plantar veins",
+  "why": "Nome latino con un errore o incompleto nella fonte.",
+  "name_la": "Venae plantares laterales"
+ },
+ {
+  "object": "Lateral sacral veins",
+  "why": "Nome latino con un errore o incompleto nella fonte.",
+  "name_la": "Venae sacrales laterales"
+ },
+ {
+  "object": "Medial vein of right lung",
+  "why": "Nome latino con un errore o incompleto nella fonte.",
+  "name_la": "Vena medialis pulmonis dextri"
+ },
+ {
+  "object": "Middle cardiac vein",
+  "why": "Nome latino con un errore o incompleto nella fonte.",
+  "name_la": "Vena media cordis"
+ },
+ {
+  "object": "Lumbar branch of iliolumbar artery",
+  "why": "Grafia uniformata al nome dell'arteria.",
+  "name_it": "Ramo lombare dell'arteria ileolombare"
+ },
+ {
+  "object": "Iliacus branch of iliolumbar artery",
+  "why": "Grafia uniformata al nome dell'arteria.",
+  "name_it": "Ramo iliaco dell'arteria ileolombare"
+ },
+ {
+  "object": "Spinal branch of iliolumbar artery",
+  "why": "Grafia uniformata al nome dell'arteria.",
+  "name_it": "Ramo spinale dell'arteria ileolombare"
+ },
+ {
+  "object": "Posterior superior alveolar artery",
+  "why": "Ordine dei termini come nel nome ufficiale.",
+  "name_it": "Arteria alveolare superiore posteriore"
+ },
+ {
+  "object": "Supraclavicular nodes",
+  "why": "Forma italiana corrente.",
+  "name_it": "Linfonodi sopraclavicolari"
+ },
+ {
+  "object": "(Suprapyloric node)",
+  "why": "Forma italiana corrente.",
+  "name_it": "Linfonodo soprapilorico"
+ },
+ {
+  "object": "(Subpyloric nodes)",
+  "why": "Forma italiana corrente.",
+  "name_it": "Linfonodi sottopilorici"
+ },
+ {
+  "object": "Palmar digital veins",
+  "why": "Ordine dei termini come nelle altre vene digitali.",
+  "name_it": "Vene digitali palmari"
+ },
+ {
+  "object": "Radial veins",
+  "why": "La regione di queste vene era diversa tra destra e sinistra: appartengono all'arto superiore.",
+  "set": {
+   "region": "Arto superiore"
+  }
+ },
+ {
+  "object": "Right superior phrenic vein",
+  "why": "Corre sulla faccia superiore del diaframma, nel torace.",
+  "set": {
+   "region": "Torace"
+  }
+ },
+ {
+  "object": "Left testicular vein",
+  "why": "Come l'arteria: quasi tutto il decorso è nell'addome.",
+  "set": {
+   "region": "Addome"
+  }
+ },
+ {
+  "object": "Right testicular vein",
+  "why": "Come l'arteria: quasi tutto il decorso è nell'addome.",
+  "set": {
+   "region": "Addome"
+  }
+ }
+]

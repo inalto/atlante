@@ -41,6 +41,10 @@ pub struct RawObject {
     /// Offset in `tissue.raw` of the per-vertex share of the secondary tissue.
     #[serde(default)]
     pub tissue: Option<u64>,
+    /// How many vertices have a share there (default: all). The vertices a
+    /// cut added after those of the original have none.
+    #[serde(default)]
+    pub tissue_count: Option<u32>,
     /// Italian note shown as description (e.g. geometry from another source).
     #[serde(default)]
     pub note_it: Option<String>,
@@ -56,6 +60,43 @@ pub struct RawObject {
     /// English name of the mesh-less group this object belongs to.
     #[serde(default)]
     pub group: Option<String>,
+    /// Objects of the exports loaded before this one that it takes the
+    /// place of (names, with side suffix).
+    #[serde(default)]
+    pub replaces: Vec<String>,
+    /// What the general rules would get wrong for this object.
+    #[serde(default)]
+    pub set: Overrides,
+}
+
+/// Values that win over the ones worked out by [`crate::classify`] and over
+/// the terminology files.
+#[derive(Debug, Clone, Default, PartialEq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Overrides {
+    /// One of [`crate::classify::REGIONS`].
+    #[serde(default)]
+    pub region: Option<String>,
+    #[serde(default)]
+    pub system: Option<atlante_core::System>,
+    #[serde(default)]
+    pub tissue: Option<atlante_core::Tissue>,
+    /// Description, with the attribution that goes with it.
+    #[serde(default)]
+    pub desc_it: Option<String>,
+    #[serde(default)]
+    pub desc_source: Option<String>,
+}
+
+impl Overrides {
+    /// Takes every value `o` has.
+    pub fn merge(&mut self, o: &Overrides) {
+        self.region = o.region.clone().or(self.region.take());
+        self.system = o.system.or(self.system);
+        self.tissue = o.tissue.or(self.tissue);
+        self.desc_it = o.desc_it.clone().or(self.desc_it.take());
+        self.desc_source = o.desc_source.clone().or(self.desc_source.take());
+    }
 }
 
 impl RawObject {
@@ -81,6 +122,18 @@ pub fn load_merged(
             .with_context(|| format!("meshes.raw in {}", d.display()))?;
         let shift = bytes.len() as u64;
         bytes.extend_from_slice(&b);
+        for o in &m.objects {
+            for r in &o.replaces {
+                let n = man.objects.len();
+                man.objects.retain(|x| x.name != *r);
+                anyhow::ensure!(
+                    man.objects.len() < n,
+                    "{}: {} replaces {r}, which is not loaded",
+                    d.display(),
+                    o.name
+                );
+            }
+        }
         for mut o in m.objects {
             anyhow::ensure!(
                 !man.objects.iter().any(|x| x.name == o.name),
@@ -112,7 +165,7 @@ pub fn secondary_tissue(
     let share = std::fs::read(&path)?;
     for o in objects {
         let Some(at) = o.tissue else { continue };
-        let n = o.vcount as usize;
+        let n = o.tissue_count.unwrap_or(o.vcount).min(o.vcount) as usize;
         let s = share
             .get(at as usize..at as usize + n)
             .ok_or_else(|| anyhow::anyhow!("{}: outside tissue.raw", o.name))?;
@@ -339,11 +392,14 @@ mod tests {
             regions: Vec::new(),
             materials: Vec::new(),
             tissue: None,
+            tissue_count: None,
             note_it: None,
             note_source: None,
             name_it: None,
             name_la: None,
             group: None,
+            replaces: Vec::new(),
+            set: Default::default(),
         }
     }
 

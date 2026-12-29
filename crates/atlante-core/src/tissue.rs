@@ -2,9 +2,10 @@
 //! realistic 3D look.
 
 use crate::System;
+use serde::{Deserialize, Serialize};
 
 /// Main tissue of a mesh (one byte in the pack's mesh table).
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[repr(u8)]
 pub enum Tissue {
     /// Secondary tissue: tendon.
@@ -22,12 +23,30 @@ pub enum Tissue {
     Brain = 8,
     /// Secondary tissue: root.
     Tooth = 9,
-    /// Wet, smooth linings: mucosae, bursae, gut, eye.
+    /// Wet, smooth linings: mucosae, bursae, eye.
     Mucosa = 10,
+    /// Lobulated yellow fat: omentum, mesenteries, fat pads.
+    Fat = 11,
+    /// Lobulated glands: pancreas, salivary glands, thymus.
+    Gland = 12,
+    /// Gut wall under its serous coat: vessels that branch around the tube.
+    Serosa = 13,
+    /// Smooth organs in a thin capsule: liver, spleen, kidney, thyroid.
+    Capsule = 14,
+    /// Lung under the pleura: polygonal lobules.
+    Lung = 15,
+    /// Nervous tissue without surface vessels: tracts, nuclei, cut faces.
+    WhiteMatter = 16,
+    /// Heart muscle with the fat of its grooves.
+    Myocardium = 17,
+    /// Back of the tongue: papillae.
+    Tongue = 18,
+    /// Spongy bone, marrow, cut kidney medulla: fine open mesh.
+    Marrow = 19,
 }
 
 impl Tissue {
-    pub const ALL: [Tissue; 11] = [
+    pub const ALL: [Tissue; 20] = [
         Tissue::Muscle,
         Tissue::Tendon,
         Tissue::Bone,
@@ -39,6 +58,15 @@ impl Tissue {
         Tissue::Brain,
         Tissue::Tooth,
         Tissue::Mucosa,
+        Tissue::Fat,
+        Tissue::Gland,
+        Tissue::Serosa,
+        Tissue::Capsule,
+        Tissue::Lung,
+        Tissue::WhiteMatter,
+        Tissue::Myocardium,
+        Tissue::Tongue,
+        Tissue::Marrow,
     ];
 
     pub fn from_u8(v: u8) -> Option<Tissue> {

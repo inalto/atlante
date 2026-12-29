@@ -6,9 +6,12 @@
 //! | command | effect |
 //! |---|---|
 //! | `select:<key>` | select a structure by key (`biceps brachii`, `biceps brachii|r`), substring of key / Italian / English name also accepted; no camera move |
+//! | `add:<key>` | add a structure to the selection |
 //! | `open:<key>` | like tapping it in a list: select, show the card, frame it |
 //! | `focus` / `reset` | Inquadra / Ripristina vista |
 //! | `view:front|back|left|right|top` | view preset |
+//! | `zoom:<x>` | bring the camera x times closer to the centre of the view |
+//! | `orbit:<right>,<up>` | turn the camera, degrees |
 //! | `isolate` / `hide` / `ghost` / `showall` / `undo` | 3D actions |
 //! | `attachments:on|off` | Mostra inserzioni |
 //! | `peel` / `unpeel` / `layer:<n>` | peel depth |
@@ -39,11 +42,14 @@ use atlante_render::ViewPreset;
 #[derive(Debug, Clone, PartialEq)]
 pub enum Cmd {
     Select(String),
+    Add(String),
     Open(String),
     Hover(String),
     Focus,
     Reset,
     View(ViewPreset),
+    Zoom(f32),
+    Orbit(f32, f32),
     Isolate,
     Hide,
     Ghost,
@@ -107,6 +113,7 @@ fn parse_one(cmd: &str) -> Result<Cmd, String> {
     let need = |what: &str| arg.filter(|a| !a.is_empty()).ok_or(format!("«{name}» richiede {what}"));
     Ok(match name.as_str() {
         "select" => Cmd::Select(need("una chiave")?.to_owned()),
+        "add" => Cmd::Add(need("una chiave")?.to_owned()),
         "open" => Cmd::Open(need("una chiave")?.to_owned()),
         "hover" => Cmd::Hover(need("una chiave")?.to_owned()),
         "focus" => Cmd::Focus,
@@ -119,6 +126,19 @@ fn parse_one(cmd: &str) -> Result<Cmd, String> {
             "top" | "alto" => ViewPreset::Top,
             o => return Err(format!("vista sconosciuta «{o}»")),
         }),
+        "zoom" => Cmd::Zoom(
+            need("un numero")?
+                .parse()
+                .ok()
+                .filter(|x: &f32| *x > 0.0 && x.is_finite())
+                .ok_or("zoom: numero positivo atteso")?,
+        ),
+        "orbit" => {
+            let a = need("<destra>,<alto> in gradi")?;
+            let (x, y) = a.split_once(',').ok_or("orbit:<destra>,<alto>")?;
+            let deg = |v: &str| v.trim().parse::<f32>().map_err(|e| format!("orbit: {e}"));
+            Cmd::Orbit(deg(x)?, deg(y)?)
+        }
         "isolate" => Cmd::Isolate,
         "hide" => Cmd::Hide,
         "ghost" => Cmd::Ghost,
@@ -265,7 +285,13 @@ mod tests {
 
     #[test]
     fn rejects_bad_input() {
-        assert!(parse("explode").is_err());
+        assert_eq!(
+            parse("add:iris;zoom:2.5;orbit:-30, 10").unwrap(),
+            vec![Cmd::Add("iris".into()), Cmd::Zoom(2.5), Cmd::Orbit(-30.0, 10.0)]
+        );
+        for bad in ["explode", "zoom:0", "zoom:x", "orbit:3"] {
+            assert!(parse(bad).is_err(), "{bad}");
+        }
         assert!(parse("select").is_err());
         assert!(parse("attachments:maybe").is_err());
         assert!(parse("movement:elbow").is_err());

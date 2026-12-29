@@ -6,7 +6,7 @@ si può ruotare e ingrandire il corpo, selezionare le strutture, isolarle o sfum
 gli strati uno alla volta e vedere i movimenti articolari con i ruoli di agonisti, sinergisti e antagonisti.
 L'interfaccia è in italiano e si adatta a telefono, tablet e desktop.
 
-Stato: **prima versione in sviluppo**. Tutte le schermate (Esplora, Cerca, Sfoglia, Studio con preferiti e quiz,
+Stato: **versione 0.2.0, in sviluppo**. Tutte le schermate (Esplora, Cerca, Sfoglia, Studio con preferiti e quiz,
 Altro con impostazioni, glossario e crediti) funzionano su desktop; le piattaforme mobili non sono ancora
 state compilate (vedi la tabella di verifica).
 
@@ -22,6 +22,7 @@ state compilate (vedi la tabella di verifica).
 | Brevi descrizioni in inglese (definizioni incluse in Z-Anatomy) | Wikipedia (en) | CC BY-SA 3.0 |
 | Schede muscolo, cinesiologia (con capsule e legamenti di ogni articolazione), descrizioni di legamenti, capsule e parti di muscolo, glossario | scritti per Atlante (`data/curated/`) | CC BY-SA 4.0 |
 | 48 modelli 3D originali: legamenti cranio-cervicali, cartilagini articolari di anca, spalla, ginocchio e caviglia, tre legamenti di ginocchio e caviglia, pulegge A1–A5, placche palmari, espansioni degli estensori, aponeurosi bicipitale (schematici, non da scansione) | costruiti per Atlante sulle ossa e sui tendini di Z-Anatomy (`tools/model_original.py`, `tools/model_hand.py`) | CC BY-SA 4.0 |
+| Circa 1000 parti aggiunte o rifatte (apparato digerente, urogenitale maschile, testa e organi di senso, encefalo e midollo, nervi, muscoli e legamenti minori, vasi e linfatici, torace, cute e midollo osseo) | in gran parte costruite per Atlante sulle strutture di Z-Anatomy; circa 80 usano direttamente la geometria di BodyParts3D 4.0 (`tools/parts_*.py`; la fonte è scritta nella scheda di ciascuna) | CC BY-SA 4.0 (BodyParts3D: CC BY 4.0) |
 | Caratteri Inter e Source Serif 4 | — | SIL OFL 1.1 |
 | Icone dell'interfaccia (parte dell'app, non del pack) | Phosphor Icons via `egui-phosphor` | MIT |
 
@@ -30,7 +31,8 @@ state compilate (vedi la tabella di verifica).
   l'app li mostra in Altro > Crediti.
 * **Codice sorgente**: la licenza **non è ancora stata scelta** dal proprietario (vedi `LICENSE-DATA.md`).
 * Escluse dal pack perché derivate da fonti non commerciali o senza licenza verificabile: orecchio interno,
-  rene di Z-Anatomy (sostituito dal rene di BodyParts3D) e sostanza bianca cerebrale. I **nervi cranici** (54 oggetti) sono inclusi per decisione del proprietario,
+  rene di Z-Anatomy (sostituito dal rene di BodyParts3D) e sostanza bianca cerebrale. Orecchio interno e sostanza bianca
+  presenti nell'atlante sono modelli originali. I **nervi cranici** (54 oggetti) sono inclusi per decisione del proprietario,
   con la licenza CC BY 4.0 dichiarata da Z-Anatomy per il modello dell'Università di Dundee, non verificabile
   alla fonte (vedi `LICENSE-DATA.md`).
 * **Le cartelle `crates/atlas-*` (e il loro `assets`) e `meshes/` (modelli estratti da un'app commerciale, comprese le
@@ -46,8 +48,8 @@ crates/
   atlante-render   renderer wgpu: scena, camera, picking, contorni, ghost
   atlante-app      winit + egui: interfaccia adattiva; libreria (android_main, atlante_ios_main) + binario `atlante`
   atlas-*          codice precedente, NON parte di Atlante (non compilarlo, non usarlo)
-tools/             make_textures.py (texture dei tessuti), blender_export.py, import_bp3d.py, model_original.py, check_raw.py, check_brainder.py, fetch_wikidata.py, script di build (build-*.ps1/.sh)
-data/curated/      JSON scritti a mano (muscoli, cinesiologia, descrizioni, glossario, crediti)
+tools/             make_textures.py (texture dei tessuti), blender_export.py, import_bp3d.py, model_original.py, model_hand.py, parts_common.py e parts_<area>.py (parti aggiunte), check_raw.py, check_brainder.py, fetch_wikidata.py, script di build (build-*.ps1/.sh)
+data/curated/      JSON scritti a mano (muscoli, cinesiologia, descrizioni, glossario, crediti); corrections/ = correzioni all'export
 data/wikidata/     export normalizzati (CC0 / estratti Wikipedia)
 build-data/        sorgenti scaricate, export grezzo, screenshot (grande, non versionato)
 assets/            atlante.pack, textures/, fonts/
@@ -80,6 +82,11 @@ Il pack incluso (`assets/atlante.pack`) è già pronto; questi passi servono sol
    **Modelli originali Atlante**: `blender -b --factory-startup --python tools/model_original.py` (circa 20 s) scrive
    `build-data/raw_atlante/`; anche questa cartella viene usata da sola se esiste. Legge solo `build-data/raw` e si ferma
    se un pezzo non è chiuso, non tocca le ossa a cui si fissa o entra nell'osso per più di 2 mm.
+   **Parti aggiunte per area**: `blender -b --factory-startup --python tools/parts_<area>.py` scrive `build-data/raw_<area>/`.
+   Alcune aree si adattano a quelle già scritte, quindi l'ordine conta: `testa`, `encefalo`, `muscoli`, `torace`, `digestivo`,
+   `urogenitale`, `vasi`, `nervi`. Blender esce con codice 0 anche se lo script si ferma: controllare nel registro la riga
+   `wrote N objects`. Le correzioni agli oggetti di Z-Anatomy (lato, nome, oggetti doppi o fuori posto) sono dichiarate in
+   `data/curated/corrections/*.json`; una regola che non trova il suo oggetto ferma la costruzione del pack.
 4. **Dati Wikidata** (facoltativo, già in `data/wikidata/`): `python tools/fetch_wikidata.py` (solo libreria standard).
 5. **Costruzione del pack**:
    ```
@@ -88,7 +95,7 @@ Il pack incluso (`assets/atlante.pack`) è già pronto; questi passi servono sol
    ```
    I percorsi predefiniti sono relativi alla radice del repository (`--raw`, `--extra-raw`, `--curated`,
    `--wikidata`, `--ta2`, `--out`, `--report`). `--extra-raw` sostituisce l'export aggiuntivo predefinito
-   (`build-data/raw_bp3d` e `build-data/raw_atlante`; una stessa cartella si carica una volta sola), `--no-extra-raw` costruisce dal solo `--raw`.
+   (ogni cartella `build-data/raw_*` con un manifest; una stessa cartella si carica una volta sola), `--no-extra-raw` costruisce dal solo `--raw`.
    Il rapporto è in `build-data/pack_report.json` (anche le suddivisioni fatte, sezione `split`, i gruppi d'organo,
    `organ_groups`, le correzioni alla gerarchia dell'export, `hierarchy_fixes`, e gli oggetti esclusi per licenza,
    `excluded_licence`).
@@ -127,7 +134,7 @@ tools\build-android.ps1 -Variante release
 ```
 Equivale a: `cargo ndk -t arm64-v8a -t x86_64 -o android/app/src/main/jniLibs build --release -p atlante-app --lib`
 seguito da `gradlew assembleDebug` in `android/`. Versione richiesta da android-activity 0.6.1:
-`androidx.games:games-activity:4.4.0`. Su mobile il livello di dettaglio predefinito è LOD 1 (~0,5 M triangoli) e MSAA 1.
+`androidx.games:games-activity:4.4.0`. Su mobile il livello di dettaglio predefinito è LOD 1 (~0,8 M triangoli) e MSAA 1.
 
 ### iOS (richiede un Mac)
 ```
@@ -155,7 +162,7 @@ Comandi dello script (`nome[:argomento]`): `select`, `open`, `hover`, `focus`, `
 `isolate`, `hide`, `ghost`, `showall`, `undo`, `attachments:on|off`, `peel`, `unpeel`, `layer:<n>`, `system:<nome>:on|off`,
 `movement:<articolazione>/<movimento>`, `movement:off`, `sheet:peek|half|full`, `panel:open|closed`, `layers:open|closed`,
 `screen:<nome>`, `search:<testo>`, `tab:<nome>`, `fav`, `menu`, `back`, `wait:<frame>`, `theme`, `textscale`, `lang`,
-`lefthanded`, `reducemotion`. In caso di errore il processo termina con codice diverso da zero.
+`lefthanded`, `reducemotion`, `add:<chiave>`, `zoom:<x>`, `orbit:<destra>,<su>`. In caso di errore il processo termina con codice diverso da zero.
 `--loading` cattura la schermata di caricamento a circa il 40 %. Ganci per i test visivi (variabili d'ambiente,
 inattive se assenti): `ATLANTE_SFOGLIA` apre una pagina di Sfoglia (es. `movimenti:elbow/elbow_flexion`),
 `ATLANTE_STUDIO_DEMO` esegue passi del quiz (es. `level:i;start:a;pick:1;verify`), `ATLANTE_CREDITI=licenze` apre
@@ -180,6 +187,15 @@ python tools/make_textures.py [--only bone]
 ```
 
 ## Stato della verifica
+
+**29 dicembre 2026, versione 0.2.0** (circa 1000 parti aggiunte o rifatte): pack con 4195 strutture e 4044 modelli 3D
+(LOD 0 3 001 139 triangoli, LOD 1 800 127; 44,9 MB), 0 problemi di validazione, 136/136 capsule, legamenti e cartilagini
+delle articolazioni risolti, 230 schede di muscolo su 233 con il modello; 207 test superati, 0 falliti; `clippy` senza
+avvisi. Un controllo indipendente dell'insieme (nomi, lati, doppioni, compenetrazioni a campione, oltre 60 schermate) ha
+trovato quattro difetti, poi corretti: 18 muscoli disegnati come tendini, i nomi scambiati di parte ascendente e
+discendente del trapezio, macchie sul retto femorale destro, colore del legamento rotondo del fegato. Fotogramma
+1920×1200 su RTX 3080 Ti Laptop: LOD 0 con MSAA 4× 1,9 ms, LOD 1 senza MSAA 0,8 ms; scena pronta in 1,1–1,9 s.
+Matrice di 172 schermate rigenerata senza errori, otto riguardate. **Non provato** su telefono, su WebGL/GLES e nella finestra interattiva.
 
 **29 dicembre 2026, texture e aspetto realistico**: pack in formato 2 (24 990 930 byte, rigenerato identico,
 0 problemi di validazione); 196 test superati, 0 falliti; `clippy` senza avvisi; circa venti schermate dell'app
@@ -222,10 +238,13 @@ Limiti noti:
   CC-BY-SA 2.1 Japan». `credits.json` riporta entrambe le attribuzioni (dettagli in `LICENSE-DATA.md`).
   La licenza del codice sorgente non è ancora stata scelta.
 * **Nervi cranici**: inclusi per decisione del proprietario; la licenza CC BY 4.0 del modello di origine (Università di Dundee) è dichiarata da Z-Anatomy ma non verificata alla fonte (vedi `LICENSE-DATA.md`).
-* 32 muscoli con scheda non esistono nei modelli di Z-Anatomy (lingua, palato molle, muscoli del perineo,
-  dell'orecchio, vocale, semispinale della testa, piccolo psoas, …): la scheda c'è, con l'etichetta
-  «Senza modello 3D», ma non si possono inquadrare, isolare né usare nel quiz.
-* Il nome italiano di «Frenula capsulae» (2 strutture) è ancora quello latino.
+* **Il corpo è maschile**: gli organi genitali femminili non sono modellati e i tre muscoli del perineo femminile hanno
+  la scheda ma non il modello 3D («Senza modello 3D»): non si possono inquadrare, isolare né usare nel quiz.
+* **Molte parti aggiunte sono schematiche**: posizione, forma e misure seguono l'anatomia tipica descritta dalle fonti, non
+  una scansione; la scheda di ogni parte lo dice. Restano piccole compenetrazioni fra parti morbide vicine (per lo
+  più sotto i 3 mm, fino a circa 1 cm fra mesentere, anse e loro vasi). Le varianti anatomiche non sono rappresentate.
+* Circa 1660 strutture su 4195 hanno solo la descrizione inglese di Wikipedia (l'app lo scrive) e circa 670 non ne hanno
+  alcuna (soprattutto legamenti, arterie e regioni della cute). I testi nuovi sono originali; i fatti principali sono stati confrontati con fonti in rete, non riga per riga.
 * Borse, guaine e retinacoli sono nel sistema Legamenti (il modello non ha sistemi dedicati): in Cerca e
   nelle schede una borsa, per esempio la «Borsa bicipitoradiale», compare quindi come «Legamenti».
 * «Cuore», «Encefalo» (con «Cervello», «Cervelletto», «Tronco encefalico») sono voci di gruppo senza mesh propria

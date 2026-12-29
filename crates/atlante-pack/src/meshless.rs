@@ -9,12 +9,9 @@
 //! its own caption; the card's `notes_it` does not repeat it ([`NOTE`] is
 //! removed if present, see [`without_note`]).
 //!
-//! The list below was checked against `build-data/raw/manifest.json` (every
-//! object base name, collection and attachment target, by substring search
-//! on the Latin and English stems): none of these has a mesh, under any
-//! spelling. The tongue and soft palate exist only as whole organs, the
-//! larynx lacks the internal (vocal) part of the thyro-arytenoid, the
-//! perineal and middle-ear muscles are absent altogether.
+//! Today only the three muscles of the female perineum are left: the body of
+//! the atlas is male. The other muscles Z-Anatomy lacks are modelled by
+//! `tools/parts_*.py`.
 
 /// The explanation the app shows for mesh-less cards (formerly appended to
 /// `notes_it`; now only stripped from it).
@@ -23,38 +20,9 @@ pub const NOTE: &str =
 
 /// Region (one of [`crate::classify::REGIONS`]) of each known mesh-less muscle.
 pub const REGION: &[(&str, &str)] = &[
-    ("depressor supercilii", "Testa"),
-    ("transversus menti", "Testa"),
-    ("auricularis anterior", "Testa"),
-    ("auricularis superior", "Testa"),
-    ("auricularis posterior", "Testa"),
-    ("tensor tympani", "Testa"),
-    ("stapedius", "Testa"),
-    ("styloglossus", "Testa"),
-    ("superior longitudinal lingual", "Testa"),
-    ("inferior longitudinal lingual", "Testa"),
-    ("transversus linguae", "Testa"),
-    ("verticalis linguae", "Testa"),
-    ("levator veli palatini", "Testa"),
-    ("tensor veli palatini", "Testa"),
-    ("musculus uvulae", "Testa"),
-    ("palatoglossus", "Testa"),
-    ("salpingopharyngeus", "Collo"),
-    ("vocalis", "Collo"),
-    ("semispinalis capitis", "Dorso"),
-    ("subcostal", "Torace"),
-    ("cremaster", "Pelvi"),
-    ("superficial transverse perineal", "Pelvi"),
-    ("ischiocavernosus", "Pelvi"),
-    ("bulbospongiosus", "Pelvi"),
-    ("deep transverse perineal", "Pelvi"),
-    ("male external urethral sphincter", "Pelvi"),
     ("female external urethral sphincter", "Pelvi"),
     ("compressor urethrae", "Pelvi"),
     ("sphincter urethrovaginalis", "Pelvi"),
-    ("psoas minor", "Addome"),
-    ("articularis cubiti", "Arto superiore"),
-    ("palmaris brevis", "Arto superiore"),
 ];
 
 pub fn region_of(key: &str) -> Option<&'static str> {
@@ -80,7 +48,7 @@ mod tests {
             assert!(REGIONS.contains(r), "{k}: {r}");
             assert_eq!(atlante_core::normalize_key(k), *k);
         }
-        assert_eq!(region_of("psoas minor"), Some("Addome"));
+        assert_eq!(region_of("compressor urethrae"), Some("Pelvi"));
         assert_eq!(region_of("biceps brachii"), None);
     }
 

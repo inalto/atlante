@@ -1,6 +1,6 @@
 [package]
 name = "atlante-render"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 description = "Atlante: wgpu 3D renderer (scene, orbit camera, CPU picking, ghost, selection outline)."
 publish = false

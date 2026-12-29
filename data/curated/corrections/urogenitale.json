@@ -1,0 +1,97 @@
+[
+ {
+  "object": "Anal region",
+  "why": "Era assegnata all'arto inferiore; descrizione italiana mancante",
+  "set": {
+   "region": "Pelvi",
+   "desc_it": "Parte posteriore del perineo, dietro la linea che unisce le due tuberosità ischiatiche. Contiene l'apertura anale e, in profondità, le fosse ischioanali piene di grasso.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Mammary region",
+  "why": "La descrizione inglese parlava solo della mammella in generale",
+  "set": {
+   "desc_it": "Regione della parete anteriore del torace davanti al muscolo grande pettorale. Nell'uomo la ghiandola resta rudimentale; al centro si trovano l'areola e il capezzolo.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Corpus spongiosum of penis",
+  "why": "Descrizione italiana mancante; non era unito al pene",
+  "group": "Penis",
+  "set": {
+   "desc_it": "Corpo erettile impari posto sotto i due corpi cavernosi e attraversato dall'uretra. Dietro si allarga nel bulbo del pene, davanti forma il glande; durante l'erezione resta più morbido, così l'uretra non si chiude.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Glans penis",
+  "why": "Descrizione italiana mancante; non era unito al pene",
+  "group": "Penis",
+  "set": {
+   "desc_it": "Estremità del pene, formata dall'espansione del corpo spongioso che ricopre a cappuccio le punte dei corpi cavernosi. La corona ne segna il margine posteriore; sull'apice si apre l'uretra. È ricca di terminazioni sensitive.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Adenohypophysis",
+  "why": "Descrizione italiana mancante; l'ipofisi non aveva una voce che riunisse i lobi",
+  "group": "Hypophysis",
+  "set": {
+   "desc_it": "Lobo anteriore, ghiandolare, dell'ipofisi. Secerne ormone della crescita, prolattina, TSH, ACTH, FSH e LH, regolati dai fattori che l'ipotalamo versa nel sistema portale ipofisario.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Neurohypophysis",
+  "why": "Descrizione italiana mancante; l'ipofisi non aveva una voce che riunisse i lobi",
+  "group": "Hypophysis",
+  "set": {
+   "desc_it": "Lobo posteriore dell'ipofisi, di natura nervosa. Non produce ormoni: libera nel sangue l'ossitocina e la vasopressina, che arrivano lungo gli assoni dei neuroni ipotalamici.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Pineal gland",
+  "why": "Descrizione italiana mancante",
+  "set": {
+   "desc_it": "Piccola ghiandola endocrina a forma di pigna, sospesa dietro il terzo ventricolo sopra i collicoli superiori. Di notte secerne melatonina e contribuisce al ritmo sonno-veglia. Nell'adulto contiene spesso calcificazioni.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Suprarenal gland",
+  "why": "Descrizione italiana mancante",
+  "set": {
+   "tissue": "Gland",
+   "desc_it": "Ghiandola endocrina appoggiata sul polo superiore del rene: la destra è a piramide, la sinistra a semiluna. La corticale produce aldosterone, cortisolo e androgeni; la midollare produce adrenalina e noradrenalina.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Kidney",
+  "why": "La descrizione parlava solo dell'origine del modello",
+  "set": {
+   "desc_it": "Organo pari a forma di fagiolo, dietro il peritoneo ai lati della colonna, lungo circa 11 cm. Filtra il sangue e produce l'urina, regola acqua, sali e pressione. Il destro è un po' più basso del sinistro per la presenza del fegato. Dentro si trovano corticale, piramidi della midollare e pelvi renale: sono elencate tra le sue parti e si possono scegliere una per una."
+  }
+ },
+ {
+  "object": "Left lobe of thymus",
+  "why": "Descrizione italiana mancante; i due lobi non erano riuniti",
+  "group": "Thymus",
+  "set": {
+   "desc_it": "Lobo sinistro del timo, nel mediastino superiore dietro lo sterno. Qui maturano i linfociti T. È grande nel bambino e dopo la pubertà viene in gran parte sostituito da grasso.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Right lobe of thymus",
+  "why": "Descrizione italiana mancante; i due lobi non erano riuniti",
+  "group": "Thymus",
+  "set": {
+   "desc_it": "Lobo destro del timo, unito al sinistro da tessuto connettivo davanti ai grossi vasi del cuore. Qui maturano i linfociti T. Dopo la pubertà si riduce e si riempie di grasso.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ }
+]

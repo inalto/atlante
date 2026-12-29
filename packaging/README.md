@@ -38,7 +38,7 @@ Atlante.app/Contents/Resources/Atlante.icns      (da produrre)
 ```
 
 `Info.plist` minimo: `CFBundleExecutable=atlante`, `CFBundleIdentifier=app.atlante.anatomia`,
-`CFBundleName=Atlante`, `CFBundlePackageType=APPL`, `CFBundleShortVersionString=0.1.0`,
+`CFBundleName=Atlante`, `CFBundlePackageType=APPL`, `CFBundleShortVersionString=0.2.0`,
 `LSMinimumSystemVersion=11.0`, `NSHighResolutionCapable=true`.
 
 Firma e notarizzazione: `codesign --deep --options runtime --sign "Developer ID Application: ..." Atlante.app`

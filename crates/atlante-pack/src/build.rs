@@ -2,6 +2,7 @@
 //! JSON report.
 
 use crate::classify::{self, Landmarks};
+use crate::fixes;
 use crate::keys::{self, normalize_key};
 use crate::layers::{self, Bvh, BLOCKER};
 use crate::mesh;
@@ -24,8 +25,8 @@ use std::path::PathBuf;
 use std::time::Instant;
 
 /// Triangle budgets (DESIGN.md §7).
-pub const LOD0_BUDGET: usize = 1_500_000;
-pub const LOD1_BUDGET: usize = 500_000;
+pub const LOD0_BUDGET: usize = 3_000_000;
+pub const LOD1_BUDGET: usize = 800_000;
 /// Maximum simplification error relative to the mesh extent.
 pub const LOD0_MAX_ERROR: f32 = 0.05;
 pub const LOD1_MAX_ERROR: f32 = 0.12;
@@ -35,7 +36,7 @@ pub const LOD1_MAX_ERROR: f32 = 0.12;
 /// measured layers of unrelated structures.
 pub const LAYER_MESH_RATIO: f64 = 0.096485;
 /// Per-mesh floors (meshes at or below are untouched).
-pub const LOD0_FLOOR: usize = 160;
+pub const LOD0_FLOOR: usize = 400;
 pub const LOD1_FLOOR: usize = 60;
 pub const ATTACH_LOD0_FLOOR: usize = 96;
 pub const ATTACH_LOD1_FLOOR: usize = 48;
@@ -58,9 +59,10 @@ pub struct BuildArgs {
 fn system_weight(s: System) -> f32 {
     match s {
         System::Muscoli | System::Ossa => 1.0,
-        System::Legamenti | System::Organi => 0.6,
+        System::Organi => 1.0,
+        System::Legamenti => 0.6,
         System::Regioni => 0.4,
-        System::Nervi | System::Arterie | System::Vene | System::Linfatico => 0.45,
+        System::Nervi | System::Arterie | System::Vene | System::Linfatico => 0.6,
     }
 }
 const ATTACH_WEIGHT: f32 = 0.35;
@@ -111,6 +113,9 @@ pub fn run(args: &BuildArgs) -> anyhow::Result<()> {
     log(t0, format!("reading {}", args.raw.display()));
     let (mut manifest, mut raw_bytes) = raw::load_merged(&args.raw, &args.extra_raw)?;
     let objects_in_manifest = manifest.objects.len();
+    let rules = fixes::load(&args.curated.join("corrections"))?;
+    let fixed = fixes::apply(&rules, &mut manifest.objects)?;
+    log(t0, format!("{} corrections on {fixed} objects", rules.len()));
     // Export slips: lost collection paths, misfiled objects, left parts
     // parented to the right twin.
     let hierarchy_fixes = raw::fix_hierarchy(&mut manifest.objects);
@@ -162,7 +167,8 @@ pub fn run(args: &BuildArgs) -> anyhow::Result<()> {
             objs.push((o, None));
             continue;
         }
-        match classify::system_for(&o.collections, o.material.as_deref(), &o.base) {
+        let by_rule = || classify::system_for(&o.collections, o.material.as_deref(), &o.base);
+        match o.set.system.or_else(by_rule) {
             Some(s) => objs.push((o, Some(s))),
             None => skipped_no_system.push(o.name.clone()),
         }
@@ -206,6 +212,14 @@ pub fn run(args: &BuildArgs) -> anyhow::Result<()> {
         list.extend(m.positions.iter().map(|p| atlante_core::glam::Vec3::from(*p)));
     }
     let no_ends = uv::Ends::default();
+    let mut joint = mesh::Joint::default();
+    for (o, _) in objs.iter().filter(|(_, s)| *s == Some(System::Regioni)) {
+        let mut m = mesh::read_raw(&raw_bytes, o.offset, o.vcount, o.tcount)?;
+        if mesh::orient(&mut m).closed {
+            mesh::shell_normals(&mut m);
+            joint.add(&m);
+        }
+    }
     let processed: Vec<Processed> = objs
         .par_iter()
         .enumerate()
@@ -213,6 +227,10 @@ pub fn run(args: &BuildArgs) -> anyhow::Result<()> {
             let mut m = mesh::read_raw(&raw_bytes, o.offset, o.vcount, o.tcount)
                 .with_context(|| o.name.clone())?;
             let fix = mesh::orient(&mut m);
+            if *sys == Some(System::Regioni) && fix.closed {
+                mesh::shell_normals(&mut m);
+                joint.smooth(&mut m);
+            }
             let mut l0 = mesh::decimate(&m, t_lod0[i], LOD0_MAX_ERROR);
             let mut l1 = mesh::decimate(&m, t_lod1[i].min(l0.triangles()), LOD1_MAX_ERROR);
             if l1.triangles() > l0.triangles() {
@@ -313,7 +331,22 @@ pub fn run(args: &BuildArgs) -> anyhow::Result<()> {
                 s.desc_source = o.note_source.clone();
             }
         }
-        s.region = classify::region_from_tags(&o.regions).map(str::to_string);
+        if let Some(d) = &o.set.desc_it {
+            s.desc_it = Some(d.clone());
+            s.desc_source = o.set.desc_source.clone().or(o.note_source.clone());
+        }
+        if let Some(r) = &o.set.region {
+            anyhow::ensure!(
+                classify::REGIONS.contains(&r.as_str()),
+                "{}: region {r}",
+                o.name
+            );
+        }
+        s.region = o
+            .set
+            .region
+            .clone()
+            .or_else(|| classify::region_from_tags(&o.regions).map(str::to_string));
         if s.desc_it.is_none() {
             if let Some((d, url)) = o
                 .definition
@@ -588,6 +621,10 @@ pub fn run(args: &BuildArgs) -> anyhow::Result<()> {
                 .find(|c| c.parent == Some(StructureId(i as u32)) && c.region.is_some())
                 .and_then(|c| c.region.clone());
             structures[i].region = r;
+        }
+        // Skin, fat and marrow of the whole body belong to no region.
+        if keys::ONE_GROUP.contains(&structures[i].key.as_str()) {
+            structures[i].region = None;
         }
     }
 
@@ -917,7 +954,10 @@ impl Names<'_> {
         let name_en = t
             .map(|e| names_it::clean_en(&e.english))
             .unwrap_or_else(|| names_it::clean_en(&text::readable_en(base)));
-        let name_la = t.map(|e| names_it::fix_it(&e.latin)).unwrap_or_default();
+        let name_la = names_it::latin_of(key)
+            .map(str::to_string)
+            .or_else(|| t.map(|e| names_it::fix_it(&e.latin)))
+            .unwrap_or_default();
         let ta2_it = t.map(|e| e.italian.trim()).filter(|s| !s.is_empty());
         let (name_it, src) = match (self.card_name.get(key), ta2_it) {
             (Some(c), _) if system == System::Muscoli => (text::capitalise(c), NameSource::Card),
@@ -1044,7 +1084,11 @@ fn get_or_create_group(
     created: &mut BTreeMap<String, usize>,
     depth: usize,
 ) -> usize {
-    let side = structures[child].side;
+    let side = if keys::ONE_GROUP.contains(&key) {
+        Side::None
+    } else {
+        structures[child].side
+    };
     if let Some(&i) = index.get(&(key.to_string(), side)) {
         return i;
     }
@@ -1056,6 +1100,10 @@ fn get_or_create_group(
         structures[child].system,
     );
     g.side = side;
+    if key == "larynx" {
+        // Named after its first part, a cartilage.
+        g.system = System::Organi;
+    }
     g.region = structures[child].region.clone();
     let gi = structures.len();
     structures.push(g);

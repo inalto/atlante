@@ -1,0 +1,1241 @@
+[
+ {
+  "object": "Left ventricle",
+  "why": "Il tessuto è miocardio; descrizione italiana mancante",
+  "set": {
+   "tissue": "Myocardium",
+   "desc_it": "Cavità dalle pareti più spesse del cuore, che ne forma l'apice e il margine sinistro. Riceve il sangue dall'atrio sinistro attraverso la mitrale e lo spinge nell'aorta, vincendo la pressione della circolazione sistemica.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Right ventricle",
+  "why": "Il tessuto è miocardio; descrizione italiana mancante",
+  "set": {
+   "tissue": "Myocardium",
+   "desc_it": "Cavità che forma gran parte della faccia anteriore del cuore, dietro lo sterno. Riceve il sangue dall'atrio destro attraverso la tricuspide e lo spinge nel tronco polmonare; la parete è circa un terzo di quella del ventricolo sinistro.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Left atrium",
+  "why": "Il tessuto è miocardio; descrizione italiana mancante",
+  "set": {
+   "tissue": "Myocardium",
+   "desc_it": "Cavità che forma la maggior parte della base del cuore, davanti all'esofago. Riceve il sangue ossigenato dalle vene polmonari, di solito quattro, e lo passa al ventricolo sinistro attraverso la mitrale.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Right atrium",
+  "why": "Il tessuto è miocardio; descrizione italiana mancante",
+  "set": {
+   "tissue": "Myocardium",
+   "desc_it": "Cavità che forma il margine destro del cuore. Riceve il sangue venoso dalle due vene cave e dal seno coronario e lo passa al ventricolo destro attraverso la tricuspide; nella sua parete sta il nodo senoatriale.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Inferior papillary muscle of left ventricle",
+  "why": "Il tessuto è miocardio; descrizione italiana mancante",
+  "set": {
+   "tissue": "Myocardium",
+   "desc_it": "Rilievo muscolare della parete inferiore del ventricolo sinistro, detto anche posteromediale. Le sue corde tendinee vanno a entrambi i lembi della mitrale; riceve in genere un solo ramo coronarico ed è perciò più esposto all'ischemia.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Anterior papillary muscle of right ventricle",
+  "why": "Il tessuto è miocardio; descrizione italiana mancante",
+  "set": {
+   "tissue": "Myocardium",
+   "desc_it": "Il più grande e costante dei muscoli papillari del ventricolo destro, sulla parete anterolaterale. Riceve la trabecola settomarginale e manda corde tendinee ai lembi superiore e inferiore della tricuspide.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Inferior papillary muscle of right ventricle",
+  "why": "Il tessuto è miocardio; descrizione italiana mancante",
+  "set": {
+   "tissue": "Myocardium",
+   "desc_it": "Muscolo papillare della parete inferiore del ventricolo destro, spesso formato da più rilievi. Le sue corde tendinee vanno ai lembi inferiore e settale della tricuspide.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Septal papillary muscle of right ventricle",
+  "why": "Nome italiano con singolare e plurale mescolati; il tessuto è miocardio; descrizione italiana mancante",
+  "name_it": "Muscolo papillare settale del ventricolo destro",
+  "set": {
+   "tissue": "Myocardium",
+   "desc_it": "Piccolo muscolo papillare del setto interventricolare, sotto l'infundibolo; può essere multiplo o mancare. Le sue corde tendinee vanno ai lembi superiore e settale della tricuspide.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Left coronary leaflet",
+  "why": "Descrizione italiana mancante; lamina fibrosa, non organo generico",
+  "set": {
+   "tissue": "Tendon",
+   "desc_it": "Una delle tre cuspidi semilunari della valvola aortica, posta sotto il seno da cui nasce l'arteria coronaria sinistra. In diastole si riempie di sangue e combacia con le altre due, chiudendo la via verso il ventricolo sinistro.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Right coronary leaflet",
+  "why": "Descrizione italiana mancante; lamina fibrosa, non organo generico",
+  "set": {
+   "tissue": "Tendon",
+   "desc_it": "Una delle tre cuspidi semilunari della valvola aortica, posta sotto il seno da cui nasce l'arteria coronaria destra. In diastole si riempie di sangue e combacia con le altre due, chiudendo la via verso il ventricolo sinistro.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Non-coronary leaflet",
+  "why": "Descrizione italiana mancante; lamina fibrosa, non organo generico",
+  "set": {
+   "tissue": "Tendon",
+   "desc_it": "Cuspide semilunare posteriore della valvola aortica, sotto il seno da cui non nasce alcuna coronaria; è in continuità fibrosa con il lembo anteriore della mitrale. In diastole si riempie di sangue e combacia con le altre due, chiudendo la via verso il ventricolo sinistro.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Anterior semilunar leaflet of pulmonary valve",
+  "why": "Descrizione italiana mancante; lamina fibrosa, non organo generico",
+  "set": {
+   "tissue": "Tendon",
+   "desc_it": "Lembo semilunare anteriore della valvola polmonare, fra il ventricolo destro e il tronco polmonare. In diastole si chiude contro gli altri due e impedisce al sangue di tornare nel ventricolo.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Left semilunar leaflet of pulmonary valve",
+  "why": "Descrizione italiana mancante; lamina fibrosa, non organo generico",
+  "set": {
+   "tissue": "Tendon",
+   "desc_it": "Lembo semilunare sinistro della valvola polmonare, fra il ventricolo destro e il tronco polmonare. In diastole si chiude contro gli altri due e impedisce al sangue di tornare nel ventricolo.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Right semilunar leaflet of pulmonary valve",
+  "why": "Descrizione italiana mancante; lamina fibrosa, non organo generico",
+  "set": {
+   "tissue": "Tendon",
+   "desc_it": "Lembo semilunare destro della valvola polmonare, fra il ventricolo destro e il tronco polmonare. In diastole si chiude contro gli altri due e impedisce al sangue di tornare nel ventricolo.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Superior lobe of left lung",
+  "why": "Il tessuto è polmone; descrizione italiana mancante",
+  "set": {
+   "tissue": "Lung",
+   "desc_it": "Lobo sopra e davanti alla scissura obliqua, dall'apice fino alla lingula, che corrisponde al lobo medio di destra. Il margine anteriore presenta l'incisura cardiaca.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Inferior lobe of left lung",
+  "why": "Il tessuto è polmone; descrizione italiana mancante",
+  "set": {
+   "tissue": "Lung",
+   "desc_it": "Lobo sotto e dietro la scissura obliqua, a contatto con il diaframma e la parete toracica posteriore. È ventilato dal bronco lobare inferiore sinistro.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Superior lobe of right lung",
+  "why": "Il tessuto è polmone; descrizione italiana mancante",
+  "set": {
+   "tissue": "Lung",
+   "desc_it": "Lobo sopra la scissura orizzontale e la parte alta di quella obliqua, dall'apice, che supera la prima costa. Comprende i segmenti apicale, posteriore e anteriore.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Middle lobe of right lung",
+  "why": "Il tessuto è polmone; descrizione italiana mancante",
+  "set": {
+   "tissue": "Lung",
+   "desc_it": "Lobo a cuneo fra la scissura orizzontale e quella obliqua, accanto all'atrio destro; esiste solo nel polmone destro. Comprende i segmenti laterale e mediale.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Inferior lobe of right lung",
+  "why": "Il tessuto è polmone; descrizione italiana mancante",
+  "set": {
+   "tissue": "Lung",
+   "desc_it": "Lobo sotto e dietro la scissura obliqua, appoggiato alla cupola diaframmatica destra. Comprende il segmento superiore e quattro segmenti basali.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Left lobe of thymus",
+  "why": "Nome latino scorretto; il resto è in urogenitale.json",
+  "name_la": "Lobus sinister thymi"
+ },
+ {
+  "object": "Right lobe of thymus",
+  "why": "Nome latino scorretto; il resto è in urogenitale.json",
+  "name_la": "Lobus dexter thymi"
+ },
+ {
+  "object": "Epiglottis",
+  "why": "Fa parte della laringe; descrizione italiana mancante",
+  "group": "Larynx",
+  "set": {
+   "desc_it": "Lamina di cartilagine elastica a forma di foglia, dietro la radice della lingua e sopra l'ingresso della laringe. Durante la deglutizione si piega all'indietro e devia il cibo verso i recessi piriformi e l'esofago.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Medial basal segmental bronchus of left lung (BVII)",
+  "why": "Nasce dal tronco comune basale anteromediale, non accanto a esso",
+  "parent": "(Anteromedial basal segmental bronchus of left lung)"
+ },
+ {
+  "object": "Anterior basal segmental bronchus of left lung (BVIII)",
+  "why": "Nasce dal tronco comune basale anteromediale, non accanto a esso",
+  "parent": "(Anteromedial basal segmental bronchus of left lung)"
+ },
+ {
+  "object": "Anal region.l",
+  "why": "È uno dei due triangoli del perineo, non una regione dell'arto inferiore",
+  "group": "Skin",
+  "set": {
+   "region": "Pelvi"
+  }
+ },
+ {
+  "object": "Anal region.r",
+  "why": "È uno dei due triangoli del perineo, non una regione dell'arto inferiore",
+  "group": "Skin",
+  "set": {
+   "region": "Pelvi"
+  }
+ },
+ {
+  "object": "Urogenital region.l",
+  "why": "È uno dei due triangoli del perineo, non una regione dell'arto inferiore",
+  "group": "Skin",
+  "set": {
+   "region": "Pelvi"
+  }
+ },
+ {
+  "object": "Urogenital region.r",
+  "why": "È uno dei due triangoli del perineo, non una regione dell'arto inferiore",
+  "group": "Skin",
+  "set": {
+   "region": "Pelvi"
+  }
+ },
+ {
+  "object": "Perionyx.l",
+  "why": "Sta sulle dita della mano, non sul piede",
+  "name_it": "Perionichio (mano)",
+  "set": {
+   "region": "Arto superiore"
+  }
+ },
+ {
+  "object": "Perionyx.r",
+  "why": "Sta sulle dita della mano, non sul piede",
+  "name_it": "Perionichio (mano)",
+  "set": {
+   "region": "Arto superiore"
+  }
+ },
+ {
+  "object": "Anterior notch of auricle.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Anterior notch of auricle.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Anterior region of ankle.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Anterior region of ankle.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Anterior region of arm.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Anterior region of arm.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Anterior region of elbow.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Anterior region of elbow.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Anterior region of forearm.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Anterior region of forearm.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Anterior region of knee.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Anterior region of knee.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Anterior region of leg.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Anterior region of leg.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Anterior region of thigh.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Anterior region of thigh.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Anterior region of wrist.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Anterior region of wrist.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Antihelix.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Antihelix.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Antitragus.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Antitragus.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Apex of auricle.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Apex of auricle.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Auricular region.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Auricular region.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Auricular tubercle.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Auricular tubercle.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Buccal region.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Buccal region.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Carotid triangle.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Carotid triangle.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Cavity of concha.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Cavity of concha.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Concha of auricle.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Concha of auricle.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Crura of antihelix.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Crura of antihelix.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Cymba conchae.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Cymba conchae.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Deltoid region.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Deltoid region.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Deltopectoral triangle.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Deltopectoral triangle.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Dorsal surfaces of digits of foot.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Dorsal surfaces of digits of foot.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Dorsal surfaces of digits of hand.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Dorsal surfaces of digits of hand.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Dorsum of foot.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Dorsum of foot.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Dorsum of hand.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Dorsum of hand.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Eminentia conchae.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Eminentia conchae.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Eminentia fossae triangularis.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Eminentia fossae triangularis.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Eminentia scaphae.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Eminentia scaphae.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Epigastric region.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Epigastric region.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Fossa antihelica.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Fossa antihelica.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Frontal region.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Frontal region.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Gluteal region.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Gluteal region.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Greater supraclavicular fossa.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Greater supraclavicular fossa.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Heel region.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Heel region.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Helix.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Helix.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Hypochondriac region.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Hypochondriac region.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Hypogastric region.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Hypogastric region.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Infra-orbital region.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Infra-orbital region.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Infraclavicular fossa.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Infraclavicular fossa.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Infrascapular region.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Infrascapular region.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Inguinal region.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Inguinal region.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Interscapular region.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Interscapular region.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Intertragic incisure.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Intertragic incisure.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Lateral border of foot.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Lateral border of foot.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Lateral border of forearm.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Lateral border of forearm.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Lateral malleolus.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Lateral malleolus.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Lateral region of abdomen.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Lateral region of abdomen.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Lateral region of neck.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Lateral region of neck.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Lateral region of thorax.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Lateral region of thorax.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Lateral retromalleolar region.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Lateral retromalleolar region.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Lobule of auricle.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Lobule of auricle.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Lumbar region.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Lumbar region.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Mastoid region.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Mastoid region.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Medial border of foot.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Medial border of foot.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Medial malleolus.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Medial malleolus.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Medial retromalleolar region.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Medial retromalleolar region.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Mental region.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Mental region.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Metatarsal region.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Metatarsal region.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Muscular triangle.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Muscular triangle.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Nasal region.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Nasal region.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Occipital region.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Occipital region.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Oral region.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Oral region.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Orbital region.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Orbital region.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Palmar surfaces of digits of hand.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Palmar surfaces of digits of hand.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Parietal region.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Parietal region.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Parotideomasseteric region.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Parotideomasseteric region.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Pectoral region.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Pectoral region.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Plantar surfaces of digits of foot.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Plantar surfaces of digits of foot.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Posterior region of arm.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Posterior region of arm.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Posterior region of elbow.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Posterior region of elbow.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Posterior region of forearm.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Posterior region of forearm.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Posterior region of knee.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Posterior region of knee.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Posterior region of leg.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Posterior region of leg.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Posterior region of neck.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Posterior region of neck.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Posterior region of thigh.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Posterior region of thigh.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Posterior region of wrist.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Posterior region of wrist.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Presternal region.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Presternal region.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Radial foveola.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Radial foveola.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Hip region.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Hip region.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Medial border of forearm.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Medial border of forearm.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Mentolabial sulcus.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Mentolabial sulcus.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Nasolabial sulcus.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Nasolabial sulcus.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Palm.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Palm.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Posterior auricular groove.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Posterior auricular groove.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Sacral region.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Sacral region.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Scapha.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Scapha.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Scapular region.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Scapular region.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Sole.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Sole.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Sternocleidomastoid region.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Sternocleidomastoid region.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Submandibular triangle.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Submandibular triangle.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Submental triangle.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Submental triangle.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Temporal region.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Temporal region.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Tragus.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Tragus.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Triangle of auscultation.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Triangle of auscultation.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Triangular fossa.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Triangular fossa.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Umbilical region.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Umbilical region.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Vertebral region.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Vertebral region.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Zygomatic region.l",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ },
+ {
+  "object": "Zygomatic region.r",
+  "why": "Zona della pelle senza gruppo: va sotto la pelle",
+  "group": "Skin"
+ }
+]

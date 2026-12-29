@@ -771,8 +771,8 @@ fn layers_content(ui: &mut Ui, app: &mut AppState) {
     let mut f = app.vis.fasciae_on();
     if widgets::switch_row(
         ui,
-        "Fasce e aponeurosi",
-        Some("Nascoste all'avvio perché coprono i muscoli"),
+        "Fasce e rivestimenti",
+        Some("Nascosti all'avvio perché coprono muscoli e organi"),
         &mut f,
     ) {
         app.apply(Action::SetFasciae(f));

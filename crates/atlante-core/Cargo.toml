@@ -1,6 +1,6 @@
 [package]
 name = "atlante-core"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 description = "Atlante: domain model, ATLP pack format (read + write), search. No platform dependencies."
 publish = false

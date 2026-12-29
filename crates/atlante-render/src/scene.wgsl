@@ -1,6 +1,18 @@
 // Atlante scene shader. WebGL2 / GLES3-level features only: uniforms, one
 // RGBA8 data texture read with textureLoad, no storage buffers.
 
+// One row of MATERIALS in material.rs.
+struct Material {
+    // Texture layer, tiles per metre, weight of the broad copy near and far.
+    map: vec4<f32>,
+    // Roughness offset, gloss, bump, colour contrast.
+    light: vec4<f32>,
+    // Reddened light from inside.
+    soft: vec4<f32>,
+    // Slow colour drift, w = its frequency (rad/m).
+    tone: vec4<f32>,
+};
+
 struct Globals {
     view_proj: mat4x4<f32>,
     view: mat4x4<f32>,
@@ -14,10 +26,13 @@ struct Globals {
     bg_inner: vec4<f32>,
     bg_outer: vec4<f32>,
     bg_center: vec4<f32>,
+    // Length: LOOKS in material.rs.
+    materials: array<Material, 40>,
 };
 
 struct PassParams {
-    // x: mode (0 opaque, 1 ghost, 2 outline hull, 3 selection stencil mark),
+    // x: mode (0 opaque, 1 ghost, 2 outline hull, 3 selection stencil mark,
+    // 4 clear media of the eye),
     // y: outline width (px).
     mode: vec4<f32>,
     // Outline colour, linear RGB.
@@ -52,7 +67,7 @@ struct VsOut {
     @location(0) n_view: vec3<f32>,
     @location(1) p_view: vec3<f32>,
     @location(2) albedo: vec4<f32>,
-    // x: hovered, y: selected, z: world-up hemisphere factor (unused here), w: attachment.
+    // x: hovered, y: selected, z: inside a closed eye, w: attachment.
     @location(3) fx: vec4<f32>,
     // Front and back texture maps, in tiles.
     @location(4) uv: vec4<f32>,
@@ -60,7 +75,7 @@ struct VsOut {
     @location(5) mat: vec2<f32>,
     @location(6) p_model: vec3<f32>,
     @location(7) n_model: vec3<f32>,
-    // Tissue code, +64 without texture coordinates.
+    // Material, +64 without texture coordinates.
     @location(8) @interpolate(flat, either) tissue: u32,
 };
 
@@ -101,13 +116,17 @@ fn vs_main(v: VsIn) -> VsOut {
     let selected = (flags & 4u) != 0u;
     let hovered = (flags & 8u) != 0u;
     let attachment = (flags & 16u) != 0u;
+    let clear = (flags & 32u) != 0u;
+    let dark = (flags & 64u) != 0u;
     let mode = u32(pass_u.mode.x + 0.5);
 
     var keep = false;
     if (mode == 0u) {
-        keep = state == 0u;
+        keep = state == 0u && !clear;
     } else if (mode == 1u) {
         keep = state == 1u;
+    } else if (mode == 4u) {
+        keep = state == 0u && clear;
     } else {
         // 2: outline hull, 3: stencil mark of the selected silhouette.
         keep = state != 2u && selected && !attachment;
@@ -143,7 +162,7 @@ fn vs_main(v: VsIn) -> VsOut {
         base = mix(base, srgb_to_linear(t1.rgb), 0.85);
     }
     out.albedo = vec4<f32>(base, t1.a);
-    out.fx = vec4<f32>(select(0.0, 1.0, hovered), select(0.0, 1.0, selected), 0.0, select(0.0, 1.0, attachment));
+    out.fx = vec4<f32>(select(0.0, 1.0, hovered), select(0.0, 1.0, selected), select(0.0, 1.0, dark), select(0.0, 1.0, attachment));
     out.uv = v.uv * UV_RANGE;
     out.mat = vec2<f32>(f32((v.object >> 16u) & 0xFFu), f32(v.object >> 24u)) / 255.0;
     out.p_model = v.position;
@@ -212,24 +231,24 @@ fn shade(in: VsOut) -> Lit {
 
 // -------------------------------------------------------- realistic look
 
-// tissue::Tissue
+// Rows of MATERIALS with something of their own.
 const MUSCLE: u32 = 0u;
-const TENDON: u32 = 1u;
 const BONE: u32 = 2u;
-const CARTILAGE: u32 = 3u;
-const VESSEL: u32 = 4u;
-const NERVE: u32 = 5u;
-const ORGAN: u32 = 6u;
-const SKIN: u32 = 7u;
 const BRAIN: u32 = 8u;
 const TOOTH: u32 = 9u;
-const MUCOSA: u32 = 10u;
-
-// Texture layer: teeth and mucosae are as smooth as cartilage.
-fn layer_of(t: u32) -> i32 {
-    if (t == TOOTH || t == MUCOSA) { return 3; }
-    return i32(min(t, 8u));
-}
+const FAT: u32 = 11u;
+const MYOCARDIUM: u32 = 17u;
+const TONGUE: u32 = 18u;
+const IRIS: u32 = 22u;
+const FOLIA: u32 = 39u;
+// Roof of the fourth ventricle (m, model space): the folia of the cerebellum
+// lie in planes through the left-right axis at this point.
+const FASTIGIUM: vec3<f32> = vec3<f32>(0.0, 1.587, -0.030);
+const FOLIA_PER_TURN: f32 = 130.0;
+const SCLERA: u32 = 30u;
+// Radii of the iris, mm.
+const IRIS_PUPIL: f32 = 1.5;
+const IRIS_ROOT: f32 = 6.6;
 
 struct Texel {
     // Colour factor (1 = unchanged).
@@ -250,23 +269,29 @@ fn texel_add(a: Texel, b: Texel, w: f32) -> Texel {
         a.height + b.height * w, a.slope + b.slope * w);
 }
 
-// One texture at two sizes: the fine grain close up, broad bundles (3.4x)
-// that still read when the whole body is on screen.
-fn sample_pair(layer: i32, uv: vec2<f32>, dx: vec2<f32>, dy: vec2<f32>, tu: vec3<f32>, tv: vec3<f32>) -> Texel {
-    let far = smoothstep(0.012, 0.06, max(length(dx), length(dy)));
-    let k = 0.294;
-    let uv2 = uv * k + vec2<f32>(0.37, 0.61);
+// The texture at its true size and, for the fibrous tissues, a second time
+// 3.4x larger: broad bundles that still read when the whole body is on
+// screen. `broad`: weight of that copy near and far.
+fn sample_pair(layer: i32, broad: vec2<f32>, uv: vec2<f32>, dx: vec2<f32>, dy: vec2<f32>, tu: vec3<f32>, tv: vec3<f32>) -> Texel {
     let c1 = textureSampleGrad(tissue_color, samp, uv, layer, dx, dy);
     let s1 = textureSampleGrad(tissue_surface, samp, uv, layer, dx, dy);
-    let c2 = textureSampleGrad(tissue_color, samp, uv2, layer, dx * k, dy * k);
-    let s2 = textureSampleGrad(tissue_surface, samp, uv2, layer, dx * k, dy * k);
-    let w2 = mix(0.45, 1.25, far);
-    let n = (s1.xy * 2.0 - 1.0) + (s2.xy * 2.0 - 1.0) * w2 * 0.8;
+    var n = s1.xy * 2.0 - 1.0;
     var t: Texel;
-    t.color = (c1.rgb * 2.0) * max(vec3<f32>(1.0) + (c2.rgb * 2.0 - 1.0) * w2, vec3<f32>(0.0));
-    t.cavity = c1.a * mix(1.0, c2.a, w2 * 0.7);
+    t.color = c1.rgb * 2.0;
+    t.cavity = c1.a;
     t.rough = s1.z;
     t.height = s1.w;
+    if (broad.y > 0.0) {
+        let far = smoothstep(0.012, 0.06, max(length(dx), length(dy)));
+        let k = 0.294;
+        let uv2 = uv * k + vec2<f32>(0.37, 0.61);
+        let c2 = textureSampleGrad(tissue_color, samp, uv2, layer, dx * k, dy * k);
+        let s2 = textureSampleGrad(tissue_surface, samp, uv2, layer, dx * k, dy * k);
+        let w2 = mix(broad.x, broad.y, far);
+        n = n + (s2.xy * 2.0 - 1.0) * w2 * 0.8;
+        t.color = t.color * max(vec3<f32>(1.0) + (c2.rgb * 2.0 - 1.0) * w2, vec3<f32>(0.0));
+        t.cavity = t.cavity * mix(1.0, c2.a, min(w2 * 0.7, 1.0));
+    }
     t.slope = tu * n.x + tv * n.y;
     return t;
 }
@@ -274,34 +299,62 @@ fn sample_pair(layer: i32, uv: vec2<f32>, dx: vec2<f32>, dy: vec2<f32>, tu: vec3
 // Unit directions of growing u and v on the surface (view space), from
 // screen derivatives; the sign fix makes it independent of which way the
 // framebuffer's y axis points.
-fn uv_sample(layer: i32, uv: vec2<f32>, dx: vec2<f32>, dy: vec2<f32>, p1: vec3<f32>, p2: vec3<f32>, n: vec3<f32>) -> Texel {
+fn uv_sample(layer: i32, broad: vec2<f32>, uv: vec2<f32>, dx: vec2<f32>, dy: vec2<f32>, p1: vec3<f32>, p2: vec3<f32>, n: vec3<f32>) -> Texel {
     let a = cross(p2, n);
     let b = cross(n, p1);
     let s = select(-1.0, 1.0, dot(p1, a) >= 0.0);
     let tu = (a * dx.x + b * dy.x) * s;
     let tv = (a * dx.y + b * dy.y) * s;
     let m = inverseSqrt(max(max(dot(tu, tu), dot(tv, tv)), 1e-24));
-    return sample_pair(layer, uv, dx, dy, tu * m, tv * m);
+    return sample_pair(layer, broad, uv, dx, dy, tu * m, tv * m);
 }
 
 fn view_axis(i: i32) -> vec3<f32> {
     return g.view[i].xyz;
 }
 
-fn triplanar(layer: i32, p: vec3<f32>, n: vec3<f32>, dx: vec3<f32>, dy: vec3<f32>) -> Texel {
+fn triplanar(layer: i32, broad: vec2<f32>, p: vec3<f32>, n: vec3<f32>, dx: vec3<f32>, dy: vec3<f32>) -> Texel {
     var w = pow(abs(n), vec3<f32>(5.0));
     w = w / max(w.x + w.y + w.z, 1e-6);
     var t = texel_zero();
     if (w.x > 0.02) {
-        t = texel_add(t, sample_pair(layer, p.zy, dx.zy, dy.zy, view_axis(2), view_axis(1)), w.x);
+        t = texel_add(t, sample_pair(layer, broad, p.zy, dx.zy, dy.zy, view_axis(2), view_axis(1)), w.x);
     }
     if (w.y > 0.02) {
-        t = texel_add(t, sample_pair(layer, p.xz, dx.xz, dy.xz, view_axis(0), view_axis(2)), w.y);
+        t = texel_add(t, sample_pair(layer, broad, p.xz, dx.xz, dy.xz, view_axis(0), view_axis(2)), w.y);
     }
     if (w.z > 0.02) {
-        t = texel_add(t, sample_pair(layer, p.xy, dx.xy, dy.xy, view_axis(0), view_axis(1)), w.z);
+        t = texel_add(t, sample_pair(layer, broad, p.xy, dx.xy, dy.xy, view_axis(0), view_axis(1)), w.z);
     }
     return t;
+}
+
+// Smooth irregular field of space, about -1 to 1: large pale and dark areas
+// that never repeat.
+fn drift(p: vec3<f32>, k: f32) -> f32 {
+    let q = p * k;
+    let a = q + 1.3 * sin(q.yzx * 0.71 + vec3<f32>(0.0, 1.3, 4.1));
+    return dot(sin(a), sin(a.zxy * 1.31 + 2.0)) * 0.75;
+}
+
+// The iris from its polar coordinates: radius (0 pupil, 1 root) and angle.
+fn iris_pattern(r: f32, a: f32) -> vec3<f32> {
+    // Strands: whole numbers of waves around, bent by the radius.
+    let bend = 0.35 * sin(a * 9.0 + r * 7.0) + 0.25 * sin(a * 23.0 - r * 11.0);
+    let strand = 0.40 * sin(a * 61.0 + bend * 3.0) + 0.35 * sin(a * 97.0 - bend * 4.0 + r * 5.0)
+        + 0.25 * sin(a * 143.0 + bend * 5.0);
+    // The collarette: a raised zigzag a third of the way out.
+    let ring = 0.34 + 0.035 * sin(a * 13.0 + 1.0) + 0.025 * sin(a * 29.0);
+    let collar = exp(-pow((r - ring) / 0.05, 2.0));
+    // Crypts beside it.
+    let pit = smoothstep(0.55, 0.95, sin(a * 11.0 + 2.0 * sin(a * 5.0)) * 0.6 + 0.5 * sin(a * 17.0 + 1.7))
+        * exp(-pow((r - ring - 0.14) / 0.09, 2.0));
+    // Contraction furrows of the outer zone.
+    let furrow = smoothstep(0.75, 1.0, sin(r * 34.0 + 0.5 * sin(a * 3.0))) * smoothstep(0.5, 0.7, r);
+    var v = 1.0 + 0.30 * strand + 0.45 * collar - 0.55 * pit - 0.18 * furrow;
+    v = v * mix(1.0, 0.45, smoothstep(0.84, 1.0, r)) * mix(0.35, 1.0, smoothstep(0.0, 0.07, r));
+    let warm = mix(vec3<f32>(1.20, 1.0, 0.75), vec3<f32>(0.92, 1.0, 1.12), smoothstep(0.25, 0.75, r));
+    return warm * max(v, 0.05);
 }
 
 fn reflected(r: vec3<f32>, rough: f32) -> vec3<f32> {
@@ -327,81 +380,126 @@ fn shade_real(in: VsOut) -> Lit {
 
     let has_uv = in.tissue < 64u;
     let tissue = in.tissue & 63u;
-    let layer = layer_of(tissue);
+    let m = g.materials[tissue];
+    let layer = i32(m.map.x);
+    let front = smoothstep(0.35, 0.65, in.mat.x);
     var tx = texel_zero();
     var second = in.mat.y;
-    if (has_uv) {
+    if (has_uv && tissue != IRIS) {
         // Narrow cross-fade: a wide one would show both sets of fibres.
-        let f = smoothstep(0.35, 0.65, in.mat.x);
-        if (f > 0.0) {
-            tx = texel_add(tx, uv_sample(layer, in.uv.xy, ux.xy, uy.xy, p1, p2, n), f);
+        if (front > 0.0) {
+            tx = texel_add(tx, uv_sample(layer, m.map.zw, in.uv.xy, ux.xy, uy.xy, p1, p2, n), front);
         }
-        if (f < 1.0) {
-            tx = texel_add(tx, uv_sample(layer, in.uv.zw, ux.zw, uy.zw, p1, p2, n), 1.0 - f);
+        if (front < 1.0) {
+            tx = texel_add(tx, uv_sample(layer, m.map.zw, in.uv.zw, ux.zw, uy.zw, p1, p2, n), 1.0 - front);
         }
     } else {
-        var tile = 0.045;
-        if (tissue == SKIN) { tile = 0.030; }
-        if (tissue == BRAIN) { tile = 0.055; }
-        tx = triplanar(layer, in.p_model / tile, normalize(in.n_model), mx / tile, my / tile);
+        tx = triplanar(layer, m.map.zw, in.p_model * m.map.y, normalize(in.n_model), mx * m.map.y, my * m.map.y);
     }
 
     // Highlighted structures keep the highlight colour on every tissue.
     let base = in.albedo.rgb;
     let marked = in.albedo.a > 0.5;
-    var albedo = base * tx.color;
-    var slope = tx.slope;
-    var rough = tx.rough;
+    let wander = drift(in.p_model, m.tone.w);
+    var contrast = m.light.w;
+    if (tissue == TONGUE) {
+        // Papillae only on the back of the tongue.
+        contrast = smoothstep(-0.05, 0.45, normalize(in.n_model).y);
+        tx.slope = tx.slope * contrast;
+        tx.rough = mix(0.15, tx.rough, contrast);
+        tx.cavity = mix(1.0, tx.cavity, contrast);
+    } else if (tissue == SCLERA) {
+        contrast = contrast * smoothstep(0.1, 0.7, normalize(in.n_model).z);
+    }
+    var albedo = base * max(vec3<f32>(1.0) + (tx.color - 1.0) * contrast, vec3<f32>(0.0));
+    if (!marked) {
+        albedo = albedo * (vec3<f32>(1.0) + m.tone.rgb * wander);
+    }
+    var slope = tx.slope * m.light.z;
+    var rough = tx.rough + m.light.x;
     var cavity = tx.cavity;
-    var gloss = 1.0;
-    // Light that enters the tissue and comes out reddened.
-    var soft = vec3<f32>(0.0);
+    var gloss = m.light.y;
+    var soft = m.soft.rgb;
     if (tissue == MUSCLE) {
-        soft = vec3<f32>(0.060, 0.010, 0.006);
+        // Roughness above one half marks the septa between the fascicles.
+        let septum = clamp(tx.rough * 2.0 - 1.0, 0.0, 1.0) * 0.45;
+        rough = min(rough, 0.5);
+        if (!marked) {
+            albedo = mix(albedo, vec3<f32>(0.60, 0.42, 0.27), septum);
+        }
         if (second > 0.0) {
             // Fibres of the tendon reach unevenly into the belly.
             second = smoothstep(0.30, 0.72, second + (tx.height - 0.5) * 0.45);
-            let grain = 0.80 + 0.20 * tx.height;
-            var tendon = vec3<f32>(0.76, 0.70, 0.56) * grain;
+            let grain = 0.86 + 0.18 * tx.height;
+            var tendon = vec3<f32>(0.80, 0.72, 0.59) * grain;
             if (marked) { tendon = mix(tendon, base, 0.8); }
             albedo = mix(albedo, tendon, second);
             soft = soft * (1.0 - second);
-            slope = slope * (1.0 - 0.35 * second);
-            rough = mix(rough, 0.34, second);
+            slope = slope * (1.0 - 0.45 * second);
+            rough = mix(rough, 0.28, second);
         }
     } else if (tissue == BONE) {
-        gloss = 0.55;
         if (second > 0.0) {
             second = smoothstep(0.25, 0.75, second);
-            var cart = vec3<f32>(0.60, 0.70, 0.72);
+            var cart = vec3<f32>(0.74, 0.77, 0.75);
             if (marked) { cart = mix(cart, base, 0.8); }
             albedo = mix(albedo, cart, second);
             slope = slope * (1.0 - 0.85 * second);
-            rough = mix(rough, 0.24, second);
+            rough = mix(rough, 0.16, second);
             cavity = mix(cavity, 1.0, second);
-            gloss = mix(gloss, 1.1, second);
+            gloss = mix(gloss, 1.2, second);
         }
     } else if (tissue == TOOTH) {
-        rough = 0.16;
         if (second > 0.0 && !marked) {
-            albedo = mix(albedo, vec3<f32>(0.66, 0.54, 0.33), second);
-            rough = mix(rough, 0.5, second);
+            // Dentine shows through at the neck, cement covers the root.
+            albedo = mix(albedo, vec3<f32>(0.76, 0.63, 0.39), smoothstep(0.0, 0.5, second) * 0.6);
+            albedo = mix(albedo, vec3<f32>(0.69, 0.52, 0.27), smoothstep(0.4, 0.9, second));
+            rough = mix(rough, 0.45, smoothstep(0.3, 0.8, second));
         }
     } else if (tissue == BRAIN) {
-        soft = vec3<f32>(0.035, 0.012, 0.009);
-        if (!marked) {
-            albedo = mix(albedo, vec3<f32>(0.80, 0.70, 0.60) * tx.cavity, second * 0.8);
+        if (second > 0.0 && !marked) {
+            albedo = mix(albedo, vec3<f32>(0.80, 0.71, 0.61), second * 0.85);
         }
-    } else if (tissue == SKIN) {
-        soft = vec3<f32>(0.050, 0.016, 0.009);
-        gloss = 0.6;
-    } else if (tissue == ORGAN || tissue == MUCOSA) {
-        soft = vec3<f32>(0.045, 0.010, 0.007);
-        gloss = 1.25;
-    } else if (tissue == VESSEL) {
-        gloss = 1.1;
-    } else if (tissue == TENDON) {
-        gloss = 1.1;
+    } else if (tissue == FOLIA) {
+        let d = in.p_model - FASTIGIUM;
+        let q = max(dot(d.yz, d.yz), 1e-5);
+        // Waves per metre, across the folia.
+        let across = vec3<f32>(0.0, -d.z, d.y) * (FOLIA_PER_TURN / 6.2831853 / q);
+        // Uneven widths and a gentle bend, as in the real cortex.
+        let bend = 0.9 * drift(in.p_model, 95.0);
+        let at = (atan2(d.y, -d.z) / 6.2831853) * FOLIA_PER_TURN + bend;
+        let wave = cos(at * 6.2831853);
+        // Fades out before the folds get smaller than the pixels.
+        let fine = abs(dot(across, mx)) + abs(dot(across, my));
+        let seen = 1.0 - smoothstep(0.18, 0.42, fine);
+        let groove = pow(clamp(0.5 - 0.5 * wave, 0.0, 1.0), 4.0) * seen;
+        let dir = normalize(across);
+        let side = (g.view * vec4<f32>(dir, 0.0)).xyz;
+        slope = slope + (side - n * dot(side, n)) * (0.55 * sin(at * 6.2831853) * (0.35 + 0.65 * groove) * seen);
+        cavity = cavity * (1.0 - 0.60 * groove);
+        if (!marked) { albedo = albedo * (1.0 - 0.28 * groove); }
+    } else if (tissue == MYOCARDIUM) {
+        if (second > 0.02) {
+            // Fat along the coronary vessels, with ragged edges.
+            let f = g.materials[FAT];
+            let scale = f.map.y * 1.8;
+            let fat = triplanar(i32(f.map.x), vec2<f32>(0.0), in.p_model * scale, normalize(in.n_model), mx * scale, my * scale);
+            let edge = second + 0.10 * drift(in.p_model, 260.0) + 0.05 * drift(in.p_model.zxy, 700.0) + (fat.height - 0.5) * 0.14;
+            let share = smoothstep(0.46, 0.80, edge);
+            var yellow = vec3<f32>(0.74, 0.44, 0.145) * mix(vec3<f32>(1.0), fat.color, 0.30) * (1.0 + 0.06 * wander);
+            if (marked) { yellow = mix(yellow, base, 0.7); }
+            albedo = mix(albedo, yellow, share * 0.94);
+            slope = mix(slope, fat.slope * 0.30, share);
+            rough = mix(rough, fat.rough - 0.03, share);
+            cavity = mix(cavity, mix(1.0, fat.cavity, 0.5), share);
+        }
+    } else if (tissue == IRIS) {
+        if (has_uv && !marked) {
+            // Ring layout: u = radius in tiles of 40 mm, v = turns.
+            let u = mix(in.uv.z, in.uv.x, front);
+            let turn = select(in.uv.w, in.uv.y, in.mat.x > 0.5);
+            albedo = base * iris_pattern(clamp((u * 40.0 - IRIS_PUPIL) / (IRIS_ROOT - IRIS_PUPIL), 0.0, 1.0), turn * 6.2831853);
+        }
     }
 
     let ng = n;
@@ -434,7 +532,7 @@ fn shade_real(in: VsOut) -> Lit {
 
     // Reflections of the studio: sharper where wet, stronger at the edges.
     let far = smoothstep(0.004, 0.03, length(fwidth(in.p_model)) * 10.0);
-    rough = clamp(rough + 0.10 * far, 0.08, 0.95);
+    rough = clamp(rough + 0.10 * far, 0.06, 0.95);
     let r = reflect(-v, n);
     let fres = 0.04 + (max(1.0 - rough, 0.04) - 0.04) * pow(1.0 - ndv, 5.0);
     c = c + reflected(r, rough) * fres * gloss * open;
@@ -451,6 +549,10 @@ fn shade_real(in: VsOut) -> Lit {
 
 @fragment
 fn fs_opaque(in: VsOut) -> @location(0) vec4<f32> {
+    if (in.fx.z > 0.5) {
+        // Seen only through the pupil: the choroid swallows the light.
+        return vec4<f32>(encode_output(in.albedo.rgb * 0.02), 1.0);
+    }
     if (g.params.w > 0.5) {
         // Attachment patches stay flat: their colour is a legend.
         if (in.fx.w < 0.5) {
@@ -460,6 +562,30 @@ fn fs_opaque(in: VsOut) -> @location(0) vec4<f32> {
     }
     let lit = shade(in);
     return vec4<f32>(encode_output(tonemap(lit.color)), 1.0);
+}
+
+// Cornea, lens, humours, conjunctiva: a faint tint, a pale rim and the
+// reflection of the window. Premultiplied alpha.
+@fragment
+fn fs_clear(in: VsOut) -> @location(0) vec4<f32> {
+    let v = normalize(-in.p_view);
+    var n = normalize(in.n_view);
+    if (dot(n, v) < 0.0) {
+        n = -n;
+    }
+    let ndv = clamp(dot(n, v), 0.0, 1.0);
+    let key_dir = normalize(vec3<f32>(-0.45, 0.65, 0.62));
+    let lit = in.albedo.rgb * (0.25 + 0.75 * clamp(dot(n, key_dir) * 0.6 + 0.4, 0.0, 1.0));
+    // Inside a closed eye only the cornea catches the light.
+    let open = 1.0 - in.fx.z;
+    let marked = select(0.0, 0.45, in.albedo.a > 0.5);
+    let alpha = clamp(0.03 + 0.50 * pow(1.0 - ndv, 3.0) + marked + 0.10 * in.fx.x, 0.0, 0.7) * open;
+    var gleam = vec3<f32>(0.9) * smoothstep(0.985, 0.995, dot(n, normalize(key_dir + v)));
+    if (g.params.w > 0.5) {
+        let fres = 0.03 + 0.6 * pow(1.0 - ndv, 5.0);
+        gleam = gleam * 0.7 + reflected(reflect(-v, n), 0.05) * fres;
+    }
+    return vec4<f32>(encode_output(tonemap(lit)) * alpha + encode_output(tonemap(gleam * open)), alpha);
 }
 
 @fragment

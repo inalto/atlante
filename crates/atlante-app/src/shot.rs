@@ -96,11 +96,37 @@ impl Runner {
         };
         let a = match cmd {
             Cmd::Select(k) => Action::Select(find(st, k)?),
+            Cmd::Add(k) => Action::ToggleSelect(find(st, k)?),
             Cmd::Open(k) => Action::OpenStructure(find(st, k)?),
             Cmd::Hover(k) => Action::Hover(Some(find(st, k)?)),
             Cmd::Focus => Action::Focus,
             Cmd::Reset => Action::ResetView,
             Cmd::View(p) => Action::ViewPreset(*p),
+            Cmd::Zoom(_) | Cmd::Orbit(..) => {
+                // Let a running camera move end first: it would undo this one.
+                for _ in 0..90 {
+                    self.step();
+                }
+                let st = &mut self.app.state;
+                let vp = st.view.viewport;
+                match cmd {
+                    Cmd::Zoom(x) => {
+                        let free = self
+                            .app
+                            .shell
+                            .last_layout
+                            .map_or(egui::pos2(vp.width / 2.0, vp.height / 2.0), |l| l.free.center());
+                        let k = st.view.pixels_per_point;
+                        st.camera.zoom_at(1.0 / x, free.x * k, free.y * k, &vp);
+                    }
+                    Cmd::Orbit(right, up) => {
+                        let px = |deg: f32| deg.to_radians() / 0.008;
+                        st.camera.orbit(-px(*right), px(*up));
+                    }
+                    _ => {}
+                }
+                return Ok(());
+            }
             Cmd::Isolate => Action::Isolate,
             Cmd::Hide => Action::Hide,
             Cmd::Ghost => Action::GhostOthers,

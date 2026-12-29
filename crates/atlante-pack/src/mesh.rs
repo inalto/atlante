@@ -141,6 +141,111 @@ pub fn orient(m: &mut MeshData) -> OrientFix {
     fix
 }
 
+/// Bend between two triangles from which they belong to different sides of a
+/// shell (cosine of 50 degrees).
+const SHELL_EDGE: f32 = 0.642_787_6;
+
+/// Normals of a thin closed shell (a region of the skin): at the rim each
+/// vertex takes the normal of the widest smooth side it touches, not the
+/// average with the narrow wall between the two faces. Averaged normals lean
+/// into the joint and draw a dark groove between neighbouring regions.
+pub fn shell_normals(m: &mut MeshData) {
+    let tris = m.indices.as_chunks::<3>().0;
+    let p = |i: u32| Vec3::from(m.positions[i as usize]);
+    let area: Vec<Vec3> = tris
+        .iter()
+        .map(|t| (p(t[1]) - p(t[0])).cross(p(t[2]) - p(t[0])))
+        .collect();
+    let mut side: Vec<usize> = (0..tris.len()).collect();
+    fn root(side: &mut [usize], mut i: usize) -> usize {
+        while side[i] != i {
+            side[i] = side[side[i]];
+            i = side[i];
+        }
+        i
+    }
+    let mut edges: HashMap<(u32, u32), usize> = HashMap::with_capacity(m.indices.len());
+    for (i, t) in tris.iter().enumerate() {
+        for (a, b) in [(t[0], t[1]), (t[1], t[2]), (t[2], t[0])] {
+            let Some(j) = edges.insert((a.min(b), a.max(b)), i) else { continue };
+            let flat = area[i].normalize_or_zero().dot(area[j].normalize_or_zero()) > SHELL_EDGE;
+            if flat {
+                let (x, y) = (root(&mut side, i), root(&mut side, j));
+                side[x] = y;
+            }
+        }
+    }
+    let mut width = vec![0.0f32; tris.len()];
+    for i in 0..tris.len() {
+        let r = root(&mut side, i);
+        width[r] += area[i].length();
+        side[i] = r;
+    }
+    let mut widest: Vec<Option<usize>> = vec![None; m.positions.len()];
+    for (t, &s) in tris.iter().zip(&side) {
+        for &v in t {
+            let w = &mut widest[v as usize];
+            if w.is_none_or(|o| width[o] < width[s]) {
+                *w = Some(s);
+            }
+        }
+    }
+    let mut sum = vec![Vec3::ZERO; m.positions.len()];
+    for ((t, &s), a) in tris.iter().zip(&side).zip(&area) {
+        for &v in t {
+            if widest[v as usize] == Some(s) {
+                sum[v as usize] += *a;
+            }
+        }
+    }
+    for (n, s) in m.normals.iter_mut().zip(sum) {
+        if let Some(s) = s.try_normalize() {
+            *n = s.into();
+        }
+    }
+}
+
+/// Reach of [`Joint`] and side of its cells, metres.
+const JOINT_REACH: f32 = 0.0005;
+
+/// Normals of all the regions of the skin by position, so that two regions
+/// that meet are lit alike along their joint.
+#[derive(Default)]
+pub struct Joint(HashMap<[i32; 3], Vec<(Vec3, Vec3)>>);
+
+impl Joint {
+    fn cell(p: Vec3) -> [i32; 3] {
+        (p / JOINT_REACH).floor().as_ivec3().to_array()
+    }
+
+    pub fn add(&mut self, m: &MeshData) {
+        for (p, n) in m.positions.iter().zip(&m.normals) {
+            let p = Vec3::from(*p);
+            self.0.entry(Self::cell(p)).or_default().push((p, Vec3::from(*n)));
+        }
+    }
+
+    /// Mean with the vertices within reach that face the same way.
+    pub fn smooth(&self, m: &mut MeshData) {
+        for (p, n) in m.positions.iter().zip(&mut m.normals) {
+            let (p, own) = (Vec3::from(*p), Vec3::from(*n));
+            let c = Self::cell(p);
+            let mut sum = Vec3::ZERO;
+            for i in 0..27 {
+                let at = [c[0] + i % 3 - 1, c[1] + i / 3 % 3 - 1, c[2] + i / 9 - 1];
+                for (q, k) in self.0.get(&at).into_iter().flatten() {
+                    if q.distance(p) < JOINT_REACH && k.dot(own) > 0.5 {
+                        sum += *k;
+                    }
+                }
+            }
+            if let Some(s) = sum.try_normalize() {
+                *n = s.into();
+            }
+        }
+    }
+}
+
 #[derive(Clone, Copy, Default)]
 #[repr(C)]
 struct Vertex {
@@ -293,6 +398,39 @@ mod tests {
                 closed: true
             }
         );
+    }
+
+    #[test]
+    fn rim_of_a_shell_keeps_the_normal_of_its_face() {
+        let (mut p, i) = cube_blender();
+        let n = outward_normals(&p);
+        for v in &mut p {
+            v[2] *= 0.02;
+        }
+        let mut m = read_raw(&raw_bytes(&p, &n, &i), 0, 8, 12).unwrap();
+        shell_normals(&mut m);
+        for (q, n) in m.positions.iter().zip(&m.normals) {
+            let want = if q[1] > 0.01 { 1.0 } else { -1.0 };
+            assert!((n[1] - want).abs() < 1e-5, "{q:?} {n:?}");
+        }
+    }
+
+    #[test]
+    fn regions_that_meet_share_the_normal() {
+        let one = |x: f32, n: [f32; 3]| MeshData {
+            positions: vec![[x, 0.0, 0.0]],
+            normals: vec![Vec3::from(n).normalize().to_array()],
+            indices: Vec::new(),
+            surface: Vec::new(),
+        };
+        let (mut a, b) = (one(0.0, [0.3, 1.0, 0.0]), one(0.0001, [-0.3, 1.0, 0.0]));
+        let (back, far) = (one(0.0, [0.0, -1.0, 0.0]), one(0.01, [1.0, 1.0, 0.0]));
+        let mut j = Joint::default();
+        for m in [&a, &b, &back, &far] {
+            j.add(m);
+        }
+        j.smooth(&mut a);
+        assert!((Vec3::from(a.normals[0]) - Vec3::Y).length() < 1e-5);
     }
 
     #[test]

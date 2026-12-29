@@ -80,9 +80,12 @@ normali `f32×3×vcount`, indici `u32×3×tcount`. Coordinate Blender mondo, tri
 Campi facoltativi: `note_it` / `note_source` (descrizione italiana e attribuzione della geometria, usati
 per le parti importate da altre fonti); `name_it` / `name_la` / `group` (nomi e gruppo senza mesh delle
 strutture che nessuna terminologia elenca singolarmente, es. le pulegge); `materials` (nomi dei materiali)
-e `tissue` (offset in `tissue.raw`: un byte per vertice, 1 = tessuto secondario, cioè tendine su un muscolo,
+e `tissue` (offset in `tissue.raw`: un byte per vertice, solo per i primi `tissue_count` se c'è, 1 = tessuto secondario, cioè tendine su un muscolo,
 cartilagine su un osso, radice su un dente, parte interna sull'encefalo). Esportazioni aggiuntive con lo stesso contratto (es.
-`build-data/raw_bp3d`) vengono unite dal packer (`--extra-raw`). Il packer divide in strutture
+`build-data/raw_bp3d` e le `build-data/raw_<area>` scritte da `tools/parts_<area>.py`) vengono unite dal packer (`--extra-raw`;
+di serie tutte le `build-data/raw_*`). Altri campi facoltativi: `replaces` (oggetti che la parte sostituisce) e `set`
+(regione, sistema, tessuto, descrizione imposti). `data/curated/corrections/*.json` contiene le correzioni dichiarate
+(`atlante-pack/src/fixes.rs`: lato, nome, gruppo, genitore, eliminazione), applicate prima di tutto il resto. Il packer divide in strutture
 separate gli oggetti elencati in `crates/atlante-pack/src/split.rs` (parti staccate di uno stesso oggetto).
 
 ## 6. Dati curati (contratto autori → packer)
@@ -132,7 +135,7 @@ due mappe UV (fronte e retro) `i16×4` con v lungo le fibre, peso della mappa fr
 secondario `u8`. MESHTOC riporta anche il tessuto principale (`atlante_core::Tissue`).
 Le UV sono calcolate dal packer (`uv.rs`): direzione delle fibre da un campo armonico fra le zone di origine e
 inserzione (o fra le due estremità), distanza geodetica per i nervi, anelli per gli orbicolari.
-Due LOD: 0 = desktop (~1,5 M triangoli totali), 1 = mobile (~500 k).
+Due LOD: 0 = desktop (~3,0 M triangoli totali), 1 = mobile (~800 k).
 L'app incorpora il pack con `include_bytes!` (nessuna API asset di piattaforma); su desktop un file `atlante.pack` accanto all'eseguibile ha la precedenza.
 
 Struttura (in CONTENT): `id u32`, `key`, `name_it`, `name_la`, `name_en`, `system`
@@ -147,10 +150,11 @@ Struttura (in CONTENT): `id u32`, `key`, `name_it`, `name_la`, `name_en`, `syste
 - Passate: sfondo a gradiente radiale → opachi → ghost (alpha 12 %, fresnel, senza depth write) → contorno selezione a doppio bordo (hull invertito: bianco interno, scuro esterno) → egui.
 - Ombreggiatura stilizzata "tavola scientifica": half-Lambert a 3 luci (key calda, fill fredda, rim), ambient emisferico (aspetto «Semplice»).
 - Aspetto «Realistico» (`SceneRenderer::set_realistic`; automatico = acceso su desktop, spento su mobile): colori
-  naturali per tessuto (`material.rs`), due texture array 512² × 9 tessuti (colore + cavità; normale + rugosità +
+  naturali per tessuto (`material.rs`), due texture array 512² × 19 tessuti (colore + cavità; normale + rugosità +
   altezza) con mipmap e una mappa di riflessione da studio a 5 livelli di sfocatura. Muscoli, tendini e nervi usano
   le UV del pack; gli altri tessuti sono proiettati dai tre assi. Contorni, ghost ed evidenziazioni non cambiano;
-  le zone di origine/inserzione restano a tinta piatta. Texture generate da `tools/make_textures.py`.
+  le zone di origine/inserzione restano a tinta piatta. Iride e lamelle del cervelletto sono disegnate dallo shader; cornea,
+  camere, cristallino, vitreo e congiuntiva sono vetro in una passata a parte. Texture generate da `tools/make_textures.py`.
 - Picking: raggio su CPU (AABB per oggetto, poi triangoli), sincrono; i ghost non sono selezionabili.
 - Camera orbitale turntable, elevazione ±89°, pan, zoom verso il cursore, animazione di messa a fuoco 450 ms easeInOutCubic che tiene conto dell'area coperta dai pannelli.
 - MSAA 4× desktop, ridotto su mobile. Modalità `--shot file.png` per render fuori schermo (test visivi).

@@ -285,6 +285,49 @@ fn realistic_look_toggles() {
     assert_eq!(back, flat);
 }
 
+/// The cornea lets the structure behind it show, in both looks.
+#[test]
+fn clear_media_are_translucent() {
+    let Some((device, queue)) = device() else {
+        return;
+    };
+    let vp = Viewport::full(W, H);
+    let bg = Background::dark();
+    let shot = |key: &str, behind: Visibility, realistic: bool| {
+        let (mut content, meshes) = synthetic::scene_parts();
+        for s in &mut content.structures {
+            if s.id == synthetic::FRONT_SPHERE {
+                s.key = key.into();
+                s.system = atlante_core::System::Organi;
+            }
+        }
+        let mut r = SceneRenderer::new(&device, &queue, wgpu::TextureFormat::Rgba8UnormSrgb, 4);
+        r.set_scene(atlante_render::Scene::from_meshes(&content, &meshes));
+        r.set_realistic(realistic);
+        r.set_visibility(synthetic::BACK_BOX, behind);
+        let mut cam = OrbitCamera::default();
+        cam.frame_now(
+            &r.structure_aabb(synthetic::FRONT_SPHERE).unwrap(),
+            &vp,
+            &Insets::ZERO,
+        );
+        let img = r.render_to_rgba(&queue, (W, H), &vp, &cam, &bg).unwrap();
+        let at = ((H * 9 / 16 * W + W * 9 / 16) * 4) as usize;
+        [img[at], img[at + 1], img[at + 2]].map(i32::from)
+    };
+    let apart = |a: [i32; 3], b: [i32; 3]| (0..3).map(|i| (a[i] - b[i]).abs()).sum::<i32>();
+    for look in [false, true] {
+        let change = |key| {
+            apart(
+                shot(key, Visibility::Visible, look),
+                shot(key, Visibility::Hidden, look),
+            )
+        };
+        assert!(change("cornea") > 90, "realistic {look}");
+        assert_eq!(change("sclera"), 0, "realistic {look}");
+    }
+}
+
 fn count_diff(a: &[u8], b: &[u8]) -> usize {
     a.chunks_exact(4)
         .zip(b.chunks_exact(4))

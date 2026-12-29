@@ -1,5 +1,5 @@
 //! GPU side: buffers, data texture, pipelines and the frame passes
-//! (background → opaque → ghost depth → ghost colour (nearest layer) →
+//! (background → opaque → clear media of the eye → ghost depth → ghost colour (nearest layer) →
 //! selection double rim).
 
 use crate::camera::{OrbitCamera, Viewport};
@@ -136,6 +136,7 @@ struct Globals {
     bg_inner: [f32; 4],
     bg_outer: [f32; 4],
     bg_center: [f32; 4],
+    materials: [[[f32; 4]; 4]; crate::material::LOOKS],
 }
 
 #[repr(C)]
@@ -145,11 +146,13 @@ struct PassParams {
     color: [f32; 4],
 }
 
-/// Uniform buffer layout: globals at 0, then one `PassParams` block every
+/// Uniform buffer layout: globals at 0, then from `PASS_START` one
+/// `PassParams` block every
 /// `PASS_STRIDE` bytes (256 = the largest allowed uniform offset alignment).
 const PASS_STRIDE: u64 = 256;
-const PASS_COUNT: usize = 5;
-const UNIFORM_SIZE: u64 = PASS_STRIDE * (PASS_COUNT as u64 + 1);
+const PASS_COUNT: usize = 6;
+const PASS_START: u64 = (std::mem::size_of::<Globals>() as u64).next_multiple_of(PASS_STRIDE);
+const UNIFORM_SIZE: u64 = PASS_START + PASS_STRIDE * PASS_COUNT as u64;
 
 fn srgb_to_linear(c: f32) -> f32 {
     if c <= 0.04045 {
@@ -185,6 +188,7 @@ struct Geometry {
 struct RunCache {
     version: u64,
     opaque: Option<Vec<Range<u32>>>,
+    clear: Option<Vec<Range<u32>>>,
     ghost: Option<Vec<Range<u32>>>,
     outline: Option<Vec<Range<u32>>>,
     any_ghost: bool,
@@ -201,6 +205,7 @@ pub struct SceneRenderer {
     manual_srgb: bool,
     bg_pipeline: wgpu::RenderPipeline,
     opaque_pipeline: wgpu::RenderPipeline,
+    clear_pipeline: wgpu::RenderPipeline,
     ghost_pipeline: wgpu::RenderPipeline,
     ghost_depth_pipeline: wgpu::RenderPipeline,
     outline_pipeline: wgpu::RenderPipeline,
@@ -344,7 +349,7 @@ impl SceneRenderer {
                         binding: 0,
                         resource: wgpu::BindingResource::Buffer(wgpu::BufferBinding {
                             buffer: &uniforms,
-                            offset: PASS_STRIDE * (i as u64 + 1),
+                            offset: PASS_START + PASS_STRIDE * i as u64,
                             size: wgpu::BufferSize::new(std::mem::size_of::<PassParams>() as u64),
                         }),
                     }],
@@ -432,6 +437,16 @@ impl SceneRenderer {
             None,
             None,
             depth(true, Cmp::Greater, no_stencil.clone()),
+            ColorWrites::ALL,
+        );
+        // Cornea, lens…: a film of reflections over what is behind them. They
+        // are few, nested and almost colourless, so their order is free.
+        let clear_pipeline = mesh_pipeline(
+            "atlante clear",
+            "fs_clear",
+            Some(wgpu::Face::Back),
+            Some(wgpu::BlendState::PREMULTIPLIED_ALPHA_BLENDING),
+            depth(false, Cmp::Greater, no_stencil.clone()),
             ColorWrites::ALL,
         );
         // Ghost colour: GreaterEqual so that, after the depth pre-pass, only
@@ -527,6 +542,7 @@ impl SceneRenderer {
             manual_srgb: !target_format.is_srgb(),
             bg_pipeline,
             opaque_pipeline,
+            clear_pipeline,
             ghost_pipeline,
             ghost_depth_pipeline,
             outline_pipeline,
@@ -760,7 +776,8 @@ impl SceneRenderer {
         }
         if self.runs.version != self.scene.state_version() {
             let s = &self.scene;
-            let vis = |st: &ObjectState| st.visibility == Visibility::Visible;
+            let vis = |st: &ObjectState| st.visibility == Visibility::Visible && !st.clear;
+            let clear = |st: &ObjectState| st.visibility == Visibility::Visible && st.clear;
             let ghost = |st: &ObjectState| st.visibility == Visibility::Ghost;
             let outl = |st: &ObjectState| {
                 st.visibility != Visibility::Hidden && st.selected && !st.attachment
@@ -770,6 +787,7 @@ impl SceneRenderer {
             self.runs = RunCache {
                 version: s.state_version(),
                 opaque: s.runs(vis),
+                clear: s.runs(clear),
                 any_ghost: ghost_runs.as_ref().is_none_or(|r| !r.is_empty()),
                 any_outline: outline_runs.as_ref().is_none_or(|r| !r.is_empty()),
                 ghost: ghost_runs,
@@ -930,6 +948,7 @@ impl SceneRenderer {
                 background.radius,
                 0.0,
             ],
+            materials: crate::material::uniforms(),
         };
         let ppp = self.pixels_per_point.max(0.25);
         let passes = [
@@ -953,11 +972,15 @@ impl SceneRenderer {
                 mode: [3.0, 0.0, 0.0, 0.0],
                 color: [0.0; 4],
             },
+            PassParams {
+                mode: [4.0, 0.0, 0.0, 0.0],
+                color: [0.0; 4],
+            },
         ];
         let mut bytes = vec![0u8; UNIFORM_SIZE as usize];
         bytes[..std::mem::size_of::<Globals>()].copy_from_slice(bytemuck::bytes_of(&globals));
         for (i, p) in passes.iter().enumerate() {
-            let at = PASS_STRIDE as usize * (i + 1);
+            let at = PASS_START as usize + PASS_STRIDE as usize * i;
             bytes[at..at + std::mem::size_of::<PassParams>()]
                 .copy_from_slice(bytemuck::bytes_of(p));
         }
@@ -1052,6 +1075,11 @@ impl SceneRenderer {
         };
         pass.set_pipeline(&self.opaque_pipeline);
         draw(pass, &self.runs.opaque);
+        if self.runs.clear.as_ref().is_none_or(|r| !r.is_empty()) {
+            pass.set_bind_group(1, &self.pass_groups[5], &[]);
+            pass.set_pipeline(&self.clear_pipeline);
+            draw(pass, &self.runs.clear);
+        }
         if self.runs.any_ghost {
             pass.set_bind_group(1, &self.pass_groups[1], &[]);
             if self.ghost_nearest_layer {

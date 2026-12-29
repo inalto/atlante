@@ -4,6 +4,7 @@
 
 pub mod build;
 pub mod classify;
+pub mod fixes;
 pub mod info;
 pub mod keys;
 pub mod layers;

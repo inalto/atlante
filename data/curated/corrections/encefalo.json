@@ -1,0 +1,567 @@
+[
+ {
+  "object": "Lentiform nucleus.l",
+  "why": "Mesh e collezione sono della capsula interna, non del nucleo lentiforme: l'oggetto sta fra caudato, talamo, pallido e putamen.",
+  "base": "Internal capsule",
+  "name_it": "Capsula interna",
+  "name_la": "Capsula interna",
+  "set": {
+   "tissue": "WhiteMatter",
+   "desc_it": "Lamina di sostanza bianca piegata a V fra il nucleo caudato e il talamo, medialmente, e il nucleo lentiforme, di lato. Vi passano le vie motorie e sensitive fra la corteccia e il tronco encefalico: piccole lesioni causano paralisi estese del lato opposto.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Lentiform nucleus.r",
+  "why": "Mesh e collezione sono della capsula interna, non del nucleo lentiforme: l'oggetto sta fra caudato, talamo, pallido e putamen.",
+  "base": "Internal capsule",
+  "name_it": "Capsula interna",
+  "name_la": "Capsula interna",
+  "set": {
+   "tissue": "WhiteMatter",
+   "desc_it": "Lamina di sostanza bianca piegata a V fra il nucleo caudato e il talamo, medialmente, e il nucleo lentiforme, di lato. Vi passano le vie motorie e sensitive fra la corteccia e il tronco encefalico: piccole lesioni causano paralisi estese del lato opposto.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Putamen.l",
+  "why": "Il nucleo lentiforme è l'insieme di putamen e globo pallido.",
+  "group": "Lentiform nucleus",
+  "set": {
+   "tissue": "Brain",
+   "desc_it": "Parte laterale e più grande del nucleo lentiforme, separata dall'insula dalla capsula esterna e dal claustro. Con il nucleo caudato forma lo striato, che regola i movimenti automatici e appresi.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Putamen.r",
+  "why": "Il nucleo lentiforme è l'insieme di putamen e globo pallido.",
+  "group": "Lentiform nucleus",
+  "set": {
+   "tissue": "Brain",
+   "desc_it": "Parte laterale e più grande del nucleo lentiforme, separata dall'insula dalla capsula esterna e dal claustro. Con il nucleo caudato forma lo striato, che regola i movimenti automatici e appresi.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Globus pallidus.l",
+  "why": "Il nucleo lentiforme è l'insieme di putamen e globo pallido.",
+  "group": "Lentiform nucleus",
+  "set": {
+   "tissue": "Brain",
+   "desc_it": "Parte mediale del nucleo lentiforme, addossata alla capsula interna; il colore pallido viene dalle fibre mieliniche. È la principale uscita dei nuclei della base verso il talamo.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Globus pallidus.r",
+  "why": "Il nucleo lentiforme è l'insieme di putamen e globo pallido.",
+  "group": "Lentiform nucleus",
+  "set": {
+   "tissue": "Brain",
+   "desc_it": "Parte mediale del nucleo lentiforme, addossata alla capsula interna; il colore pallido viene dalle fibre mieliniche. È la principale uscita dei nuclei della base verso il talamo.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Insula (Subcentral gyrus and ant. and post. sulci*).l",
+  "why": "L'oggetto è il giro sottocentrale, sulla faccia esterna dell'emisfero, e non l'insula.",
+  "base": "Subcentral gyrus and sulci",
+  "name_it": "Giro e solchi sottocentrali",
+  "name_la": "Gyrus subcentralis",
+  "set": {
+   "desc_it": "Piega di corteccia che chiude in basso il solco centrale e unisce i giri precentrale e postcentrale, sopra il solco laterale. Comprende i solchi sottocentrali anteriore e posteriore.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Insula (Subcentral gyrus and ant. and post. sulci*).r",
+  "why": "L'oggetto è il giro sottocentrale, sulla faccia esterna dell'emisfero, e non l'insula.",
+  "base": "Subcentral gyrus and sulci",
+  "name_it": "Giro e solchi sottocentrali",
+  "name_la": "Gyrus subcentralis",
+  "set": {
+   "desc_it": "Piega di corteccia che chiude in basso il solco centrale e unisce i giri precentrale e postcentrale, sopra il solco laterale. Comprende i solchi sottocentrali anteriore e posteriore.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Paracentral sulcus.l",
+  "why": "L'oggetto corre sulla faccia laterale, fra giro frontale medio e solco frontale inferiore: è il solco frontale medio.",
+  "base": "Middle frontal sulcus",
+  "name_it": "Solco frontale medio",
+  "name_la": "Sulcus frontalis medius",
+  "set": {
+   "desc_it": "Solco spesso interrotto che percorre il giro frontale medio nella sua parte anteriore e lo divide in una fascia superiore e una inferiore.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Paracentral sulcus.r",
+  "why": "L'oggetto corre sulla faccia laterale, fra giro frontale medio e solco frontale inferiore: è il solco frontale medio.",
+  "base": "Middle frontal sulcus",
+  "name_it": "Solco frontale medio",
+  "name_la": "Sulcus frontalis medius",
+  "set": {
+   "desc_it": "Solco spesso interrotto che percorre il giro frontale medio nella sua parte anteriore e lo divide in una fascia superiore e una inferiore.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Sensory root of trigeminal nerve.l",
+  "why": "L'oggetto è una colonna dentro il tronco encefalico, dal mesencefalo al midollo cervicale: sono i nuclei, non la radice.",
+  "base": "Sensory nuclei of trigeminal nerve",
+  "name_it": "Nuclei sensitivi del nervo trigemino",
+  "name_la": "Nuclei sensorii nervi trigemini",
+  "parent": "Pons.l",
+  "set": {
+   "tissue": "Brain",
+   "desc_it": "Lunga colonna di neuroni sensitivi che attraversa il tronco encefalico fino ai primi segmenti cervicali: nucleo mesencefalico, nucleo principale e nucleo spinale. Riceve tatto, dolore e temperatura del viso e la propriocezione dei muscoli masticatori.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Sensory root of trigeminal nerve.r",
+  "why": "L'oggetto è una colonna dentro il tronco encefalico, dal mesencefalo al midollo cervicale: sono i nuclei, non la radice.",
+  "base": "Sensory nuclei of trigeminal nerve",
+  "name_it": "Nuclei sensitivi del nervo trigemino",
+  "name_la": "Nuclei sensorii nervi trigemini",
+  "parent": "Pons.r",
+  "set": {
+   "tissue": "Brain",
+   "desc_it": "Lunga colonna di neuroni sensitivi che attraversa il tronco encefalico fino ai primi segmenti cervicali: nucleo mesencefalico, nucleo principale e nucleo spinale. Riceve tatto, dolore e temperatura del viso e la propriocezione dei muscoli masticatori.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Motor root of trigeminal nerve.l",
+  "why": "L'oggetto è dentro il ponte: è il nucleo motore, non la radice.",
+  "base": "Motor nucleus of trigeminal nerve",
+  "name_it": "Nucleo motore del nervo trigemino",
+  "name_la": "Nucleus motorius nervi trigemini",
+  "parent": "Pons.l",
+  "set": {
+   "tissue": "Brain",
+   "desc_it": "Gruppo di motoneuroni nel tegmento del ponte, medialmente al nucleo sensitivo principale. Comanda i muscoli della masticazione.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Motor root of trigeminal nerve.r",
+  "why": "L'oggetto è dentro il ponte: è il nucleo motore, non la radice.",
+  "base": "Motor nucleus of trigeminal nerve",
+  "name_it": "Nucleo motore del nervo trigemino",
+  "name_la": "Nucleus motorius nervi trigemini",
+  "parent": "Pons.r",
+  "set": {
+   "tissue": "Brain",
+   "desc_it": "Gruppo di motoneuroni nel tegmento del ponte, medialmente al nucleo sensitivo principale. Comanda i muscoli della masticazione.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Central canal'",
+  "why": "Questo tratto del canale è nella parte chiusa del midollo allungato, non nel midollo spinale.",
+  "base": "Central canal of medulla oblongata",
+  "name_it": "Canale centrale del midollo allungato",
+  "name_la": "Canalis centralis medullae oblongatae",
+  "parent": "Medulla oblongata.l",
+  "set": {
+   "tissue": "Mucosa",
+   "desc_it": "Breve canale nella metà inferiore del midollo allungato, che unisce il quarto ventricolo al canale centrale del midollo spinale.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Pyramis of vermis",
+  "why": "Nome incompleto: il termine da solo indica anche altre strutture.",
+  "name_it": "Piramide del verme",
+  "name_la": "Pyramis vermis",
+  "set": {
+   "desc_it": "Lobulo del verme fra il tuber e l'uvula, in mezzo ai due lobuli biventrali.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Uvula of vermis",
+  "why": "Nome incompleto: il termine da solo indica anche altre strutture.",
+  "name_it": "Uvula del verme",
+  "name_la": "Uvula vermis",
+  "set": {
+   "desc_it": "Lobulo del verme inferiore, fra le due tonsille del cervelletto e davanti alla piramide del verme.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Nodule of vermis",
+  "why": "Nome incompleto: il termine da solo indica anche altre strutture.",
+  "name_it": "Nodulo del verme",
+  "name_la": "Nodulus vermis",
+  "set": {
+   "desc_it": "Estremità anteriore del verme inferiore, che sporge nel tetto del quarto ventricolo. Con i due flocculi forma il lobo flocculonodulare, che regola equilibrio e movimenti degli occhi.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Folium of vermis",
+  "why": "Nome incompleto: il termine da solo indica anche altre strutture.",
+  "name_it": "Folium del verme",
+  "name_la": "Folium vermis",
+  "set": {
+   "desc_it": "Sottile lamina del verme che unisce i due lobuli semilunari superiori.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Tuber of vermis",
+  "why": "Nome incompleto: il termine da solo indica anche altre strutture.",
+  "name_it": "Tuber del verme",
+  "name_la": "Tuber vermis",
+  "set": {
+   "desc_it": "Lobulo del verme fra il folium e la piramide, che unisce i due lobuli semilunari inferiori.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Culmen",
+  "why": "Nome incompleto: il termine da solo indica anche altre strutture.",
+  "name_it": "Culmen del verme",
+  "name_la": "Culmen vermis",
+  "set": {
+   "desc_it": "Parte più alta del verme del cervelletto, fra i due lobuli quadrangolari anteriori.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Declive",
+  "why": "Nome incompleto: il termine da solo indica anche altre strutture.",
+  "name_it": "Declive del verme",
+  "name_la": "Declive vermis",
+  "set": {
+   "desc_it": "Parte del verme che scende dietro il culmen, fra i due lobuli quadrangolari posteriori.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Transverse temporal gyri.l",
+  "why": "Il nome inglese e il latino sono plurali.",
+  "name_it": "Giri temporali trasversi",
+  "name_la": "Gyri temporales transversi",
+  "set": {
+   "desc_it": "Uno o due brevi giri trasversali sulla faccia superiore del lobo temporale, nascosti nel solco laterale (giri di Heschl). Sono la sede della corteccia uditiva primaria.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Transverse temporal gyri.r",
+  "why": "Il nome inglese e il latino sono plurali.",
+  "name_it": "Giri temporali trasversi",
+  "name_la": "Gyri temporales transversi",
+  "set": {
+   "desc_it": "Uno o due brevi giri trasversali sulla faccia superiore del lobo temporale, nascosti nel solco laterale (giri di Heschl). Sono la sede della corteccia uditiva primaria.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Superior occipital gyri.l",
+  "why": "Il nome inglese e il latino sono plurali.",
+  "name_it": "Giri occipitali superiori",
+  "name_la": "Gyri occipitales superiores"
+ },
+ {
+  "object": "Superior occipital gyri.r",
+  "why": "Il nome inglese e il latino sono plurali.",
+  "name_it": "Giri occipitali superiori",
+  "name_la": "Gyri occipitales superiores"
+ },
+ {
+  "object": "Thalamus.l",
+  "why": "Nucleo di sostanza grigia, disegnato come sostanza bianca.",
+  "set": {
+   "tissue": "Brain",
+   "desc_it": "Grossa massa ovale di sostanza grigia a lato del terzo ventricolo. Smista verso la corteccia quasi tutte le informazioni sensitive e i segnali motori dei nuclei della base e del cervelletto.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Thalamus.r",
+  "why": "Nucleo di sostanza grigia, disegnato come sostanza bianca.",
+  "set": {
+   "tissue": "Brain",
+   "desc_it": "Grossa massa ovale di sostanza grigia a lato del terzo ventricolo. Smista verso la corteccia quasi tutte le informazioni sensitive e i segnali motori dei nuclei della base e del cervelletto.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Red nucleus.l",
+  "why": "Nucleo di sostanza grigia, disegnato come sostanza bianca.",
+  "set": {
+   "tissue": "Brain",
+   "desc_it": "Nucleo ovale e rosato nel tegmento del mesencefalo, dietro la sostanza nera. Riceve fibre dal cervelletto e dà origine al tratto rubrospinale.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Red nucleus.r",
+  "why": "Nucleo di sostanza grigia, disegnato come sostanza bianca.",
+  "set": {
+   "tissue": "Brain",
+   "desc_it": "Nucleo ovale e rosato nel tegmento del mesencefalo, dietro la sostanza nera. Riceve fibre dal cervelletto e dà origine al tratto rubrospinale.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Amygdaloid body.l",
+  "why": "Nucleo di sostanza grigia, disegnato come sostanza bianca.",
+  "set": {
+   "tissue": "Brain",
+   "desc_it": "Gruppo di nuclei a forma di mandorla nel lobo temporale, davanti all'ippocampo. Associa un valore emotivo, soprattutto la paura, a ciò che si percepisce.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Amygdaloid body.r",
+  "why": "Nucleo di sostanza grigia, disegnato come sostanza bianca.",
+  "set": {
+   "tissue": "Brain",
+   "desc_it": "Gruppo di nuclei a forma di mandorla nel lobo temporale, davanti all'ippocampo. Associa un valore emotivo, soprattutto la paura, a ciò che si percepisce.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Hippocampus.l",
+  "why": "Nucleo di sostanza grigia, disegnato come sostanza bianca.",
+  "set": {
+   "tissue": "Brain",
+   "desc_it": "Piega di corteccia arrotolata sul pavimento del corno temporale del ventricolo laterale. È indispensabile per formare nuovi ricordi e per orientarsi nello spazio.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Hippocampus.r",
+  "why": "Nucleo di sostanza grigia, disegnato come sostanza bianca.",
+  "set": {
+   "tissue": "Brain",
+   "desc_it": "Piega di corteccia arrotolata sul pavimento del corno temporale del ventricolo laterale. È indispensabile per formare nuovi ricordi e per orientarsi nello spazio.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Septal nuclei",
+  "why": "Nucleo di sostanza grigia, disegnato come sostanza bianca.",
+  "set": {
+   "tissue": "Brain",
+   "desc_it": "Nuclei grigi alla base del setto pellucido, davanti alla commessura anteriore. Sono collegati con l'ippocampo attraverso il fornice.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Superior colliculus.l",
+  "why": "Nucleo di sostanza grigia, disegnato come sostanza bianca.",
+  "set": {
+   "tissue": "Brain",
+   "desc_it": "Rilievo sul dorso del mesencefalo, ai lati della linea mediana. Dirige sguardo e capo verso gli stimoli visivi.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Superior colliculus.r",
+  "why": "Nucleo di sostanza grigia, disegnato come sostanza bianca.",
+  "set": {
+   "tissue": "Brain",
+   "desc_it": "Rilievo sul dorso del mesencefalo, ai lati della linea mediana. Dirige sguardo e capo verso gli stimoli visivi.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Inferior colliculus.l",
+  "why": "Nucleo di sostanza grigia, disegnato come sostanza bianca.",
+  "set": {
+   "tissue": "Brain",
+   "desc_it": "Rilievo sul dorso del mesencefalo, sotto il collicolo superiore. È una tappa obbligata della via acustica.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Inferior colliculus.r",
+  "why": "Nucleo di sostanza grigia, disegnato come sostanza bianca.",
+  "set": {
+   "tissue": "Brain",
+   "desc_it": "Rilievo sul dorso del mesencefalo, sotto il collicolo superiore. È una tappa obbligata della via acustica.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Lateral geniculate body.l",
+  "why": "Nucleo di sostanza grigia, disegnato come sostanza bianca.",
+  "set": {
+   "tissue": "Brain",
+   "desc_it": "Piccolo rilievo sotto la parte posteriore del talamo, dove termina il tratto ottico. Trasmette i segnali visivi alla corteccia occipitale.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Lateral geniculate body.r",
+  "why": "Nucleo di sostanza grigia, disegnato come sostanza bianca.",
+  "set": {
+   "tissue": "Brain",
+   "desc_it": "Piccolo rilievo sotto la parte posteriore del talamo, dove termina il tratto ottico. Trasmette i segnali visivi alla corteccia occipitale.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Medial geniculate body.l",
+  "why": "Nucleo di sostanza grigia, disegnato come sostanza bianca.",
+  "set": {
+   "tissue": "Brain",
+   "desc_it": "Piccolo rilievo sotto la parte posteriore del talamo, di lato al mesencefalo. Trasmette i segnali acustici alla corteccia temporale.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Medial geniculate body.r",
+  "why": "Nucleo di sostanza grigia, disegnato come sostanza bianca.",
+  "set": {
+   "tissue": "Brain",
+   "desc_it": "Piccolo rilievo sotto la parte posteriore del talamo, di lato al mesencefalo. Trasmette i segnali acustici alla corteccia temporale.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Corpus callosum",
+  "why": "Fascio di fibre mieliniche: il tessuto è sostanza bianca.",
+  "set": {
+   "tissue": "WhiteMatter",
+   "desc_it": "Grande lamina di fibre trasversali che unisce i due emisferi cerebrali, sopra i ventricoli laterali. Da avanti a indietro si distinguono rostro, ginocchio, tronco e splenio.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Fornix.l",
+  "why": "Fascio di fibre mieliniche: il tessuto è sostanza bianca.",
+  "set": {
+   "tissue": "WhiteMatter",
+   "desc_it": "Arco di fibre che dall'ippocampo gira sopra il talamo, sotto il corpo calloso, e scende al corpo mammillare. Fa parte del circuito della memoria.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Fornix.r",
+  "why": "Fascio di fibre mieliniche: il tessuto è sostanza bianca.",
+  "set": {
+   "tissue": "WhiteMatter",
+   "desc_it": "Arco di fibre che dall'ippocampo gira sopra il talamo, sotto il corpo calloso, e scende al corpo mammillare. Fa parte del circuito della memoria.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Anterior commissure",
+  "why": "Fascio di fibre mieliniche: il tessuto è sostanza bianca.",
+  "set": {
+   "tissue": "WhiteMatter",
+   "desc_it": "Cordoncino di fibre che attraversa la linea mediana davanti alle colonne del fornice. Unisce i lobi temporali e le vie olfattive dei due lati.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Posterior commissure",
+  "why": "Fascio di fibre mieliniche: il tessuto è sostanza bianca.",
+  "set": {
+   "tissue": "WhiteMatter"
+  }
+ },
+ {
+  "object": "Hippocampal commissure",
+  "why": "Fascio di fibre mieliniche: il tessuto è sostanza bianca.",
+  "set": {
+   "tissue": "WhiteMatter"
+  }
+ },
+ {
+  "object": "Stria terminalis.l",
+  "why": "Fascio di fibre mieliniche: il tessuto è sostanza bianca.",
+  "set": {
+   "tissue": "WhiteMatter"
+  }
+ },
+ {
+  "object": "Stria terminalis.r",
+  "why": "Fascio di fibre mieliniche: il tessuto è sostanza bianca.",
+  "set": {
+   "tissue": "WhiteMatter"
+  }
+ },
+ {
+  "object": "Stria medullaris thalami.l",
+  "why": "Fascio di fibre mieliniche: il tessuto è sostanza bianca.",
+  "set": {
+   "tissue": "WhiteMatter"
+  }
+ },
+ {
+  "object": "Stria medullaris thalami.r",
+  "why": "Fascio di fibre mieliniche: il tessuto è sostanza bianca.",
+  "set": {
+   "tissue": "WhiteMatter"
+  }
+ },
+ {
+  "object": "Optic tract.l",
+  "why": "Fascio di fibre mieliniche: il tessuto è sostanza bianca.",
+  "set": {
+   "tissue": "WhiteMatter",
+   "desc_it": "Fascio che dal chiasma ottico gira attorno al peduncolo cerebrale fino al corpo genicolato laterale. Contiene le fibre delle due retine relative alla metà opposta del campo visivo.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Optic tract.r",
+  "why": "Fascio di fibre mieliniche: il tessuto è sostanza bianca.",
+  "set": {
+   "tissue": "WhiteMatter",
+   "desc_it": "Fascio che dal chiasma ottico gira attorno al peduncolo cerebrale fino al corpo genicolato laterale. Contiene le fibre delle due retine relative alla metà opposta del campo visivo.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Base of peduncle.l",
+  "why": "Fascio di fibre mieliniche: il tessuto è sostanza bianca.",
+  "set": {
+   "tissue": "WhiteMatter",
+   "desc_it": "Parte anteriore del peduncolo cerebrale, percorsa dalle fibre che scendono dalla corteccia al ponte, al midollo allungato e al midollo spinale.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Base of peduncle.r",
+  "why": "Fascio di fibre mieliniche: il tessuto è sostanza bianca.",
+  "set": {
+   "tissue": "WhiteMatter",
+   "desc_it": "Parte anteriore del peduncolo cerebrale, percorsa dalle fibre che scendono dalla corteccia al ponte, al midollo allungato e al midollo spinale.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Superior cerebellar peduncle.l",
+  "why": "Fascio di fibre mieliniche: il tessuto è sostanza bianca.",
+  "set": {
+   "tissue": "WhiteMatter",
+   "desc_it": "Fascio di fibre che dal nucleo dentato sale a lato del quarto ventricolo fino al mesencefalo. È la principale uscita del cervelletto verso il nucleo rosso e il talamo.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Superior cerebellar peduncle.r",
+  "why": "Fascio di fibre mieliniche: il tessuto è sostanza bianca.",
+  "set": {
+   "tissue": "WhiteMatter",
+   "desc_it": "Fascio di fibre che dal nucleo dentato sale a lato del quarto ventricolo fino al mesencefalo. È la principale uscita del cervelletto verso il nucleo rosso e il talamo.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Nucleus of oculomotor nerve",
+  "why": "Il genitivo di nervus oculomotorius è oculomotorii",
+  "name_la": "Nucleus nervi oculomotorii"
+ }
+]

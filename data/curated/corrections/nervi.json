@@ -1,0 +1,704 @@
+[
+ {
+  "object": "Cochlear nerve",
+  "side": "r",
+  "why": "L'oggetto senza suffisso sta a destra (x da -41 a -19)."
+ },
+ {
+  "object": "Cochlear nerve.l",
+  "side": "l",
+  "why": "La regola precedente vale anche per la copia sinistra (stessa base): qui torna a sinistra."
+ },
+ {
+  "object": "Common plantar digital branches of medial plantar nerve",
+  "side": "r",
+  "why": "L'oggetto senza suffisso sta a destra (x da -98 a -60)."
+ },
+ {
+  "object": "Common plantar digital branches of medial plantar nerve.l",
+  "side": "l",
+  "why": "La regola precedente vale anche per la copia sinistra (stessa base): qui torna a sinistra."
+ },
+ {
+  "object": "Anterior division of mandibular nerve.l",
+  "parent": "Mandibular nerve.l",
+  "why": "La divisione dipende dal nervo mandibolare dello stesso lato; quella sinistra era assegnata al trigemino destro."
+ },
+ {
+  "object": "Posterior division of mandibular nerve.l",
+  "parent": "Mandibular nerve.l",
+  "why": "La divisione dipende dal nervo mandibolare dello stesso lato; quella sinistra era assegnata al trigemino destro."
+ },
+ {
+  "object": "Meningeal branch of maxillary nerve.l",
+  "base": "Meningeal branch of mandibular nerve",
+  "name_it": "Ramo meningeo del nervo mandibolare",
+  "name_la": "Ramus meningeus nervi mandibularis",
+  "parent": "Mandibular nerve.l",
+  "set": {
+   "desc_it": "Ramo che nasce dal nervo mandibolare sotto il foro ovale e rientra nel cranio per il foro spinoso con l'arteria meningea media. Dà sensibilità alla dura madre della fossa cranica media.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Il ramo nasce dal tronco mandibolare ed entra nel cranio con l'arteria meningea media dal foro spinoso: è il ramo meningeo del nervo mandibolare."
+ },
+ {
+  "object": "Medial crural cutaneous branches of saphenous nerve.l",
+  "base": "Medial femoral cutaneous nerve",
+  "name_it": "Nervo cutaneo mediale della coscia",
+  "name_la": "Nervus cutaneus femoris medialis",
+  "parent": "Femoral nerve.l",
+  "set": {
+   "region": "Arto inferiore",
+   "desc_it": "Ramo cutaneo del nervo femorale, uno dei suoi rami cutanei anteriori. Incrocia i vasi femorali e dà sensibilità alla faccia mediale della coscia.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "I rami stanno sulla faccia mediale della coscia (z da 762 a 862), non sulla gamba, e nascono dal femorale."
+ },
+ {
+  "object": "Genital branch of genitofemoral nerve.l",
+  "set": {
+   "region": "Pelvi"
+  },
+  "why": "Il ramo decorre nel canale inguinale e nel funicolo spermatico."
+ },
+ {
+  "object": "Nerve to mylohyoid muscle.l",
+  "name_it": "Nervo miloioideo",
+  "why": "Nome italiano d'uso."
+ },
+ {
+  "object": "Sural communicating branch of common fibular nerve.l",
+  "name_it": "Ramo comunicante surale del nervo fibulare comune",
+  "why": "Traduzione errata nella tabella TA2."
+ },
+ {
+  "object": "Anterior division of mandibular nerve.r",
+  "parent": "Mandibular nerve.r",
+  "why": "La divisione dipende dal nervo mandibolare dello stesso lato; quella sinistra era assegnata al trigemino destro."
+ },
+ {
+  "object": "Posterior division of mandibular nerve.r",
+  "parent": "Mandibular nerve.r",
+  "why": "La divisione dipende dal nervo mandibolare dello stesso lato; quella sinistra era assegnata al trigemino destro."
+ },
+ {
+  "object": "Meningeal branch of maxillary nerve.r",
+  "base": "Meningeal branch of mandibular nerve",
+  "name_it": "Ramo meningeo del nervo mandibolare",
+  "name_la": "Ramus meningeus nervi mandibularis",
+  "parent": "Mandibular nerve.r",
+  "set": {
+   "desc_it": "Ramo che nasce dal nervo mandibolare sotto il foro ovale e rientra nel cranio per il foro spinoso con l'arteria meningea media. Dà sensibilità alla dura madre della fossa cranica media.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Il ramo nasce dal tronco mandibolare ed entra nel cranio con l'arteria meningea media dal foro spinoso: è il ramo meningeo del nervo mandibolare."
+ },
+ {
+  "object": "Medial crural cutaneous branches of saphenous nerve.r",
+  "base": "Medial femoral cutaneous nerve",
+  "name_it": "Nervo cutaneo mediale della coscia",
+  "name_la": "Nervus cutaneus femoris medialis",
+  "parent": "Femoral nerve.r",
+  "set": {
+   "region": "Arto inferiore",
+   "desc_it": "Ramo cutaneo del nervo femorale, uno dei suoi rami cutanei anteriori. Incrocia i vasi femorali e dà sensibilità alla faccia mediale della coscia.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "I rami stanno sulla faccia mediale della coscia (z da 762 a 862), non sulla gamba, e nascono dal femorale."
+ },
+ {
+  "object": "Genital branch of genitofemoral nerve.r",
+  "set": {
+   "region": "Pelvi"
+  },
+  "why": "Il ramo decorre nel canale inguinale e nel funicolo spermatico."
+ },
+ {
+  "object": "Nerve to mylohyoid muscle.r",
+  "name_it": "Nervo miloioideo",
+  "why": "Nome italiano d'uso."
+ },
+ {
+  "object": "Sural communicating branch of common fibular nerve.r",
+  "name_it": "Ramo comunicante surale del nervo fibulare comune",
+  "why": "Traduzione errata nella tabella TA2."
+ },
+ {
+  "object": "Optic nerve (II)",
+  "set": {
+   "desc_it": "Nervo sensitivo della vista: raccoglie le fibre della retina e le porta al chiasma ottico, dove quelle della metà nasale passano al lato opposto. È rivestito dalle meningi, perché deriva dall'encefalo.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Oculomotor nerve (III)",
+  "set": {
+   "desc_it": "Muove quattro dei sei muscoli estrinseci dell'occhio (retti superiore, mediale e inferiore, obliquo inferiore) e solleva la palpebra superiore. Le sue fibre parasimpatiche restringono la pupilla e mettono a fuoco da vicino.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Trochlear nerve (IV)",
+  "set": {
+   "desc_it": "Il più sottile dei nervi cranici e il solo che esce dalla faccia posteriore del tronco encefalico. Muove il muscolo obliquo superiore del lato opposto a quello del suo nucleo.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Abducens nerve (VI)",
+  "set": {
+   "desc_it": "Muove il retto laterale, che porta l'occhio verso l'esterno. Ha un lungo tratto dentro il cranio e attraversa il seno cavernoso accanto alla carotide interna: per questo è spesso il primo a soffrire se la pressione nel cranio aumenta.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Facial nerve (VII)",
+  "set": {
+   "desc_it": "Muove i muscoli della mimica. Con le fibre dell'intermedio porta il gusto dei due terzi anteriori della lingua e stimola le ghiandole lacrimali, sottomandibolari e sottolinguali. Attraversa l'osso temporale ed esce dal foro stilomastoideo.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Vestibulocochlear nerve (VIII)",
+  "set": {
+   "desc_it": "Nervo sensitivo dell'orecchio interno, formato dalla parte cocleare per l'udito e da quella vestibolare per l'equilibrio. Percorre il meato acustico interno con il nervo facciale.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Vestibular nerve",
+  "set": {
+   "desc_it": "Parte dell'ottavo nervo cranico che porta al tronco encefalico i segnali dell'equilibrio raccolti da utricolo, sacculo e canali semicircolari.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Cochlear nerve",
+  "set": {
+   "desc_it": "Parte dell'ottavo nervo cranico che porta al tronco encefalico i segnali dell'udito raccolti dall'organo di Corti, nella coclea.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Glossopharyngeal nerve (IX)",
+  "set": {
+   "desc_it": "Dà sensibilità e gusto al terzo posteriore della lingua, sensibilità a faringe e tonsilla, e informa il cervello su pressione e ossigeno del sangue dal seno carotideo e dal glomo. Muove lo stilofaringeo e stimola la parotide.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Accessory nerve (XI)",
+  "set": {
+   "desc_it": "Muove lo sternocleidomastoideo e il trapezio. Le sue radici nascono dal midollo cervicale, salgono nel cranio per il foro magno e ne escono per il foro giugulare. Superficiale nel collo, può essere ferito negli interventi sui linfonodi.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Hypoglossal nerve (XII)",
+  "set": {
+   "desc_it": "Muove quasi tutti i muscoli della lingua. Esce dal canale dell'ipoglosso e curva in avanti sopra l'osso ioide. Se è leso, la lingua sporta devia verso il lato malato.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Chorda tympani",
+  "set": {
+   "desc_it": "Ramo del nervo facciale che attraversa la cavità del timpano fra martello e incudine e si unisce al nervo linguale. Porta il gusto dei due terzi anteriori della lingua e lo stimolo alle ghiandole sottomandibolare e sottolinguale.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano. Il nome latino era alterato dalla pulizia dei nomi italiani.",
+  "name_la": "Chorda tympani"
+ },
+ {
+  "object": "Buccal nerve",
+  "set": {
+   "desc_it": "Ramo sensitivo del nervo mandibolare per la pelle e la mucosa della guancia e per la gengiva dei molari inferiori. Non va confuso con i rami buccali del facciale, che muovono il muscolo buccinatore.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Inferior alveolar nerve",
+  "set": {
+   "desc_it": "Ramo del nervo mandibolare che entra nel foro mandibolare e corre nell'osso sotto le radici dei denti inferiori, ai quali dà sensibilità. È il nervo che il dentista addormenta per curare i molari inferiori.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Lingual nerve",
+  "set": {
+   "desc_it": "Ramo del nervo mandibolare per la sensibilità dei due terzi anteriori della lingua e del pavimento della bocca. Riceve la corda del timpano e passa vicinissimo al terzo molare inferiore.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Mental nerve",
+  "set": {
+   "desc_it": "Ramo terminale del nervo alveolare inferiore che esce dal foro mentoniero. Dà sensibilità al mento, al labbro inferiore e alla gengiva davanti.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Nerve to mylohyoid muscle",
+  "set": {
+   "desc_it": "Ramo del nervo alveolare inferiore che se ne stacca prima del foro mandibolare. Muove il miloioideo e il ventre anteriore del digastrico.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Dorsal scapular nerve",
+  "set": {
+   "desc_it": "Nasce dalla radice C5, attraversa lo scaleno medio e scende lungo il margine mediale della scapola. Muove i romboidi e contribuisce all'elevatore della scapola.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Long thoracic nerve",
+  "set": {
+   "desc_it": "Nasce dalle radici C5, C6 e C7 e scende sulla parete del torace. Muove il dentato anteriore, che tiene la scapola aderente al torace: se è leso, la scapola sporge come un'ala.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Suprascapular nerve",
+  "set": {
+   "desc_it": "Nasce dal tronco superiore del plesso brachiale (C5-C6), passa nell'incisura della scapola e muove il sovraspinato e il sottospinato. Dà sensibilità alla parte posteriore della spalla.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Subclavian nerve",
+  "set": {
+   "desc_it": "Sottile ramo del tronco superiore del plesso brachiale che scende davanti all'arteria succlavia e muove il muscolo succlavio.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Lateral pectoral nerve",
+  "set": {
+   "desc_it": "Ramo del fascicolo laterale del plesso brachiale (C5-C7) per il grande pettorale. Prende il nome dal fascicolo da cui nasce, non dalla posizione sul torace.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Medial pectoral nerve",
+  "set": {
+   "desc_it": "Ramo del fascicolo mediale del plesso brachiale (C8-T1). Muove il piccolo pettorale, che di solito attraversa, e la parte inferiore del grande pettorale.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Superior subscapular nerve",
+  "set": {
+   "desc_it": "Ramo del fascicolo posteriore del plesso brachiale (C5-C6) per la parte superiore del muscolo sottoscapolare.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Inferior subscapular nerve",
+  "set": {
+   "desc_it": "Ramo del fascicolo posteriore del plesso brachiale (C5-C6) per la parte inferiore del sottoscapolare e per il grande rotondo.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Thoracodorsal nerve",
+  "set": {
+   "desc_it": "Ramo del fascicolo posteriore del plesso brachiale (C6-C8) che scende sulla parete posteriore dell'ascella con l'arteria omonima e muove il grande dorsale.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Axillary nerve",
+  "set": {
+   "desc_it": "Nasce dal fascicolo posteriore del plesso brachiale (C5-C6) e gira dietro il collo chirurgico dell'omero. Muove il deltoide e il piccolo rotondo e dà sensibilità alla pelle sopra il deltoide. Può essere leso nelle lussazioni della spalla.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Radial nerve",
+  "set": {
+   "desc_it": "Il ramo più grosso del plesso brachiale (C5-T1). Gira a spirale dietro l'omero e muove i muscoli che estendono gomito, polso e dita. Se è leso, per esempio in una frattura dell'omero, la mano resta cadente.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Deep branch of radial nerve",
+  "set": {
+   "desc_it": "Ramo motorio del nervo radiale che gira attorno al radio attraversando il supinatore e prosegue come nervo interosseo posteriore per i muscoli estensori dell'avambraccio.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Superficial branch of radial nerve",
+  "set": {
+   "desc_it": "Ramo sensitivo del nervo radiale che scende sotto il brachioradiale e arriva alla pelle del dorso della mano, dal lato del pollice.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Posterior interosseous nerve of forearm",
+  "set": {
+   "desc_it": "Continuazione del ramo profondo del nervo radiale. Muove gli estensori delle dita e del pollice e termina con rami sensitivi per il polso.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Ulnar nerve",
+  "set": {
+   "desc_it": "Nasce dal fascicolo mediale del plesso brachiale (C8-T1) e passa dietro l'epicondilo mediale, dove un urto dà la tipica scossa al gomito. Muove quasi tutti i muscoli piccoli della mano e dà sensibilità al mignolo e a metà dell'anulare.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Deep branch of ulnar nerve",
+  "set": {
+   "desc_it": "Ramo motorio che si affonda nel palmo e muove i muscoli dell'eminenza ipotenar, gli interossei, i due lombricali ulnari e l'adduttore del pollice.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Superficial branch of ulnar nerve",
+  "set": {
+   "desc_it": "Ramo del nervo ulnare per la pelle del lato ulnare del palmo, del mignolo e di metà dell'anulare. Muove il palmare breve.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Dorsal branch of ulnar nerve",
+  "set": {
+   "desc_it": "Ramo sensitivo che lascia il nervo ulnare sopra il polso e raggiunge la pelle del lato ulnare del dorso della mano.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Anterior interosseous nerve of forearm",
+  "set": {
+   "desc_it": "Ramo del nervo mediano che scende sulla membrana interossea. Muove il flessore lungo del pollice, la parte radiale del flessore profondo delle dita e il pronatore quadrato.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Lateral antebrachial cutaneous nerve",
+  "set": {
+   "desc_it": "Continuazione sensitiva del nervo muscolocutaneo: dopo aver dato i rami ai flessori del gomito raggiunge la pelle del lato radiale dell'avambraccio.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Medial antebrachial cutaneous nerve",
+  "set": {
+   "desc_it": "Ramo sensitivo del fascicolo mediale del plesso brachiale (C8-T1) per la pelle del lato ulnare dell'avambraccio.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Medial brachial cutaneous nerve",
+  "set": {
+   "desc_it": "Sottile ramo sensitivo del fascicolo mediale del plesso brachiale per la pelle del lato interno del braccio. Comunica spesso con il nervo intercostobrachiale.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Posterior antebrachial cutaneous nerve",
+  "set": {
+   "desc_it": "Ramo sensitivo del nervo radiale per la pelle della faccia posteriore dell'avambraccio, fino al polso.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Superior lateral brachial cutaneous nerve",
+  "set": {
+   "desc_it": "Ramo sensitivo del nervo ascellare che gira attorno al margine posteriore del deltoide e raggiunge la pelle della parte alta e laterale del braccio.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano. Il latino della tabella TA2 era quello del nervo cutaneo posteriore del femore.",
+  "name_la": "Nervus cutaneus brachii lateralis superior"
+ },
+ {
+  "object": "Inferior lateral brachial cutaneous nerve",
+  "set": {
+   "desc_it": "Ramo sensitivo del nervo radiale per la pelle della parte bassa e laterale del braccio.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Intercostal nerves",
+  "set": {
+   "desc_it": "Rami anteriori dei primi undici nervi toracici, uno per spazio, sotto il margine inferiore della costa insieme ad arteria e vena. Muovono i muscoli intercostali e danno sensibilità alla parete del torace; gli ultimi arrivano all'addome.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Iliohypogastric nerve",
+  "set": {
+   "desc_it": "Nasce da L1, talvolta anche da T12, e corre fra i muscoli piatti dell'addome. Dà rami motori all'obliquo interno e al trasverso e sensibilità alla pelle sopra il pube e sul fianco.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Ilio-inguinal nerve",
+  "set": {
+   "desc_it": "Nasce da L1 e percorre il canale inguinale accanto al funicolo spermatico. Dà sensibilità alla radice del pene, alla parte anteriore dello scroto e alla vicina pelle della coscia.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Genitofemoral nerve",
+  "set": {
+   "desc_it": "Nasce da L1 e L2, attraversa il grande psoas e scende sulla sua faccia anteriore. Si divide in un ramo genitale, che muove il cremastere, e in un ramo femorale per la pelle sotto l'inguine.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Femoral branch of genitofemoral nerve",
+  "set": {
+   "desc_it": "Ramo sensitivo che passa sotto il legamento inguinale accanto all'arteria femorale e raggiunge la pelle della parte alta e anteriore della coscia.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Lateral femoral cutaneous nerve",
+  "set": {
+   "desc_it": "Nervo sensitivo (L2-L3) che passa sotto il legamento inguinale vicino alla spina iliaca anteriore superiore e raggiunge la pelle del lato esterno della coscia. Se è compresso dà bruciore e formicolio (meralgia parestesica).",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Femoral nerve",
+  "set": {
+   "desc_it": "Il ramo più grosso del plesso lombare (L2-L4). Scende nel solco fra psoas e iliaco e passa sotto il legamento inguinale, di lato all'arteria. Muove il quadricipite, che estende il ginocchio, e dà sensibilità alla parte anteriore della coscia.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Saphenous nerve",
+  "set": {
+   "desc_it": "Il più lungo ramo sensitivo del nervo femorale. Attraversa il canale degli adduttori e scende lungo il lato interno di ginocchio e gamba, insieme alla grande safena, fino al margine mediale del piede.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Obturator nerve",
+  "set": {
+   "desc_it": "Nasce dal plesso lombare (L2-L4), corre sulla parete del bacino ed entra nella coscia per il canale otturatorio. Muove i muscoli adduttori e dà sensibilità a una zona della faccia interna della coscia.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Anterior branch of obturator nerve",
+  "set": {
+   "desc_it": "Scende davanti all'otturatore esterno e all'adduttore breve. Muove adduttore lungo, gracile e di solito adduttore breve, e dà sensibilità alla faccia interna della coscia.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Posterior branch of obturator nerve",
+  "set": {
+   "desc_it": "Attraversa l'otturatore esterno, che muove, e scende dietro l'adduttore breve fino al grande adduttore. Un ramo sottile arriva al ginocchio.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Superior gluteal nerve",
+  "set": {
+   "desc_it": "Nasce da L4, L5 e S1 ed esce dal bacino sopra il piriforme. Muove il medio e il piccolo gluteo e il tensore della fascia lata, che tengono in equilibrio il bacino durante il passo.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Posterior femoral cutaneous nerve",
+  "set": {
+   "desc_it": "Nervo sensitivo (S1-S3) che esce sotto il piriforme e scende sotto la fascia, sulla linea mediana posteriore della coscia. Dà sensibilità alla faccia posteriore della coscia, alla parte bassa della natica e a una zona del perineo.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Nerve to piriformis muscle",
+  "set": {
+   "desc_it": "Piccolo ramo del plesso sacrale, da S1 e S2, che entra nella faccia anteriore del muscolo piriforme e lo muove.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Nerve to quadratus femoris muscle",
+  "set": {
+   "desc_it": "Ramo del plesso sacrale (L4-S1) che scende davanti al nervo ischiatico. Muove il quadrato del femore e il gemello inferiore e dà un ramo all'articolazione dell'anca.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Tibial nerve",
+  "set": {
+   "desc_it": "Il più grosso dei due rami del nervo ischiatico (L4-S3). Attraversa il cavo popliteo e scende nella gamba sotto il soleo. Muove i muscoli del polpaccio e della pianta e passa dietro il malleolo mediale, dove si divide nei due nervi plantari.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Common fibular nerve",
+  "set": {
+   "desc_it": "Ramo laterale del nervo ischiatico (L4-S2). Gira attorno al collo della fibula, dove è appena sotto la pelle e facile da comprimere: se è leso, il piede cade in avanti durante il passo.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Deep fibular nerve",
+  "set": {
+   "desc_it": "Scende nella loggia anteriore della gamba con l'arteria tibiale anteriore. Muove i muscoli che sollevano il piede e le dita e dà sensibilità alla pelle fra il primo e il secondo dito.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Superficial fibular nerve",
+  "set": {
+   "desc_it": "Scende nella loggia laterale della gamba. Muove i muscoli fibulari lungo e breve, poi diventa superficiale e dà sensibilità a quasi tutto il dorso del piede.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Medial plantar nerve",
+  "set": {
+   "desc_it": "Ramo del nervo tibiale, simile al mediano della mano. Muove abduttore dell'alluce, flessore breve delle dita, flessore breve dell'alluce e primo lombricale, e dà sensibilità alle prime tre dita e mezzo della pianta.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Lateral plantar nerve",
+  "set": {
+   "desc_it": "Ramo del nervo tibiale, simile all'ulnare della mano. Muove quasi tutti i muscoli piccoli della pianta e dà sensibilità al quinto dito e a metà del quarto.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Sural nerve",
+  "set": {
+   "desc_it": "Nervo sensitivo formato da rami dei nervi tibiale e fibulare comune. Scende dietro la gamba con la piccola safena, passa dietro il malleolo laterale e arriva al margine esterno del piede. È spesso usato per gli innesti di nervo.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Medial sural cutaneous nerve",
+  "set": {
+   "desc_it": "Ramo sensitivo del nervo tibiale che nasce nel cavo popliteo e scende fra i due capi del gastrocnemio. Unito al ramo comunicante del fibulare comune forma il nervo surale.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Roots of brachial plexus",
+  "set": {
+   "desc_it": "Rami anteriori dei nervi spinali da C5 a T1. Escono fra lo scaleno anteriore e il medio e si uniscono nei tre tronchi del plesso.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Superior trunk of brachial plexus",
+  "set": {
+   "desc_it": "Unione delle radici C5 e C6 del plesso brachiale. Uno strappo violento fra collo e spalla lo colpisce per primo e indebolisce spalla e flessori del gomito.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Middle trunk of brachial plexus",
+  "set": {
+   "desc_it": "Continuazione della sola radice C7 del plesso brachiale.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Inferior trunk of brachial plexus",
+  "set": {
+   "desc_it": "Unione delle radici C8 e T1 del plesso brachiale. Passa sulla prima costa, dietro l'arteria succlavia, e fornisce soprattutto i muscoli della mano.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Posterior cord of brachial plexus",
+  "set": {
+   "desc_it": "Unione delle tre divisioni posteriori del plesso brachiale, dietro l'arteria ascellare. Dà i nervi radiale, ascellare, toracodorsale e i due sottoscapolari.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Anterior root of spinal nerve",
+  "set": {
+   "desc_it": "Radice motoria del nervo spinale: raccoglie i filamenti che escono dal solco anterolaterale del midollo e portano i comandi ai muscoli e, a certi livelli, agli organi interni.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ },
+ {
+  "object": "Posterior root of spinal nerve",
+  "set": {
+   "desc_it": "Radice sensitiva del nervo spinale: porta al midollo i segnali di pelle, muscoli e organi. I corpi delle sue cellule stanno nel ganglio spinale.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Nervo principale senza testo italiano."
+ }
+]

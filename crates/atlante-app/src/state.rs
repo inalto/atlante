@@ -4,7 +4,7 @@
 
 use crate::settings::{FavoriteRef, NameLang, Persisted, Settings};
 use atlante_core::{Aabb, Content, Role, SearchIndex, Side, Structure, StructureId, System};
-use atlante_render::{Insets, OrbitCamera, Viewport, Visibility};
+use atlante_render::{is_face_part, Insets, OrbitCamera, Viewport, Visibility};
 use std::any::{Any, TypeId};
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -249,6 +249,9 @@ pub struct VisibilityModel {
     system: Vec<System>,
     layer: Vec<u8>,
     veil: Vec<bool>,
+    /// Eyes and lips: shown with the skin too, or the face would have empty
+    /// sockets and a torn mouth.
+    face: Vec<bool>,
     overrides: Vec<VisOverride>,
     /// Ghosted by auto-reveal (see [`VisibilityModel::set_auto_ghost`]).
     auto_ghost: Vec<bool>,
@@ -267,13 +270,40 @@ fn sys_index(s: System) -> usize {
     System::ALL.iter().position(|&x| x == s).unwrap_or(0)
 }
 
-/// Structures hidden by default because they veil the muscles: a fascia
+/// Sheets, sacs and fat that wrap an organ and hide it, besides the fasciae.
+const COVERS: &[&str] = &[
+    "anterior layer of rectus sheath",
+    "buccal fat pad",
+    "cranial dura",
+    "fibrous pericardium",
+    "greater omentum",
+    "laryngeal mucosa",
+    "orbital fat body",
+    "orbital septum",
+    "palmar carpal ligament",
+    "parietal peritoneum",
+    "parietal pleura",
+    "perirenal fat capsule",
+    "posterior layer of rectus sheath",
+    "spermatic cord",
+    "spinal dura",
+    "sternal membrane",
+    "triradiate cartilage",
+    "tunica vaginalis testis",
+    "tympanic cavity",
+    "visceral pleura",
+];
+
+/// Structures hidden by default because they veil what lies below: a fascia
 /// or an aponeurosis as a whole word of the key ("fascia lata", "palmar
-/// aponeurosis"), so the tensor fasciae latae muscle is not one of them.
+/// aponeurosis"), so the tensor fasciae latae muscle is not one of them;
+/// the subcutaneous tissue; the organ coverings of [`COVERS`].
 pub fn is_veiling(s: &Structure) -> bool {
-    s.key
-        .split(|c: char| !c.is_alphanumeric())
-        .any(|w| w == "fascia" || w == "aponeurosis")
+    s.key.starts_with("subcutaneous tissue")
+        || COVERS.contains(&s.key.as_str())
+        || s.key
+            .split(|c: char| !c.is_alphanumeric())
+            .any(|w| w == "fascia" || w == "aponeurosis")
 }
 
 /// Systems visible at start.
@@ -290,6 +320,7 @@ impl VisibilityModel {
             system: Vec::with_capacity(n),
             layer: Vec::with_capacity(n),
             veil: Vec::with_capacity(n),
+            face: Vec::with_capacity(n),
             overrides: vec![VisOverride::Auto; n],
             auto_ghost: vec![false; n],
             systems: System::ALL.map(default_system_on),
@@ -304,6 +335,7 @@ impl VisibilityModel {
             m.system.push(s.system);
             m.layer.push(s.layer);
             m.veil.push(is_veiling(s));
+            m.face.push(s.system == System::Organi && is_face_part(&s.key));
             if s.mesh.is_some() {
                 m.max_layer = m.max_layer.max(s.layer);
             }
@@ -396,7 +428,8 @@ impl VisibilityModel {
     }
 
     fn auto_visibility(&self, i: usize) -> Visibility {
-        if !self.systems[sys_index(self.system[i])]
+        if !(self.systems[sys_index(self.system[i])]
+            || self.face[i] && self.system_on(System::Regioni))
             || (self.veil[i] && !self.fasciae)
             || self.layer[i] < self.peel
         {
@@ -443,7 +476,7 @@ impl VisibilityModel {
         // Clear explicit "hidden"/"visible" overrides of that system so the
         // toggle has a visible effect.
         for i in 0..self.ids.len() {
-            if self.system[i] == s {
+            if self.system[i] == s || self.face[i] && s == System::Regioni {
                 self.overrides[i] = VisOverride::Auto;
             }
         }
@@ -863,6 +896,28 @@ impl AppState {
         out
     }
 
+    /// Mesh targets of the selection to be shown: a group (the heart, the
+    /// kidney) comes without the coverings that would hide it, unless they
+    /// are switched on, selected themselves, or all there is.
+    pub fn shown_targets(&self) -> Vec<StructureId> {
+        let all = self.selection_targets();
+        if self.vis.fasciae_on() {
+            return all;
+        }
+        let bare: Vec<StructureId> = all
+            .iter()
+            .copied()
+            .filter(|t| {
+                self.selection.contains(t) || self.content.structure(*t).is_none_or(|s| !is_veiling(s))
+            })
+            .collect();
+        if bare.iter().any(|&t| self.content.structure(t).is_some_and(|s| s.mesh.is_some())) {
+            bare
+        } else {
+            all
+        }
+    }
+
     /// Structures whose attachment patches belong to `id`: itself and its
     /// descendants, or — for a head without its own patches — the family of
     /// its parent muscle.
@@ -1100,10 +1155,10 @@ pub(crate) mod tests {
     #[test]
     fn veils_are_fasciae_and_aponeuroses_not_the_tensor_fasciae_latae() {
         let mk = |key: &str| st(0, key, key, System::Muscoli, Side::Left);
-        for k in ["fascia lata", "brachial fascia", "palmar aponeurosis", "superficial layer of temporal fascia"] {
+        for k in ["fascia lata", "brachial fascia", "palmar aponeurosis", "superficial layer of temporal fascia", "renal fascia", "fibrous pericardium", "subcutaneous tissue of thigh"] {
             assert!(is_veiling(&mk(k)), "{k}");
         }
-        for k in ["tensor fasciae latae", "biceps brachii"] {
+        for k in ["tensor fasciae latae", "biceps brachii", "sclera", "subcutaneous olecranon bursa"] {
             assert!(!is_veiling(&mk(k)), "{k}");
         }
     }

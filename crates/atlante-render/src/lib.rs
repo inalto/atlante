@@ -6,7 +6,7 @@
 //!   data texture read with `textureLoad`, so state changes only rewrite
 //!   texels. No storage buffers and no optional features: WebGL2 / GLES3
 //!   downlevel limits are enough.
-//! * Passes: radial background → opaque → ghost (≈12 % alpha + fresnel, no
+//! * Passes: radial background → opaque → clear media of the eye → ghost (≈12 % alpha + fresnel, no
 //!   depth write) → selection double rim (inverted hull, dark outer + white
 //!   inner, constant width in screen space).
 //! * Stylised "scientific plate" shading: half-Lambert with warm key, cool
@@ -34,6 +34,7 @@ pub mod scene;
 pub mod synthetic;
 
 pub use camera::{Insets, OrbitCamera, ViewPreset, Viewport};
+pub use material::is_face_part;
 pub use renderer::{request_headless_device, Background, OutlineColors, RenderError, SceneRenderer};
 pub use scene::{ObjectKind, ObjectState, Occlusion, Scene, SceneBuilder, Visibility};
 

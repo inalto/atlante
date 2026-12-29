@@ -348,6 +348,18 @@ pub const FIX_IT: &[(&str, &str)] = &[
         "Valvola non coronarica",
         "Cuspide non coronarica della valvola aortica",
     ),
+    (
+        "Guaina del muscolo retto dell'adddome",
+        "Guaina del muscolo retto dell'addome",
+    ),
+    (
+        "Intertrasversali laterali lombari",
+        "Intertrasversari laterali dei lombi",
+    ),
+    // Latin slips.
+    ("Skeleton flbrosum cordis", "Skeleton fibrosum cordis"),
+    ("Medullae rubrae ossium", "Medulla ossium rubra"),
+    ("Medulla flava ossis", "Medulla ossium flava"),
     // Latin column of the capsule groups (fix_it also cleans Latin): the
     // MTP row says "glenohumerae", the others misspell or mis-decline.
     (
@@ -375,6 +387,48 @@ pub const FIX_IT: &[(&str, &str)] = &[
         "Capsulae articulares articulationum interphalangearum proximalium pedis",
     ),
 ];
+
+/// Latin names the TA2 table shortens or puts in the wrong order (key,
+/// official term).
+const LATIN: &[(&str, &str)] = &[
+    ("adductor hallucis", "Musculus adductor hallucis"),
+    ("adductor minimus", "Musculus adductor minimus"),
+    ("adductor pollicis", "Musculus adductor pollicis"),
+    ("compressor urethrae", "Musculus compressor urethrae"),
+    ("cremaster", "Musculus cremaster"),
+    ("erector spinae", "Musculus erector spinae"),
+    ("extensor carpi ulnaris", "Musculus extensor carpi ulnaris"),
+    ("external anal sphincter", "Musculus sphincter ani externus"),
+    (
+        "female external urethral sphincter",
+        "Musculus sphincter urethrae externus femininus",
+    ),
+    ("flexor carpi ulnaris", "Musculus flexor carpi ulnaris"),
+    (
+        "flexor digitorum superficialis",
+        "Musculus flexor digitorum superficialis",
+    ),
+    ("flexor hallucis brevis", "Musculus flexor hallucis brevis"),
+    ("flexor pollicis brevis", "Musculus flexor pollicis brevis"),
+    ("iliopsoas", "Musculus iliopsoas"),
+    ("internal anal sphincter", "Musculus sphincter ani internus"),
+    ("levatores costarum", "Musculi levatores costarum"),
+    (
+        "male external urethral sphincter",
+        "Musculus sphincter urethrae externus masculinus",
+    ),
+    ("masseter", "Musculus masseter"),
+    ("pronator teres", "Musculus pronator teres"),
+    (
+        "sphincter urethrovaginalis",
+        "Musculus sphincter urethrovaginalis",
+    ),
+];
+
+/// See [`LATIN`].
+pub fn latin_of(key: &str) -> Option<&'static str> {
+    LATIN.iter().find(|(k, _)| *k == key).map(|(_, l)| *l)
+}
 
 /// Cleans an Italian (or Latin) TA2 term for display: outer parentheses
 /// (TA2's mark for non-official terms) removed, whitespace collapsed,

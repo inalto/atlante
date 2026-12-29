@@ -1,0 +1,123 @@
+[
+ {
+  "object": "Hyoid bone",
+  "why": "Lo ioide si trova nel collo, non nella testa",
+  "set": {
+   "region": "Collo",
+   "desc_it": "Piccolo osso a ferro di cavallo nella parte anteriore del collo, fra il mento e la cartilagine tiroidea. Non si articola con altre ossa: è sospeso da muscoli e legamenti, sostiene la lingua e partecipa alla deglutizione e alla fonazione.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Superior tarsus",
+  "why": "Il tarso è una lamina fibrosa della palpebra, non un muscolo",
+  "group": "Accessory visual structures",
+  "set": {
+   "system": "Organi",
+   "tissue": "Tendon",
+   "desc_it": "Lamina di connettivo denso che dà forma e rigidità alla palpebra superiore; contiene le ghiandole tarsali. È alta circa 10 mm al centro e riceve l'inserzione del muscolo tarsale superiore.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Inferior tarsus",
+  "why": "Il tarso è una lamina fibrosa della palpebra, non un muscolo",
+  "group": "Accessory visual structures",
+  "set": {
+   "system": "Organi",
+   "tissue": "Tendon",
+   "desc_it": "Lamina di connettivo denso che dà forma alla palpebra inferiore; contiene le ghiandole tarsali. È più bassa del tarso superiore, circa 4-5 mm.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Lens",
+  "why": "Il nome italiano corrente è cristallino",
+  "name_it": "Cristallino",
+  "group": "Eyeball",
+  "set": {
+   "region": "Testa",
+   "desc_it": "Lente biconvessa, trasparente ed elastica, posta fra l'iride e il corpo vitreo e sospesa al corpo ciliare dalle fibre zonali. Cambiando curvatura mette a fuoco le immagini sulla retina (accomodazione).",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Iris",
+  "why": "Mancava il raggruppamento nel bulbo oculare",
+  "group": "Eyeball",
+  "set": {
+   "region": "Testa",
+   "desc_it": "Diaframma pigmentato e contrattile davanti al cristallino, con al centro la pupilla. I suoi muscoli sfintere e dilatatore regolano la quantità di luce che entra nell'occhio.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Retina",
+  "why": "Mancava il raggruppamento nel bulbo oculare",
+  "group": "Eyeball",
+  "set": {
+   "region": "Testa",
+   "desc_it": "Tonaca nervosa interna dell'occhio, fra la coroide e il corpo vitreo. Coni e bastoncelli trasformano la luce in segnali nervosi, che gli assoni delle cellule gangliari portano al nervo ottico.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Vitreous body",
+  "why": "Il gruppo d'origine era un oggetto del modello, ora sostituito",
+  "group": "Eyeball",
+  "set": {
+   "region": "Testa",
+   "desc_it": "Gel trasparente che riempie lo spazio fra il cristallino e la retina, circa quattro quinti del volume dell'occhio. Mantiene la forma del bulbo e la retina a contatto con la coroide.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Epiglottis",
+  "why": "Le altre cartilagini della laringe sono fra le ossa e le cartilagini",
+  "set": {
+   "system": "Ossa",
+   "region": "Collo",
+   "tissue": "Cartilage",
+   "desc_it": "Cartilagine elastica a forma di foglia, dietro la radice della lingua e l'osso ioide, fissata in basso all'angolo della cartilagine tiroidea. Durante la deglutizione si abbassa sull'ingresso della laringe e aiuta a proteggere le vie aeree.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Cricopharyngeal ligament",
+  "why": "Il modello è il cono elastico (scarto mediano 0,4 mm da BodyParts3D FJ2777), non il legamento cricofaringeo",
+  "base": "Conus elasticus",
+  "name_it": "Cono elastico",
+  "name_la": "Conus elasticus",
+  "set": {
+   "system": "Legamenti",
+   "region": "Collo",
+   "desc_it": "Membrana elastica che dal margine superiore della cartilagine cricoidea sale verso la cartilagine tiroidea e il processo vocale dell'aritenoide. Il suo margine superiore libero, ispessito, è il legamento vocale.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Choroid plexus",
+  "why": "Appartiene ai ventricoli cerebrali, quindi al sistema nervoso",
+  "set": {
+   "system": "Nervi",
+   "region": "Testa",
+   "desc_it": "Frange vascolari rivestite di ependima che sporgono nei ventricoli cerebrali e producono gran parte del liquido cerebrospinale.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Chorda tympani",
+  "why": "Nel campo latino c'era il nome italiano",
+  "name_la": "Chorda tympani"
+ },
+ {
+  "object": "Lateral crico-arytenoid muscle",
+  "why": "Nome latino scritto male",
+  "name_la": "Musculus cricoarytenoideus lateralis"
+ },
+ {
+  "object": "Upper first molar tooth",
+  "why": "Nome latino scritto male",
+  "name_la": "Dens molaris primus superioris"
+ }
+]

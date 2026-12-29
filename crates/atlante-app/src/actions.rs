@@ -144,7 +144,7 @@ impl AppState {
                 }
                 self.set_selection(vec![id]);
                 if self.movement.is_none() {
-                    let targets = self.mesh_targets(id);
+                    let targets = self.shown_targets();
                     self.reveal_hidden(&targets);
                 }
                 self.reveal_pending = true;
@@ -160,7 +160,9 @@ impl AppState {
                 };
                 self.set_selection(sel);
                 if added && self.movement.is_none() {
-                    let targets = self.mesh_targets(id);
+                    let mut targets = self.shown_targets();
+                    let new = self.mesh_targets(id);
+                    targets.retain(|t| new.contains(t));
                     self.reveal_hidden(&targets);
                 }
                 self.reveal_pending = !self.selection.is_empty();
@@ -183,7 +185,7 @@ impl AppState {
                 self.screen = Screen::Explore;
                 self.movement = None;
                 self.set_selection(vec![id]);
-                let targets = self.mesh_targets(id);
+                let targets = self.shown_targets();
                 self.reveal_hidden(&targets);
                 self.reveal_pending = true;
                 self.reveal_turn = true;
@@ -208,7 +210,7 @@ impl AppState {
             A::ViewPreset(p) => self.frame_visible(Some(p)),
             A::Isolate => {
                 self.reveal_pending = false;
-                let t = self.selection_targets();
+                let t = self.shown_targets();
                 if !t.is_empty() && !self.selection_has_model() {
                     self.toast(NO_MODEL_TOAST);
                 } else if !t.is_empty() {
@@ -233,7 +235,7 @@ impl AppState {
             }
             A::GhostOthers => {
                 self.reveal_pending = false;
-                let t = self.selection_targets();
+                let t = self.shown_targets();
                 if !t.is_empty() && !self.selection_has_model() {
                     self.toast(NO_MODEL_TOAST);
                 } else if !t.is_empty() {

@@ -1,0 +1,305 @@
+[
+ {
+  "object": "Gingiva",
+  "why": "Era assegnata al collo; descrizione italiana mancante",
+  "set": {
+   "region": "Testa",
+   "desc_it": "Mucosa che riveste i processi alveolari di mascella e mandibola e circonda il colletto dei denti. La parte aderente è saldata all'osso ed è cheratinizzata; il margine libero delimita il solco gengivale.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Sublingual gland",
+  "why": "Era assegnata al collo; descrizione italiana mancante",
+  "set": {
+   "region": "Testa",
+   "tissue": "Gland",
+   "desc_it": "La più piccola delle ghiandole salivari maggiori, posta sotto la mucosa del pavimento della bocca, contro la faccia interna della mandibola. Si apre con molti piccoli dotti lungo la piega sottolinguale.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Submandibular duct",
+  "why": "Era assegnato al collo; descrizione italiana mancante",
+  "set": {
+   "region": "Testa",
+   "desc_it": "Condotto lungo circa 5 cm che porta la saliva della ghiandola sottomandibolare nella bocca. Corre in avanti sopra il miloioideo e si apre sulla caruncola sottolinguale, accanto al frenulo della lingua.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Submandibular gland",
+  "why": "Descrizione italiana mancante",
+  "set": {
+   "tissue": "Gland",
+   "desc_it": "Ghiandola salivare maggiore nel triangolo sottomandibolare, piegata a uncino attorno al margine posteriore del muscolo miloioideo. A riposo produce la maggior parte della saliva.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Parotid gland",
+  "why": "Descrizione italiana mancante",
+  "set": {
+   "tissue": "Gland",
+   "desc_it": "La più grande delle ghiandole salivari, davanti e sotto l'orecchio, tra il ramo della mandibola e lo sternocleidomastoideo. Produce saliva sierosa ed è attraversata dal nervo facciale, che al suo interno si divide nei rami per il volto.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Parotid duct",
+  "why": "Descrizione italiana mancante",
+  "set": {
+   "desc_it": "Condotto lungo circa 5 cm che esce dal margine anteriore della parotide, attraversa il massetere e perfora il buccinatore. Si apre nel vestibolo della bocca, di fronte al secondo molare superiore.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Soft palate",
+  "why": "Descrizione italiana mancante",
+  "set": {
+   "tissue": "Mucosa",
+   "desc_it": "Piega muscolare mobile che prolunga all'indietro il palato duro e termina con l'ugola. Durante la deglutizione si solleva contro la parete della faringe e chiude il passaggio verso il naso.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Nasopharynx",
+  "why": "Descrizione italiana mancante",
+  "set": {
+   "tissue": "Mucosa",
+   "desc_it": "Parte superiore della faringe, dietro le cavità nasali e sopra il palato molle, percorsa solo dall'aria. Sulle pareti laterali si aprono le tube uditive; nella volta si trova la tonsilla faringea.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Laryngopharynx",
+  "why": "Descrizione italiana mancante",
+  "set": {
+   "tissue": "Mucosa",
+   "desc_it": "Parte inferiore della faringe, dal margine superiore dell'epiglottide al margine inferiore della cartilagine cricoide, dove continua nell'esofago. Ai lati dell'ingresso della laringe forma i recessi piriformi.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Oesophagus",
+  "why": "Descrizione italiana mancante",
+  "set": {
+   "desc_it": "Condotto muscolare lungo circa 25 cm che porta il cibo dalla faringe allo stomaco. Scende davanti alla colonna, dietro la trachea e l'atrio sinistro, e attraversa il diaframma all'altezza della decima vertebra toracica.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Stomach",
+  "why": "Descrizione italiana mancante",
+  "set": {
+   "tissue": "Serosa",
+   "desc_it": "Parte più dilatata del canale alimentare, tra esofago e duodeno, nella parte alta e sinistra dell'addome. Si divide in cardias, fondo, corpo e parte pilorica; mescola il cibo con il succo gastrico e lo passa poco alla volta al duodeno.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Duodenum",
+  "why": "Descrizione italiana mancante",
+  "set": {
+   "tissue": "Serosa",
+   "desc_it": "Primo tratto dell'intestino tenue, lungo circa 25 cm, a forma di C attorno alla testa del pancreas. Nella parte discendente riceve la bile e il succo pancreatico attraverso la papilla maggiore; è quasi tutto fisso alla parete posteriore.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Transverse colon",
+  "why": "La descrizione parlava dell'intestino crasso in generale",
+  "set": {
+   "tissue": "Serosa",
+   "desc_it": "Tratto del colon che attraversa l'addome dalla flessura colica destra, sotto il fegato, alla sinistra, sotto la milza. È sospeso al mesocolon trasverso, quindi mobile, e al suo margine anteriore aderisce il grande omento.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Vermiform appendix",
+  "why": "Descrizione italiana mancante",
+  "set": {
+   "tissue": "Serosa",
+   "desc_it": "Tubo a fondo cieco lungo in media 8-9 cm che nasce dalla parete posteromediale del cieco, dove convergono le tre tenie. La sua parete è ricca di tessuto linfoide; la posizione dell'apice varia molto da persona a persona.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Free taenia",
+  "why": "Le tenie sono muscolatura liscia longitudinale; la descrizione era uguale per tutte e tre",
+  "group": "Taeniae coli",
+  "set": {
+   "tissue": "Muscle",
+   "desc_it": "Una delle tre strisce di muscolatura liscia longitudinale del colon, l'unica visibile sulla superficie libera tra le altre due. Più corta della parete, contribuisce a formare le sacche del colon, dette haustra.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Mesocolic taenia",
+  "why": "Le tenie sono muscolatura liscia longitudinale; la descrizione era uguale per tutte e tre",
+  "group": "Taeniae coli",
+  "set": {
+   "tissue": "Muscle",
+   "desc_it": "Striscia di muscolatura liscia longitudinale lungo il margine del colon a cui si attacca il mesocolon. Con le altre due tenie va dalla base dell'appendice al colon sigmoideo.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Omental taenia",
+  "why": "Le tenie sono muscolatura liscia longitudinale; la descrizione era uguale per tutte e tre",
+  "group": "Taeniae coli",
+  "set": {
+   "tissue": "Muscle",
+   "desc_it": "Striscia di muscolatura liscia longitudinale del colon che nel colon trasverso corre lungo l'attacco del grande omento. Nel colon ascendente e discendente si trova sul lato posterolaterale.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Mesocolon",
+  "why": "L'oggetto è il solo mesocolon trasverso",
+  "base": "Transverse mesocolon",
+  "name_it": "Mesocolon trasverso",
+  "name_la": "Mesocolon transversum",
+  "set": {
+   "tissue": "Fat",
+   "desc_it": "Doppio foglietto di peritoneo che sospende il colon trasverso alla parete posteriore dell'addome, davanti alla testa e lungo il margine del pancreas. Contiene i vasi colici medi e separa lo spazio sopramesocolico da quello sottomesocolico.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Meso-appendix",
+  "why": "Il mesenteriolo dipende dal mesentere, non dal mesocolon; descrizione generica",
+  "parent": "Mesentery",
+  "set": {
+   "tissue": "Fat",
+   "desc_it": "Piccola piega triangolare di peritoneo che collega l'appendice vermiforme all'estremità inferiore del mesentere. Nel suo margine libero corre l'arteria appendicolare.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Greater omentum",
+  "why": "Descrizione italiana mancante",
+  "set": {
+   "tissue": "Fat",
+   "desc_it": "Ampia piega di peritoneo ricca di grasso che pende dalla grande curvatura dello stomaco davanti all'intestino, come un grembiule, e risale ad aderire al colon trasverso. Contiene cellule immunitarie e tende ad aderire alle zone infiammate.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Lesser omentum",
+  "why": "Descrizione italiana mancante",
+  "set": {
+   "tissue": "Fat",
+   "desc_it": "Doppio foglietto di peritoneo teso tra il fegato, la piccola curvatura dello stomaco e la prima parte del duodeno. Nel suo margine destro libero passano il coledoco, l'arteria epatica propria e la vena porta.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Liver",
+  "why": "Descrizione italiana mancante",
+  "set": {
+   "desc_it": "Ghiandola più grande del corpo, circa 1,5 kg, sotto la cupola destra del diaframma. Produce la bile, elabora le sostanze assorbite dall'intestino che le arrivano con la vena porta e sintetizza gran parte delle proteine del plasma.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Gallbladder",
+  "why": "Descrizione italiana mancante",
+  "set": {
+   "tissue": "Serosa",
+   "desc_it": "Sacco a forma di pera, della capacità di 30-50 ml, accolto in una fossa della faccia viscerale del fegato. Concentra la bile e la versa nel duodeno, attraverso il dotto cistico e il coledoco, quando arrivano i grassi.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Pancreas",
+  "why": "Descrizione italiana mancante",
+  "set": {
+   "tissue": "Gland",
+   "desc_it": "Ghiandola allungata dietro lo stomaco, dalla concavità del duodeno all'ilo della milza. La parte esocrina versa nel duodeno gli enzimi digestivi; le isole pancreatiche immettono nel sangue insulina e glucagone.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Accessory pancreatic duct",
+  "why": "Descrizione italiana mancante",
+  "set": {
+   "desc_it": "Condotto incostante che drena la parte superiore della testa del pancreas. Quando raggiunge il duodeno si apre sulla papilla minore, circa 2 cm sopra la maggiore.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Spleen",
+  "why": "Descrizione italiana mancante",
+  "set": {
+   "desc_it": "Organo linfoide nell'ipocondrio sinistro, contro il diaframma, all'altezza delle coste dalla nona all'undicesima. Filtra il sangue, elimina i globuli rossi invecchiati e avvia risposte immunitarie.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Posterior segment of liver (I)",
+  "why": "descrizione italiana mancante",
+  "set": {
+   "desc_it": "Corrisponde al lobo caudato, sulla faccia posteriore del fegato tra la vena cava inferiore e la fessura del legamento venoso. Riceve rami da entrambi i lati e drena direttamente nella vena cava.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Left posterior lateral segment of liver (II)",
+  "why": "descrizione italiana mancante",
+  "set": {
+   "desc_it": "Parte posteriore e superiore del lobo sinistro, a sinistra del legamento falciforme. Ha un proprio ramo della vena porta e può essere asportata separatamente.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Left anterior lateral segment of liver (III)",
+  "why": "descrizione italiana mancante",
+  "set": {
+   "desc_it": "Parte anteriore e inferiore del lobo sinistro, a sinistra del legamento falciforme. Poggia sullo stomaco e arriva al margine inferiore del fegato.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Left medial segment of liver (IV)",
+  "why": "descrizione italiana mancante",
+  "set": {
+   "desc_it": "Parte del fegato tra il legamento falciforme e il piano che passa per la fossa della cistifellea. Comprende il lobo quadrato e appartiene per irrorazione alla metà sinistra.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Anterior medial segment of liver (V)",
+  "why": "Il nome non diceva che è il segmento destro; descrizione italiana mancante",
+  "name_it": "Segmento antero-mediale destro del fegato (V)",
+  "set": {
+   "desc_it": "Parte anteriore e inferiore della metà destra del fegato, accanto alla fossa della cistifellea e sotto il segmento VIII.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Anterior lateral segment of liver (VI)",
+  "why": "descrizione italiana mancante",
+  "set": {
+   "desc_it": "Parte inferiore e laterale della metà destra del fegato, sotto il segmento VII. La sua faccia viscerale poggia sul rene destro e sulla flessura colica destra.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Posterior lateral segment of liver (VII)",
+  "why": "descrizione italiana mancante",
+  "set": {
+   "desc_it": "Parte superiore e posteriore della metà destra del fegato, sopra il segmento VI. Comprende buona parte dell'area nuda, a contatto diretto con il diaframma.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ },
+ {
+  "object": "Posterior medial segment of liver (VIII)",
+  "why": "Il nome non diceva che è il segmento destro; descrizione italiana mancante",
+  "name_it": "Segmento postero-mediale destro del fegato (VIII)",
+  "set": {
+   "desc_it": "Parte superiore della metà destra del fegato, sotto la cupola del diaframma e sopra il segmento V. È visibile soprattutto dall'alto.",
+   "desc_source": "Testo originale del progetto Atlante"
+  }
+ }
+]

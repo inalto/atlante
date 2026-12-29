@@ -133,11 +133,11 @@
   },
   {
     "key": "brain",
-    "desc_it": "Parte del sistema nervoso centrale contenuta nella scatola cranica: comprende cervello, cervelletto e tronco encefalico, che continua nel midollo spinale. Nel modello è formato da giri, solchi, nuclei e altre parti separate; la sostanza bianca degli emisferi non è inclusa (esclusa per motivi di licenza)."
+    "desc_it": "Parte del sistema nervoso centrale contenuta nella scatola cranica: comprende cervello, cervelletto e tronco encefalico, che continua nel midollo spinale. Nel modello è formato da giri, solchi, nuclei, sostanza bianca e altre parti separate."
   },
   {
     "key": "cerebrum",
-    "desc_it": "I due emisferi cerebrali, separati dalla scissura longitudinale. La corteccia elabora sensibilità, linguaggio e pensiero; l'area motoria primaria, davanti al solco centrale, avvia i movimenti volontari. Nel modello compaiono giri, solchi e altre parti, non la sostanza bianca."
+    "desc_it": "I due emisferi cerebrali, separati dalla scissura longitudinale. La corteccia elabora sensibilità, linguaggio e pensiero; l'area motoria primaria, davanti al solco centrale, avvia i movimenti volontari. Nel modello compaiono giri e solchi, la sostanza bianca e i nuclei profondi."
   },
   {
     "key": "cerebellum",
@@ -258,5 +258,121 @@
   {
     "key": "extensor expansion of hand",
     "desc_it": "Lamina fibrosa sul dorso di ogni dito in cui confluiscono il tendine estensore, gli interossei e i lombricali. La parte centrale raggiunge la falange media; le due bande laterali raggiungono la falange distale. Coordina l'estensione delle interfalangee con la flessione della metacarpofalangea."
+  },
+  {
+    "key": "hypophysis",
+    "desc_it": "Ghiandola endocrina di circa mezzo grammo nella sella turcica dello sfenoide, collegata all'ipotalamo dal peduncolo. Il lobo anteriore produce ormoni che regolano tiroide, surreni, gonadi, crescita e lattazione; quello posteriore libera ossitocina e vasopressina prodotte dall'ipotalamo."
+  },
+  {
+    "key": "penis",
+    "desc_it": "Organo formato da tre corpi erettili: i due corpi cavernosi sul dorso e il corpo spongioso, che contiene l'uretra e termina con il glande. La radice è fissata ai rami ischiopubici e al perineo; il corpo è libero."
+  },
+  {
+    "key": "thymus",
+    "desc_it": "Organo linfoide a due lobi nel mediastino superiore e anteriore, dietro lo sterno. Vi maturano i linfociti T. È più sviluppato nell'infanzia; dopo la pubertà è sostituito gradualmente da grasso."
+  },
+  {
+    "key": "larynx",
+    "desc_it": "Organo della fonazione fra la faringe e la trachea, davanti alle vertebre cervicali dalla terza alla sesta. Uno scheletro di cartilagini unite da membrane e legamenti sostiene le corde vocali; l'epiglottide e la chiusura della glottide proteggono le vie aeree durante la deglutizione."
+  },
+  {
+    "key": "skin",
+    "desc_it": "Rivestimento esterno del corpo, formato da epidermide e derma. Protegge dai traumi, dai germi e dalla perdita d'acqua, regola la temperatura e contiene i recettori del tatto, del dolore e del calore. Nell'atlante è divisa nelle regioni della superficie corporea."
+  },
+  {
+    "key": "subcutaneous tissue",
+    "desc_it": "Strato di tessuto adiposo e connettivo lasso fra la cute e la fascia profonda. Contiene vasi, nervi e linfatici superficiali, isola dal freddo e ammortizza i colpi. Lo spessore cambia molto con la sede, il sesso e la persona: quello del modello è indicativo."
+  },
+  {
+    "key": "red bone marrow",
+    "desc_it": "Tessuto che produce le cellule del sangue. Nell'adulto occupa l'osso spugnoso di sterno, vertebre, coste, bacino e cranio e le estremità prossimali di femore e omero. L'atlante mostra le sedi principali."
+  },
+  {
+    "key": "yellow bone marrow",
+    "desc_it": "Midollo formato soprattutto da grasso, che nell'adulto riempie il canale delle ossa lunghe. In caso di forte perdita di sangue può tornare in parte a produrre cellule ematiche."
+  },
+  {
+    "key": "pleura",
+    "desc_it": "Membrana sierosa doppia attorno a ciascun polmone. Il foglietto viscerale aderisce al polmone, quello parietale riveste la parete toracica, il diaframma e il mediastino. Fra i due un velo di liquido permette lo scorrimento durante il respiro."
+  },
+  {
+    "key": "pericardium",
+    "desc_it": "Sacco che avvolge il cuore e l'inizio dei grandi vasi. Lo strato fibroso esterno è fissato al centro tendineo del diaframma; quello sieroso interno riduce l'attrito durante il battito."
+  },
+  {
+    "key": "fibrous skeleton of heart",
+    "desc_it": "Impalcatura di tessuto connettivo denso alla base dei ventricoli, formata da quattro anelli attorno alle valvole e dai trigoni fibrosi che li uniscono. Dà attacco al miocardio e isola elettricamente gli atri dai ventricoli, lasciando passare solo il fascio atrioventricolare."
+  },
+  {
+    "key": "conducting system of heart",
+    "desc_it": "Insieme di cellule muscolari specializzate che genera e distribuisce l'impulso del battito. Lo stimolo parte dal nodo senoatriale, rallenta nel nodo atrioventricolare e raggiunge i ventricoli attraverso il fascio, le due branche e i rami subendocardici."
+  },
+  {
+    "key": "extrahepatic bile ducts",
+    "desc_it": "Condotti che portano la bile dal fegato al duodeno. I dotti epatici destro e sinistro formano il dotto epatico comune; il dotto cistico lo collega alla cistifellea e insieme danno origine al coledoco, che sbocca nella papilla duodenale maggiore."
+  },
+  {
+    "key": "lips",
+    "desc_it": "Due pieghe mobili che delimitano la rima della bocca. Contengono il muscolo orbicolare e hanno un bordo rosso, perché l'epitelio sottile lascia trasparire i capillari. Servono per mangiare, parlare ed esprimere le emozioni."
+  },
+  {
+    "key": "taeniae coli",
+    "desc_it": "Tre nastri longitudinali di muscolatura liscia sulla parete del colon: libera, mesocolica e omentale. Sono più corte dell'intestino e lo increspano nelle haustra. Partono dalla base dell'appendice e finiscono all'inizio del retto."
+  },
+  {
+    "key": "bony labyrinth",
+    "desc_it": "Cavità scavate nella parte petrosa dell'osso temporale che contengono l'orecchio interno. Comprende la coclea per l'udito, il vestibolo e i tre canali semicircolari per l'equilibrio. Il modello mostra la forma delle cavità."
+  },
+  {
+    "key": "eyeball",
+    "desc_it": "Organo della vista, di circa 24 mm di diametro. Ha una tunica esterna fibrosa (sclera e cornea), una media vascolare (coroide, corpo ciliare e iride) e una interna nervosa (retina). All'interno si trovano l'umore acqueo, il cristallino e il corpo vitreo."
+  },
+  {
+    "key": "accessory visual structures",
+    "desc_it": "Parti che proteggono e lubrificano l'occhio: palpebre con i tarsi e i legamenti, congiuntiva, ghiandola e vie lacrimali."
+  },
+  {
+    "key": "rectus sheath",
+    "desc_it": "Guaina del retto dell'addome formata dalle aponeurosi dei tre muscoli laterali. Sotto la linea arcuata tutte le aponeurosi passano davanti al muscolo e dietro resta la sola fascia trasversale."
+  },
+  {
+    "key": "lentiform nucleus",
+    "desc_it": "Massa di sostanza grigia a forma di lente nella profondità dell'emisfero, formata dal putamen all'esterno e dal globo pallido all'interno. La capsula interna la separa dal talamo e dal nucleo caudato. Partecipa al controllo del movimento."
+  },
+  {
+    "key": "sternum",
+    "desc_it": "Osso piatto al centro della parete anteriore del torace, formato da manubrio, corpo e processo xifoideo. Si articola con le clavicole e con le cartilagini delle prime sette coste."
+  },
+  {
+    "key": "ribs",
+    "desc_it": "Dodici paia di ossa piatte e arcuate che formano la gabbia toracica. Le prime sette raggiungono lo sterno con la propria cartilagine, dall'ottava alla decima si uniscono alla cartilagine soprastante e le ultime due sono libere."
+  },
+  {
+    "key": "cervical vertebrae",
+    "desc_it": "Le sette vertebre del collo, le più piccole e mobili. L'atlante e l'epistrofeo permettono i movimenti della testa; i processi trasversi hanno un foro che, dalla sesta vertebra in su, accoglie di solito l'arteria vertebrale."
+  },
+  {
+    "key": "thoracic vertebrae",
+    "desc_it": "Le dodici vertebre del torace, con faccette per le coste e processi spinosi lunghi e inclinati verso il basso."
+  },
+  {
+    "key": "lumbar vertebrae",
+    "desc_it": "Le cinque vertebre dei lombi, le più grandi della colonna perché sostengono il peso della parte superiore del corpo."
+  },
+  {
+    "key": "iliopsoas",
+    "desc_it": "Il principale flessore dell'anca, formato dal grande psoas e dall'iliaco, che si inseriscono insieme sul piccolo trocantere del femore."
+  },
+  {
+    "key": "pubic symphysis",
+    "desc_it": "Articolazione fibrocartilaginea fra le due ossa pubiche. Un disco e i legamenti pubici superiore e inferiore uniscono le ossa e consentono solo movimenti minimi."
+  },
+  {
+    "key": "cruciform ligament",
+    "desc_it": "Legamento a croce dietro il dente dell'epistrofeo. Il legamento trasverso trattiene il dente contro l'atlante; le due bande longitudinali vanno all'osso occipitale e al corpo dell'epistrofeo."
+  },
+  {
+    "key": "hepatic veins",
+    "desc_it": "Le tre vene principali, destra, intermedia e sinistra, che portano il sangue dal fegato alla vena cava inferiore subito sotto il diaframma."
   }
 ]

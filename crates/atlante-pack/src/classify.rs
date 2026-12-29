@@ -89,35 +89,157 @@ pub fn system_for(collections: &[String], material: Option<&str>, name: &str) ->
     })
 }
 
-/// What the surface looks like. Z-Anatomy's material names say it better than
-/// the system: fasciae and the linea alba are filed among the muscles.
+/// What the surface looks like: the explicit choice of a correction or of an
+/// original model, else the name of the organ, else Z-Anatomy's material
+/// name, which says it better than the system (fasciae and the linea alba are
+/// filed among the muscles), else the system.
 pub fn tissue_for(o: &crate::raw::RawObject, system: Option<System>) -> Tissue {
+    if let Some(t) = o.set.tissue {
+        return t;
+    }
     let Some(system) = system else {
         return Tissue::Bone; // attachment patches lie on bones
     };
-    let mat = o
-        .materials
-        .first()
+    // A muscle with a large tendon lists it first; the belly comes after, and
+    // `tissue.raw` says where the tendon is.
+    let belly = (system == System::Muscoli)
+        .then(|| o.materials.iter().find(|m| !m.eq_ignore_ascii_case("tendon")))
+        .flatten();
+    let mat = belly
+        .or(o.materials.first())
         .or(o.material.as_ref())
         .map(|m| m.to_lowercase())
         .unwrap_or_default();
     let has = |list: &[&str]| list.iter().any(|w| mat.starts_with(w));
+    let name = o.base.to_lowercase();
+    if let Some(t) = tissue_by_name(&name, &mat, system) {
+        return t;
+    }
     if has(&["teeth", "nail"]) {
         Tissue::Tooth
     } else if has(&["cartilage"]) {
         Tissue::Cartilage
+    } else if has(&["fat"]) {
+        Tissue::Fat
     } else if has(&["tendon", "ligament", "fascia", "articular capsule", "peritoneum"]) {
         Tissue::Tendon
-    } else if has(&["bursa", "mucosa", "intestine", "eye", "cornea", "iris", "gallbladder", "lcr"]) {
+    } else if has(&["intestine"]) {
+        Tissue::Serosa
+    } else if has(&["bursa", "mucosa", "eye", "cornea", "iris", "gallbladder", "lcr", "ductus"]) {
         Tissue::Mucosa
     } else if system == System::Nervi
-        && has(&["brain", "cerebellum", "frontal", "temporal", "parietal", "occipital", "interlobar", "insula", "nucleus", "white matter"])
+        && has(&["frontal", "temporal", "parietal", "occipital", "interlobar", "insula", "brain", "cerebellum"])
     {
         Tissue::Brain
-    } else if system == System::Organi && has(&["trapezius", "orbicularis", "ingestion"]) {
-        Tissue::Muscle // heart, muscles of the eye and pharynx
+    } else if system == System::Nervi && has(&["nucleus", "white matter"]) {
+        Tissue::WhiteMatter
+    } else if system == System::Organi && has(&["trapezius"]) {
+        Tissue::Myocardium
+    } else if system == System::Organi && has(&["orbicularis", "ingestion"]) {
+        Tissue::Muscle // muscles of the eye and pharynx
     } else {
-        Tissue::for_system(system)
+        match system {
+            System::Organi if has(&["gland"]) => Tissue::Gland,
+            System::Organi if has(&["lung"]) => Tissue::Lung,
+            _ => Tissue::for_system(system),
+        }
+    }
+}
+
+/// Organs whose name says more than their material. Vessels, nerves, nodes
+/// and ligaments that carry the name of an organ are left alone.
+fn tissue_by_name(n: &str, mat: &str, system: System) -> Option<Tissue> {
+    let any = |list: &[&str]| list.iter().any(|w| n.contains(w));
+    match system {
+        System::Organi => {
+            if any(&["duct", "canalicul", "lacrimal sac", "ureter", "urethra"]) {
+                return Some(Tissue::Mucosa);
+            }
+            if any(&["trachea", "bronch"]) {
+                return Some(Tissue::Cartilage);
+            }
+            if any(&["taenia", "zonular"]) {
+                return Some(Tissue::Tendon);
+            }
+            if any(&["leaflet", "cusp", "chordae"]) {
+                return None;
+            }
+            if any(&["omentum", "omental", "mesocolon", "meso-appendix", "mesentery", "epiploic", "perirenal fat", "adipose"]) {
+                return Some(Tissue::Fat);
+            }
+            if any(&["choroid plexus"]) {
+                return Some(Tissue::Gland);
+            }
+            // Smooth organs; "suprarenal" is wrinkled and not a kidney.
+            if any(&["suprarenal", "adrenal", "prostate", "epididymis"]) {
+                return Some(Tissue::Organ);
+            }
+            if any(&["segment of liver", "lobe of liver", "kidney", "thyroid gland", "testis", "ovary", "hypophys", "pituitary", "pineal", "pleura", "spleen"])
+                || n == "liver"
+                || n.contains("thyroid") && n.contains("lobe")
+            {
+                return Some(Tissue::Capsule);
+            }
+            if any(&["pancreas", "parotid", "submandibular gland", "sublingual gland", "lacrimal gland", "seminal", "thymus"]) {
+                return Some(Tissue::Gland);
+            }
+            if any(&["mucosa"]) {
+                return Some(Tissue::Mucosa);
+            }
+            if any(&["stomach", "duodenum", "jejunum", "ileum", "colon", "caecum", "appendix", "rectum", "intestine", "bladder", "esophag", "uterus"]) {
+                return Some(Tissue::Serosa);
+            }
+            if any(&["lobe of left lung", "lobe of right lung"]) || matches!(n, "lung" | "left lung" | "right lung") {
+                return Some(Tissue::Lung);
+            }
+            if any(&["tonsil"]) {
+                return Some(Tissue::Mucosa);
+            }
+            if n == "tongue" || any(&["dorsum of tongue", "body of tongue", "root of tongue"]) {
+                return Some(Tissue::Tongue);
+            }
+            let heart = ["left ventricle", "right ventricle", "left atrium", "right atrium", "left auricle", "right auricle", "interventricular septum", "myocardium"];
+            (any(&heart) && !mat.starts_with("cartilage") && !mat.starts_with("ligament"))
+                .then_some(Tissue::Myocardium)
+        }
+        System::Linfatico => {
+            if any(&["node"]) {
+                Some(Tissue::Organ)
+            } else if any(&["spleen"]) {
+                Some(Tissue::Capsule)
+            } else if any(&["thymus"]) {
+                Some(Tissue::Gland)
+            } else if any(&["tonsil"]) {
+                Some(Tissue::Mucosa)
+            } else {
+                None
+            }
+        }
+        System::Nervi => {
+            if any(&["falx", "tentorium", "dura", "diaphragma sellae"]) {
+                return Some(Tissue::Tendon);
+            }
+            if any(&["choroid plexus"]) {
+                return Some(Tissue::Gland);
+            }
+            if mat.starts_with("nerve") || mat.starts_with("lcr") {
+                return None;
+            }
+            if n.contains("root of") && n.contains("nerve") {
+                return Some(Tissue::Nerve);
+            }
+            any(&[
+                "callosum", "commissure", "fornix", "tract", "fascicul", "internal capsule", "corona radiata",
+                "septum pellucidum", "stria ", "nucle", "horn", "intermediate substance", "putamen", "pallid",
+                "thalam", "colliculus", "geniculate", "mamillary", "habenula", "hippocampus", "amygdal", "olive",
+                "pyramid of medulla", "medulla oblongata", "pons", "midbrain", "interpeduncular", "peduncle",
+            ])
+            .then_some(Tissue::WhiteMatter)
+        }
+        System::Ossa => any(&["marrow", "spongy", "trabecular"]).then_some(Tissue::Marrow),
+        System::Legamenti => any(&["fat pad", "adipose"]).then_some(Tissue::Fat),
+        System::Regioni => any(&["hair", "eyelash", "perionyx"]).then_some(Tissue::Skin),
+        _ => None,
     }
 }
 
@@ -126,7 +248,10 @@ pub fn fibre_layout(o: &crate::raw::RawObject, tissue: Tissue) -> Layout {
     let n = o.base.to_lowercase();
     if tissue == Tissue::Nerve {
         Layout::Tree
-    } else if tissue == Tissue::Muscle && (n.contains("orbicularis") || n.contains("sphincter")) {
+    } else if (tissue == Tissue::Muscle && (n.contains("orbicularis") || n.contains("sphincter")))
+        || (tissue == Tissue::Mucosa && n == "iris")
+    {
+        // The rays of the iris need the angle around the pupil.
         Layout::Ring
     } else {
         Layout::Along
@@ -373,6 +498,83 @@ mod tests {
         );
         assert_eq!(system_for(&c(&["Bonus collection"]), None, "x"), None);
         assert_eq!(system_for(&[], None, "x"), None);
+    }
+
+    #[test]
+    fn tissues() {
+        let raw = |base: &str, mat: Option<&str>| -> crate::raw::RawObject {
+            serde_json::from_value(serde_json::json!({
+                "name": base, "base": base, "kind": "mesh", "vcount": 0, "tcount": 0,
+                "offset": 0, "material": mat,
+            }))
+            .unwrap()
+        };
+        use System::*;
+        use Tissue::*;
+        for (base, mat, system, want) in [
+            ("Spleen", "Organ", Linfatico, Capsule),
+            ("Left lobe of thymus", "Gland", Linfatico, Gland),
+            ("Palatine tonsil", "Lymph-2", Linfatico, Mucosa),
+            ("Splenic nodes", "Lymph-5", Linfatico, Organ),
+            ("Thoracic duct", "Lymph-1", Linfatico, Vessel),
+            ("Greater omentum", "Peritoneum", Organi, Fat),
+            ("Mesocolon", "Peritoneum", Organi, Fat),
+            ("Omental taenia", "Ligament", Organi, Tendon),
+            ("Liver", "Organ", Organi, Capsule),
+            ("Left medial segment of liver (IV)", "Organ-4", Organi, Capsule),
+            ("Kidney", "", Organi, Capsule),
+            ("Suprarenal gland", "Gland", Organi, Organ),
+            ("Thyroid gland", "Gland", Organi, Capsule),
+            ("Testis", "Mucosa", Organi, Capsule),
+            ("Prostate", "Gland", Organi, Organ),
+            ("Pancreas", "Gland", Organi, Gland),
+            ("Pancreatic duct", "Gland", Organi, Mucosa),
+            ("Parotid gland", "Gland", Organi, Gland),
+            ("Stomach", "Intestine", Organi, Serosa),
+            ("Mucosa of stomach", "Mucosa of stomach", Organi, Mucosa),
+            ("Jejunum", "Intestine", Organi, Serosa),
+            ("Sigmoid colon", "Intestine", Organi, Serosa),
+            ("Rectum", "", Organi, Serosa),
+            ("Gallbladder", "Gallbladder", Organi, Serosa),
+            ("Urinary bladder", "Organ", Organi, Serosa),
+            ("Superior lobe of left lung", "Lung-1", Organi, Lung),
+            ("Anterior segmental bronchus of left lung (BIII)", "Bronchi-3", Organi, Cartilage),
+            ("Left ventricle", "Trapezius", Organi, Myocardium),
+            ("Septal leaflet of right atrioventricular valve", "Ligament", Organi, Tendon),
+            ("Tongue", "Mucosa", Organi, Tongue),
+            ("Iris", "Iris", Organi, Mucosa),
+            ("Corpus callosum", "Frontal lobe", Nervi, WhiteMatter),
+            ("Lateral corticospinal tract", "White matter", Nervi, WhiteMatter),
+            ("Thalamus", "Nucleus", Nervi, WhiteMatter),
+            ("Optic tract", "Nerve", Nervi, Nerve),
+            ("Sensory root of trigeminal nerve", "Nucleus (afferent fibers)", Nervi, Nerve),
+            ("Precentral gyrus", "Brain-Inner", Nervi, Brain),
+            ("Lateral ventricle", "LCR", Nervi, Mucosa),
+            ("Falx cerebri", "Cartilage", Nervi, Tendon),
+            ("Spinal dura", "Fascia", Nervi, Tendon),
+            ("Nail plate", "Nail", Regioni, Tooth),
+            ("Infrapatellar fat pad", "Fat", Legamenti, Fat),
+            ("Femur", "Bone", Ossa, Bone),
+            ("Splenic artery", "Artery", Arterie, Vessel),
+            ("Hepatic veins", "Vein", Vene, Vessel),
+            ("Biceps brachii", "Biarticular", Muscoli, Muscle),
+            ("Diaphragm", "Diaphragm", Muscoli, Muscle),
+        ] {
+            let mut o = raw(base, Some(mat).filter(|m| !m.is_empty()));
+            assert_eq!(tissue_for(&o, Some(system)), want, "{base}");
+            // An explicit choice wins over every rule.
+            o.set.tissue = Some(Marrow);
+            assert_eq!(tissue_for(&o, Some(system)), Marrow, "{base}");
+        }
+        assert_eq!(tissue_for(&raw("x", None), None), Bone);
+        // Tendon listed before the belly: still a muscle; alone: a tendon.
+        let mut o = raw("Semitendinosus muscle", Some("Tendon"));
+        assert_eq!(tissue_for(&o, Some(Muscoli)), Tendon);
+        o.materials = vec!["Tendon".into(), "Flexion".into()];
+        assert_eq!(tissue_for(&o, Some(Muscoli)), Muscle);
+        assert_eq!(fibre_layout(&raw("Iris", None), Mucosa), Layout::Ring);
+        assert_eq!(fibre_layout(&raw("Sciatic nerve", None), Nerve), Layout::Tree);
+        assert_eq!(fibre_layout(&raw("Biceps brachii", None), Muscle), Layout::Along);
     }
 
     #[test]

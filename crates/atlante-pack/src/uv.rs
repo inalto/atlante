@@ -463,7 +463,8 @@ impl Piece {
     }
 }
 
-/// Fills `m.surface`: fibre-aligned UVs for fibrous tissues, and the share
+/// Fills `m.surface`: fibre-aligned UVs for fibrous tissues (polar ones for
+/// every [`Layout::Ring`], such as the iris), and the share
 /// of the secondary tissue looked up by position in `second`.
 pub fn surface(
     m: &MeshData,
@@ -480,7 +481,7 @@ pub fn surface(
             ..Default::default()
         })
         .collect();
-    if !tissue.is_fibrous() {
+    if !tissue.is_fibrous() && layout != Layout::Ring {
         if out.iter().all(|s| s.second == 0) {
             out.clear();
         }
@@ -638,5 +639,8 @@ mod tests {
         let b = |h: &HashMap<_, _>| surface(&m, Tissue::Bone, Layout::Along, &Ends::default(), h);
         assert!(b(&HashMap::new()).is_empty());
         assert_eq!(b(&second).len(), m.positions.len());
+        // A ring needs its coordinates on any tissue (iris).
+        let ring = surface(&m, Tissue::Mucosa, Layout::Ring, &Ends::default(), &HashMap::new());
+        assert!(ring.iter().any(|s| s.uv != [0; 4]));
     }
 }

@@ -1,0 +1,594 @@
+[
+ {
+  "object": "Ascending part of trapezius muscle",
+  "base": "TMP part of trapezius muscle",
+  "why": "Nell'esportazione i due nomi sono scambiati: la parte che va dall'occipite alla clavicola è la discendente, quella che sale da T12 alla spina della scapola è l'ascendente. Nome provvisorio per lo scambio."
+ },
+ {
+  "object": "Descending part of trapezius muscle",
+  "base": "Ascending part of trapezius muscle",
+  "why": "Nell'esportazione i due nomi sono scambiati: la parte che va dall'occipite alla clavicola è la discendente, quella che sale da T12 alla spina della scapola è l'ascendente."
+ },
+ {
+  "object": "TMP part of trapezius muscle",
+  "base": "Descending part of trapezius muscle",
+  "why": "Nell'esportazione i due nomi sono scambiati: la parte che va dall'occipite alla clavicola è la discendente, quella che sale da T12 alla spina della scapola è l'ascendente."
+ },
+ {
+  "object": "Iliocostalis colli muscle",
+  "side": "l",
+  "why": "L'oggetto senza suffisso sta a sinistra (x positiva); la seconda regola tiene a destra il gemello."
+ },
+ {
+  "object": "Iliocostalis colli muscle.r",
+  "side": "r",
+  "why": "Completa la regola precedente, che per nome base prende entrambi i lati."
+ },
+ {
+  "object": "Intra-articular ligament of head of rib",
+  "side": "l",
+  "why": "L'oggetto senza suffisso sta a sinistra; il gemello .r resta a destra."
+ },
+ {
+  "object": "Intra-articular ligament of head of rib.r",
+  "side": "r",
+  "why": "Completa la regola precedente, che per nome base prende entrambi i lati."
+ },
+ {
+  "object": "Ulnopisiform ligament",
+  "side": "r",
+  "why": "L'oggetto senza suffisso appartiene alla mano destra; il gemello .l resta a sinistra."
+ },
+ {
+  "object": "Ulnopisiform ligament.l",
+  "side": "l",
+  "why": "Completa la regola precedente, che per nome base prende entrambi i lati."
+ },
+ {
+  "object": "Iliocostalis colli muscle",
+  "set": {
+   "region": "Dorso"
+  },
+  "why": "Muscolo del gruppo erettore: come gli altri sta fra i muscoli del dorso, altrimenti il gruppo si divide in due regioni."
+ },
+ {
+  "object": "Pubo-analis muscle",
+  "name_it": "Puborettale",
+  "name_la": "Musculus puborectalis",
+  "set": {
+   "desc_it": "Parte dell'elevatore dell'ano che dal pube gira ad ansa dietro la giunzione anorettale. La sua tensione tira in avanti il retto e forma l'angolo anorettale, essenziale per la continenza; si rilascia durante la defecazione.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "È la parte che gira ad ansa dietro il canale anale: la terminologia (TA2) la chiama puborettale; la chiave inglese resta quella usata dalla cinesiologia."
+ },
+ {
+  "object": "Interspinales thoracis muscles",
+  "set": {
+   "region": "Dorso"
+  },
+  "why": "Muscoli del dorso, non del collo."
+ },
+ {
+  "object": "Teres major muscle",
+  "set": {
+   "region": "Arto superiore"
+  },
+  "why": "Muscolo della spalla: dalla scapola all'omero."
+ },
+ {
+  "object": "Intercornual ligament",
+  "set": {
+   "region": "Pelvi"
+  },
+  "why": "Unisce le corna di sacro e coccige."
+ },
+ {
+  "object": "Anterior sacro-iliac ligament",
+  "set": {
+   "region": "Pelvi"
+  },
+  "why": "Struttura del bacino o del perineo, non dell'arto inferiore."
+ },
+ {
+  "object": "Interosseous sacro-iliac ligament",
+  "set": {
+   "region": "Pelvi"
+  },
+  "why": "Struttura del bacino o del perineo, non dell'arto inferiore."
+ },
+ {
+  "object": "Posterior sacro-iliac ligament",
+  "set": {
+   "region": "Pelvi"
+  },
+  "why": "Struttura del bacino o del perineo, non dell'arto inferiore."
+ },
+ {
+  "object": "Sacrospinous ligament",
+  "set": {
+   "region": "Pelvi"
+  },
+  "why": "Struttura del bacino o del perineo, non dell'arto inferiore."
+ },
+ {
+  "object": "Sacrotuberous ligament",
+  "set": {
+   "region": "Pelvi"
+  },
+  "why": "Struttura del bacino o del perineo, non dell'arto inferiore."
+ },
+ {
+  "object": "Iliolumbar ligament",
+  "set": {
+   "region": "Pelvi"
+  },
+  "why": "Struttura del bacino o del perineo, non dell'arto inferiore."
+ },
+ {
+  "object": "Obturator membrane",
+  "set": {
+   "region": "Pelvi"
+  },
+  "why": "Struttura del bacino o del perineo, non dell'arto inferiore."
+ },
+ {
+  "object": "Urogenital region",
+  "set": {
+   "region": "Pelvi"
+  },
+  "why": "Struttura del bacino o del perineo, non dell'arto inferiore."
+ },
+ {
+  "object": "Anal region",
+  "set": {
+   "region": "Pelvi"
+  },
+  "why": "Struttura del bacino o del perineo, non dell'arto inferiore."
+ },
+ {
+  "object": "Radial foveola",
+  "name_it": "Tabacchiera anatomica (foveola radiale)",
+  "name_la": "Foveola radialis",
+  "why": "Non è la fossa radiale dell'omero."
+ },
+ {
+  "object": "Levatores longi costarum",
+  "name_it": "Elevatori lunghi delle coste",
+  "name_la": "Musculi levatores costarum longi",
+  "why": "Nome italiano corretto."
+ },
+ {
+  "object": "Levatores breves costarum",
+  "name_it": "Elevatori brevi delle coste",
+  "name_la": "Musculi levatores costarum breves",
+  "why": "Nome italiano corretto."
+ },
+ {
+  "object": "Interspinales colli muscles",
+  "name_it": "Interspinosi del collo",
+  "why": "Nome italiano corretto."
+ },
+ {
+  "object": "Dorsal parts of lateral intertransversarii lumborum muscles",
+  "name_it": "Parti dorsali degli intertrasversari laterali dei lombi",
+  "why": "Nome italiano corretto."
+ },
+ {
+  "object": "Ventral parts of lateral intertransversarii lumborum muscles",
+  "name_it": "Parti ventrali degli intertrasversari laterali dei lombi",
+  "why": "Nome italiano corretto."
+ },
+ {
+  "object": "Common tendon sheath of fibularis muscles",
+  "name_it": "Guaina comune dei tendini dei muscoli peronieri",
+  "why": "Nome italiano corretto."
+ },
+ {
+  "object": "Common flexor tendon sheath",
+  "name_it": "Guaina comune dei tendini dei muscoli flessori",
+  "why": "Nome italiano corretto."
+ },
+ {
+  "object": "Trapeziotrapezoidal interosseous ligament",
+  "name_it": "Legamento interosseo trapeziotrapezoidale",
+  "why": "Il nome nominava un osso solo."
+ },
+ {
+  "object": "Frenula capsulae",
+  "name_it": "Frenuli della capsula dell'anca (retinacoli)",
+  "name_la": "Frenula capsulae",
+  "why": "Mancava il nome italiano."
+ },
+ {
+  "object": "Ligament of head of femur",
+  "name_it": "Legamento della testa del femore (legamento rotondo)",
+  "why": "«Legamento rotondo» da solo indica anche quelli del fegato e dell'utero."
+ },
+ {
+  "object": "Calcaneonavicular ligament",
+  "name_it": "Legamento calcaneonavicolare",
+  "why": "Forma italiana corrente: l'osso si chiama navicolare."
+ },
+ {
+  "object": "Plantar calcaneonavicular ligament",
+  "name_it": "Legamento calcaneonavicolare plantare",
+  "why": "Forma italiana corrente: l'osso si chiama navicolare."
+ },
+ {
+  "object": "Talonavicular ligament",
+  "name_it": "Legamento talonavicolare",
+  "why": "Forma italiana corrente: l'osso si chiama navicolare."
+ },
+ {
+  "object": "Dorsal cuneonavicular ligaments",
+  "name_it": "Legamenti cuneonavicolari dorsali",
+  "why": "Forma italiana corrente: l'osso si chiama navicolare."
+ },
+ {
+  "object": "Plantar cuneonavicular ligaments",
+  "name_it": "Legamenti cuneonavicolari plantari",
+  "why": "Forma italiana corrente: l'osso si chiama navicolare."
+ },
+ {
+  "object": "Dorsal cuboideonavicular ligament",
+  "name_it": "Legamento cuboideonavicolare dorsale",
+  "why": "Forma italiana corrente: l'osso si chiama navicolare."
+ },
+ {
+  "object": "Plantar cuboideonavicular ligament",
+  "name_it": "Legamento cuboideonavicolare plantare",
+  "why": "Forma italiana corrente: l'osso si chiama navicolare."
+ },
+ {
+  "object": "Tibionavicular ligament",
+  "name_it": "Legamento tibionavicolare",
+  "why": "Forma italiana corrente: l'osso si chiama navicolare."
+ },
+ {
+  "object": "Subfacial prepatellar bursa",
+  "base": "Subfascial prepatellar bursa",
+  "name_la": "Bursa subfascialis prepatellaris",
+  "why": "Refuso nel nome inglese (Subfacial)."
+ },
+ {
+  "object": "Triradiate cartilage",
+  "name_it": "Cartilagine triradiata (solo in età di crescita)",
+  "set": {
+   "region": "Pelvi",
+   "tissue": "Cartilage",
+   "desc_it": "Cartilagine di accrescimento a forma di Y al fondo dell'acetabolo, dove si incontrano ileo, ischio e pube. Si ossifica fra i 14 e i 17 anni circa: nell'adulto non c'è più e qui è mostrata per far vedere dove si saldano le tre ossa.",
+   "desc_source": "Testo originale del progetto Atlante"
+  },
+  "why": "Esiste solo durante la crescita; sul modello adulto copre un acetabolo già saldato."
+ },
+ {
+  "object": "Abductor digiti minimi of foot",
+  "name_la": "Musculus abductor digiti minimi pedis",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Abductor digiti minimi of hand",
+  "name_la": "Musculus abductor digiti minimi manus",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Abductor hallucis",
+  "name_la": "Musculus abductor hallucis",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Abductor pollicis brevis",
+  "name_la": "Musculus abductor pollicis brevis",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Abductor pollicis longus",
+  "name_la": "Musculus abductor pollicis longus",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Adductor brevis",
+  "name_la": "Musculus adductor brevis",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Adductor longus",
+  "name_la": "Musculus adductor longus",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Adductor magnus",
+  "name_la": "Musculus adductor magnus",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Bucinator",
+  "name_la": "Musculus buccinator",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Depressor anguli oris",
+  "name_la": "Musculus depressor anguli oris",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Depressor labii inferioris",
+  "name_la": "Musculus depressor labii inferioris",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Depressor septi nasi",
+  "name_la": "Musculus depressor septi nasi",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Extensor carpi radialis brevis",
+  "name_la": "Musculus extensor carpi radialis brevis",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Extensor carpi radialis longus",
+  "name_la": "Musculus extensor carpi radialis longus",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Extensor digiti minimi",
+  "name_la": "Musculus extensor digiti minimi",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Extensor digitorum brevis",
+  "name_la": "Musculus extensor digitorum brevis",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Extensor digitorum longus",
+  "name_la": "Musculus extensor digitorum longus",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Extensor digitorum",
+  "name_la": "Musculus extensor digitorum",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Extensor hallucis brevis",
+  "name_la": "Musculus extensor hallucis brevis",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Extensor hallucis longus",
+  "name_la": "Musculus extensor hallucis longus",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Extensor indicis",
+  "name_la": "Musculus extensor indicis",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Extensor pollicis brevis",
+  "name_la": "Musculus extensor pollicis brevis",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Extensor pollicis longus",
+  "name_la": "Musculus extensor pollicis longus",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Flexor carpi radialis",
+  "name_la": "Musculus flexor carpi radialis",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Flexor digiti minimi of foot",
+  "name_la": "Musculus flexor digiti minimi brevis pedis",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Flexor digiti minimi of hand",
+  "name_la": "Musculus flexor digiti minimi brevis manus",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Flexor digitorum brevis",
+  "name_la": "Musculus flexor digitorum brevis",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Flexor digitorum profundus",
+  "name_la": "Musculus flexor digitorum profundus",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Flexor hallucis longus",
+  "name_la": "Musculus flexor hallucis longus",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Flexor pollicis longus",
+  "name_la": "Musculus flexor pollicis longus",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Inferior pharyngeal constrictor",
+  "name_la": "Musculus constrictor pharyngis inferior",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Middle pharyngeal constrictor",
+  "name_la": "Musculus constrictor pharyngis medius",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Superior pharyngeal constrictor",
+  "name_la": "Musculus constrictor pharyngis superior",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Levator anguli oris",
+  "name_la": "Musculus levator anguli oris",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Levator labii superioris",
+  "name_la": "Musculus levator labii superioris",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Levator nasolabialis",
+  "name_la": "Musculus levator labii superioris alaeque nasi",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Levator palpebrae superioris",
+  "name_la": "Musculus levator palpebrae superioris",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Levator scapulae",
+  "name_la": "Musculus levator scapulae",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Obturator externus",
+  "name_la": "Musculus obturator externus",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Obturator internus",
+  "name_la": "Musculus obturator internus",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Pronator quadratus",
+  "name_la": "Musculus pronator quadratus",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Psoas major",
+  "name_la": "Musculus psoas major",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Supinator",
+  "name_la": "Musculus supinator",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Tensor fasciae latae",
+  "name_la": "Musculus tensor fasciae latae",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Humeral head of extensor carpi ulnaris",
+  "name_la": "Caput humerale musculi extensoris carpi ulnaris",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Humeral head of flexor carpi ulnaris",
+  "name_la": "Caput humerale musculi flexoris carpi ulnaris",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Ulnar head of extensor carpi ulnaris",
+  "name_la": "Caput ulnare musculi extensoris carpi ulnaris",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Ulnar head of flexor carpi ulnaris",
+  "name_la": "Caput ulnare musculi flexoris carpi ulnaris",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Rotatores",
+  "name_la": "Musculi rotatores",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Humero-ulnar head of flexor digitorum superficialis",
+  "name_la": "Caput humeroulnare musculi flexoris digitorum superficialis",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Radial head of flexor digitorum superficialis",
+  "name_la": "Caput radiale musculi flexoris digitorum superficialis",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Deep head of flexor pollicis brevis",
+  "name_la": "Caput profundum musculi flexoris pollicis brevis",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Superficial head of flexor pollicis brevis",
+  "name_la": "Caput superficiale musculi flexoris pollicis brevis",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Lateral head of flexor hallucis brevis",
+  "name_la": "Caput laterale musculi flexoris hallucis brevis",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Medial head of flexor hallucis brevis",
+  "name_la": "Caput mediale musculi flexoris hallucis brevis",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Deep head of pronator teres",
+  "name_la": "Caput ulnare musculi pronatoris teretis",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Superficial head of pronator teres",
+  "name_la": "Caput humerale musculi pronatoris teretis",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Deep part of masseter",
+  "name_la": "Pars profunda musculi masseteris",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Superficial part of masseter",
+  "name_la": "Pars superficialis musculi masseteris",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Medial head of triceps brachii",
+  "name_la": "Caput mediale musculi tricipitis brachii",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Oblique head of adductor hallucis",
+  "name_la": "Caput obliquum musculi adductoris hallucis",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Transverse head of adductor hallucis",
+  "name_la": "Caput transversum musculi adductoris hallucis",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Oblique head of adductor pollicis",
+  "name_la": "Caput obliquum musculi adductoris pollicis",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Transverse head of adductor pollicis",
+  "name_la": "Caput transversum musculi adductoris pollicis",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Dorsal parts of lateral intertransversarii lumborum muscles",
+  "name_la": "Partes dorsales musculorum intertransversariorum lateralium lumborum",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ },
+ {
+  "object": "Ventral parts of lateral intertransversarii lumborum muscles",
+  "name_la": "Partes ventrales musculorum intertransversariorum lateralium lumborum",
+  "why": "Nome latino completo e nell'ordine ufficiale (Musculus ...), come per gli altri muscoli."
+ }
+]

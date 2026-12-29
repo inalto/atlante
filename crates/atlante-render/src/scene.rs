@@ -61,6 +61,10 @@ pub mod flags {
     pub const HOVERED: u8 = 1 << 3;
     /// Attachment patch: pushed slightly along its normal to avoid z-fighting.
     pub const ATTACHMENT: u8 = 1 << 4;
+    /// Transparent medium of the eye: drawn as glass, after the opaque pass.
+    pub const CLEAR: u8 = 1 << 5;
+    /// Inside a closed eyeball: no light, so that the pupil is black.
+    pub const DARK: u8 = 1 << 6;
 }
 
 /// Effective per-object parameters, as packed into the data texture.
@@ -72,6 +76,10 @@ pub struct ObjectState {
     pub selected: bool,
     pub hovered: bool,
     pub attachment: bool,
+    /// See [`flags::CLEAR`].
+    pub clear: bool,
+    /// See [`flags::DARK`].
+    pub dark: bool,
     /// Role highlight colour (sRGB), mixed over the tint.
     pub highlight: Option<[f32; 3]>,
 }
@@ -100,6 +108,12 @@ pub fn pack_texels(s: &ObjectState) -> [u8; 8] {
     if s.attachment {
         f |= flags::ATTACHMENT;
     }
+    if s.clear {
+        f |= flags::CLEAR;
+    }
+    if s.dark {
+        f |= flags::DARK;
+    }
     let h = s.highlight.unwrap_or([0.0; 3]);
     [
         to_u8(s.tint[0]),
@@ -127,6 +141,8 @@ pub fn unpack_texels(t: &[u8; 8]) -> ObjectState {
         selected: f & flags::SELECTED != 0,
         hovered: f & flags::HOVERED != 0,
         attachment: f & flags::ATTACHMENT != 0,
+        clear: f & flags::CLEAR != 0,
+        dark: f & flags::DARK != 0,
         highlight: (t[7] != 0).then(|| [c(4), c(5), c(6)]),
     }
 }
@@ -192,7 +208,13 @@ fn natural_tint(tissue: Tissue, system: System, key: &str) -> [f32; 3] {
     let h = key
         .bytes()
         .fold(0xA71A_57E0u64, |h, b| splitmix(h ^ b as u64));
-    vary(crate::material::natural_color(tissue, system, key), h, 0.6)
+    // Organs made of several meshes (gyri, lobes, segments, skin regions)
+    // must not look like patchwork.
+    let amount = match tissue {
+        Tissue::Muscle | Tissue::Bone | Tissue::Vessel | Tissue::Nerve | Tissue::Tendon => 0.6,
+        _ => 0.15,
+    };
+    vary(crate::material::natural_color(tissue, system, key), h, amount)
 }
 
 fn vary(color: [f32; 3], h: u64, amount: f32) -> [f32; 3] {
@@ -205,6 +227,21 @@ fn vary(color: [f32; 3], h: u64, amount: f32) -> [f32; 3] {
     ]);
     out.map(|c| c.clamp(0.0, 1.0))
 }
+
+/// Vessels that run in the grooves of the heart, but for the small branches
+/// that leave them to cross the bare muscle.
+const CORONARY: [&str; 10] = [
+    "coronary artery",
+    "coronary sinus",
+    "anterior interventricular artery",
+    "inferior interventricular artery",
+    "posterior interventricular",
+    "circumflex artery of heart",
+    "circumflex branch of left coronary",
+    "great cardiac vein",
+    "middle cardiac vein",
+    "small cardiac vein",
+];
 
 /// One draw object (a structure mesh or an attachment patch).
 #[derive(Debug, Clone, PartialEq)]
@@ -243,6 +280,11 @@ struct StructState {
     show_attachments: bool,
     object: Option<u32>,
     attachments: Vec<u32>,
+    clear: bool,
+    /// Eyes and lips: natural colours in both looks.
+    face: bool,
+    /// Sclera and iris that keep the light out of this part of the eye.
+    shell: Option<[StructureId; 2]>,
     /// Union of the meshes of this structure and all its descendants.
     group_aabb: Aabb,
 }
@@ -251,7 +293,7 @@ struct StructState {
 #[derive(Debug, Clone, Default)]
 pub struct Scene {
     positions: Vec<[f32; 3]>,
-    /// Normals as snorm8 ×4, the GPU vertex format; w = tissue code, +64
+    /// Normals as snorm8 ×4, the GPU vertex format; w = material, +64
     /// when the vertices have no texture coordinates.
     normals: Vec<[i8; 4]>,
     surface: Vec<SurfaceVertex>,
@@ -302,7 +344,12 @@ impl SceneBuilder {
         let mut scene = Scene::default();
         let mut jobs = Vec::new();
         let mut attach_jobs = Vec::new();
+        let shell = |side| {
+            let part = |key| content.structures.iter().find(|s| s.side == side && s.key == key);
+            Some([part("sclera")?.id, part("iris")?.id])
+        };
         for s in &content.structures {
+            let organ = s.system == System::Organi;
             scene.structs.insert(
                 s.id,
                 StructState {
@@ -319,6 +366,11 @@ impl SceneBuilder {
                     show_attachments: false,
                     object: None,
                     attachments: Vec::new(),
+                    clear: organ && crate::material::is_clear(&s.key),
+                    face: organ && crate::material::is_face_part(&s.key),
+                    shell: (organ && crate::material::is_inside_eye(&s.key))
+                        .then(|| shell(s.side))
+                        .flatten(),
                     group_aabb: Aabb::EMPTY,
                 },
             );
@@ -476,8 +528,11 @@ impl Scene {
         if kind == ObjectKind::Structure {
             st.natural = natural_tint(tissue, st.system, &st.key);
         }
-        let has_uv = surface.len() == positions.len() && tissue.is_fibrous();
-        let code = tissue as i8 + if has_uv { 0 } else { 64 };
+        let look = crate::material::look(tissue, st.system, &st.key);
+        // The iris is not fibrous, but its rays need the angle.
+        let has_uv = surface.len() == positions.len()
+            && (tissue.is_fibrous() || surface.iter().any(|s| s.uv != [0; 4]));
+        let code = look as i8 + if has_uv { 0 } else { 64 };
         let obj = self.objects.len() as u32;
         let base = self.positions.len() as u32;
         let first_index = self.indices.len() as u32;
@@ -540,7 +595,58 @@ impl Scene {
         }
     }
 
+    /// The fat of the heart lies along the coronary vessels and over the
+    /// right ventricle: its share becomes the secondary tissue of the walls.
+    fn grow_heart_fat(&mut self) {
+        /// Reach of the fat around a coronary vessel, metres.
+        const REACH: f32 = 0.011;
+        let mut walls = Vec::new();
+        let mut grid: std::collections::HashMap<[i32; 3], Vec<Vec3>> = Default::default();
+        let cell = |p: Vec3| (p / REACH).floor().as_ivec3().to_array();
+        for o in &self.objects {
+            let (Some(s), ObjectKind::Structure) = (self.structs.get(&o.owner), o.kind) else {
+                continue;
+            };
+            let k = s.key.as_str();
+            let range = o.vertices.start as usize..o.vertices.end as usize;
+            if s.system == System::Organi
+                && (k.contains("ventricle") || k.contains("atrium"))
+                && !k.contains("papillary")
+                && !k.contains("valve")
+            {
+                walls.push((range, k.contains("right ventricle")));
+            } else if (!k.contains("branch") || k.starts_with("circumflex")) && CORONARY.iter().any(|w| k.contains(w)) {
+                for p in self.positions[range].iter().step_by(3) {
+                    grid.entry(cell((*p).into())).or_default().push((*p).into());
+                }
+            }
+        }
+        if grid.is_empty() {
+            return;
+        }
+        for (range, right) in walls {
+            for i in range {
+                let p = Vec3::from(self.positions[i]);
+                let [x, y, z] = cell(p);
+                let mut d2 = REACH * REACH;
+                for dx in -1..=1 {
+                    for dy in -1..=1 {
+                        for dz in -1..=1 {
+                            for q in grid.get(&[x + dx, y + dy, z + dz]).into_iter().flatten() {
+                                d2 = d2.min(p.distance_squared(*q));
+                            }
+                        }
+                    }
+                }
+                let near = 1.0 - d2.sqrt() / REACH;
+                let fat = if right { 0.12 + 0.88 * near } else { near };
+                self.surface[i].second = (fat * 255.0) as u8;
+            }
+        }
+    }
+
     fn finalize(&mut self) {
+        self.grow_heart_fat();
         // Group AABBs: every mesh contributes to itself and its ancestors.
         let own: Vec<(StructureId, Aabb)> = self
             .structs
@@ -709,7 +815,7 @@ impl Scene {
         let s = &self.structs[&obj.owner];
         match obj.kind {
             ObjectKind::Structure => ObjectState {
-                tint: s.tint_override.unwrap_or(if self.realistic {
+                tint: s.tint_override.unwrap_or(if self.realistic || s.face {
                     s.natural
                 } else {
                     s.base_tint
@@ -718,6 +824,10 @@ impl Scene {
                 selected: s.selected,
                 hovered: s.hovered,
                 attachment: false,
+                clear: s.clear,
+                dark: s
+                    .shell
+                    .is_some_and(|c| c.iter().all(|&i| self.visibility(i) == Visibility::Visible)),
                 highlight: s.highlight,
             },
             kind => ObjectState {
@@ -737,6 +847,8 @@ impl Scene {
                 selected: false,
                 hovered: s.hovered,
                 attachment: true,
+                clear: false,
+                dark: false,
                 highlight: None,
             },
         }
@@ -746,7 +858,20 @@ impl Scene {
         if let Some(s) = self.structs.get_mut(&id) {
             if s.visibility != v {
                 s.visibility = v;
+                let coat = s.face;
                 self.touch(id);
+                if coat {
+                    // The eye opens or closes: its inside changes light.
+                    let inside: Vec<StructureId> = self
+                        .structs
+                        .iter()
+                        .filter(|(_, s)| s.shell.is_some_and(|c| c.contains(&id)))
+                        .map(|(i, _)| *i)
+                        .collect();
+                    for i in inside {
+                        self.touch(i);
+                    }
+                }
             }
         }
     }
@@ -927,7 +1052,13 @@ impl Scene {
     /// [`Scene::set_pick_ghosts`] is on or the ghost is selected (a muscle
     /// turned translucent by "Mostra inserzioni" must stay tappable, or a
     /// tap on it would deselect it); attachment patches report their owner.
+    /// The clear media of the eye let the ray through to what is seen behind
+    /// them, and are hit only when nothing is.
     pub fn pick_ray(&self, ray: &Ray) -> Option<(StructureId, f32)> {
+        self.pick_among(ray, false).or_else(|| self.pick_among(ray, true))
+    }
+
+    fn pick_among(&self, ray: &Ray, clear: bool) -> Option<(StructureId, f32)> {
         let mut cands: Vec<(f32, u32)> = Vec::new();
         for (i, o) in self.objects.iter().enumerate() {
             let st = self.object_state(i as u32);
@@ -936,7 +1067,7 @@ impl Scene {
                 Visibility::Ghost => self.pick_ghosts || st.selected,
                 Visibility::Hidden => false,
             };
-            if !pickable {
+            if !pickable || st.clear != clear {
                 continue;
             }
             if let Some(t) = ray_aabb(ray, &o.aabb) {
@@ -1178,18 +1309,21 @@ mod tests {
             selected: true,
             hovered: false,
             attachment: true,
+            clear: true,
+            dark: false,
             highlight: Some([1.0, 0.0, 0.5]),
         };
         let t = pack_texels(&s);
         assert_eq!(
             t[3],
-            flags::STATE_GHOST | flags::SELECTED | flags::ATTACHMENT
+            flags::STATE_GHOST | flags::SELECTED | flags::ATTACHMENT | flags::CLEAR
         );
         assert_eq!(&t[0..3], &[51, 128, 255]);
         assert_eq!(t[7], 255);
         let back = unpack_texels(&t);
         assert_eq!(back.visibility, Visibility::Ghost);
         assert!(back.selected && !back.hovered && back.attachment);
+        assert!(back.clear && !back.dark);
         assert!((back.tint[1] - 0.5).abs() < 0.003);
         assert_eq!(back.highlight.map(|h| h[0]), Some(1.0));
         for v in [Visibility::Visible, Visibility::Ghost, Visibility::Hidden] {
@@ -1316,6 +1450,56 @@ mod tests {
         );
         assert_eq!(sc.pick(&cam, &vp, 2.0, 2.0), None);
         assert_eq!(sc.pick(&cam, &vp, 700.0, 240.0), None);
+    }
+
+    /// The synthetic scene as an eye: the cornea in front of the retina.
+    fn eye() -> (Scene, [StructureId; 2]) {
+        let (mut content, meshes) = synthetic::scene_parts();
+        let mut shell = Vec::new();
+        let mut names = ["sclera", "iris"].iter();
+        for s in &mut content.structures {
+            s.key = if s.id == synthetic::FRONT_SPHERE {
+                "cornea".into()
+            } else if s.id == synthetic::BACK_BOX {
+                "retina".into()
+            } else if let Some(k) = names.next() {
+                shell.push(s.id);
+                k.to_string()
+            } else {
+                continue;
+            };
+            s.system = System::Organi;
+            s.side = atlante_core::Side::Left;
+        }
+        (Scene::from_meshes(&content, &meshes), [shell[0], shell[1]])
+    }
+
+    #[test]
+    fn clear_media_let_the_pointer_through() {
+        let (mut sc, _) = eye();
+        let ray = Ray::new(Vec3::new(0.0, 1.0, 3.0), Vec3::new(0.0, 0.0, -1.0));
+        assert_eq!(sc.pick_ray(&ray).unwrap().0, synthetic::BACK_BOX);
+        sc.set_visibility(synthetic::BACK_BOX, Visibility::Hidden);
+        assert_eq!(sc.pick_ray(&ray).unwrap().0, synthetic::FRONT_SPHERE);
+    }
+
+    #[test]
+    fn the_inside_of_the_eye_is_dark_only_while_it_is_closed() {
+        let (mut sc, shell) = eye();
+        let retina = sc.structs[&synthetic::BACK_BOX].object.unwrap();
+        let cornea = sc.structs[&synthetic::FRONT_SPHERE].object.unwrap();
+        let flag = |sc: &Scene, o: u32| {
+            let (x, y) = texel_coord(o);
+            sc.texels[((y * TEXTURE_WIDTH + x) * 4 + 3) as usize]
+        };
+        assert_ne!(flag(&sc, retina) & flags::DARK, 0);
+        assert_eq!(flag(&sc, cornea) & (flags::DARK | flags::CLEAR), flags::CLEAR);
+        for part in shell {
+            sc.set_visibility(part, Visibility::Hidden);
+            assert_eq!(flag(&sc, retina) & flags::DARK, 0, "texel rewritten");
+            sc.set_visibility(part, Visibility::Visible);
+            assert_ne!(flag(&sc, retina) & flags::DARK, 0);
+        }
     }
 
     #[test]

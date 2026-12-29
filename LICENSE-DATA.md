@@ -41,6 +41,13 @@ Altre modifiche alla geometria:
   costruite sulle ossa e sui tendini di Z-Anatomy.
   Sono opere derivate di Z-Anatomy, con licenza CC BY-SA 4.0. Sono schematiche e non derivano da una scansione.
 
+* **Parti aggiunte o rifatte per area** (`tools/parts_*.py`): circa 1000 oggetti (apparato digerente, urogenitale maschile, testa e organi di senso, encefalo e midollo, nervi, muscoli e legamenti minori, vasi e linfatici, torace, cute e midollo osseo). La maggior parte è costruita da zero o adattata sulle strutture di Z-Anatomy; circa 80
+  oggetti usano direttamente la geometria di BodyParts3D 4.0 (CC BY 4.0), allineata al corpo di Z-Anatomy. La fonte di
+  ciascuna parte (con i file FJ di BodyParts3D) è nella scheda e negli script. Orecchio interno e sostanza bianca sono modelli
+  originali: gli oggetti esclusi di Z-Anatomy non sono stati usati. Sono opere derivate con licenza CC BY-SA 4.0,
+  schematiche, non da scansione. Le pagine web consultate sono servite solo a verificare i fatti.
+* **Correzioni dichiarate** (`data/curated/corrections/*.json`): lato, nome, gruppo o eliminazione di oggetti di Z-Anatomy
+  sbagliati, doppi o sostituiti, con il motivo di ciascuna.
 * **Suddivisione di oggetti Z-Anatomy in parti separate** (`crates/atlante-pack/src/split.rs`): gli
   oggetti che in Z-Anatomy riuniscono più strutture come parti staccate sono divisi nelle singole
   strutture, numerate secondo la loro posizione rispetto alle ossa (primo-quinto metacarpo o

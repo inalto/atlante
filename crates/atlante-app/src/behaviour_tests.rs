@@ -8,7 +8,7 @@ use crate::actions::Action;
 use crate::app::{App, AppOptions, EMBEDDED_PACK};
 use crate::settings::{Persisted, Storage};
 use crate::state::{AppState, SceneBounds};
-use atlante_core::{Content, Pack, SearchIndex, StructureId, System};
+use atlante_core::{Content, Pack, SearchIndex, Side, StructureId, System};
 use atlante_render::{Insets, OrbitCamera, Scene, ViewPreset, Viewport, Visibility as V};
 use std::sync::{Arc, OnceLock};
 
@@ -575,4 +575,52 @@ fn quality_change_applies_live_keeping_selection_visibility_and_camera() {
     app.state.apply(Action::SetLod(None)); // automatic = 0 on desktop
     frame(&mut app, &mut r);
     assert!(!app.is_reloading());
+}
+
+#[test]
+fn the_skin_comes_with_eyes_and_lips() {
+    let mut st = state();
+    let find = |st: &AppState, key: &str, side: Side| {
+        let s = st.content.structures.iter().find(|s| s.key == key && s.side == side);
+        s.unwrap_or_else(|| panic!("{key} non trovato")).id
+    };
+    let mut face: Vec<StructureId> = ["sclera", "iris", "cornea", "choroid"]
+        .iter()
+        .flat_map(|k| [Side::Left, Side::Right].map(|s| find(&st, k, s)))
+        .collect();
+    face.extend([id(&st, "upper lip"), id(&st, "lower lip")]);
+    let stomach = id(&st, "stomach");
+    let all = |st: &AppState, v: V| face.iter().all(|&i| vis(st, i) == v);
+    assert!(all(&st, V::Hidden), "organs and skin are off at start");
+
+    st.apply(Action::SetSystem(System::Regioni, true));
+    assert!(!st.vis.system_on(System::Organi));
+    assert!(all(&st, V::Visible));
+    assert_eq!(vis(&st, stomach), V::Hidden, "no other organ comes along");
+    // The eyes can still be hidden, and come back with the skin.
+    st.apply(Action::Select(face[0]));
+    st.apply(Action::Hide);
+    assert_eq!(vis(&st, face[0]), V::Hidden);
+    st.apply(Action::SetSystem(System::Regioni, false));
+    assert!(all(&st, V::Hidden));
+    st.apply(Action::SetSystem(System::Regioni, true));
+    assert!(all(&st, V::Visible));
+    // Both systems on, then only the organs.
+    st.apply(Action::SetSystem(System::Organi, true));
+    st.apply(Action::SetSystem(System::Regioni, false));
+    assert!(all(&st, V::Visible));
+}
+
+#[test]
+fn an_isolated_group_comes_without_its_coverings() {
+    let mut st = state();
+    let (heart, sac) = (id(&st, "heart"), id(&st, "fibrous pericardium"));
+    let wall = id(&st, "left ventricle");
+    st.apply(Action::Select(heart));
+    st.apply(Action::Isolate);
+    assert_eq!((vis(&st, wall), vis(&st, sac)), (V::Visible, V::Hidden));
+    // Chosen by itself, a covering shows.
+    st.apply(Action::Select(sac));
+    st.apply(Action::Isolate);
+    assert_eq!((vis(&st, wall), vis(&st, sac)), (V::Hidden, V::Visible));
 }
