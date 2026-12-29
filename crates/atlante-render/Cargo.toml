@@ -1,0 +1,15 @@
+[package]
+name = "atlante-render"
+version = "0.1.0"
+edition = "2021"
+description = "Atlante: wgpu 3D renderer (scene, orbit camera, CPU picking, ghost, selection outline)."
+publish = false
+
+[dependencies]
+atlante-core = { path = "../atlante-core" }
+wgpu = "30.0.2"
+bytemuck = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+pollster = "0.4"
+png = "0.18"

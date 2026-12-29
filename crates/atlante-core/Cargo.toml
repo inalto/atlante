@@ -1,0 +1,13 @@
+[package]
+name = "atlante-core"
+version = "0.1.0"
+edition = "2021"
+description = "Atlante: domain model, ATLP pack format (read + write), search. No platform dependencies."
+publish = false
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+lz4_flex = { version = "0.14", default-features = false, features = ["std", "safe-encode", "safe-decode", "checked-decode"] }
+glam = "0.34"
+thiserror = "2"

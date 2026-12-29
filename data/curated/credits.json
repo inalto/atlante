@@ -1,0 +1,68 @@
+[
+  {
+    "name": "Z-Anatomy",
+    "license": "CC BY-SA 4.0",
+    "url": "https://github.com/Z-Anatomy/Models-of-human-anatomy",
+    "attribution": "Modelli 3D e nomi anatomici multilingue: Z-Anatomy, di Gauthier Kervyn, con licenza CC BY-SA 4.0. Z-Anatomy deriva a sua volta da BodyParts3D (scheda seguente)."
+  },
+  {
+    "name": "BodyParts3D",
+    "license": "CC BY 4.0 (CC BY-SA 2.1 JP secondo Z-Anatomy)",
+    "url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+    "attribution": "Geometria anatomica di partenza dei modelli di Z-Anatomy. Inoltre il modello 3D dei reni (file FJ3145, rene sinistro, e FJ3147, rene destro, release 4.0) è preso direttamente da BodyParts3D e posizionato con la traslazione che Z-Anatomy applica agli organi addominali di BodyParts3D (tools/import_bp3d.py): il rene di Z-Anatomy ha una licenza non commerciale e resta escluso. Attribuzione richiesta dal titolare, riportata alla lettera: «BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International». Attribuzione richiesta da Z-Anatomy per la geometria derivata da BodyParts3D, riportata alla lettera: «BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan». La pagina della licenza di BodyParts3D (aggiornata il 27/02/2025) indica CC BY 4.0; il file di licenza di Z-Anatomy, scritto prima, cita la licenza precedente CC BY-SA 2.1 Giappone. Si riportano entrambe."
+  },
+  {
+    "name": "Brainder (Anderson M. Winkler)",
+    "license": "CC BY-SA 3.0",
+    "url": "https://brainder.org/research/brain-for-blender/",
+    "attribution": "Superfici della corteccia cerebrale (giri e solchi) dei modelli di Z-Anatomy, che le cita come \"Brainder\": \"Brain for Blender\" di Anderson M. Winkler (brainder.org), licenza Creative Commons Attribution-ShareAlike 3.0 Unported. Z-Anatomy ne ha semplificato la geometria e l'ha resa simmetrica. La provenienza è stata verificata confrontando le regioni della corteccia del pack con quelle del modello originale (tools/check_brainder.py). Le immagini di risonanza da cui deriva il modello sono state acquisite al Research Imaging Institute, University of Texas Health Science Center at San Antonio."
+  },
+  {
+    "name": "Wikidata",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org",
+    "attribution": "Fatti su origine, inserzione, innervazione e azione dei muscoli: Wikidata, dominio pubblico (CC0)."
+  },
+  {
+    "name": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "url": "https://it.wikipedia.org",
+    "attribution": "Testi introduttivi dagli articoli indicati nelle singole schede."
+  },
+  {
+    "name": "Wikipedia (en) via Z-Anatomy",
+    "license": "CC BY-SA 3.0",
+    "url": "https://en.wikipedia.org",
+    "attribution": "Brevi descrizioni in inglese tratte dalle definizioni incluse in Z-Anatomy, che le attribuisce a Wikipedia con licenza CC BY-SA 3.0; il collegamento all'articolo originale è indicato in ogni scheda."
+  },
+  {
+    "name": "Inter",
+    "license": "SIL OFL 1.1",
+    "url": "https://github.com/rsms/inter",
+    "attribution": "Carattere Inter, Copyright (c) 2016 The Inter Project Authors. Licenza SIL Open Font License 1.1: il font può essere usato, incorporato e ridistribuito liberamente, ma non venduto da solo; il testo completo della licenza accompagna il font (assets/fonts/Inter-OFL.txt, https://openfontlicense.org)."
+  },
+  {
+    "name": "Source Serif 4",
+    "license": "SIL OFL 1.1",
+    "url": "https://github.com/adobe-fonts/source-serif",
+    "attribution": "Carattere Source Serif 4, Copyright 2014-2023 Adobe, con Reserved Font Name 'Source'. Licenza SIL Open Font License 1.1: il font può essere usato, incorporato e ridistribuito liberamente, ma non venduto da solo; le versioni modificate non possono usare il nome riservato; il testo completo della licenza accompagna il font (assets/fonts/SourceSerif4-OFL.txt, https://openfontlicense.org)."
+  },
+  {
+    "name": "Cranial Nerves and Foramina (University of Dundee, CAHID)",
+    "license": "CC BY 4.0 (secondo Z-Anatomy)",
+    "url": "https://sketchfab.com/3d-models/cranial-nerves-and-foramina-a9358ee7a6dd4ea18a3622114405a4c7",
+    "attribution": "Nervi cranici: il License.txt di Z-Anatomy indica tra i modelli usati e adattati «Cranial Nerves and Foramina - by University of Dundee, CAHID - CC-BY 4.0» (modello di Sophia Lappe). La pagina del modello non riporta una licenza: l'indicazione CC BY 4.0 è quella dichiarata da Z-Anatomy."
+  },
+  {
+    "name": "Phosphor Icons",
+    "license": "MIT",
+    "url": "https://github.com/phosphor-icons/web",
+    "attribution": "Icone dell'interfaccia: Phosphor Icons, licenza MIT, incluse tramite il crate egui-phosphor (MIT OR Apache-2.0, https://github.com/amPerl/egui-phosphor). Sono parte dell'applicazione, non dei dati del pack."
+  },
+  {
+    "name": "Contenuti originali Atlante",
+    "license": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "Schede muscolo, cinesiologia e glossario scritti per il progetto Atlante. Licenza CC BY-SA 4.0."
+  }
+]

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Atlante
+GenericName=Atlante di anatomia
+Comment=Atlante 3D di anatomia umana, muscoli e cinesiologia
+Comment[it]=Atlante 3D di anatomia umana, muscoli e cinesiologia
+Exec=atlante
+Icon=atlante
+Terminal=false
+Categories=Education;Science;MedicalSoftware;
+Keywords=anatomia;muscoli;cinesiologia;3D;
+StartupWMClass=atlante

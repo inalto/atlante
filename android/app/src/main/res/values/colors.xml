@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sfondo dell'icona adattiva e della finestra iniziale (scuro, come il tema predefinito). -->
+    <color name="atlante_background">#12161C</color>
+    <color name="atlante_mark">#E8ECF2</color>
+    <color name="atlante_accent">#D9534F</color>
+</resources>

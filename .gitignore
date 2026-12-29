@@ -1,0 +1,12 @@
+/target
+/build-data
+*.pdb
+
+# Output delle build desktop
+/dist-open
+
+# Materiale estratto da un'app commerciale (e derivati): mai nel repository
+/meshes
+/crates/atlas-*
+
+__pycache__/

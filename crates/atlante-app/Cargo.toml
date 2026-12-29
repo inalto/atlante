@@ -1,0 +1,52 @@
+[package]
+name = "atlante-app"
+version = "0.1.0"
+edition = "2021"
+description = "Atlante: adaptive winit + egui application shell (desktop, Android, iOS)."
+publish = false
+default-run = "atlante"
+
+[lib]
+name = "atlante_app"
+path = "src/lib.rs"
+# rlib for the desktop binary and tests, cdylib for Android (libatlante_app.so
+# loaded by GameActivity), staticlib for the iOS Xcode project.
+crate-type = ["rlib", "cdylib", "staticlib"]
+
+[[bin]]
+name = "atlante"
+path = "src/main.rs"
+
+[dependencies]
+atlante-core = { path = "../atlante-core" }
+atlante-render = { path = "../atlante-render" }
+egui = { version = "0.38.0", default-features = false }
+egui-wgpu = { version = "0.38.0", default-features = false }
+egui-phosphor = { version = "0.15.0", default-features = false, features = ["regular", "fill"] }
+wgpu = "30.0.2"
+winit = { version = "0.30.13", default-features = false, features = ["rwh_06"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+log = "0.4"
+pollster = "0.4"
+png = "0.18"
+
+# --- desktop -----------------------------------------------------------------
+[target.'cfg(any(target_os = "windows", target_os = "macos"))'.dependencies]
+egui-winit = { version = "0.38.0", default-features = false, features = ["clipboard", "links"] }
+directories = "6"
+
+[target.'cfg(all(unix, not(any(target_os = "macos", target_os = "ios", target_os = "android"))))'.dependencies]
+egui-winit = { version = "0.38.0", default-features = false, features = ["clipboard", "links", "x11", "wayland"] }
+winit = { version = "0.30.13", default-features = false, features = ["rwh_06", "x11", "wayland", "wayland-dlopen", "wayland-csd-adwaita"] }
+directories = "6"
+
+# --- mobile ------------------------------------------------------------------
+# Android: GameActivity (real IME through GameTextInput); clipboard and links
+# are cfg'd out by egui-winit there.
+[target.'cfg(target_os = "android")'.dependencies]
+egui-winit = { version = "0.38.0", default-features = false, features = ["android-game-activity"] }
+winit = { version = "0.30.13", default-features = false, features = ["rwh_06", "android-game-activity"] }
+
+[target.'cfg(target_os = "ios")'.dependencies]
+egui-winit = { version = "0.38.0", default-features = false }

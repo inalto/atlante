@@ -1,0 +1,2644 @@
+[
+  {
+    "key": "superior rectus muscle",
+    "name_it": "Retto superiore",
+    "group_it": "Muscoli estrinseci dell'occhio",
+    "origin_it": [
+      "Anello tendineo comune (porzione superiore)"
+    ],
+    "insertion_it": [
+      "Sclera, faccia superiore, alcuni millimetri dietro il limbo corneale"
+    ],
+    "action_it": [
+      "Elevazione del bulbo (massima con occhio abdotto)",
+      "Intorsione",
+      "Adduzione"
+    ],
+    "innervation_it": "Nervo oculomotore (III), ramo superiore",
+    "blood_it": "Arteria oftalmica (rami muscolari)",
+    "antagonists": [
+      "inferior rectus muscle"
+    ],
+    "notes_it": "Per isolarne l'azione elevatrice all'esame clinico si fa guardare il paziente in alto e lateralmente."
+  },
+  {
+    "key": "inferior rectus muscle",
+    "name_it": "Retto inferiore",
+    "group_it": "Muscoli estrinseci dell'occhio",
+    "origin_it": [
+      "Anello tendineo comune (porzione inferiore)"
+    ],
+    "insertion_it": [
+      "Sclera, faccia inferiore, dietro il limbo corneale"
+    ],
+    "action_it": [
+      "Abbassamento del bulbo (massimo con occhio abdotto)",
+      "Extorsione",
+      "Adduzione"
+    ],
+    "innervation_it": "Nervo oculomotore (III), ramo inferiore",
+    "blood_it": "Arteria oftalmica (rami muscolari)",
+    "antagonists": [
+      "superior rectus muscle"
+    ]
+  },
+  {
+    "key": "medial rectus muscle",
+    "name_it": "Retto mediale",
+    "group_it": "Muscoli estrinseci dell'occhio",
+    "origin_it": [
+      "Anello tendineo comune (porzione mediale)"
+    ],
+    "insertion_it": [
+      "Sclera, faccia mediale, dietro il limbo corneale"
+    ],
+    "action_it": [
+      "Adduzione del bulbo"
+    ],
+    "innervation_it": "Nervo oculomotore (III), ramo inferiore",
+    "blood_it": "Arteria oftalmica (rami muscolari)",
+    "antagonists": [
+      "lateral rectus muscle"
+    ],
+    "notes_it": "È il motore principale della convergenza nella visione da vicino."
+  },
+  {
+    "key": "lateral rectus muscle",
+    "name_it": "Retto laterale",
+    "group_it": "Muscoli estrinseci dell'occhio",
+    "origin_it": [
+      "Anello tendineo comune (porzione laterale)"
+    ],
+    "insertion_it": [
+      "Sclera, faccia laterale, dietro il limbo corneale"
+    ],
+    "action_it": [
+      "Abduzione del bulbo"
+    ],
+    "innervation_it": "Nervo abducente (VI)",
+    "blood_it": "Arteria oftalmica (rami muscolari)",
+    "antagonists": [
+      "medial rectus muscle"
+    ],
+    "notes_it": "Nella paralisi del VI l'occhio devia medialmente e compare diplopia orizzontale."
+  },
+  {
+    "key": "superior oblique muscle",
+    "name_it": "Obliquo superiore",
+    "group_it": "Muscoli estrinseci dell'occhio",
+    "origin_it": [
+      "Corpo dello sfenoide, superomedialmente al canale ottico"
+    ],
+    "insertion_it": [
+      "Sclera, quadrante posterosuperiore laterale (il tendine si riflette sulla troclea)"
+    ],
+    "action_it": [
+      "Intorsione",
+      "Abbassamento del bulbo (massimo con occhio addotto)",
+      "Abduzione"
+    ],
+    "innervation_it": "Nervo trocleare (IV)",
+    "blood_it": "Arteria oftalmica (rami muscolari)",
+    "antagonists": [
+      "inferior oblique muscle"
+    ],
+    "notes_it": "Nella paralisi del IV il paziente inclina la testa verso il lato sano per compensare la diplopia, tipica nello scendere le scale."
+  },
+  {
+    "key": "inferior oblique muscle",
+    "name_it": "Obliquo inferiore",
+    "group_it": "Muscoli estrinseci dell'occhio",
+    "origin_it": [
+      "Pavimento dell'orbita: faccia orbitaria della mascella, lateralmente al solco nasolacrimale"
+    ],
+    "insertion_it": [
+      "Sclera, quadrante posteroinferiore laterale"
+    ],
+    "action_it": [
+      "Extorsione",
+      "Elevazione del bulbo (massima con occhio addotto)",
+      "Abduzione"
+    ],
+    "innervation_it": "Nervo oculomotore (III), ramo inferiore",
+    "blood_it": "Arteria oftalmica (rami muscolari)",
+    "antagonists": [
+      "superior oblique muscle"
+    ],
+    "notes_it": "È l'unico muscolo estrinseco che non nasce dal fondo dell'orbita."
+  },
+  {
+    "key": "levator palpebrae superioris",
+    "name_it": "Elevatore della palpebra superiore",
+    "group_it": "Muscoli estrinseci dell'occhio",
+    "origin_it": [
+      "Piccola ala dello sfenoide, sopra e davanti al canale ottico"
+    ],
+    "insertion_it": [
+      "Cute della palpebra superiore",
+      "Faccia anteriore del tarso superiore (tramite aponeurosi)"
+    ],
+    "action_it": [
+      "Elevazione della palpebra superiore"
+    ],
+    "innervation_it": "Nervo oculomotore (III), ramo superiore; la componente liscia (muscolo tarsale superiore) riceve fibre simpatiche",
+    "blood_it": "Arteria oftalmica (rami muscolari)",
+    "antagonists": [
+      "orbicularis oculi muscle"
+    ],
+    "notes_it": "Una ptosi marcata orienta verso una lesione del III, una ptosi lieve verso un deficit simpatico (sindrome di Horner)."
+  },
+  {
+    "key": "frontalis muscle",
+    "name_it": "Ventre frontale dell'occipitofrontale",
+    "group_it": "Muscoli mimici – volta cranica",
+    "origin_it": [
+      "Aponeurosi epicranica"
+    ],
+    "insertion_it": [
+      "Cute e sottocute della regione sopraccigliare e della fronte"
+    ],
+    "action_it": [
+      "Elevazione delle sopracciglia",
+      "Formazione delle rughe trasversali della fronte",
+      "Trazione in avanti del cuoio capelluto"
+    ],
+    "innervation_it": "Nervo faciale (VII), rami temporali",
+    "blood_it": "Arterie sopraorbitaria e sopratrocleare; arteria temporale superficiale",
+    "antagonists": [
+      "procerus muscle",
+      "corrugator supercilii"
+    ],
+    "notes_it": "Nella paralisi faciale periferica la fronte non si corruga dal lato leso, a differenza della paralisi centrale."
+  },
+  {
+    "key": "occipitalis muscle",
+    "name_it": "Ventre occipitale dell'occipitofrontale",
+    "group_it": "Muscoli mimici – volta cranica",
+    "origin_it": [
+      "Due terzi laterali della linea nucale suprema dell'occipitale",
+      "Processo mastoideo del temporale"
+    ],
+    "insertion_it": [
+      "Aponeurosi epicranica"
+    ],
+    "action_it": [
+      "Trazione indietro del cuoio capelluto",
+      "Fissa l'aponeurosi epicranica durante l'azione del ventre frontale"
+    ],
+    "innervation_it": "Nervo faciale (VII), ramo auricolare posteriore",
+    "blood_it": "Arteria occipitale; arteria auricolare posteriore",
+    "antagonists": []
+  },
+  {
+    "key": "temporoparietalis muscle",
+    "name_it": "Temporoparietale",
+    "group_it": "Muscoli mimici – volta cranica",
+    "origin_it": [
+      "Fascia temporale, sopra il padiglione auricolare"
+    ],
+    "insertion_it": [
+      "Margine laterale dell'aponeurosi epicranica"
+    ],
+    "action_it": [
+      "Tensione del cuoio capelluto",
+      "Lieve elevazione del padiglione auricolare"
+    ],
+    "innervation_it": "Nervo faciale (VII), rami temporali",
+    "blood_it": "Arteria temporale superficiale",
+    "antagonists": []
+  },
+  {
+    "key": "procerus muscle",
+    "name_it": "Procero",
+    "group_it": "Muscoli mimici – regione nasale",
+    "origin_it": [
+      "Fascia che riveste la parte inferiore delle ossa nasali e la cartilagine laterale del naso"
+    ],
+    "insertion_it": [
+      "Cute della glabella, tra le sopracciglia"
+    ],
+    "action_it": [
+      "Abbassamento dell'estremità mediale del sopracciglio",
+      "Rughe trasversali alla radice del naso"
+    ],
+    "innervation_it": "Nervo faciale (VII), rami temporali e zigomatici",
+    "blood_it": "Arteria facciale (rami nasali); arteria dorsale del naso",
+    "antagonists": [
+      "frontalis muscle"
+    ]
+  },
+  {
+    "key": "nasalis muscle",
+    "name_it": "Nasale",
+    "group_it": "Muscoli mimici – regione nasale",
+    "origin_it": [
+      "Mascella, sopra gli incisivi laterali e il canino"
+    ],
+    "insertion_it": [
+      "Parte trasversa: aponeurosi sul dorso del naso",
+      "Parte alare: cartilagine alare maggiore"
+    ],
+    "action_it": [
+      "Parte trasversa: compressione della narice",
+      "Parte alare: dilatazione della narice"
+    ],
+    "innervation_it": "Nervo faciale (VII), rami buccali",
+    "blood_it": "Arteria labiale superiore; arteria nasale laterale (arteria facciale)",
+    "antagonists": []
+  },
+  {
+    "key": "depressor septi nasi",
+    "name_it": "Depressore del setto nasale",
+    "group_it": "Muscoli mimici – regione nasale",
+    "origin_it": [
+      "Fossa incisiva della mascella"
+    ],
+    "insertion_it": [
+      "Parte mobile del setto nasale",
+      "Ala del naso"
+    ],
+    "action_it": [
+      "Abbassamento del setto nasale",
+      "Restringimento della narice"
+    ],
+    "innervation_it": "Nervo faciale (VII), rami buccali",
+    "blood_it": "Arteria labiale superiore",
+    "antagonists": []
+  },
+  {
+    "key": "orbicularis oculi muscle",
+    "name_it": "Orbicolare dell'occhio",
+    "group_it": "Muscoli mimici – regione orbitaria",
+    "origin_it": [
+      "Parte nasale dell'osso frontale",
+      "Processo frontale della mascella",
+      "Legamento palpebrale mediale",
+      "Cresta lacrimale posteriore (parte profonda)"
+    ],
+    "insertion_it": [
+      "Rafe palpebrale laterale",
+      "Cute e sottocute della regione periorbitaria"
+    ],
+    "action_it": [
+      "Chiusura delle palpebre: delicata (parte palpebrale) o forzata (parte orbitaria)",
+      "Favorisce il drenaggio delle lacrime verso il sacco lacrimale"
+    ],
+    "innervation_it": "Nervo faciale (VII), rami temporali e zigomatici",
+    "blood_it": "Arteria facciale; arteria temporale superficiale; rami dell'arteria oftalmica",
+    "antagonists": [
+      "levator palpebrae superioris"
+    ],
+    "notes_it": "La sua paralisi impedisce la chiusura dell'occhio (lagoftalmo) ed espone la cornea a lesioni."
+  },
+  {
+    "key": "corrugator supercilii",
+    "name_it": "Corrugatore del sopracciglio",
+    "group_it": "Muscoli mimici – regione orbitaria",
+    "origin_it": [
+      "Estremità mediale dell'arcata sopraccigliare dell'osso frontale"
+    ],
+    "insertion_it": [
+      "Cute della metà mediale del sopracciglio"
+    ],
+    "action_it": [
+      "Trazione del sopracciglio in basso e medialmente",
+      "Rughe verticali della glabella"
+    ],
+    "innervation_it": "Nervo faciale (VII), rami temporali",
+    "blood_it": "Arterie sopratrocleare e sopraorbitaria",
+    "antagonists": [
+      "frontalis muscle"
+    ]
+  },
+  {
+    "key": "depressor supercilii",
+    "name_it": "Depressore del sopracciglio",
+    "group_it": "Muscoli mimici – regione orbitaria",
+    "origin_it": [
+      "Parte nasale dell'osso frontale, vicino al margine mediale dell'orbita"
+    ],
+    "insertion_it": [
+      "Cute dell'estremità mediale del sopracciglio"
+    ],
+    "action_it": [
+      "Abbassamento dell'estremità mediale del sopracciglio"
+    ],
+    "innervation_it": "Nervo faciale (VII), rami temporali",
+    "blood_it": "Arteria sopratrocleare; arteria dorsale del naso",
+    "antagonists": [
+      "frontalis muscle"
+    ]
+  },
+  {
+    "key": "orbicularis oris muscle",
+    "name_it": "Orbicolare della bocca",
+    "group_it": "Muscoli mimici – regione orale",
+    "origin_it": [
+      "Fibre provenienti dai muscoli periorali e dal modiolo",
+      "Fasci accessori da mascella e mandibola sopra e sotto gli incisivi"
+    ],
+    "insertion_it": [
+      "Cute e mucosa delle labbra",
+      "Rafe mediano delle labbra"
+    ],
+    "action_it": [
+      "Chiusura della rima orale",
+      "Protrusione e serraggio delle labbra (fischiare, suzione)"
+    ],
+    "innervation_it": "Nervo faciale (VII), rami buccali e marginale della mandibola",
+    "blood_it": "Arterie labiali superiore e inferiore (arteria facciale)",
+    "antagonists": [
+      "zygomaticus major muscle",
+      "levator labii superioris",
+      "depressor labii inferioris"
+    ]
+  },
+  {
+    "key": "depressor anguli oris",
+    "name_it": "Depressore dell'angolo della bocca",
+    "group_it": "Muscoli mimici – regione orale",
+    "origin_it": [
+      "Linea obliqua della mandibola"
+    ],
+    "insertion_it": [
+      "Modiolo e cute dell'angolo della bocca"
+    ],
+    "action_it": [
+      "Abbassamento e trazione laterale dell'angolo della bocca"
+    ],
+    "innervation_it": "Nervo faciale (VII), ramo marginale della mandibola",
+    "blood_it": "Arteria labiale inferiore; arteria mentale",
+    "antagonists": [
+      "zygomaticus major muscle",
+      "levator anguli oris"
+    ]
+  },
+  {
+    "key": "transversus menti muscle",
+    "name_it": "Trasverso del mento",
+    "group_it": "Muscoli mimici – regione orale",
+    "origin_it": [
+      "Fibre del depressore dell'angolo della bocca"
+    ],
+    "insertion_it": [
+      "Fibre controlaterali, incrociandosi sotto il mento"
+    ],
+    "action_it": [
+      "Coadiuva il depressore dell'angolo della bocca"
+    ],
+    "innervation_it": "Nervo faciale (VII), ramo marginale della mandibola",
+    "blood_it": "Arteria labiale inferiore; arteria mentale",
+    "antagonists": [],
+    "notes_it": "Fascetto incostante."
+  },
+  {
+    "key": "risorius muscle",
+    "name_it": "Risorio",
+    "group_it": "Muscoli mimici – regione orale",
+    "origin_it": [
+      "Fascia parotidea e masseterina"
+    ],
+    "insertion_it": [
+      "Modiolo, angolo della bocca"
+    ],
+    "action_it": [
+      "Trazione laterale dell'angolo della bocca"
+    ],
+    "innervation_it": "Nervo faciale (VII), rami buccali",
+    "blood_it": "Arteria facciale; arteria trasversa del volto",
+    "antagonists": [
+      "orbicularis oris muscle"
+    ],
+    "notes_it": "Muscolo sottile e di sviluppo variabile."
+  },
+  {
+    "key": "zygomaticus major muscle",
+    "name_it": "Grande zigomatico",
+    "group_it": "Muscoli mimici – regione orale",
+    "origin_it": [
+      "Faccia laterale dell'osso zigomatico, vicino alla sutura zigomaticotemporale"
+    ],
+    "insertion_it": [
+      "Modiolo, angolo della bocca"
+    ],
+    "action_it": [
+      "Trazione dell'angolo della bocca in alto e lateralmente (sorriso)"
+    ],
+    "innervation_it": "Nervo faciale (VII), rami zigomatici e buccali",
+    "blood_it": "Arteria labiale superiore (arteria facciale)",
+    "antagonists": [
+      "depressor anguli oris"
+    ]
+  },
+  {
+    "key": "zygomaticus minor muscle",
+    "name_it": "Piccolo zigomatico",
+    "group_it": "Muscoli mimici – regione orale",
+    "origin_it": [
+      "Faccia laterale dell'osso zigomatico, davanti al grande zigomatico"
+    ],
+    "insertion_it": [
+      "Parte laterale del labbro superiore"
+    ],
+    "action_it": [
+      "Elevazione del labbro superiore",
+      "Approfondisce il solco nasolabiale"
+    ],
+    "innervation_it": "Nervo faciale (VII), rami zigomatici e buccali",
+    "blood_it": "Arteria labiale superiore (arteria facciale)",
+    "antagonists": [
+      "depressor labii inferioris"
+    ]
+  },
+  {
+    "key": "levator labii superioris",
+    "name_it": "Elevatore del labbro superiore",
+    "group_it": "Muscoli mimici – regione orale",
+    "origin_it": [
+      "Margine infraorbitario della mascella, sopra il forame infraorbitario"
+    ],
+    "insertion_it": [
+      "Cute e muscolatura del labbro superiore"
+    ],
+    "action_it": [
+      "Elevazione ed eversione del labbro superiore"
+    ],
+    "innervation_it": "Nervo faciale (VII), rami zigomatici e buccali",
+    "blood_it": "Arteria facciale; arteria infraorbitaria",
+    "antagonists": [
+      "orbicularis oris muscle"
+    ]
+  },
+  {
+    "key": "levator nasolabialis",
+    "name_it": "Elevatore del labbro superiore e dell'ala del naso",
+    "group_it": "Muscoli mimici – regione orale",
+    "origin_it": [
+      "Processo frontale della mascella"
+    ],
+    "insertion_it": [
+      "Cartilagine alare maggiore",
+      "Cute del labbro superiore"
+    ],
+    "action_it": [
+      "Elevazione del labbro superiore",
+      "Dilatazione della narice"
+    ],
+    "innervation_it": "Nervo faciale (VII), rami zigomatici e buccali",
+    "blood_it": "Arteria facciale (arteria angolare); arteria infraorbitaria",
+    "antagonists": []
+  },
+  {
+    "key": "depressor labii inferioris",
+    "name_it": "Depressore del labbro inferiore",
+    "group_it": "Muscoli mimici – regione orale",
+    "origin_it": [
+      "Mandibola, tra sinfisi e forame mentale (vicino alla linea obliqua)"
+    ],
+    "insertion_it": [
+      "Cute del labbro inferiore"
+    ],
+    "action_it": [
+      "Abbassamento e trazione laterale del labbro inferiore"
+    ],
+    "innervation_it": "Nervo faciale (VII), ramo marginale della mandibola",
+    "blood_it": "Arteria labiale inferiore; arteria mentale",
+    "antagonists": [
+      "orbicularis oris muscle",
+      "mentalis muscle"
+    ]
+  },
+  {
+    "key": "levator anguli oris",
+    "name_it": "Elevatore dell'angolo della bocca",
+    "group_it": "Muscoli mimici – regione orale",
+    "origin_it": [
+      "Fossa canina della mascella, sotto il forame infraorbitario"
+    ],
+    "insertion_it": [
+      "Modiolo, angolo della bocca"
+    ],
+    "action_it": [
+      "Elevazione dell'angolo della bocca"
+    ],
+    "innervation_it": "Nervo faciale (VII), rami zigomatici e buccali",
+    "blood_it": "Arteria facciale; arteria infraorbitaria",
+    "antagonists": [
+      "depressor anguli oris"
+    ]
+  },
+  {
+    "key": "bucinator",
+    "name_it": "Buccinatore",
+    "group_it": "Muscoli mimici – regione orale",
+    "origin_it": [
+      "Processi alveolari di mascella e mandibola in corrispondenza dei molari",
+      "Rafe pterigomandibolare"
+    ],
+    "insertion_it": [
+      "Modiolo",
+      "Fibre profonde dell'orbicolare della bocca"
+    ],
+    "action_it": [
+      "Comprime la guancia contro i denti mantenendo il bolo tra le arcate",
+      "Espulsione forzata di aria (soffiare)"
+    ],
+    "innervation_it": "Nervo faciale (VII), rami buccali",
+    "blood_it": "Arteria facciale; arteria buccale (arteria mascellare)",
+    "antagonists": [],
+    "notes_it": "È perforato dal dotto parotideo; nonostante la posizione non è un muscolo masticatore e non è innervato dal trigemino."
+  },
+  {
+    "key": "mentalis muscle",
+    "name_it": "Mentale",
+    "group_it": "Muscoli mimici – regione orale",
+    "origin_it": [
+      "Fossa incisiva della mandibola"
+    ],
+    "insertion_it": [
+      "Cute del mento"
+    ],
+    "action_it": [
+      "Elevazione e corrugamento della cute del mento",
+      "Eversione e protrusione del labbro inferiore"
+    ],
+    "innervation_it": "Nervo faciale (VII), ramo marginale della mandibola",
+    "blood_it": "Arteria labiale inferiore; arteria mentale",
+    "antagonists": []
+  },
+  {
+    "key": "auricularis anterior muscle",
+    "name_it": "Auricolare anteriore",
+    "group_it": "Muscoli mimici – padiglione auricolare",
+    "origin_it": [
+      "Fascia temporale, margine laterale dell'aponeurosi epicranica"
+    ],
+    "insertion_it": [
+      "Spina dell'elice"
+    ],
+    "action_it": [
+      "Lieve trazione in avanti del padiglione"
+    ],
+    "innervation_it": "Nervo faciale (VII), rami temporali",
+    "blood_it": "Arteria temporale superficiale",
+    "antagonists": [],
+    "notes_it": "Nell'uomo i muscoli auricolari sono rudimentali."
+  },
+  {
+    "key": "auricularis superior muscle",
+    "name_it": "Auricolare superiore",
+    "group_it": "Muscoli mimici – padiglione auricolare",
+    "origin_it": [
+      "Aponeurosi epicranica"
+    ],
+    "insertion_it": [
+      "Faccia craniale del padiglione, radice"
+    ],
+    "action_it": [
+      "Lieve elevazione del padiglione"
+    ],
+    "innervation_it": "Nervo faciale (VII), rami temporali",
+    "blood_it": "Arteria temporale superficiale",
+    "antagonists": []
+  },
+  {
+    "key": "auricularis posterior muscle",
+    "name_it": "Auricolare posteriore",
+    "group_it": "Muscoli mimici – padiglione auricolare",
+    "origin_it": [
+      "Processo mastoideo del temporale"
+    ],
+    "insertion_it": [
+      "Convessità della conca"
+    ],
+    "action_it": [
+      "Lieve trazione indietro del padiglione"
+    ],
+    "innervation_it": "Nervo faciale (VII), ramo auricolare posteriore",
+    "blood_it": "Arteria auricolare posteriore",
+    "antagonists": []
+  },
+  {
+    "key": "platysma",
+    "name_it": "Platisma",
+    "group_it": "Muscoli superficiali del collo (mimici)",
+    "origin_it": [
+      "Fascia che riveste la parte superiore del grande pettorale e del deltoide"
+    ],
+    "insertion_it": [
+      "Margine inferiore della mandibola",
+      "Cute e muscoli della parte inferiore del volto e dell'angolo della bocca"
+    ],
+    "action_it": [
+      "Tensione della cute del collo",
+      "Abbassamento dell'angolo della bocca e del labbro inferiore",
+      "Coadiuva l'abbassamento della mandibola"
+    ],
+    "innervation_it": "Nervo faciale (VII), ramo cervicale",
+    "blood_it": "Arteria sottomentale; arteria tiroidea superiore (rami cutanei)",
+    "antagonists": [],
+    "notes_it": "Muscolo cutaneo che giace nel sottocute, superficialmente alla fascia cervicale."
+  },
+  {
+    "key": "tensor tympani",
+    "name_it": "Tensore del timpano",
+    "group_it": "Muscoli dell'orecchio medio",
+    "origin_it": [
+      "Parte cartilaginea della tuba uditiva",
+      "Grande ala dello sfenoide",
+      "Semicanale del muscolo tensore del timpano"
+    ],
+    "insertion_it": [
+      "Manico del martello"
+    ],
+    "action_it": [
+      "Tende la membrana timpanica",
+      "Attenua la trasmissione dei suoni intensi"
+    ],
+    "innervation_it": "Nervo mandibolare (V3), tramite il nervo del tensore del timpano",
+    "blood_it": "Arteria timpanica superiore (arteria meningea media)",
+    "antagonists": []
+  },
+  {
+    "key": "stapedius muscle",
+    "name_it": "Stapedio",
+    "group_it": "Muscoli dell'orecchio medio",
+    "origin_it": [
+      "Cavità dell'eminenza piramidale (parete posteriore della cassa timpanica)"
+    ],
+    "insertion_it": [
+      "Collo della staffa"
+    ],
+    "action_it": [
+      "Smorza le vibrazioni della staffa (riflesso stapediale)"
+    ],
+    "innervation_it": "Nervo faciale (VII), nervo stapedio",
+    "blood_it": "Arteria stilomastoidea (arteria auricolare posteriore)",
+    "antagonists": [],
+    "notes_it": "Nelle lesioni del faciale prossimali al nervo stapedio i suoni risultano fastidiosamente amplificati (iperacusia)."
+  },
+  {
+    "key": "masseter",
+    "name_it": "Massetere",
+    "group_it": "Muscoli masticatori",
+    "origin_it": [
+      "Margine inferiore e faccia mediale dell'arco zigomatico",
+      "Processo zigomatico della mascella (parte superficiale)"
+    ],
+    "insertion_it": [
+      "Faccia laterale del ramo e dell'angolo della mandibola"
+    ],
+    "action_it": [
+      "Elevazione della mandibola (chiusura della bocca)",
+      "Parte superficiale: coadiuva la protrusione"
+    ],
+    "innervation_it": "Nervo masseterino, dal nervo mandibolare (V3)",
+    "blood_it": "Arteria masseterina (arteria mascellare); arteria trasversa del volto; arteria facciale",
+    "antagonists": [
+      "digastric muscle",
+      "lateral pterygoid muscle"
+    ],
+    "notes_it": "Facilmente palpabile serrando i denti; la sua ipertrofia è frequente nel bruxismo."
+  },
+  {
+    "key": "temporalis muscle",
+    "name_it": "Temporale",
+    "group_it": "Muscoli masticatori",
+    "origin_it": [
+      "Fossa temporale",
+      "Faccia profonda della fascia temporale"
+    ],
+    "insertion_it": [
+      "Processo coronoideo e margine anteriore del ramo della mandibola"
+    ],
+    "action_it": [
+      "Elevazione della mandibola",
+      "Fibre posteriori: retrazione della mandibola"
+    ],
+    "innervation_it": "Nervi temporali profondi, dal nervo mandibolare (V3)",
+    "blood_it": "Arterie temporali profonde (arteria mascellare); arteria temporale media",
+    "antagonists": [
+      "digastric muscle",
+      "lateral pterygoid muscle"
+    ]
+  },
+  {
+    "key": "lateral pterygoid muscle",
+    "name_it": "Pterigoideo laterale",
+    "group_it": "Muscoli masticatori",
+    "origin_it": [
+      "Capo superiore: faccia infratemporale della grande ala dello sfenoide",
+      "Capo inferiore: faccia laterale della lamina laterale del processo pterigoideo"
+    ],
+    "insertion_it": [
+      "Fovea pterigoidea del collo del condilo mandibolare",
+      "Capsula e disco dell'articolazione temporomandibolare (capo superiore)"
+    ],
+    "action_it": [
+      "Protrusione della mandibola",
+      "Apertura della bocca (traslazione in avanti del condilo)",
+      "Contrazione unilaterale: lateralità verso il lato opposto"
+    ],
+    "innervation_it": "Nervo pterigoideo laterale, dal nervo mandibolare (V3)",
+    "blood_it": "Arteria mascellare (rami pterigoidei)",
+    "antagonists": [
+      "temporalis muscle",
+      "masseter"
+    ],
+    "notes_it": "È coinvolto nelle disfunzioni dell'articolazione temporomandibolare per i suoi rapporti con il disco articolare."
+  },
+  {
+    "key": "medial pterygoid muscle",
+    "name_it": "Pterigoideo mediale",
+    "group_it": "Muscoli masticatori",
+    "origin_it": [
+      "Capo profondo: faccia mediale della lamina laterale del processo pterigoideo e fossa pterigoidea",
+      "Capo superficiale: tuberosità della mascella e processo piramidale del palatino"
+    ],
+    "insertion_it": [
+      "Faccia mediale del ramo e dell'angolo della mandibola"
+    ],
+    "action_it": [
+      "Elevazione della mandibola",
+      "Protrusione",
+      "Contrazione unilaterale: lateralità verso il lato opposto"
+    ],
+    "innervation_it": "Nervo pterigoideo mediale, dal nervo mandibolare (V3)",
+    "blood_it": "Arteria mascellare (rami pterigoidei)",
+    "antagonists": [
+      "digastric muscle"
+    ],
+    "notes_it": "Con il massetere forma una fionda muscolare attorno all'angolo della mandibola."
+  },
+  {
+    "key": "genioglossus muscle",
+    "name_it": "Genioglosso",
+    "group_it": "Muscoli estrinseci della lingua",
+    "origin_it": [
+      "Spina mentale superiore della mandibola"
+    ],
+    "insertion_it": [
+      "Dorso della lingua per tutta la sua lunghezza",
+      "Corpo dell'osso ioide (fibre inferiori)"
+    ],
+    "action_it": [
+      "Protrusione della lingua",
+      "Abbassamento della parte centrale della lingua"
+    ],
+    "innervation_it": "Nervo ipoglosso (XII)",
+    "blood_it": "Arteria linguale (arteria sublinguale e arteria profonda della lingua)",
+    "antagonists": [
+      "styloglossus muscle",
+      "hyoglossus muscle"
+    ],
+    "notes_it": "In una lesione del XII la lingua protrusa devia verso il lato leso; impedisce inoltre la caduta all'indietro della lingua nel sonno."
+  },
+  {
+    "key": "hyoglossus muscle",
+    "name_it": "Ioglosso",
+    "group_it": "Muscoli estrinseci della lingua",
+    "origin_it": [
+      "Corpo e grande corno dell'osso ioide"
+    ],
+    "insertion_it": [
+      "Parte laterale e inferiore della lingua"
+    ],
+    "action_it": [
+      "Abbassamento e retrazione della lingua"
+    ],
+    "innervation_it": "Nervo ipoglosso (XII)",
+    "blood_it": "Arteria linguale",
+    "antagonists": [
+      "styloglossus muscle",
+      "palatoglossus muscle"
+    ]
+  },
+  {
+    "key": "styloglossus muscle",
+    "name_it": "Stiloglosso",
+    "group_it": "Muscoli estrinseci della lingua",
+    "origin_it": [
+      "Processo stiloideo del temporale (vicino all'apice)",
+      "Legamento stilomandibolare"
+    ],
+    "insertion_it": [
+      "Margine laterale e faccia inferiore della lingua"
+    ],
+    "action_it": [
+      "Retrazione ed elevazione della lingua"
+    ],
+    "innervation_it": "Nervo ipoglosso (XII)",
+    "blood_it": "Arteria linguale",
+    "antagonists": [
+      "genioglossus muscle"
+    ]
+  },
+  {
+    "key": "superior longitudinal lingual muscle",
+    "name_it": "Longitudinale superiore della lingua",
+    "group_it": "Muscoli intrinseci della lingua",
+    "origin_it": [
+      "Sottomucosa della parte posteriore della lingua",
+      "Setto linguale"
+    ],
+    "insertion_it": [
+      "Margini e apice della lingua"
+    ],
+    "action_it": [
+      "Accorciamento della lingua",
+      "Elevazione dell'apice e dei margini"
+    ],
+    "innervation_it": "Nervo ipoglosso (XII)",
+    "blood_it": "Arteria linguale",
+    "antagonists": []
+  },
+  {
+    "key": "inferior longitudinal lingual muscle",
+    "name_it": "Longitudinale inferiore della lingua",
+    "group_it": "Muscoli intrinseci della lingua",
+    "origin_it": [
+      "Radice della lingua",
+      "Corpo dell'osso ioide"
+    ],
+    "insertion_it": [
+      "Apice della lingua"
+    ],
+    "action_it": [
+      "Accorciamento della lingua",
+      "Abbassamento dell'apice"
+    ],
+    "innervation_it": "Nervo ipoglosso (XII)",
+    "blood_it": "Arteria linguale",
+    "antagonists": []
+  },
+  {
+    "key": "transversus linguae muscle",
+    "name_it": "Trasverso della lingua",
+    "group_it": "Muscoli intrinseci della lingua",
+    "origin_it": [
+      "Setto linguale"
+    ],
+    "insertion_it": [
+      "Sottomucosa dei margini laterali"
+    ],
+    "action_it": [
+      "Restringimento e allungamento della lingua"
+    ],
+    "innervation_it": "Nervo ipoglosso (XII)",
+    "blood_it": "Arteria linguale",
+    "antagonists": []
+  },
+  {
+    "key": "verticalis linguae muscle",
+    "name_it": "Verticale della lingua",
+    "group_it": "Muscoli intrinseci della lingua",
+    "origin_it": [
+      "Sottomucosa del dorso della lingua"
+    ],
+    "insertion_it": [
+      "Sottomucosa della faccia inferiore"
+    ],
+    "action_it": [
+      "Appiattimento e allargamento della lingua"
+    ],
+    "innervation_it": "Nervo ipoglosso (XII)",
+    "blood_it": "Arteria linguale",
+    "antagonists": []
+  },
+  {
+    "key": "levator veli palatini",
+    "name_it": "Elevatore del velo palatino",
+    "group_it": "Muscoli del palato molle",
+    "origin_it": [
+      "Faccia inferiore della parte petrosa del temporale",
+      "Cartilagine della tuba uditiva"
+    ],
+    "insertion_it": [
+      "Aponeurosi palatina"
+    ],
+    "action_it": [
+      "Elevazione del palato molle, che chiude il rinofaringe durante la deglutizione"
+    ],
+    "innervation_it": "Nervo vago (X), tramite il plesso faringeo",
+    "blood_it": "Arteria palatina ascendente (arteria facciale); arteria palatina discendente (arteria mascellare)",
+    "antagonists": [
+      "palatoglossus muscle"
+    ]
+  },
+  {
+    "key": "tensor veli palatini",
+    "name_it": "Tensore del velo palatino",
+    "group_it": "Muscoli del palato molle",
+    "origin_it": [
+      "Fossa scafoidea del processo pterigoideo",
+      "Spina dello sfenoide",
+      "Cartilagine della tuba uditiva"
+    ],
+    "insertion_it": [
+      "Aponeurosi palatina (il tendine si riflette attorno all'uncino pterigoideo)"
+    ],
+    "action_it": [
+      "Tensione del palato molle",
+      "Apertura della tuba uditiva (deglutizione, sbadiglio)"
+    ],
+    "innervation_it": "Nervo del tensore del velo palatino, dal nervo mandibolare (V3)",
+    "blood_it": "Arteria palatina ascendente (arteria facciale); arteria palatina discendente (arteria mascellare)",
+    "antagonists": [],
+    "notes_it": "È l'unico muscolo del palato non innervato dal plesso faringeo."
+  },
+  {
+    "key": "musculus uvulae",
+    "name_it": "Muscolo dell'ugola",
+    "group_it": "Muscoli del palato molle",
+    "origin_it": [
+      "Spina nasale posteriore",
+      "Aponeurosi palatina"
+    ],
+    "insertion_it": [
+      "Mucosa dell'ugola"
+    ],
+    "action_it": [
+      "Accorciamento ed elevazione dell'ugola"
+    ],
+    "innervation_it": "Nervo vago (X), tramite il plesso faringeo",
+    "blood_it": "Arteria palatina ascendente (arteria facciale); arteria palatina discendente (arteria mascellare)",
+    "antagonists": []
+  },
+  {
+    "key": "palatoglossus muscle",
+    "name_it": "Palatoglosso",
+    "group_it": "Muscoli del palato molle",
+    "origin_it": [
+      "Faccia orale dell'aponeurosi palatina"
+    ],
+    "insertion_it": [
+      "Margine laterale della lingua"
+    ],
+    "action_it": [
+      "Elevazione della radice della lingua",
+      "Restringimento dell'istmo delle fauci"
+    ],
+    "innervation_it": "Nervo vago (X), tramite il plesso faringeo",
+    "blood_it": "Arteria palatina ascendente (arteria facciale); arteria palatina discendente (arteria mascellare)",
+    "antagonists": [
+      "levator veli palatini"
+    ],
+    "notes_it": "Forma l'arco palatoglosso; è l'unico muscolo linguale non innervato dall'ipoglosso."
+  },
+  {
+    "key": "palatopharyngeus muscle",
+    "name_it": "Palatofaringeo",
+    "group_it": "Muscoli del palato molle",
+    "origin_it": [
+      "Aponeurosi palatina",
+      "Margine posteriore del palato duro"
+    ],
+    "insertion_it": [
+      "Parete laterale della faringe",
+      "Margine posteriore della cartilagine tiroide"
+    ],
+    "action_it": [
+      "Elevazione di faringe e laringe durante la deglutizione",
+      "Avvicinamento degli archi palatofaringei"
+    ],
+    "innervation_it": "Nervo vago (X), tramite il plesso faringeo",
+    "blood_it": "Arteria palatina ascendente (arteria facciale); arteria palatina discendente (arteria mascellare)",
+    "antagonists": []
+  },
+  {
+    "key": "superior pharyngeal constrictor",
+    "name_it": "Costrittore superiore della faringe",
+    "group_it": "Muscoli della faringe",
+    "origin_it": [
+      "Uncino pterigoideo",
+      "Rafe pterigomandibolare",
+      "Estremità posteriore della linea miloioidea",
+      "Margine laterale della lingua"
+    ],
+    "insertion_it": [
+      "Rafe faringeo",
+      "Tubercolo faringeo dell'occipitale"
+    ],
+    "action_it": [
+      "Costrizione della parte alta della faringe durante la deglutizione"
+    ],
+    "innervation_it": "Nervo vago (X), tramite il plesso faringeo",
+    "blood_it": "Arteria faringea ascendente; arteria tiroidea superiore; rami dell'arteria facciale",
+    "antagonists": []
+  },
+  {
+    "key": "middle pharyngeal constrictor",
+    "name_it": "Costrittore medio della faringe",
+    "group_it": "Muscoli della faringe",
+    "origin_it": [
+      "Legamento stiloioideo",
+      "Piccolo e grande corno dell'osso ioide"
+    ],
+    "insertion_it": [
+      "Rafe faringeo"
+    ],
+    "action_it": [
+      "Costrizione della parte media della faringe, sospinge il bolo"
+    ],
+    "innervation_it": "Nervo vago (X), tramite il plesso faringeo",
+    "blood_it": "Arteria faringea ascendente; arteria tiroidea superiore; rami dell'arteria facciale",
+    "antagonists": []
+  },
+  {
+    "key": "inferior pharyngeal constrictor",
+    "name_it": "Costrittore inferiore della faringe",
+    "group_it": "Muscoli della faringe",
+    "origin_it": [
+      "Parte tireofaringea: linea obliqua della cartilagine tiroide",
+      "Parte cricofaringea: faccia laterale della cartilagine cricoide"
+    ],
+    "insertion_it": [
+      "Rafe faringeo",
+      "Parte cricofaringea: si continua circolarmente con l'esofago"
+    ],
+    "action_it": [
+      "Costrizione della parte bassa della faringe",
+      "Parte cricofaringea: sfintere esofageo superiore"
+    ],
+    "innervation_it": "Nervo vago (X): plesso faringeo; rami dei nervi laringei esterno e ricorrente",
+    "blood_it": "Arteria tiroidea superiore e inferiore; arteria faringea ascendente",
+    "antagonists": [],
+    "notes_it": "Tra le sue due parti esiste un'area debole posteriore in cui può formarsi il diverticolo di Zenker."
+  },
+  {
+    "key": "stylopharyngeus muscle",
+    "name_it": "Stilofaringeo",
+    "group_it": "Muscoli della faringe",
+    "origin_it": [
+      "Faccia mediale della base del processo stiloideo"
+    ],
+    "insertion_it": [
+      "Parete della faringe",
+      "Margine posteriore della cartilagine tiroide"
+    ],
+    "action_it": [
+      "Elevazione di faringe e laringe",
+      "Allargamento della faringe durante la deglutizione"
+    ],
+    "innervation_it": "Nervo glossofaringeo (IX)",
+    "blood_it": "Arteria faringea ascendente",
+    "antagonists": [],
+    "notes_it": "È l'unico muscolo innervato dal glossofaringeo."
+  },
+  {
+    "key": "salpingopharyngeus muscle",
+    "name_it": "Salpingofaringeo",
+    "group_it": "Muscoli della faringe",
+    "origin_it": [
+      "Cartilagine della tuba uditiva"
+    ],
+    "insertion_it": [
+      "Parete faringea, fondendosi con il palatofaringeo"
+    ],
+    "action_it": [
+      "Elevazione della faringe",
+      "Contribuisce all'apertura della tuba uditiva nella deglutizione"
+    ],
+    "innervation_it": "Nervo vago (X), tramite il plesso faringeo",
+    "blood_it": "Arteria faringea ascendente",
+    "antagonists": []
+  },
+  {
+    "key": "cricothyroid muscle",
+    "name_it": "Cricotiroideo",
+    "group_it": "Muscoli della laringe",
+    "origin_it": [
+      "Faccia anterolaterale dell'arco della cartilagine cricoide"
+    ],
+    "insertion_it": [
+      "Margine inferiore e corno inferiore della cartilagine tiroide"
+    ],
+    "action_it": [
+      "Inclina in avanti la cartilagine tiroide",
+      "Allunga e tende le corde vocali (innalza il tono della voce)"
+    ],
+    "innervation_it": "Nervo laringeo superiore, ramo esterno (X)",
+    "blood_it": "Arteria tiroidea superiore (ramo cricotiroideo)",
+    "antagonists": [
+      "thyro-arytenoid muscle",
+      "vocalis muscle"
+    ],
+    "notes_it": "È l'unico muscolo intrinseco della laringe esterno e non innervato dal ricorrente."
+  },
+  {
+    "key": "posterior crico-arytenoid muscle",
+    "name_it": "Crico-aritenoideo posteriore",
+    "group_it": "Muscoli della laringe",
+    "origin_it": [
+      "Faccia posteriore della lamina della cartilagine cricoide"
+    ],
+    "insertion_it": [
+      "Processo muscolare della cartilagine aritenoide"
+    ],
+    "action_it": [
+      "Abduzione delle corde vocali (apertura della rima della glottide)"
+    ],
+    "innervation_it": "Nervo laringeo ricorrente (X)",
+    "blood_it": "Arterie laringee superiore e inferiore",
+    "antagonists": [
+      "lateral crico-arytenoid muscle",
+      "transverse arytenoid muscle"
+    ],
+    "notes_it": "È l'unico abduttore delle corde vocali; la sua paralisi bilaterale può causare grave difficoltà respiratoria."
+  },
+  {
+    "key": "lateral crico-arytenoid muscle",
+    "name_it": "Crico-aritenoideo laterale",
+    "group_it": "Muscoli della laringe",
+    "origin_it": [
+      "Parte superiore dell'arco della cartilagine cricoide"
+    ],
+    "insertion_it": [
+      "Processo muscolare della cartilagine aritenoide"
+    ],
+    "action_it": [
+      "Adduzione delle corde vocali (rotazione mediale degli aritenoidi)"
+    ],
+    "innervation_it": "Nervo laringeo ricorrente (X)",
+    "blood_it": "Arterie laringee superiore e inferiore",
+    "antagonists": [
+      "posterior crico-arytenoid muscle"
+    ]
+  },
+  {
+    "key": "thyro-arytenoid muscle",
+    "name_it": "Tireo-aritenoideo",
+    "group_it": "Muscoli della laringe",
+    "origin_it": [
+      "Faccia interna dell'angolo della cartilagine tiroide"
+    ],
+    "insertion_it": [
+      "Faccia anterolaterale della cartilagine aritenoide"
+    ],
+    "action_it": [
+      "Accorciamento e rilasciamento delle corde vocali",
+      "Adduzione",
+      "Restringimento del vestibolo laringeo"
+    ],
+    "innervation_it": "Nervo laringeo ricorrente (X)",
+    "blood_it": "Arterie laringee superiore e inferiore",
+    "antagonists": [
+      "cricothyroid muscle"
+    ]
+  },
+  {
+    "key": "vocalis muscle",
+    "name_it": "Vocale",
+    "group_it": "Muscoli della laringe",
+    "origin_it": [
+      "Faccia interna dell'angolo della cartilagine tiroide (parte mediale del tireo-aritenoideo)"
+    ],
+    "insertion_it": [
+      "Processo vocale della cartilagine aritenoide"
+    ],
+    "action_it": [
+      "Regolazione fine della tensione della corda vocale durante la fonazione"
+    ],
+    "innervation_it": "Nervo laringeo ricorrente (X)",
+    "blood_it": "Arterie laringee superiore e inferiore",
+    "antagonists": [
+      "cricothyroid muscle"
+    ]
+  },
+  {
+    "key": "oblique arytenoid muscle",
+    "name_it": "Aritenoideo obliquo",
+    "group_it": "Muscoli della laringe",
+    "origin_it": [
+      "Processo muscolare della cartilagine aritenoide"
+    ],
+    "insertion_it": [
+      "Apice dell'aritenoide controlaterale; alcune fibre proseguono nella plica ari-epiglottica"
+    ],
+    "action_it": [
+      "Avvicina gli aritenoidi",
+      "Restringe l'adito laringeo"
+    ],
+    "innervation_it": "Nervo laringeo ricorrente (X)",
+    "blood_it": "Arterie laringee superiore e inferiore",
+    "antagonists": [
+      "posterior crico-arytenoid muscle"
+    ]
+  },
+  {
+    "key": "transverse arytenoid muscle",
+    "name_it": "Aritenoideo trasverso",
+    "group_it": "Muscoli della laringe",
+    "origin_it": [
+      "Faccia posteriore di una cartilagine aritenoide"
+    ],
+    "insertion_it": [
+      "Faccia posteriore dell'aritenoide controlaterale"
+    ],
+    "action_it": [
+      "Avvicina gli aritenoidi chiudendo la parte posteriore della glottide"
+    ],
+    "innervation_it": "Nervo laringeo ricorrente (X)",
+    "blood_it": "Arterie laringee superiore e inferiore",
+    "antagonists": [
+      "posterior crico-arytenoid muscle"
+    ]
+  },
+  {
+    "key": "sternocleidomastoid muscle",
+    "name_it": "Sternocleidomastoideo",
+    "group_it": "Muscoli anterolaterali del collo",
+    "origin_it": [
+      "Capo sternale: faccia anteriore del manubrio dello sterno",
+      "Capo clavicolare: faccia superiore del terzo mediale della clavicola"
+    ],
+    "insertion_it": [
+      "Faccia laterale del processo mastoideo",
+      "Metà laterale della linea nucale superiore"
+    ],
+    "action_it": [
+      "Contrazione unilaterale: inclinazione omolaterale e rotazione controlaterale della testa",
+      "Contrazione bilaterale: flessione del collo ed estensione della testa (protrazione del capo)",
+      "Muscolo inspiratorio accessorio (eleva lo sterno)"
+    ],
+    "innervation_it": "Nervo accessorio (XI); rami del plesso cervicale (C2–C3) per la sensibilità propriocettiva",
+    "blood_it": "Arteria occipitale; arteria tiroidea superiore; arteria soprascapolare",
+    "antagonists": [
+      "splenius capitis muscle",
+      "semispinalis capitis muscle"
+    ],
+    "notes_it": "Il suo accorciamento congenito o spastico produce il torcicollo, con testa inclinata verso il lato colpito e volto ruotato dal lato opposto."
+  },
+  {
+    "key": "scalenus anterior muscle",
+    "name_it": "Scaleno anteriore",
+    "group_it": "Muscoli scaleni",
+    "origin_it": [
+      "Tubercoli anteriori dei processi trasversi di C3–C6"
+    ],
+    "insertion_it": [
+      "Tubercolo del muscolo scaleno anteriore sulla prima costa"
+    ],
+    "action_it": [
+      "Elevazione della prima costa (inspirazione accessoria)",
+      "Flessione e inclinazione omolaterale del collo"
+    ],
+    "innervation_it": "Rami anteriori dei nervi spinali C4–C6",
+    "blood_it": "Arteria cervicale ascendente (arteria tiroidea inferiore)",
+    "antagonists": [],
+    "notes_it": "Tra scaleno anteriore e medio passano il plesso brachiale e l'arteria succlavia: sede di possibile compressione (sindrome dello stretto toracico)."
+  },
+  {
+    "key": "scalenus medius muscle",
+    "name_it": "Scaleno medio",
+    "group_it": "Muscoli scaleni",
+    "origin_it": [
+      "Tubercoli posteriori dei processi trasversi di C2–C7"
+    ],
+    "insertion_it": [
+      "Faccia superiore della prima costa, dietro il solco dell'arteria succlavia"
+    ],
+    "action_it": [
+      "Elevazione della prima costa",
+      "Inclinazione omolaterale del collo"
+    ],
+    "innervation_it": "Rami anteriori dei nervi spinali C3–C8",
+    "blood_it": "Arteria cervicale ascendente; arteria cervicale trasversa",
+    "antagonists": []
+  },
+  {
+    "key": "scalenus posterior muscle",
+    "name_it": "Scaleno posteriore",
+    "group_it": "Muscoli scaleni",
+    "origin_it": [
+      "Tubercoli posteriori dei processi trasversi di C4–C6"
+    ],
+    "insertion_it": [
+      "Faccia esterna della seconda costa"
+    ],
+    "action_it": [
+      "Elevazione della seconda costa",
+      "Inclinazione omolaterale del collo"
+    ],
+    "innervation_it": "Rami anteriori dei nervi spinali C6–C8",
+    "blood_it": "Arteria cervicale ascendente; arteria cervicale trasversa",
+    "antagonists": []
+  },
+  {
+    "key": "longus colli muscle",
+    "name_it": "Lungo del collo",
+    "group_it": "Muscoli prevertebrali",
+    "origin_it": [
+      "Corpi vertebrali di C5–T3",
+      "Tubercoli anteriori dei processi trasversi di C3–C6"
+    ],
+    "insertion_it": [
+      "Tubercolo anteriore dell'atlante",
+      "Corpi vertebrali di C2–C4",
+      "Tubercoli anteriori dei processi trasversi di C5–C6"
+    ],
+    "action_it": [
+      "Flessione del collo",
+      "Inclinazione omolaterale",
+      "Stabilizzazione della lordosi cervicale"
+    ],
+    "innervation_it": "Rami anteriori dei nervi spinali C2–C6",
+    "blood_it": "Arteria vertebrale; arteria tiroidea inferiore; arteria cervicale ascendente",
+    "antagonists": [
+      "semispinalis colli muscle",
+      "splenius colli muscle"
+    ],
+    "notes_it": "È spesso coinvolto nelle distorsioni cervicali da colpo di frusta."
+  },
+  {
+    "key": "longus capitis muscle",
+    "name_it": "Lungo della testa",
+    "group_it": "Muscoli prevertebrali",
+    "origin_it": [
+      "Tubercoli anteriori dei processi trasversi di C3–C6"
+    ],
+    "insertion_it": [
+      "Faccia inferiore della parte basilare dell'occipitale"
+    ],
+    "action_it": [
+      "Flessione della testa e del tratto cervicale alto"
+    ],
+    "innervation_it": "Rami anteriori dei nervi spinali C1–C3",
+    "blood_it": "Arteria faringea ascendente; arteria vertebrale",
+    "antagonists": [
+      "semispinalis capitis muscle",
+      "splenius capitis muscle"
+    ]
+  },
+  {
+    "key": "rectus anterior capitis muscle",
+    "name_it": "Retto anteriore della testa",
+    "group_it": "Muscoli prevertebrali",
+    "origin_it": [
+      "Faccia anteriore della massa laterale dell'atlante"
+    ],
+    "insertion_it": [
+      "Parte basilare dell'occipitale, davanti al condilo"
+    ],
+    "action_it": [
+      "Flessione della testa sull'atlante"
+    ],
+    "innervation_it": "Rami anteriori dei nervi spinali C1–C2",
+    "blood_it": "Arteria vertebrale; arteria faringea ascendente",
+    "antagonists": [
+      "rectus posterior minor capitis muscle"
+    ]
+  },
+  {
+    "key": "rectus lateralis capitis muscle",
+    "name_it": "Retto laterale della testa",
+    "group_it": "Muscoli prevertebrali",
+    "origin_it": [
+      "Faccia superiore del processo trasverso dell'atlante"
+    ],
+    "insertion_it": [
+      "Processo giugulare dell'occipitale"
+    ],
+    "action_it": [
+      "Inclinazione laterale omolaterale della testa",
+      "Stabilizzazione dell'articolazione atlanto-occipitale"
+    ],
+    "innervation_it": "Rami anteriori dei nervi spinali C1–C2",
+    "blood_it": "Arteria vertebrale; arteria occipitale",
+    "antagonists": []
+  },
+  {
+    "key": "digastric muscle",
+    "name_it": "Digastrico",
+    "group_it": "Muscoli sopraioidei",
+    "origin_it": [
+      "Ventre posteriore: incisura mastoidea del temporale",
+      "Ventre anteriore: fossa digastrica della mandibola"
+    ],
+    "insertion_it": [
+      "Tendine intermedio, ancorato al corpo e al grande corno dell'osso ioide da un'ansa fibrosa"
+    ],
+    "action_it": [
+      "Abbassamento della mandibola (con ioide fisso)",
+      "Elevazione dell'osso ioide (deglutizione)"
+    ],
+    "innervation_it": "Ventre anteriore: nervo miloioideo (V3); ventre posteriore: nervo faciale (VII)",
+    "blood_it": "Ventre anteriore: arteria sottomentale; ventre posteriore: arterie occipitale e auricolare posteriore",
+    "antagonists": [
+      "masseter",
+      "temporalis muscle",
+      "medial pterygoid muscle"
+    ],
+    "notes_it": "La doppia innervazione riflette la diversa origine embriologica dei due ventri (primo e secondo arco faringeo)."
+  },
+  {
+    "key": "stylohyoid muscle",
+    "name_it": "Stiloioideo",
+    "group_it": "Muscoli sopraioidei",
+    "origin_it": [
+      "Processo stiloideo del temporale"
+    ],
+    "insertion_it": [
+      "Corpo dell'osso ioide, alla giunzione con il grande corno (si divide attorno al tendine del digastrico)"
+    ],
+    "action_it": [
+      "Elevazione e retrazione dell'osso ioide durante la deglutizione"
+    ],
+    "innervation_it": "Nervo faciale (VII)",
+    "blood_it": "Arteria facciale; arteria occipitale",
+    "antagonists": [
+      "sternohyoid muscle",
+      "omohyoid muscle"
+    ]
+  },
+  {
+    "key": "mylohyoid muscle",
+    "name_it": "Miloioideo",
+    "group_it": "Muscoli sopraioidei",
+    "origin_it": [
+      "Linea miloioidea della mandibola"
+    ],
+    "insertion_it": [
+      "Rafe miloioideo mediano",
+      "Corpo dell'osso ioide"
+    ],
+    "action_it": [
+      "Elevazione del pavimento della bocca e dell'osso ioide",
+      "Abbassamento della mandibola (con ioide fisso)"
+    ],
+    "innervation_it": "Nervo miloioideo, dal nervo alveolare inferiore (V3)",
+    "blood_it": "Arteria sottomentale; arteria sublinguale",
+    "antagonists": [
+      "sternohyoid muscle",
+      "masseter"
+    ],
+    "notes_it": "Forma il diaframma muscolare del pavimento della bocca."
+  },
+  {
+    "key": "geniohyoid muscle",
+    "name_it": "Genioioideo",
+    "group_it": "Muscoli sopraioidei",
+    "origin_it": [
+      "Spina mentale inferiore della mandibola"
+    ],
+    "insertion_it": [
+      "Faccia anteriore del corpo dell'osso ioide"
+    ],
+    "action_it": [
+      "Trazione dell'osso ioide in avanti e in alto",
+      "Abbassamento della mandibola (con ioide fisso)"
+    ],
+    "innervation_it": "Fibre del ramo anteriore di C1 veicolate dal nervo ipoglosso",
+    "blood_it": "Arteria sublinguale (arteria linguale)",
+    "antagonists": [
+      "sternohyoid muscle",
+      "omohyoid muscle"
+    ]
+  },
+  {
+    "key": "sternohyoid muscle",
+    "name_it": "Sternoioideo",
+    "group_it": "Muscoli sottoioidei",
+    "origin_it": [
+      "Faccia posteriore del manubrio dello sterno",
+      "Estremità mediale della clavicola"
+    ],
+    "insertion_it": [
+      "Margine inferiore del corpo dell'osso ioide"
+    ],
+    "action_it": [
+      "Abbassamento dell'osso ioide dopo la deglutizione e nella fonazione"
+    ],
+    "innervation_it": "Ansa cervicale (C1–C3)",
+    "blood_it": "Arteria tiroidea superiore",
+    "antagonists": [
+      "mylohyoid muscle",
+      "geniohyoid muscle",
+      "stylohyoid muscle"
+    ]
+  },
+  {
+    "key": "omohyoid muscle",
+    "name_it": "Omoioideo",
+    "group_it": "Muscoli sottoioidei",
+    "origin_it": [
+      "Ventre inferiore: margine superiore della scapola, vicino all'incisura scapolare"
+    ],
+    "insertion_it": [
+      "Ventre superiore: margine inferiore del corpo dell'osso ioide",
+      "Tendine intermedio fissato alla clavicola da una bandelletta fasciale"
+    ],
+    "action_it": [
+      "Abbassamento e stabilizzazione dell'osso ioide"
+    ],
+    "innervation_it": "Ansa cervicale (C1–C3)",
+    "blood_it": "Arteria tiroidea superiore; arteria cervicale trasversa",
+    "antagonists": [
+      "mylohyoid muscle",
+      "geniohyoid muscle",
+      "stylohyoid muscle"
+    ],
+    "notes_it": "Il suo tendine intermedio è un repere chirurgico che incrocia la guaina carotidea."
+  },
+  {
+    "key": "sternothyroid muscle",
+    "name_it": "Sternotiroideo",
+    "group_it": "Muscoli sottoioidei",
+    "origin_it": [
+      "Faccia posteriore del manubrio dello sterno, sotto lo sternoioideo",
+      "Prima cartilagine costale"
+    ],
+    "insertion_it": [
+      "Linea obliqua della cartilagine tiroide"
+    ],
+    "action_it": [
+      "Abbassamento della laringe"
+    ],
+    "innervation_it": "Ansa cervicale (C1–C3)",
+    "blood_it": "Arteria tiroidea superiore",
+    "antagonists": [
+      "thyrohyoid muscle"
+    ]
+  },
+  {
+    "key": "thyrohyoid muscle",
+    "name_it": "Tireoioideo",
+    "group_it": "Muscoli sottoioidei",
+    "origin_it": [
+      "Linea obliqua della cartilagine tiroide"
+    ],
+    "insertion_it": [
+      "Margine inferiore del grande corno e del corpo dell'osso ioide"
+    ],
+    "action_it": [
+      "Abbassamento dell'osso ioide",
+      "Elevazione della laringe con ioide fisso"
+    ],
+    "innervation_it": "Fibre del ramo anteriore di C1 veicolate dal nervo ipoglosso",
+    "blood_it": "Arteria tiroidea superiore",
+    "antagonists": [
+      "sternothyroid muscle"
+    ]
+  },
+  {
+    "key": "rectus posterior major capitis muscle",
+    "name_it": "Grande retto posteriore della testa",
+    "group_it": "Muscoli suboccipitali",
+    "origin_it": [
+      "Processo spinoso dell'epistrofeo (C2)"
+    ],
+    "insertion_it": [
+      "Parte laterale della linea nucale inferiore dell'occipitale"
+    ],
+    "action_it": [
+      "Estensione della testa",
+      "Rotazione omolaterale della testa"
+    ],
+    "innervation_it": "Nervo suboccipitale (ramo posteriore di C1)",
+    "blood_it": "Arteria vertebrale; arteria occipitale",
+    "antagonists": [
+      "rectus anterior capitis muscle",
+      "longus capitis muscle"
+    ],
+    "notes_it": "I muscoli suboccipitali sono ricchi di fusi neuromuscolari e contribuiscono molto alla propriocezione del capo."
+  },
+  {
+    "key": "rectus posterior minor capitis muscle",
+    "name_it": "Piccolo retto posteriore della testa",
+    "group_it": "Muscoli suboccipitali",
+    "origin_it": [
+      "Tubercolo posteriore dell'atlante"
+    ],
+    "insertion_it": [
+      "Parte mediale della linea nucale inferiore dell'occipitale"
+    ],
+    "action_it": [
+      "Estensione della testa",
+      "Controllo propriocettivo della posizione del capo"
+    ],
+    "innervation_it": "Nervo suboccipitale (ramo posteriore di C1)",
+    "blood_it": "Arteria vertebrale; arteria occipitale",
+    "antagonists": [
+      "rectus anterior capitis muscle",
+      "longus capitis muscle"
+    ]
+  },
+  {
+    "key": "obliquus superior capitis muscle",
+    "name_it": "Obliquo superiore della testa",
+    "group_it": "Muscoli suboccipitali",
+    "origin_it": [
+      "Processo trasverso dell'atlante"
+    ],
+    "insertion_it": [
+      "Occipitale, tra le linee nucali superiore e inferiore"
+    ],
+    "action_it": [
+      "Estensione della testa",
+      "Inclinazione omolaterale della testa"
+    ],
+    "innervation_it": "Nervo suboccipitale (ramo posteriore di C1)",
+    "blood_it": "Arteria vertebrale; arteria occipitale",
+    "antagonists": [
+      "rectus anterior capitis muscle"
+    ]
+  },
+  {
+    "key": "obliquus inferior capitis muscle",
+    "name_it": "Obliquo inferiore della testa",
+    "group_it": "Muscoli suboccipitali",
+    "origin_it": [
+      "Processo spinoso dell'epistrofeo (C2)"
+    ],
+    "insertion_it": [
+      "Processo trasverso dell'atlante"
+    ],
+    "action_it": [
+      "Rotazione omolaterale dell'atlante e quindi della testa (articolazione atlanto-assiale)"
+    ],
+    "innervation_it": "Nervo suboccipitale (ramo posteriore di C1)",
+    "blood_it": "Arteria vertebrale; arteria occipitale",
+    "antagonists": [],
+    "notes_it": "È l'unico muscolo 'della testa' che non si inserisce sul cranio."
+  },
+  {
+    "key": "serratus posterior superior muscle",
+    "name_it": "Dentato posteriore superiore",
+    "group_it": "Muscoli intermedi del dorso (spinocostali)",
+    "origin_it": [
+      "Parte inferiore del legamento nucale",
+      "Processi spinosi di C7–T3"
+    ],
+    "insertion_it": [
+      "Margine superiore delle coste II–V, lateralmente agli angoli"
+    ],
+    "action_it": [
+      "Elevazione delle coste (ruolo respiratorio modesto e discusso)"
+    ],
+    "innervation_it": "Nervi intercostali T2–T5",
+    "blood_it": "Arterie intercostali posteriori",
+    "antagonists": [
+      "serratus posterior inferior muscle"
+    ]
+  },
+  {
+    "key": "serratus posterior inferior muscle",
+    "name_it": "Dentato posteriore inferiore",
+    "group_it": "Muscoli intermedi del dorso (spinocostali)",
+    "origin_it": [
+      "Processi spinosi di T11–L2, tramite la fascia toracolombare"
+    ],
+    "insertion_it": [
+      "Margine inferiore delle coste IX–XII, lateralmente agli angoli"
+    ],
+    "action_it": [
+      "Abbassamento delle ultime coste"
+    ],
+    "innervation_it": "Nervi intercostali T9–T11 e nervo sottocostale (T12)",
+    "blood_it": "Arterie intercostali posteriori; arteria sottocostale; arterie lombari",
+    "antagonists": [
+      "serratus posterior superior muscle"
+    ]
+  },
+  {
+    "key": "erector spinae",
+    "name_it": "Erettore della colonna (sacrospinale)",
+    "group_it": "Muscoli profondi del dorso – erettore della colonna",
+    "origin_it": [
+      "Tendine comune su faccia posteriore del sacro, cresta iliaca, processi spinosi lombari e ultimi toracici"
+    ],
+    "insertion_it": [
+      "Coste, processi trasversi e spinosi delle vertebre, processo mastoideo (tramite i tre fasci: ileocostale, lunghissimo, spinale)"
+    ],
+    "action_it": [
+      "Contrazione bilaterale: estensione della colonna e della testa",
+      "Contrazione unilaterale: inclinazione omolaterale",
+      "Controllo eccentrico della flessione del tronco"
+    ],
+    "innervation_it": "Rami posteriori dei nervi spinali",
+    "blood_it": "Arterie intercostali posteriori, sottocostali e lombari (rami dorsali)",
+    "antagonists": [
+      "rectus abdominis muscle"
+    ],
+    "notes_it": "Durante la flessione completa del tronco diventa elettricamente silente (fenomeno di flessione-rilassamento) e il carico passa a legamenti e fasce."
+  },
+  {
+    "key": "iliocostalis lumborum muscle",
+    "name_it": "Ileocostale dei lombi",
+    "group_it": "Muscoli profondi del dorso – erettore della colonna",
+    "origin_it": [
+      "Cresta iliaca",
+      "Faccia posteriore del sacro",
+      "Aponeurosi dell'erettore della colonna"
+    ],
+    "insertion_it": [
+      "Angoli delle ultime 6–9 coste",
+      "Processi trasversi delle vertebre lombari superiori"
+    ],
+    "action_it": [
+      "Estensione e inclinazione omolaterale del rachide lombare",
+      "Abbassamento delle coste"
+    ],
+    "innervation_it": "Rami posteriori dei nervi spinali lombari e toracici inferiori",
+    "blood_it": "Arterie intercostali posteriori, sottocostali e lombari (rami dorsali)",
+    "antagonists": [
+      "rectus abdominis muscle"
+    ]
+  },
+  {
+    "key": "iliocostalis thoracis muscle",
+    "name_it": "Ileocostale del torace",
+    "group_it": "Muscoli profondi del dorso – erettore della colonna",
+    "origin_it": [
+      "Angoli delle coste VII–XII (medialmente all'ileocostale dei lombi)"
+    ],
+    "insertion_it": [
+      "Angoli delle coste I–VI",
+      "Processo trasverso di C7"
+    ],
+    "action_it": [
+      "Estensione e inclinazione omolaterale del rachide toracico"
+    ],
+    "innervation_it": "Rami posteriori dei nervi spinali toracici",
+    "blood_it": "Arterie intercostali posteriori (rami dorsali)",
+    "antagonists": [
+      "rectus abdominis muscle"
+    ]
+  },
+  {
+    "key": "iliocostalis colli muscle",
+    "name_it": "Ileocostale del collo",
+    "group_it": "Muscoli profondi del dorso – erettore della colonna",
+    "origin_it": [
+      "Angoli delle coste III–VI"
+    ],
+    "insertion_it": [
+      "Tubercoli posteriori dei processi trasversi di C4–C6"
+    ],
+    "action_it": [
+      "Estensione e inclinazione omolaterale del rachide cervicale"
+    ],
+    "innervation_it": "Rami posteriori dei nervi spinali cervicali inferiori e toracici superiori",
+    "blood_it": "Arteria cervicale profonda; arterie intercostali posteriori superiori",
+    "antagonists": [
+      "longus colli muscle"
+    ]
+  },
+  {
+    "key": "longissimus thoracis muscle",
+    "name_it": "Lunghissimo del torace",
+    "group_it": "Muscoli profondi del dorso – erettore della colonna",
+    "origin_it": [
+      "Aponeurosi dell'erettore della colonna",
+      "Processi trasversi e accessori delle vertebre lombari"
+    ],
+    "insertion_it": [
+      "Processi trasversi di tutte le vertebre toraciche",
+      "Coste II/III–XII, tra tubercolo e angolo"
+    ],
+    "action_it": [
+      "Estensione e inclinazione omolaterale del rachide toracico e lombare",
+      "Abbassamento delle coste"
+    ],
+    "innervation_it": "Rami posteriori dei nervi spinali toracici e lombari",
+    "blood_it": "Arterie intercostali posteriori, sottocostali e lombari (rami dorsali)",
+    "antagonists": [
+      "rectus abdominis muscle"
+    ],
+    "notes_it": "È il fascio più lungo e voluminoso dell'erettore della colonna."
+  },
+  {
+    "key": "longissimus colli muscle",
+    "name_it": "Lunghissimo del collo",
+    "group_it": "Muscoli profondi del dorso – erettore della colonna",
+    "origin_it": [
+      "Processi trasversi di T1–T5"
+    ],
+    "insertion_it": [
+      "Tubercoli posteriori dei processi trasversi di C2–C6"
+    ],
+    "action_it": [
+      "Estensione e inclinazione omolaterale del collo"
+    ],
+    "innervation_it": "Rami posteriori dei nervi spinali cervicali inferiori e toracici superiori",
+    "blood_it": "Arteria cervicale profonda; arterie intercostali posteriori superiori",
+    "antagonists": [
+      "longus colli muscle"
+    ]
+  },
+  {
+    "key": "longissimus capitis muscle",
+    "name_it": "Lunghissimo della testa",
+    "group_it": "Muscoli profondi del dorso – erettore della colonna",
+    "origin_it": [
+      "Processi trasversi di T1–T5",
+      "Processi articolari di C4–C7"
+    ],
+    "insertion_it": [
+      "Margine posteriore del processo mastoideo"
+    ],
+    "action_it": [
+      "Estensione della testa",
+      "Inclinazione e rotazione omolaterale della testa"
+    ],
+    "innervation_it": "Rami posteriori dei nervi spinali cervicali",
+    "blood_it": "Arteria occipitale; arteria cervicale profonda",
+    "antagonists": [
+      "longus capitis muscle"
+    ]
+  },
+  {
+    "key": "spinalis thoracis muscle",
+    "name_it": "Spinale del torace",
+    "group_it": "Muscoli profondi del dorso – erettore della colonna",
+    "origin_it": [
+      "Processi spinosi di T11–L2"
+    ],
+    "insertion_it": [
+      "Processi spinosi delle vertebre toraciche superiori (circa T2–T8)"
+    ],
+    "action_it": [
+      "Estensione del rachide toracico"
+    ],
+    "innervation_it": "Rami posteriori dei nervi spinali toracici",
+    "blood_it": "Arterie intercostali posteriori (rami dorsali)",
+    "antagonists": [
+      "rectus abdominis muscle"
+    ]
+  },
+  {
+    "key": "spinalis colli muscle",
+    "name_it": "Spinale del collo",
+    "group_it": "Muscoli profondi del dorso – erettore della colonna",
+    "origin_it": [
+      "Parte inferiore del legamento nucale",
+      "Processi spinosi di C7–T2"
+    ],
+    "insertion_it": [
+      "Processo spinoso dell'epistrofeo (talvolta anche C3–C4)"
+    ],
+    "action_it": [
+      "Estensione del collo"
+    ],
+    "innervation_it": "Rami posteriori dei nervi spinali cervicali",
+    "blood_it": "Arteria cervicale profonda; arteria occipitale",
+    "antagonists": [],
+    "notes_it": "Fascio incostante."
+  },
+  {
+    "key": "spinalis capitis muscle",
+    "name_it": "Spinale della testa",
+    "group_it": "Muscoli profondi del dorso – erettore della colonna",
+    "origin_it": [
+      "Processi spinosi delle ultime vertebre cervicali e prime toraciche"
+    ],
+    "insertion_it": [
+      "Occipitale, tra le linee nucali superiore e inferiore (fuso con il semispinale della testa)"
+    ],
+    "action_it": [
+      "Estensione della testa"
+    ],
+    "innervation_it": "Rami posteriori dei nervi spinali cervicali",
+    "blood_it": "Arteria occipitale; arteria cervicale profonda",
+    "antagonists": [],
+    "notes_it": "Di solito non è separabile dal semispinale della testa."
+  },
+  {
+    "key": "splenius capitis muscle",
+    "name_it": "Splenio della testa",
+    "group_it": "Muscoli profondi del dorso – spinotrasversali",
+    "origin_it": [
+      "Metà inferiore del legamento nucale",
+      "Processi spinosi di C7–T3/T4"
+    ],
+    "insertion_it": [
+      "Processo mastoideo",
+      "Terzo laterale della linea nucale superiore"
+    ],
+    "action_it": [
+      "Contrazione bilaterale: estensione della testa e del collo",
+      "Contrazione unilaterale: inclinazione e rotazione omolaterale della testa"
+    ],
+    "innervation_it": "Rami posteriori dei nervi spinali cervicali medi",
+    "blood_it": "Arteria occipitale; arteria cervicale profonda",
+    "antagonists": [
+      "longus capitis muscle",
+      "longus colli muscle"
+    ],
+    "notes_it": "Nella rotazione agisce in sinergia con lo sternocleidomastoideo del lato opposto."
+  },
+  {
+    "key": "splenius colli muscle",
+    "name_it": "Splenio del collo",
+    "group_it": "Muscoli profondi del dorso – spinotrasversali",
+    "origin_it": [
+      "Processi spinosi di T3–T6"
+    ],
+    "insertion_it": [
+      "Tubercoli posteriori dei processi trasversi di C1–C3"
+    ],
+    "action_it": [
+      "Estensione del collo",
+      "Inclinazione e rotazione omolaterale del collo"
+    ],
+    "innervation_it": "Rami posteriori dei nervi spinali cervicali inferiori",
+    "blood_it": "Arteria occipitale; arteria cervicale profonda",
+    "antagonists": [
+      "longus colli muscle"
+    ]
+  },
+  {
+    "key": "semispinalis thoracis muscle",
+    "name_it": "Semispinale del torace",
+    "group_it": "Muscoli profondi del dorso – trasversospinali",
+    "origin_it": [
+      "Processi trasversi di T6–T10"
+    ],
+    "insertion_it": [
+      "Processi spinosi di C6–T4"
+    ],
+    "action_it": [
+      "Estensione del rachide toracico",
+      "Rotazione controlaterale"
+    ],
+    "innervation_it": "Rami posteriori dei nervi spinali toracici",
+    "blood_it": "Arterie intercostali posteriori (rami dorsali)",
+    "antagonists": [
+      "rectus abdominis muscle"
+    ]
+  },
+  {
+    "key": "semispinalis colli muscle",
+    "name_it": "Semispinale del collo",
+    "group_it": "Muscoli profondi del dorso – trasversospinali",
+    "origin_it": [
+      "Processi trasversi di T1–T6"
+    ],
+    "insertion_it": [
+      "Processi spinosi di C2–C5"
+    ],
+    "action_it": [
+      "Estensione del collo",
+      "Rotazione controlaterale"
+    ],
+    "innervation_it": "Rami posteriori dei nervi spinali cervicali",
+    "blood_it": "Arteria cervicale profonda; arteria occipitale",
+    "antagonists": [
+      "longus colli muscle"
+    ]
+  },
+  {
+    "key": "semispinalis capitis muscle",
+    "name_it": "Semispinale della testa",
+    "group_it": "Muscoli profondi del dorso – trasversospinali",
+    "origin_it": [
+      "Processi trasversi di C7–T6",
+      "Processi articolari di C4–C6"
+    ],
+    "insertion_it": [
+      "Occipitale, area mediale tra le linee nucali superiore e inferiore"
+    ],
+    "action_it": [
+      "Estensione della testa",
+      "Lieve inclinazione omolaterale"
+    ],
+    "innervation_it": "Rami posteriori dei nervi spinali cervicali (compreso il nervo grande occipitale, C2)",
+    "blood_it": "Arteria occipitale; arteria cervicale profonda",
+    "antagonists": [
+      "longus capitis muscle",
+      "rectus anterior capitis muscle"
+    ],
+    "notes_it": "È il più potente estensore della testa; il nervo grande occipitale lo attraversa, possibile sede di cefalea occipitale."
+  },
+  {
+    "key": "multifidus muscles",
+    "name_it": "Multifido",
+    "group_it": "Muscoli profondi del dorso – trasversospinali",
+    "origin_it": [
+      "Faccia posteriore del sacro e spina iliaca posteriore superiore",
+      "Processi mammillari lombari",
+      "Processi trasversi toracici",
+      "Processi articolari di C4–C7"
+    ],
+    "insertion_it": [
+      "Processi spinosi delle vertebre 2–4 livelli più in alto"
+    ],
+    "action_it": [
+      "Stabilizzazione segmentale della colonna",
+      "Estensione",
+      "Rotazione controlaterale"
+    ],
+    "innervation_it": "Rami posteriori dei nervi spinali (rami mediali)",
+    "blood_it": "Arterie intercostali posteriori e lombari (rami dorsali)",
+    "antagonists": [
+      "rectus abdominis muscle"
+    ],
+    "notes_it": "Nella lombalgia cronica mostra spesso atrofia e infiltrazione adiposa; è un bersaglio degli esercizi di stabilizzazione."
+  },
+  {
+    "key": "rotatores",
+    "name_it": "Rotatori",
+    "group_it": "Muscoli profondi del dorso – trasversospinali",
+    "origin_it": [
+      "Processi trasversi delle vertebre"
+    ],
+    "insertion_it": [
+      "Lamina e base del processo spinoso della vertebra 1 (brevi) o 2 (lunghi) livelli più in alto"
+    ],
+    "action_it": [
+      "Rotazione controlaterale",
+      "Stabilizzazione e propriocezione segmentale"
+    ],
+    "innervation_it": "Rami posteriori dei nervi spinali",
+    "blood_it": "Arterie intercostali posteriori e lombari (rami dorsali)",
+    "antagonists": [],
+    "notes_it": "Sono meglio sviluppati nel tratto toracico."
+  },
+  {
+    "key": "interspinales muscles",
+    "name_it": "Interspinosi",
+    "group_it": "Muscoli profondi del dorso – segmentali brevi",
+    "origin_it": [
+      "Processo spinoso di una vertebra"
+    ],
+    "insertion_it": [
+      "Processo spinoso della vertebra sovrastante"
+    ],
+    "action_it": [
+      "Estensione della colonna",
+      "Stabilizzazione segmentale"
+    ],
+    "innervation_it": "Rami posteriori dei nervi spinali",
+    "blood_it": "Rami dorsali delle arterie segmentali",
+    "antagonists": [],
+    "notes_it": "Presenti soprattutto nei tratti cervicale e lombare."
+  },
+  {
+    "key": "intertransversarii muscles",
+    "name_it": "Intertrasversari",
+    "group_it": "Muscoli profondi del dorso – segmentali brevi",
+    "origin_it": [
+      "Processo trasverso di una vertebra"
+    ],
+    "insertion_it": [
+      "Processo trasverso della vertebra sovrastante"
+    ],
+    "action_it": [
+      "Inclinazione laterale della colonna",
+      "Stabilizzazione segmentale"
+    ],
+    "innervation_it": "Rami posteriori e anteriori dei nervi spinali",
+    "blood_it": "Rami dorsali delle arterie segmentali",
+    "antagonists": [],
+    "notes_it": "Ben sviluppati nei tratti cervicale e lombare."
+  },
+  {
+    "key": "levatores costarum",
+    "name_it": "Elevatori delle coste",
+    "group_it": "Muscoli profondi del dorso – segmentali brevi",
+    "origin_it": [
+      "Apici dei processi trasversi di C7–T11"
+    ],
+    "insertion_it": [
+      "Faccia esterna della costa sottostante (brevi) o di due livelli sotto (lunghi), tra tubercolo e angolo"
+    ],
+    "action_it": [
+      "Elevazione delle coste",
+      "Inclinazione laterale e rotazione del rachide toracico"
+    ],
+    "innervation_it": "Rami posteriori dei nervi spinali C8–T11",
+    "blood_it": "Arterie intercostali posteriori",
+    "antagonists": []
+  },
+  {
+    "key": "external intercostal muscles",
+    "name_it": "Intercostali esterni",
+    "group_it": "Muscoli della parete toracica",
+    "origin_it": [
+      "Margine inferiore della costa sovrastante"
+    ],
+    "insertion_it": [
+      "Margine superiore della costa sottostante (fibre dirette in basso e in avanti)"
+    ],
+    "action_it": [
+      "Elevazione delle coste in inspirazione",
+      "Irrigidimento degli spazi intercostali"
+    ],
+    "innervation_it": "Nervi intercostali (T1–T11)",
+    "blood_it": "Arterie intercostali posteriori e anteriori",
+    "antagonists": [
+      "internal intercostal muscles"
+    ],
+    "notes_it": "Anteriormente, verso le cartilagini costali, sono sostituiti dalla membrana intercostale esterna."
+  },
+  {
+    "key": "internal intercostal muscles",
+    "name_it": "Intercostali interni",
+    "group_it": "Muscoli della parete toracica",
+    "origin_it": [
+      "Margine superiore e faccia interna della costa sottostante"
+    ],
+    "insertion_it": [
+      "Margine inferiore della costa sovrastante (fibre dirette in basso e indietro)"
+    ],
+    "action_it": [
+      "Abbassamento delle coste in espirazione forzata",
+      "Parte intercartilaginea: coadiuva l'inspirazione",
+      "Irrigidimento degli spazi intercostali"
+    ],
+    "innervation_it": "Nervi intercostali (T1–T11)",
+    "blood_it": "Arterie intercostali posteriori e anteriori",
+    "antagonists": [
+      "external intercostal muscles"
+    ]
+  },
+  {
+    "key": "innermost intercostal muscles",
+    "name_it": "Intercostali intimi",
+    "group_it": "Muscoli della parete toracica",
+    "origin_it": [
+      "Faccia interna della costa sottostante"
+    ],
+    "insertion_it": [
+      "Faccia interna della costa sovrastante"
+    ],
+    "action_it": [
+      "Coadiuvano gli intercostali interni"
+    ],
+    "innervation_it": "Nervi intercostali (T1–T11)",
+    "blood_it": "Arterie intercostali posteriori e anteriori",
+    "antagonists": [
+      "external intercostal muscles"
+    ],
+    "notes_it": "Sono separati dagli intercostali interni dal fascio vasculonervoso intercostale."
+  },
+  {
+    "key": "subcostal muscles",
+    "name_it": "Sottocostali",
+    "group_it": "Muscoli della parete toracica",
+    "origin_it": [
+      "Faccia interna delle coste inferiori, vicino agli angoli"
+    ],
+    "insertion_it": [
+      "Margine superiore della seconda o terza costa sottostante"
+    ],
+    "action_it": [
+      "Abbassamento delle coste"
+    ],
+    "innervation_it": "Nervi intercostali inferiori",
+    "blood_it": "Arterie intercostali posteriori",
+    "antagonists": [
+      "external intercostal muscles"
+    ]
+  },
+  {
+    "key": "transversus thoracis muscle",
+    "name_it": "Trasverso del torace",
+    "group_it": "Muscoli della parete toracica",
+    "origin_it": [
+      "Faccia posteriore della parte inferiore del corpo dello sterno e del processo xifoideo"
+    ],
+    "insertion_it": [
+      "Faccia interna delle cartilagini costali II–VI"
+    ],
+    "action_it": [
+      "Abbassamento delle cartilagini costali (espirazione)"
+    ],
+    "innervation_it": "Nervi intercostali T2–T6",
+    "blood_it": "Arteria toracica interna",
+    "antagonists": [
+      "external intercostal muscles"
+    ]
+  },
+  {
+    "key": "diaphragm",
+    "name_it": "Diaframma",
+    "group_it": "Muscoli respiratori – diaframma",
+    "origin_it": [
+      "Parte sternale: faccia posteriore del processo xifoideo",
+      "Parte costale: faccia interna delle cartilagini costali e delle coste VII–XII",
+      "Parte lombare: pilastri sui corpi di L1–L3 (destro) e L1–L2 (sinistro); legamenti arcuati"
+    ],
+    "insertion_it": [
+      "Centro tendineo"
+    ],
+    "action_it": [
+      "Principale muscolo inspiratorio: contraendosi si abbassa e aumenta il diametro verticale del torace",
+      "Aumenta la pressione addominale (minzione, defecazione, parto)",
+      "Contribuisce alla funzione sfinterica sull'esofago (pilastro destro)"
+    ],
+    "innervation_it": "Nervo frenico (C3–C5)",
+    "blood_it": "Arterie freniche superiori e inferiori; arterie pericardiofreniche e muscolofreniche",
+    "antagonists": [
+      "transversus abdominis muscle",
+      "internal intercostal muscles"
+    ],
+    "notes_it": "Un'irritazione del diaframma può dare dolore riferito alla spalla per l'origine radicolare C3–C5 del frenico."
+  },
+  {
+    "key": "rectus abdominis muscle",
+    "name_it": "Retto dell'addome",
+    "group_it": "Parete addominale anterolaterale",
+    "origin_it": [
+      "Cresta pubica e sinfisi pubica"
+    ],
+    "insertion_it": [
+      "Processo xifoideo",
+      "Cartilagini costali V–VII"
+    ],
+    "action_it": [
+      "Flessione del tronco",
+      "Retroversione del bacino",
+      "Compressione dei visceri addominali"
+    ],
+    "innervation_it": "Nervi toracoaddominali (T7–T11) e nervo sottocostale (T12)",
+    "blood_it": "Arterie epigastriche superiore e inferiore",
+    "antagonists": [
+      "erector spinae"
+    ],
+    "notes_it": "Le intersezioni tendinee lo dividono in ventri visibili negli individui magri; la diastasi dei retti è frequente dopo la gravidanza."
+  },
+  {
+    "key": "pyramidalis muscle",
+    "name_it": "Piramidale",
+    "group_it": "Parete addominale anterolaterale",
+    "origin_it": [
+      "Corpo del pube, davanti all'inserzione del retto"
+    ],
+    "insertion_it": [
+      "Linea alba"
+    ],
+    "action_it": [
+      "Tensione della linea alba"
+    ],
+    "innervation_it": "Nervo sottocostale (T12)",
+    "blood_it": "Arteria epigastrica inferiore",
+    "antagonists": [],
+    "notes_it": "Muscolo incostante."
+  },
+  {
+    "key": "external abdominal oblique muscle",
+    "name_it": "Obliquo esterno dell'addome",
+    "group_it": "Parete addominale anterolaterale",
+    "origin_it": [
+      "Faccia esterna delle coste V–XII"
+    ],
+    "insertion_it": [
+      "Linea alba",
+      "Tubercolo pubico",
+      "Metà anteriore della cresta iliaca",
+      "Il margine inferiore della sua aponeurosi forma il legamento inguinale"
+    ],
+    "action_it": [
+      "Contrazione bilaterale: flessione del tronco e compressione addominale",
+      "Contrazione unilaterale: inclinazione omolaterale e rotazione controlaterale del tronco"
+    ],
+    "innervation_it": "Nervi toracoaddominali (T7–T11) e nervo sottocostale (T12)",
+    "blood_it": "Arterie intercostali posteriori inferiori; arteria epigastrica inferiore; arteria circonflessa iliaca profonda",
+    "antagonists": [
+      "erector spinae"
+    ],
+    "notes_it": "Nella rotazione del tronco agisce in sinergia con l'obliquo interno del lato opposto."
+  },
+  {
+    "key": "internal abdominal oblique muscle",
+    "name_it": "Obliquo interno dell'addome",
+    "group_it": "Parete addominale anterolaterale",
+    "origin_it": [
+      "Fascia toracolombare",
+      "Due terzi anteriori della cresta iliaca",
+      "Metà laterale del legamento inguinale"
+    ],
+    "insertion_it": [
+      "Margine inferiore delle coste X–XII",
+      "Linea alba (tramite la guaina del retto)",
+      "Cresta pubica e linea pettinea (falce inguinale)"
+    ],
+    "action_it": [
+      "Contrazione bilaterale: flessione del tronco e compressione addominale",
+      "Contrazione unilaterale: inclinazione e rotazione omolaterale del tronco"
+    ],
+    "innervation_it": "Nervi toracoaddominali (T7–T11), nervo sottocostale (T12), nervi ileoipogastrico e ileoinguinale (L1)",
+    "blood_it": "Arterie intercostali posteriori inferiori; arterie epigastriche; arteria circonflessa iliaca profonda",
+    "antagonists": [
+      "erector spinae"
+    ]
+  },
+  {
+    "key": "cremaster",
+    "name_it": "Cremastere",
+    "group_it": "Parete addominale anterolaterale",
+    "origin_it": [
+      "Margine inferiore dell'obliquo interno",
+      "Legamento inguinale"
+    ],
+    "insertion_it": [
+      "Tubercolo pubico; anse muscolari attorno al funicolo spermatico e al testicolo"
+    ],
+    "action_it": [
+      "Elevazione del testicolo"
+    ],
+    "innervation_it": "Nervo genitofemorale, ramo genitale (L1–L2)",
+    "blood_it": "Arteria cremasterica (arteria epigastrica inferiore)",
+    "antagonists": [],
+    "notes_it": "Il riflesso cremasterico (stimolazione della faccia mediale della coscia) esplora i segmenti L1–L2."
+  },
+  {
+    "key": "transversus abdominis muscle",
+    "name_it": "Trasverso dell'addome",
+    "group_it": "Parete addominale anterolaterale",
+    "origin_it": [
+      "Faccia interna delle cartilagini costali VII–XII",
+      "Fascia toracolombare",
+      "Cresta iliaca",
+      "Terzo laterale del legamento inguinale"
+    ],
+    "insertion_it": [
+      "Linea alba (tramite la guaina del retto)",
+      "Cresta pubica e linea pettinea (falce inguinale)"
+    ],
+    "action_it": [
+      "Compressione dei visceri addominali (espirazione forzata, tosse, ponzamento)",
+      "Stabilizzazione lombopelvica tramite la tensione della fascia toracolombare"
+    ],
+    "innervation_it": "Nervi toracoaddominali (T7–T11), nervo sottocostale (T12), nervi ileoipogastrico e ileoinguinale (L1)",
+    "blood_it": "Arterie intercostali posteriori inferiori; arteria epigastrica inferiore; arteria circonflessa iliaca profonda",
+    "antagonists": [
+      "diaphragm"
+    ],
+    "notes_it": "Si attiva in anticipo rispetto ai movimenti degli arti ed è centrale negli esercizi di controllo del 'core'."
+  },
+  {
+    "key": "quadratus lumborum muscle",
+    "name_it": "Quadrato dei lombi",
+    "group_it": "Parete addominale posteriore",
+    "origin_it": [
+      "Labbro interno della cresta iliaca",
+      "Legamento ileolombare"
+    ],
+    "insertion_it": [
+      "Margine inferiore della XII costa",
+      "Processi trasversi di L1–L4"
+    ],
+    "action_it": [
+      "Inclinazione omolaterale del tronco",
+      "Fissa la XII costa durante l'inspirazione",
+      "Contrazione bilaterale: estensione del rachide lombare",
+      "Con colonna fissa: elevazione dell'emibacino"
+    ],
+    "innervation_it": "Nervo sottocostale (T12) e rami anteriori L1–L4",
+    "blood_it": "Arterie lombari; arteria sottocostale; arteria ileolombare",
+    "antagonists": [],
+    "notes_it": "È una fonte frequente di lombalgia muscolare e un importante stabilizzatore laterale nella deambulazione."
+  },
+  {
+    "key": "levator ani",
+    "name_it": "Elevatore dell'ano",
+    "group_it": "Diaframma pelvico",
+    "origin_it": [
+      "Faccia posteriore del corpo del pube",
+      "Arco tendineo dell'elevatore dell'ano (fascia otturatoria)",
+      "Spina ischiatica"
+    ],
+    "insertion_it": [
+      "Corpo perineale",
+      "Pareti del canale anale e del retto",
+      "Legamento anococcigeo e coccige"
+    ],
+    "action_it": [
+      "Sostegno dei visceri pelvici",
+      "Resistenza agli aumenti della pressione addominale",
+      "Contributo alla continenza fecale (angolo anorettale) e urinaria"
+    ],
+    "innervation_it": "Nervo dell'elevatore dell'ano (rami anteriori S3–S4); rami del nervo pudendo (S2–S4)",
+    "blood_it": "Arteria glutea inferiore; arteria pudenda interna; arteria vescicale inferiore",
+    "antagonists": [],
+    "notes_it": "Il parto vaginale può lesionarlo, con rischio di prolasso degli organi pelvici e incontinenza."
+  },
+  {
+    "key": "pubococcygeus muscle",
+    "name_it": "Pubococcigeo",
+    "group_it": "Diaframma pelvico",
+    "origin_it": [
+      "Faccia posteriore del corpo del pube",
+      "Parte anteriore dell'arco tendineo dell'elevatore dell'ano"
+    ],
+    "insertion_it": [
+      "Legamento anococcigeo",
+      "Coccige"
+    ],
+    "action_it": [
+      "Sostegno dei visceri pelvici",
+      "Contributo alla continenza"
+    ],
+    "innervation_it": "Nervo dell'elevatore dell'ano (rami anteriori S3–S4); rami del nervo pudendo (S2–S4)",
+    "blood_it": "Arteria glutea inferiore; arteria pudenda interna; arteria vescicale inferiore",
+    "antagonists": [],
+    "notes_it": "È la parte principale dell'elevatore dell'ano, bersaglio della riabilitazione del pavimento pelvico."
+  },
+  {
+    "key": "iliococcygeus muscle",
+    "name_it": "Ileococcigeo",
+    "group_it": "Diaframma pelvico",
+    "origin_it": [
+      "Parte posteriore dell'arco tendineo dell'elevatore dell'ano",
+      "Spina ischiatica"
+    ],
+    "insertion_it": [
+      "Legamento anococcigeo",
+      "Coccige"
+    ],
+    "action_it": [
+      "Sostegno dei visceri pelvici"
+    ],
+    "innervation_it": "Nervo dell'elevatore dell'ano (rami anteriori S3–S4); rami del nervo pudendo (S2–S4)",
+    "blood_it": "Arteria glutea inferiore; arteria pudenda interna; arteria vescicale inferiore",
+    "antagonists": []
+  },
+  {
+    "key": "coccygeus muscle",
+    "name_it": "Coccigeo",
+    "group_it": "Diaframma pelvico",
+    "origin_it": [
+      "Spina ischiatica",
+      "Legamento sacrospinoso"
+    ],
+    "insertion_it": [
+      "Margini laterali del coccige e della parte inferiore del sacro"
+    ],
+    "action_it": [
+      "Sostegno dei visceri pelvici",
+      "Flessione del coccige"
+    ],
+    "innervation_it": "Rami anteriori S3–S4",
+    "blood_it": "Arteria glutea inferiore; arteria pudenda interna",
+    "antagonists": [],
+    "notes_it": "È in gran parte fuso con il legamento sacrospinoso."
+  },
+  {
+    "key": "superficial transverse perineal muscle",
+    "name_it": "Trasverso superficiale del perineo",
+    "group_it": "Perineo – spazio superficiale",
+    "origin_it": [
+      "Faccia interna del ramo dell'ischio e tuberosità ischiatica"
+    ],
+    "insertion_it": [
+      "Corpo perineale"
+    ],
+    "action_it": [
+      "Stabilizzazione del corpo perineale"
+    ],
+    "innervation_it": "Nervo pudendo, ramo perineale (S2–S4)",
+    "blood_it": "Arteria pudenda interna (arteria perineale)",
+    "antagonists": []
+  },
+  {
+    "key": "ischiocavernosus muscle",
+    "name_it": "Ischiocavernoso",
+    "group_it": "Perineo – spazio superficiale",
+    "origin_it": [
+      "Faccia interna del ramo dell'ischio e tuberosità ischiatica"
+    ],
+    "insertion_it": [
+      "Faccia inferiore e mediale del corpo cavernoso del pene o del clitoride",
+      "Membrana perineale"
+    ],
+    "action_it": [
+      "Mantenimento dell'erezione, comprimendo il deflusso venoso dei corpi cavernosi"
+    ],
+    "innervation_it": "Nervo pudendo, ramo perineale (S2–S4)",
+    "blood_it": "Arteria pudenda interna (arteria perineale)",
+    "antagonists": [],
+    "notes_it": "Riveste la radice (crus) del pene o del clitoride."
+  },
+  {
+    "key": "bulbospongiosus muscle",
+    "name_it": "Bulbospongioso",
+    "group_it": "Perineo – spazio superficiale",
+    "origin_it": [
+      "Corpo perineale",
+      "Nel maschio: rafe mediano sulla faccia inferiore del bulbo del pene"
+    ],
+    "insertion_it": [
+      "Nel maschio: membrana perineale, corpo spongioso e faccia dorsale dei corpi cavernosi",
+      "Nella femmina: arco pubico e corpi cavernosi del clitoride, attorno ai bulbi del vestibolo"
+    ],
+    "action_it": [
+      "Nel maschio: svuotamento dell'uretra (fine minzione, eiaculazione) e contributo all'erezione",
+      "Nella femmina: restringimento dell'ostio vaginale e contributo all'erezione del clitoride"
+    ],
+    "innervation_it": "Nervo pudendo, ramo perineale (S2–S4)",
+    "blood_it": "Arteria pudenda interna (arteria perineale)",
+    "antagonists": []
+  },
+  {
+    "key": "deep transverse perineal muscle",
+    "name_it": "Trasverso profondo del perineo",
+    "group_it": "Perineo – spazio profondo",
+    "origin_it": [
+      "Faccia interna del ramo dell'ischio"
+    ],
+    "insertion_it": [
+      "Corpo perineale",
+      "Rafe mediano con il controlaterale"
+    ],
+    "action_it": [
+      "Stabilizzazione del corpo perineale e sostegno della prostata o della vagina"
+    ],
+    "innervation_it": "Nervo pudendo, ramo perineale (S2–S4)",
+    "blood_it": "Arteria pudenda interna (arteria perineale)",
+    "antagonists": [],
+    "notes_it": "Nella donna è spesso poco sviluppato e in gran parte sostituito da tessuto fibroso e muscolo liscio."
+  },
+  {
+    "key": "male external urethral sphincter",
+    "name_it": "Sfintere esterno dell'uretra (maschile)",
+    "group_it": "Perineo – spazio profondo",
+    "origin_it": [
+      "Ramo ischiopubico e membrana perineale (fibre circolari attorno all'uretra membranosa)"
+    ],
+    "insertion_it": [
+      "Anello attorno all'uretra membranosa, con fibre che risalgono sulla prostata",
+      "Corpo perineale"
+    ],
+    "action_it": [
+      "Chiusura volontaria dell'uretra (continenza urinaria)"
+    ],
+    "innervation_it": "Nervo pudendo (S2–S4)",
+    "blood_it": "Arteria pudenda interna (arteria perineale)",
+    "antagonists": [],
+    "notes_it": "Il suo danno durante la prostatectomia radicale è una causa di incontinenza."
+  },
+  {
+    "key": "female external urethral sphincter",
+    "name_it": "Sfintere esterno dell'uretra (femminile)",
+    "group_it": "Perineo – spazio profondo",
+    "origin_it": [
+      "Fibre circolari attorno al terzo medio dell'uretra"
+    ],
+    "insertion_it": [
+      "Anello attorno all'uretra; si continua con il compressore dell'uretra e lo sfintere uretrovaginale"
+    ],
+    "action_it": [
+      "Chiusura volontaria dell'uretra (continenza urinaria)"
+    ],
+    "innervation_it": "Nervo pudendo (S2–S4)",
+    "blood_it": "Arteria pudenda interna (arteria perineale)",
+    "antagonists": []
+  },
+  {
+    "key": "compressor urethrae",
+    "name_it": "Compressore dell'uretra",
+    "group_it": "Perineo – spazio profondo",
+    "origin_it": [
+      "Ramo ischiopubico"
+    ],
+    "insertion_it": [
+      "Si unisce al controlaterale davanti all'uretra"
+    ],
+    "action_it": [
+      "Compressione dell'uretra (continenza)"
+    ],
+    "innervation_it": "Nervo pudendo (S2–S4)",
+    "blood_it": "Arteria pudenda interna (arteria perineale)",
+    "antagonists": [],
+    "notes_it": "Presente nella donna."
+  },
+  {
+    "key": "sphincter urethrovaginalis",
+    "name_it": "Sfintere uretrovaginale",
+    "group_it": "Perineo – spazio profondo",
+    "origin_it": [
+      "Corpo perineale"
+    ],
+    "insertion_it": [
+      "Fibre che circondano l'uretra e le pareti laterali della vagina"
+    ],
+    "action_it": [
+      "Compressione dell'uretra",
+      "Contributo alla chiusura della vagina"
+    ],
+    "innervation_it": "Nervo pudendo (S2–S4)",
+    "blood_it": "Arteria pudenda interna (arteria perineale)",
+    "antagonists": [],
+    "notes_it": "Presente nella donna."
+  },
+  {
+    "key": "external anal sphincter",
+    "name_it": "Sfintere esterno dell'ano",
+    "group_it": "Perineo – regione anale",
+    "origin_it": [
+      "Corpo perineale"
+    ],
+    "insertion_it": [
+      "Legamento anococcigeo e coccige; parti sottocutanea, superficiale e profonda circondano il canale anale"
+    ],
+    "action_it": [
+      "Chiusura volontaria del canale anale (continenza fecale)"
+    ],
+    "innervation_it": "Nervo rettale inferiore (nervo pudendo, S2–S4); rami di S4",
+    "blood_it": "Arterie rettali inferiori (arteria pudenda interna)",
+    "antagonists": [],
+    "notes_it": "Le lacerazioni ostetriche di III–IV grado lo coinvolgono e possono causare incontinenza fecale."
+  }
+]

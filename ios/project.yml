@@ -1,0 +1,67 @@
+# Progetto Xcode generato con XcodeGen (https://github.com/yonaskolb/XcodeGen).
+# NON TESTATO: nessun Mac disponibile durante lo sviluppo.
+#
+# Uso (su un Mac, dalla radice del repository):  tools/build-ios.sh
+# oppure a mano:  cargo build --release -p atlante-app --lib --target aarch64-apple-ios
+#                 cd ios && xcodegen generate && open Atlante.xcodeproj
+name: Atlante
+options:
+  bundleIdPrefix: app.atlante
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    # Per firmare su dispositivo imposta il tuo Team ID (o passalo da riga di comando:
+    # DEVELOPMENT_TEAM=XXXXXXXXXX tools/build-ios.sh).
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+targets:
+  Atlante:
+    type: application
+    platform: iOS
+    sources:
+      - path: Atlante
+    info:
+      path: Atlante/Info.plist
+      properties:
+        CFBundleDisplayName: Atlante
+        CFBundleName: Atlante
+        CFBundleShortVersionString: "0.1.0"
+        CFBundleVersion: "1"
+        LSRequiresIPhoneOS: true
+        UIRequiresFullScreen: false
+        UIStatusBarHidden: false
+        UIViewControllerBasedStatusBarAppearance: true
+        UIUserInterfaceStyle: Automatic
+        UILaunchStoryboardName: LaunchScreen
+        UIRequiredDeviceCapabilities: [arm64, metal]
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.atlante.anatomia
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ENABLE_BITCODE: NO
+        # Staticlib Rust: scelta per SDK (dispositivo / simulatore Apple Silicon).
+        "LIBRARY_SEARCH_PATHS[sdk=iphoneos*]": "$(SRCROOT)/../target/aarch64-apple-ios/release"
+        "LIBRARY_SEARCH_PATHS[sdk=iphonesimulator*]": "$(SRCROOT)/../target/aarch64-apple-ios-sim/release"
+        OTHER_LDFLAGS: ["-latlante_app", "-lc++", "-lz"]
+        # I simboli Metal/UIKit arrivano dai framework collegati qui sotto.
+    dependencies:
+      - sdk: Metal.framework
+      - sdk: MetalKit.framework
+      - sdk: QuartzCore.framework
+      - sdk: UIKit.framework
+      - sdk: CoreGraphics.framework
+      - sdk: Foundation.framework
+      - sdk: AudioToolbox.framework
+      - sdk: CoreFoundation.framework

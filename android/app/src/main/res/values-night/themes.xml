@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tema a bordo a bordo; il disegno delle barre di sistema e' trasparente. -->
+    <style name="Theme.Atlante" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/atlante_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+    </style>
+</resources>

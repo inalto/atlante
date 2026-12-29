@@ -1,0 +1,233 @@
+# Atlante
+
+Atlante è un atlante 3D di **anatomia umana, muscoli e cinesiologia**, scritto in Rust per
+Windows, Linux, macOS, Android e iOS. È un progetto originale che usa **solo dati con licenza aperta**:
+si può ruotare e ingrandire il corpo, selezionare le strutture, isolarle o sfumarle, togliere
+gli strati uno alla volta e vedere i movimenti articolari con i ruoli di agonisti, sinergisti e antagonisti.
+L'interfaccia è in italiano e si adatta a telefono, tablet e desktop.
+
+Stato: **prima versione in sviluppo**. Tutte le schermate (Esplora, Cerca, Sfoglia, Studio con preferiti e quiz,
+Altro con impostazioni, glossario e crediti) funzionano su desktop; le piattaforme mobili non sono ancora
+state compilate (vedi la tabella di verifica).
+
+## Dati e licenze
+
+| Dato | Fonte | Licenza |
+|---|---|---|
+| Modelli 3D, zone di inserzione, nomi multilingue | Z-Anatomy (si basa su BodyParts3D) | CC BY-SA 4.0 |
+| Modello 3D dei reni (file FJ3145, FJ3147), identificativi FMA | BodyParts3D 4.0 | CC BY 4.0 (verificata sulla pagina ufficiale, aggiornata il 27/02/2025). Il `License.txt` di Z-Anatomy cita per BodyParts3D la licenza precedente, CC BY-SA 2.1 JP: i crediti riportano entrambe le attribuzioni |
+| Superfici della corteccia cerebrale (giri e solchi, tramite Z-Anatomy) | "Brain for Blender" di Anderson M. Winkler (brainder.org) | CC BY-SA 3.0 (verificata sulla pagina della fonte; provenienza controllata con `tools/check_brainder.py`) |
+| Fatti sui muscoli (origine, inserzione, innervazione, azione) | Wikidata | CC0 |
+| Brevi testi introduttivi | Wikipedia (it) | CC BY-SA 4.0 |
+| Brevi descrizioni in inglese (definizioni incluse in Z-Anatomy) | Wikipedia (en) | CC BY-SA 3.0 |
+| Schede muscolo, cinesiologia (con capsule e legamenti di ogni articolazione), descrizioni di legamenti, capsule e parti di muscolo, glossario | scritti per Atlante (`data/curated/`) | CC BY-SA 4.0 |
+| Caratteri Inter e Source Serif 4 | — | SIL OFL 1.1 |
+| Icone dell'interfaccia (parte dell'app, non del pack) | Phosphor Icons via `egui-phosphor` | MIT |
+
+* **Pack dati** (`assets/atlante.pack`): CC BY-SA 4.0. Chi lo ridistribuisce deve attribuire le fonti
+  e mantenere la stessa licenza. Dettagli e testi di attribuzione in [`LICENSE-DATA.md`](LICENSE-DATA.md);
+  l'app li mostra in Altro > Crediti.
+* **Codice sorgente**: la licenza **non è ancora stata scelta** dal proprietario (vedi `LICENSE-DATA.md`).
+* Escluse dal pack perché derivate da fonti non commerciali o senza licenza verificabile: orecchio interno,
+  rene di Z-Anatomy (sostituito dal rene di BodyParts3D) e sostanza bianca cerebrale. I **nervi cranici** (54 oggetti) sono inclusi per decisione del proprietario,
+  con la licenza CC BY 4.0 dichiarata da Z-Anatomy per il modello dell'Università di Dundee, non verificabile
+  alla fonte (vedi `LICENSE-DATA.md`).
+* **Le cartelle `crates/atlas-*` (e il loro `assets`) sono codice precedente e NON fanno parte
+  dell'app a dati aperti**: Atlante non le usa, non le legge e non le distribuisce.
+
+## Struttura del repository
+
+```
+crates/
+  atlante-core     modello di dominio, formato pack (lettura/scrittura), ricerca
+  atlante-pack     strumento desktop: export grezzo + dati curati -> assets/atlante.pack
+  atlante-render   renderer wgpu: scena, camera, picking, contorni, ghost
+  atlante-app      winit + egui: interfaccia adattiva; libreria (android_main, atlante_ios_main) + binario `atlante`
+  atlas-*          codice precedente, NON parte di Atlante (non compilarlo, non usarlo)
+tools/             blender_export.py, import_bp3d.py, check_raw.py, check_brainder.py, fetch_wikidata.py, script di build (build-*.ps1/.sh)
+data/curated/      JSON scritti a mano (muscoli, cinesiologia, descrizioni, glossario, crediti)
+data/wikidata/     export normalizzati (CC0 / estratti Wikipedia)
+build-data/        sorgenti scaricate, export grezzo, screenshot (grande, non versionato)
+assets/            atlante.pack, fonts/
+android/           progetto Gradle (GameActivity)
+ios/               project.yml per XcodeGen
+packaging/         .desktop Linux, note sul bundle macOS e sui pacchetti di sistema
+dist-open/         output degli script di build desktop
+docs/              DESIGN.md (contratto), research/ (stack, UX, modelli, dati)
+```
+
+Con Cargo usare sempre `-p atlante-app` (o gli altri crate `atlante-*`), mai l'intero workspace.
+
+## Ricostruire il pack dati da zero
+
+Il pack incluso (`assets/atlante.pack`) è già pronto; questi passi servono solo per rigenerarlo.
+
+1. **Sorgenti**: `build-data/sources/zanatomy/` con `Z-Anatomy.zip` (contiene `Startup.blend`) e `TA2.csv`
+   dal repository Z-Anatomy. Il `.blend` non va mai eseguito con gli script automatici abilitati.
+2. **Export da Blender** (Blender installato, modalità senza interfaccia):
+   ```
+   blender -b --factory-startup --disable-autoexec <Startup.blend> --python tools/blender_export.py -- build-data/raw
+   ```
+   produce `build-data/raw/manifest.json`, `meshes.raw` ed `export_log.json` (contratto in `docs/DESIGN.md`, sezione 5).
+   Controllo: `python tools/check_raw.py` (serve numpy; va bene il Python incluso in Blender).
+3. **Reni da BodyParts3D** (facoltativo): scaricare dall'archivio ufficiale
+   <https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/> `partof_BP3D_4.0_obj_99.zip` e
+   `isa_BP3D_4.0_obj_99.zip`, estrarli in `build-data/sources/bp3d/obj/`, poi
+   `python tools/import_bp3d.py` (numpy). Scrive `build-data/raw_bp3d/` (stesso contratto dell'export,
+   più `validation.json` con le distanze di controllo); il packer la usa da sola se esiste.
+4. **Dati Wikidata** (facoltativo, già in `data/wikidata/`): `python tools/fetch_wikidata.py` (solo libreria standard).
+5. **Costruzione del pack**:
+   ```
+   cargo run --release -p atlante-pack -- build
+   cargo run --release -p atlante-pack -- info assets/atlante.pack
+   ```
+   I percorsi predefiniti sono relativi alla radice del repository (`--raw`, `--extra-raw`, `--curated`,
+   `--wikidata`, `--ta2`, `--out`, `--report`). `--extra-raw` sostituisce l'export aggiuntivo predefinito
+   (`build-data/raw_bp3d`; una stessa cartella si carica una volta sola), `--no-extra-raw` costruisce dal solo `--raw`.
+   Il rapporto è in `build-data/pack_report.json` (anche le suddivisioni fatte, sezione `split`, i gruppi d'organo,
+   `organ_groups`, le correzioni alla gerarchia dell'export, `hierarchy_fixes`, e gli oggetti esclusi per licenza,
+   `excluded_licence`).
+   Controllo facoltativo della provenienza della corteccia: scaricare da <https://brainder.org/research/brain-for-blender/>
+   `pial_Full_obj.tar.bz2` e `pial_Destrieux_obj.tar.bz2`, estrarli in `build-data/sources/brainder/pial_full/` e
+   `.../pial_destrieux/`, poi `python tools/check_brainder.py` (numpy; va bene il Python di Blender).
+6. Ricompilare l'app: il pack viene incorporato con `include_bytes!`.
+
+## Eseguire e compilare
+
+Requisiti comuni: Rust stabile recente (egui 0.38 richiede Rust 1.95 o successivo) e una GPU con Vulkan, Metal o DirectX 12.
+
+### Windows
+```
+cargo run --release -p atlante-app
+tools\build-desktop.ps1          # produce dist-open\windows-x86_64\ (exe + pack + licenze)
+```
+### Linux
+Pacchetti di sistema e file `.desktop`: vedi `packaging/README.md`.
+```
+tools/build-desktop.sh           # produce dist-open/linux-<arch>/
+```
+### macOS
+```
+tools/build-desktop.sh           # produce dist-open/macos-<arch>/ ; per il bundle .app vedi packaging/README.md
+```
+### Android
+Prerequisiti (lo script li controlla e dà istruzioni in italiano): target Rust
+`aarch64-linux-android` e `x86_64-linux-android`, `cargo install cargo-ndk`, Android SDK
+(`ANDROID_HOME`, piattaforma 35), un NDK (consigliato r28+: pagine da 16 KB di default), JDK 17+,
+Gradle 8.9+ (una volta: `cd android; gradle wrapper --gradle-version 8.10.2`; il jar del wrapper non è nel repository).
+```
+tools\build-android.ps1 -ControllaSolo   # solo verifica dei prerequisiti
+tools\build-android.ps1                  # APK debug in android\app\build\outputs\apk\
+tools\build-android.ps1 -Variante release
+```
+Equivale a: `cargo ndk -t arm64-v8a -t x86_64 -o android/app/src/main/jniLibs build --release -p atlante-app --lib`
+seguito da `gradlew assembleDebug` in `android/`. Versione richiesta da android-activity 0.6.1:
+`androidx.games:games-activity:4.4.0`. Su mobile il livello di dettaglio predefinito è LOD 1 (~0,5 M triangoli) e MSAA 1.
+
+### iOS (richiede un Mac)
+```
+tools/build-ios.sh [sim|device|both]     # cargo (staticlib) + xcodegen + xcodebuild
+```
+Per il dispositivo servono un Team ID Apple (`DEVELOPMENT_TEAM=...`) e la firma.
+
+### Opzioni da riga di comando (desktop)
+`--pack <file>` usa un pack diverso (altrimenti `atlante.pack` accanto all'eseguibile, poi quello incorporato),
+`--lod 0|1`, `--msaa 1|4`, `--help`. Il registro è su stderr (su Android in logcat con tag `atlante`,
+su iOS nel registro del dispositivo tramite NSLog); `ATLANTE_LOG=info` lo abilita.
+`ATLANTE_CONFIG_DIR=<cartella>` sposta il file delle preferenze (`atlante-preferenze.json`), utile per test e
+installazioni portatili.
+
+## Modalità screenshot
+
+Rende una vista fuori schermo con lo stesso percorso di disegno dell'app e scrive un PNG (utile per i test visivi):
+```
+atlante --shot out.png --size 780x1688 --scale 2 --theme dark --select "biceps brachii"
+atlante --shot out.png --size 1440x900 --scale 1 --screen sfoglia --script "tab:regioni;wait:10"
+```
+Parametri: `--size LxA` (64..8192), `--scale` (0,5..4), `--theme dark|light`,
+`--screen esplora|cerca|sfoglia|studio|altro`, `--select <chiave o nome>`, `--script "cmd;cmd;..."`.
+Comandi dello script (`nome[:argomento]`): `select`, `open`, `hover`, `focus`, `reset`, `view:front|back|left|right|top`,
+`isolate`, `hide`, `ghost`, `showall`, `undo`, `attachments:on|off`, `peel`, `unpeel`, `layer:<n>`, `system:<nome>:on|off`,
+`movement:<articolazione>/<movimento>`, `movement:off`, `sheet:peek|half|full`, `panel:open|closed`, `layers:open|closed`,
+`screen:<nome>`, `search:<testo>`, `tab:<nome>`, `fav`, `menu`, `back`, `wait:<frame>`, `theme`, `textscale`, `lang`,
+`lefthanded`, `reducemotion`. In caso di errore il processo termina con codice diverso da zero.
+`--loading` cattura la schermata di caricamento a circa il 40 %. Ganci per i test visivi (variabili d'ambiente,
+inattive se assenti): `ATLANTE_SFOGLIA` apre una pagina di Sfoglia (es. `movimenti:elbow/elbow_flexion`),
+`ATLANTE_STUDIO_DEMO` esegue passi del quiz (es. `level:i;start:a;pick:1;verify`), `ATLANTE_CREDITI=licenze` apre
+il testo della licenza del primo font in Crediti, `ATLANTE_CONFIG_DIR` rende persistenti le preferenze anche in
+modalità screenshot.
+
+La matrice completa (telefono 390×844 pt a 2×, tablet 820×1180, desktop 1440×900; tema scuro e chiaro;
+tutte le schermate, caricamento e testo al 200 %) si rigenera con `tools/shots-matrix.sh`
+in `build-data/ui-shots/final/`. `ATLANTE_BIN=<eseguibile>` usa un'altra build (utile se
+`target/release/atlante.exe` è in esecuzione e quindi bloccato).
+
+## Stato della verifica
+
+Eseguito su **questa macchina Windows 11 (x86_64)** l'8 e il 9 dicembre 2026. "Provato" significa eseguito qui con esito reale.
+
+| Cosa | Esito |
+|---|---|
+| `cargo build --release -p atlante-app` | Provato il 9 dicembre 2026: nessun avviso (in `target/release`) |
+| `cargo clippy -p atlante-core -p atlante-pack -p atlante-render -p atlante-app --all-targets -- -D warnings` | Provato: nessun avviso |
+| `cargo test --release -p atlante-core -p atlante-pack -p atlante-render -p atlante-app` | Provato il 9 dicembre 2026: 190 test superati (app 88, core 41, pack 41 + 1 del binario, render 14 + 5 su GPU, eseguiti su RTX 3080 Ti), 0 falliti; 3 esempi di documentazione ignorati |
+| `atlante-pack build` + `atlante-pack info` | Provato il 9 dicembre 2026: 0 problemi di validazione, `info` esce con 0; 3349 strutture (3902 mesh; LOD0 1 506 769 triangoli, LOD1 510 382), 233/233 schede collegate (201 con modello 3D, 32 «Senza modello 3D»), 79/79 movimenti con tutte le chiavi risolte (74 con un modello per ogni muscolo), 113/113 capsule e legamenti delle articolazioni risolti, 62 descrizioni curate applicate a 119 strutture; 2 strutture con nome italiano ancora inglese; nessun oggetto escluso dal packer per licenza (nervi cranici reintegrati); pack 21 145 801 byte. Tronco encefalico, cervelletto, sesamoidi, capsule, «togli uno strato» e crediti controllati a vista in `build-data/ui-shots/finale-r2/` |
+| Test di comportamento sul pack reale (`behaviour_tests`): isola/nascondi/annulla, Mostra tutto, strati, preferiti in due avvii, tocco sul bicipite, inserzioni, vista posteriore, rivelazione automatica (diaframma, grande psoas, sovraspinato con rotazione), cambio di qualità 3D dal vivo | Provati: superati |
+| Ricerca sul pack reale (38 interrogazioni, comprese «spalla», «tendine di achille», «valvola tricuspide», es. «bicip» → Bicipite brachiale prima di Bicipite femorale; tolleranza di un errore di battitura) | Provata: test superati (compreso quello di latenza) |
+| Avvio dell'app con finestra (release, GPU NVIDIA RTX 3080 Ti Laptop, Vulkan) | Provato il 9 dicembre 2026: viva dopo 20 s, nessun panic né errore nel registro, scena LOD 0 (1,51 M triangoli) pronta in 1,3–1,5 s, ~310 MB di working set. **A riposo** (finestra ferma, nessun input) usa circa l'1 % di un core: la build precedente ridisegnava di continuo alla frequenza dello schermo (~165 fotogrammi/s, 30–37 % di un core) perché rispondeva con un nuovo ridisegno a ogni `RedrawRequested`; corretto. Con `ATLANTE_LOG=debug` il registro riporta i fotogrammi disegnati (nessuna riga se la scena è ferma). Trascinamento col mouse simulato via Win32 (`SetCursorPos`/`mouse_event`): ~580 fotogrammi in 5 s durante il trascinamento, poi di nuovo nessuno; l'effetto visivo della rotazione in finestra non è stato guardato |
+| Matrice di 172 screenshot (26 viste × 3 dimensioni × 2 temi + caricamento e 7 viste al 200 % sul telefono, nei due temi) con `tools/shots-matrix.sh` | Rigenerata il 9 dicembre 2026 dopo la revisione in `build-data/ui-shots/final-r2/`, 0 errori (4 min 7 s); controllate a vista Esplora iniziale (rispetto al pack precedente alle suddivisioni differisce lo 0,7 % dei pixel campionati: decimazione), cuore, quiz e crediti. Matrice precedente: Le 5 viste nuove (`nuovo_*`: interossei dorsali della mano, capsula metacarpofalangea dell'indice, lungo del collo, pagina del ginocchio con capsula e legamenti, cuore) controllate a vista; Esplora iniziale confrontata con la matrice precedente: invariata; vedi `build-data/ui-shots/final/` |
+| `cargo check -p atlante-app --target x86_64-unknown-linux-gnu` | Provato in una passata precedente (solo controllo dei tipi); **non ripetuto** dopo le ultime modifiche |
+| `cargo check -p atlante-app --target aarch64-linux-android` | **Fallito** per mancanza dell'NDK: `android-activity` compila C++ e non trova `clang++`. Il codice Rust specifico di Android (`android_main`, inset, percorso delle preferenze, logger per logcat) quindi **non è stato compilato** |
+| `cargo check -p atlante-core -p atlante-render --target aarch64-linux-android` | Provato in una passata precedente: riuscito |
+| `tools/build-android.ps1 -ControllaSolo` | Provato in una passata precedente: elenca i prerequisiti mancanti e trova il JDK di Android Studio |
+| Build dell'APK, progetto Gradle, versioni di AGP/Kotlin, installazione su dispositivo o emulatore | **Non provato** (NDK, Gradle e cargo-ndk assenti) |
+| Build Linux completa (collegamento), esecuzione su Linux, `.desktop`, `tools/build-desktop.sh` | **Non provato** (solo `bash -n` sulla sintassi) |
+| macOS, bundle `.app`, iOS (`ios/project.yml`, `tools/build-ios.sh`, `atlante_ios_main`, logger NSLog) | **Non provato** (nessun Mac) |
+| Prestazioni su telefono reale con 0,5–1,5 M triangoli | **Non misurate** |
+| Tastiera su schermo (IME) e inset su Android | **Non provati**; note in `docs/research/stack.md` |
+| Clic e tasti reali dentro Cerca, Sfoglia e Studio | **Non provati** a mano: coperti da test unitari e dai ganci degli screenshot |
+
+Limiti noti:
+
+* **BodyParts3D**: la pagina ufficiale della licenza (aggiornata il 27/02/2025) indica CC BY 4.0; il `License.txt`
+  di Z-Anatomy, scritto prima, chiede l'attribuzione «BodyParts3D - The Database Center for Life Science -
+  CC-BY-SA 2.1 Japan». `credits.json` riporta entrambe le attribuzioni (dettagli in `LICENSE-DATA.md`).
+  La licenza del codice sorgente non è ancora stata scelta.
+* **Nervi cranici**: inclusi per decisione del proprietario; la licenza CC BY 4.0 del modello di origine (Università di Dundee) è dichiarata da Z-Anatomy ma non verificata alla fonte (vedi `LICENSE-DATA.md`).
+* 32 muscoli con scheda non esistono nei modelli di Z-Anatomy (lingua, palato molle, muscoli del perineo,
+  dell'orecchio, vocale, semispinale della testa, piccolo psoas, …): la scheda c'è, con l'etichetta
+  «Senza modello 3D», ma non si possono inquadrare, isolare né usare nel quiz.
+* Il nome italiano di «Frenula capsulae» (2 strutture) è ancora quello latino.
+* Borse, guaine e retinacoli sono nel sistema Legamenti (il modello non ha sistemi dedicati): in Cerca e
+  nelle schede una borsa, per esempio la «Borsa bicipitoradiale», compare quindi come «Legamenti».
+* «Cuore», «Encefalo» (con «Cervello», «Cervelletto», «Tronco encefalico») sono voci di gruppo senza mesh propria
+  sopra le parti di Z-Anatomy; il rene viene da BodyParts3D. Alcuni errori di gerarchia dell'export sono corretti
+  dal packer (`fix_hierarchy` in `atlante-pack/src/raw.rs`): midollo allungato destro senza collezione, base del
+  peduncolo e nucleo del trocleare messi sotto il mesencefalo, parti sinistre agganciate al gemello destro. Il nucleo
+  del nervo accessorio resta fuori dal tronco encefalico: Z-Anatomy lo mette nel midollo spinale, come la
+  Terminologia Anatomica, anche se la sua mesh si trova all'altezza del midollo allungato. Sinonimi comuni non presenti nei nomi si aggiungono a
+  mano in `SYNONYMS` (`atlante-core/src/search.rs`): tendine di Achille, cervello → encefalo, reni, tendine rotuleo,
+  menischi interno/esterno, collaterali di ginocchio e gomito, legamento di Bertin, sesamoidi tibiale/peroneale.
+  Termini di strutture che il pack non ha (legamento alare, cuffia degli estensori, pulegge A1–A5, lacerto
+  fibroso) non trovano nulla.
+* Le capsule e i legamenti delle articolazioni (`ligaments` in `kinesiology.json`) coprono 18 articolazioni su 20:
+  le craniovertebrali non ne hanno perché il modello non contiene legamenti cranio-cervicali; la trapezio-metacarpale
+  del pollice non ha una capsula propria nel modello.
+* Alcuni nomi italiani di TA2 erano sbagliati (vena polmonare chiamata «polmone», «valvola canina», cuspidi
+  aortiche dette «valvola», refusi nei bronchi e nelle arterie polmonari): quelli trovati sono corretti in
+  `FIX_IT` (`atlante-pack/src/names_it.rs`), ma i circa 3300 nomi non sono stati riletti uno per uno.
+* Gli strati di «Togli uno strato» vengono da un test a raggi più una tabella di coppie superficiale/profondo
+  (`ORDER` in `atlante-pack/src/layers.rs`); il lato sinistro e il destro hanno sempre lo stesso strato.
+  Le coppie non in tabella possono restare in un ordine approssimativo. Il test usa mesh semplificate con un
+  rapporto fisso (`LAYER_MESH_RATIO`), indipendente dal budget dei LOD, e conta come un solo muscolo le parti
+  suddivise di uno stesso oggetto: aggiungere geometria altrove non sposta più gli strati delle altre strutture
+  (rispetto al pack precedente alle suddivisioni cambiano solo i muscoli cricoaritenoidei laterale e posteriore,
+  uno strato più in profondità).
+* Due oggetti di Z-Anatomy restano doppi: «Central canal» (mesh e curva) e la vena del ventricolo
+  sinistro disegnata due volte («Vena inferiore» e «Vena posteriore del ventricolo sinistro», sinonimi TA).
+* Le strutture sfumate (ghost) restano molto trasparenti (12 % più l'effetto bordo): in tema scuro una zona
+  sfumata davanti allo sfondo, accanto a muscoli opachi, si legge come un grigio tenue.
+* Il livello di dettaglio cambia dal vivo, ma la scena viene ricostruita a pezzi per qualche istante
+  (avanzamento in un avviso e in Impostazioni); provato dal test automatico, non a mano.
+* Il logger per logcat (Android) e per il registro di iOS è scritto ma non è mai stato compilato.
+* Le icone del lanciatore (Android: vettoriali; Linux/macOS/iOS: nessuna) sono segnaposto.

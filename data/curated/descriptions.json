@@ -1,0 +1,250 @@
+[
+  {
+    "key": "first dorsal interosseous of hand",
+    "desc_it": "Il più grande degli interossei dorsali: nasce con due capi dal primo e dal secondo metacarpale e si inserisce sul lato radiale della falange prossimale dell'indice e sulla sua espansione dorsale. Abduce l'indice (lo allontana dal medio) e lo stabilizza nella presa a pinza con il pollice. Nervo ulnare, ramo profondo."
+  },
+  {
+    "key": "second dorsal interosseous of hand",
+    "desc_it": "Nasce dal secondo e dal terzo metacarpale e si inserisce sul lato radiale del medio (falange prossimale ed espansione dorsale). Sposta il medio verso il pollice; con gli altri interossei flette la metacarpofalangea ed estende le interfalangee. Nervo ulnare, ramo profondo."
+  },
+  {
+    "key": "third dorsal interosseous of hand",
+    "desc_it": "Nasce dal terzo e dal quarto metacarpale e si inserisce sul lato ulnare del medio (falange prossimale ed espansione dorsale). Sposta il medio verso l'anulare; il medio ha quindi due interossei dorsali e nessun palmare. Nervo ulnare, ramo profondo."
+  },
+  {
+    "key": "fourth dorsal interosseous of hand",
+    "desc_it": "Nasce dal quarto e dal quinto metacarpale e si inserisce sul lato ulnare dell'anulare (falange prossimale ed espansione dorsale). Abduce l'anulare, allontanandolo dal medio. Nervo ulnare, ramo profondo."
+  },
+  {
+    "key": "first lumbrical of hand",
+    "desc_it": "Nasce dal lato radiale del tendine del flessore profondo per l'indice (un solo capo) e raggiunge il lato radiale dell'espansione dorsale dell'indice. Flette la metacarpofalangea ed estende le interfalangee dell'indice. Nervo mediano."
+  },
+  {
+    "key": "second lumbrical of hand",
+    "desc_it": "Nasce dal lato radiale del tendine del flessore profondo per il medio (un solo capo) e raggiunge il lato radiale dell'espansione dorsale del medio. Flette la metacarpofalangea ed estende le interfalangee del medio. Nervo mediano."
+  },
+  {
+    "key": "third lumbrical of hand",
+    "desc_it": "Nasce con due capi dai tendini del flessore profondo per il medio e per l'anulare e raggiunge il lato radiale dell'espansione dorsale dell'anulare. Flette la metacarpofalangea ed estende le interfalangee dell'anulare. Nervo ulnare, ramo profondo."
+  },
+  {
+    "key": "fourth lumbrical of hand",
+    "desc_it": "Nasce con due capi dai tendini del flessore profondo per l'anulare e per il mignolo e raggiunge il lato radiale dell'espansione dorsale del mignolo. Flette la metacarpofalangea ed estende le interfalangee del mignolo. Nervo ulnare, ramo profondo."
+  },
+  {
+    "key": "first dorsal interosseous of foot",
+    "desc_it": "Nasce con due capi dal primo e dal secondo metatarsale e si inserisce sul lato mediale della falange prossimale del secondo dito. Nel piede l'asse di riferimento passa per il secondo dito: questo muscolo lo sposta verso l'alluce. Nervo plantare laterale."
+  },
+  {
+    "key": "second dorsal interosseous of foot",
+    "desc_it": "Nasce dal secondo e dal terzo metatarsale e si inserisce sul lato laterale della falange prossimale del secondo dito, che sposta verso l'esterno. Il secondo dito ha due interossei dorsali e nessun plantare. Nervo plantare laterale."
+  },
+  {
+    "key": "third dorsal interosseous of foot",
+    "desc_it": "Nasce dal terzo e dal quarto metatarsale e si inserisce sul lato laterale della falange prossimale del terzo dito, che abduce (allontana dal secondo dito). Nervo plantare laterale."
+  },
+  {
+    "key": "fourth dorsal interosseous of foot",
+    "desc_it": "Nasce dal quarto e dal quinto metatarsale e si inserisce sul lato laterale della falange prossimale del quarto dito, che abduce (allontana dal secondo dito). Nervo plantare laterale."
+  },
+  {
+    "key": "first plantar interosseous",
+    "desc_it": "Nasce con un solo capo dal lato mediale del terzo metatarsale e si inserisce sul lato mediale della falange prossimale del terzo dito: lo avvicina al secondo dito (adduzione). Nervo plantare laterale."
+  },
+  {
+    "key": "second plantar interosseous",
+    "desc_it": "Nasce con un solo capo dal lato mediale del quarto metatarsale e si inserisce sul lato mediale della falange prossimale del quarto dito, che avvicina al secondo dito (adduzione). Nervo plantare laterale."
+  },
+  {
+    "key": "third plantar interosseous",
+    "desc_it": "Nasce con un solo capo dal lato mediale del quinto metatarsale e si inserisce sul lato mediale della falange prossimale del quinto dito, che avvicina al secondo dito (adduzione). Nervo plantare laterale."
+  },
+  {
+    "key": "vertical part of longus colli",
+    "desc_it": "Parte mediale del lungo del collo: va dai corpi delle ultime vertebre cervicali e delle prime toraciche ai corpi delle vertebre cervicali superiori (C2–C4). Flette il rachide cervicale e ne controlla la lordosi. Rami anteriori dei nervi cervicali."
+  },
+  {
+    "key": "superior oblique part of longus colli",
+    "desc_it": "Parte superiore del lungo del collo: va dai tubercoli anteriori dei processi trasversi di C3–C5 al tubercolo anteriore dell'atlante. Flette il collo e contribuisce alla sua inclinazione laterale. Rami anteriori dei nervi cervicali."
+  },
+  {
+    "key": "inferior oblique part of longus colli",
+    "desc_it": "Parte inferiore del lungo del collo: va dai corpi delle prime vertebre toraciche ai tubercoli anteriori dei processi trasversi di C5–C6. Flette il collo e contribuisce alla sua inclinazione laterale. Rami anteriori dei nervi cervicali."
+  },
+  {
+    "key": "articular capsules of metacarpophalangeal joints",
+    "desc_it": "Capsule delle articolazioni tra le teste dei metacarpali e le basi delle falangi prossimali. Sono lasse dorsalmente, dove le rinforza l'espansione degli estensori; ai lati le rinforzano i legamenti collaterali e in avanti la placca palmare. Permettono flesso-estensione e, a dita estese, abduzione e adduzione."
+  },
+  {
+    "key": "articular capsule of metacarpophalangeal joint of thumb",
+    "desc_it": "Capsula della metacarpofalangea del pollice, rinforzata dai legamenti collaterali e dalla placca palmare, in cui si trovano due sesamoidi. Il movimento prevalente è la flesso-estensione; il collaterale ulnare stabilizza il pollice nella presa a pinza ed è il legamento lesionato nel «pollice dello sciatore»."
+  },
+  {
+    "key": "articular capsule of metacarpophalangeal joint of index finger",
+    "desc_it": "Capsula della metacarpofalangea dell'indice. I legamenti collaterali che la rinforzano sono lassi in estensione e tesi in flessione: per questo a dito flesso l'abduzione e l'adduzione sono molto ridotte. Davanti la chiude la placca palmare, che impedisce l'iperestensione."
+  },
+  {
+    "key": "articular capsule of metacarpophalangeal joint of middle finger",
+    "desc_it": "Capsula della metacarpofalangea del medio. I legamenti collaterali che la rinforzano sono lassi in estensione e tesi in flessione; davanti la chiude la placca palmare, che impedisce l'iperestensione. Dorsalmente scorre il tendine dell'estensore con la sua espansione."
+  },
+  {
+    "key": "articular capsule of metacarpophalangeal joint of ring finger",
+    "desc_it": "Capsula della metacarpofalangea dell'anulare. I legamenti collaterali che la rinforzano sono lassi in estensione e tesi in flessione; davanti la chiude la placca palmare, che impedisce l'iperestensione."
+  },
+  {
+    "key": "articular capsule of metacarpophalangeal joint of little finger",
+    "desc_it": "Capsula della metacarpofalangea del mignolo. I legamenti collaterali che la rinforzano sono lassi in estensione e tesi in flessione; davanti la chiude la placca palmare, che impedisce l'iperestensione."
+  },
+  {
+    "key": "articular capsules of metatarsophalangeal joints",
+    "desc_it": "Capsule delle articolazioni tra le teste dei metatarsali e le basi delle falangi prossimali delle dita del piede. Le rinforzano i legamenti collaterali ai lati e la placca plantare sotto. La flessione dorsale di queste articolazioni è indispensabile nella fase di spinta del passo."
+  },
+  {
+    "key": "articular capsule of metatarsophalangeal joint of great toe",
+    "desc_it": "Capsula della metatarsofalangea dell'alluce. Sotto è rinforzata dalla placca plantare, che contiene i due sesamoidi; ai lati dai legamenti collaterali. Nel cammino l'alluce si flette dorsalmente in fase di spinta: la rigidità di questa articolazione altera il passo, e la sua deviazione laterale è l'alluce valgo."
+  },
+  {
+    "key": "articular capsule of metatarsophalangeal joint of second toe",
+    "desc_it": "Capsula della metatarsofalangea del secondo dito, rinforzata dai legamenti collaterali e dalla placca plantare, che ne limita l'iperestensione e protegge la testa del metatarsale durante l'appoggio."
+  },
+  {
+    "key": "articular capsule of metatarsophalangeal joint of third toe",
+    "desc_it": "Capsula della metatarsofalangea del terzo dito, rinforzata dai legamenti collaterali e dalla placca plantare, che ne limita l'iperestensione."
+  },
+  {
+    "key": "articular capsule of metatarsophalangeal joint of fourth toe",
+    "desc_it": "Capsula della metatarsofalangea del quarto dito, rinforzata dai legamenti collaterali e dalla placca plantare, che ne limita l'iperestensione."
+  },
+  {
+    "key": "articular capsule of metatarsophalangeal joint of little toe",
+    "desc_it": "Capsula della metatarsofalangea del quinto dito, rinforzata dai legamenti collaterali e dalla placca plantare, che ne limita l'iperestensione."
+  },
+  {
+    "key": "medial sesamoid bone of hallux",
+    "desc_it": "Sesamoide mediale (tibiale) dell'alluce. Nella maggior parte delle persone è il più grande dei due, ma in questo modello 3D è il più piccolo. Sta sotto la testa del primo metatarsale, nel tendine del capo mediale del flessore breve dell'alluce. Con il laterale aumenta il braccio di leva del flessore, protegge il tendine del flessore lungo che scorre tra i due e porta il carico nella spinta del passo."
+  },
+  {
+    "key": "lateral sesamoid bone of hallux",
+    "desc_it": "Sesamoide laterale (peroneale) dell'alluce. Sta sotto la testa del primo metatarsale, nel tendine del capo laterale del flessore breve dell'alluce, dove si attacca anche l'adduttore dell'alluce. In questo modello 3D è il più grande dei due, mentre di solito lo è il mediale. Con il mediale protegge il tendine del flessore lungo dell'alluce e distribuisce il carico sull'avampiede."
+  },
+  {
+    "key": "heart",
+    "desc_it": "Organo muscolare cavo nel mediastino, con quattro cavità (due atri e due ventricoli) e quattro valvole: pompa il sangue nella circolazione polmonare e in quella sistemica. Nel modello il cuore è formato dalle sue parti (cavità, valvole e altre parti): selezionare «Cuore» le mostra tutte insieme."
+  },
+  {
+    "key": "brain",
+    "desc_it": "Parte del sistema nervoso centrale contenuta nella scatola cranica: comprende cervello, cervelletto e tronco encefalico, che continua nel midollo spinale. Nel modello è formato da giri, solchi, nuclei e altre parti separate; la sostanza bianca degli emisferi non è inclusa (esclusa per motivi di licenza)."
+  },
+  {
+    "key": "cerebrum",
+    "desc_it": "I due emisferi cerebrali, separati dalla scissura longitudinale. La corteccia elabora sensibilità, linguaggio e pensiero; l'area motoria primaria, davanti al solco centrale, avvia i movimenti volontari. Nel modello compaiono giri, solchi e altre parti, non la sostanza bianca."
+  },
+  {
+    "key": "cerebellum",
+    "desc_it": "Sta nella fossa cranica posteriore, dietro il tronco encefalico. Coordina i movimenti, regola l'equilibrio e il tono muscolare e partecipa all'apprendimento motorio, confrontando il movimento voluto con quello eseguito."
+  },
+  {
+    "key": "brainstem",
+    "desc_it": "Mesencefalo, ponte e midollo allungato: collega cervello e cervelletto al midollo spinale. Vi passano le vie motorie e sensitive, vi si trovano i nuclei della maggior parte dei nervi cranici e i centri che regolano respiro e circolo."
+  },
+  {
+    "key": "anterior cruciate ligament",
+    "desc_it": "Va dalla faccia interna del condilo femorale laterale all'area intercondiloidea anteriore della tibia. Impedisce lo scivolamento in avanti della tibia sotto il femore e limita la rotazione interna e l'iperestensione. Si lesiona tipicamente nei cambi di direzione a piede fisso."
+  },
+  {
+    "key": "posterior cruciate ligament",
+    "desc_it": "Va dalla faccia interna del condilo femorale mediale all'area intercondiloidea posteriore della tibia. È il più robusto dei legamenti del ginocchio: impedisce lo scivolamento all'indietro della tibia sotto il femore, soprattutto a ginocchio flesso."
+  },
+  {
+    "key": "superficial part of tibial collateral ligament",
+    "desc_it": "Parte superficiale del collaterale mediale: dall'epicondilo mediale del femore alla faccia mediale della tibia, in profondità rispetto alla zampa d'oca. È il principale freno al valgo del ginocchio ed è teso soprattutto in estensione."
+  },
+  {
+    "key": "deep part of tibial collateral ligament",
+    "desc_it": "Parte profonda del collaterale mediale, ispessimento della capsula unito al menisco mediale. Collabora al controllo del valgo e lega il menisco mediale, che per questo è meno mobile del laterale."
+  },
+  {
+    "key": "fibular collateral ligament",
+    "desc_it": "Cordone dall'epicondilo laterale del femore alla testa del perone, separato dalla capsula e dal menisco laterale. Impedisce il varo del ginocchio; è teso in estensione e si detende in flessione."
+  },
+  {
+    "key": "medial meniscus",
+    "desc_it": "Fibrocartilagine a forma di C tra il condilo femorale mediale e la tibia. Aumenta la congruenza articolare, distribuisce il carico e assorbe gli urti; essendo legato alla capsula e al collaterale mediale è poco mobile e si lesiona più spesso del laterale."
+  },
+  {
+    "key": "lateral meniscus",
+    "desc_it": "Fibrocartilagine quasi circolare tra il condilo femorale laterale e la tibia. Come il mediale distribuisce il carico e aumenta la congruenza, ma non è legato al collaterale laterale ed è più mobile."
+  },
+  {
+    "key": "oblique popliteal ligament",
+    "desc_it": "Espansione del tendine del semimembranoso che rinforza in diagonale la parte posteriore della capsula del ginocchio e ne limita l'iperestensione."
+  },
+  {
+    "key": "descending part of iliofemoral ligament",
+    "desc_it": "Fascio verticale del legamento ileofemorale (a «Y»), dalla spina iliaca antero-inferiore alla linea intertrocanterica. Con il fascio trasverso è il legamento più robusto del corpo: limita l'estensione dell'anca e permette di stare in piedi con poco lavoro muscolare."
+  },
+  {
+    "key": "transverse part of iliofemoral ligament",
+    "desc_it": "Fascio superiore del legamento ileofemorale (a «Y»), verso la parte alta della linea intertrocanterica. Limita l'estensione e la rotazione esterna dell'anca."
+  },
+  {
+    "key": "pubofemoral ligament",
+    "desc_it": "Dal ramo superiore del pube alla capsula e al femore, sulla parte inferiore e anteriore dell'anca. Limita l'abduzione e l'estensione."
+  },
+  {
+    "key": "ischiofemoral ligament",
+    "desc_it": "Dall'ischio, dietro l'acetabolo, alla parte superiore del collo del femore, con fibre a spirale. Rinforza la capsula posteriore dell'anca e limita la rotazione interna."
+  },
+  {
+    "key": "acetabular labrum",
+    "desc_it": "Anello di fibrocartilagine sul bordo dell'acetabolo. Ne aumenta la profondità, abbraccia la testa del femore e aiuta a mantenere il liquido sinoviale nell'articolazione."
+  },
+  {
+    "key": "ligament of head of femur",
+    "desc_it": "Dalla fossetta della testa del femore all'incisura dell'acetabolo, dentro l'articolazione. Ha poca funzione di stabilizzazione; porta una piccola arteria alla testa del femore, importante soprattutto nel bambino."
+  },
+  {
+    "key": "superior glenohumeral ligament",
+    "desc_it": "Ispessimento della capsula anteriore della spalla, dal margine superiore della glena al collo anatomico dell'omero. A braccio lungo il fianco limita la traslazione in basso della testa omerale e la rotazione esterna."
+  },
+  {
+    "key": "middle glenohumeral ligament",
+    "desc_it": "Ispessimento della capsula anteriore della spalla, sotto il superiore. Limita la traslazione anteriore e la rotazione esterna con il braccio a media abduzione."
+  },
+  {
+    "key": "inferior glenohumeral ligament",
+    "desc_it": "Il più importante dei legamenti gleno-omerali: con le sue bande e la tasca ascellare sostiene la testa omerale come un'amaca. Con braccio abdotto e ruotato all'esterno è il principale freno alla lussazione anteriore."
+  },
+  {
+    "key": "coracohumeral ligament",
+    "desc_it": "Dalla base del processo coracoideo ai tubercoli dell'omero, nell'intervallo tra sovraspinato e sottoscapolare. Limita la traslazione in basso della testa omerale e la rotazione esterna a braccio addotto."
+  },
+  {
+    "key": "glenoid labrum",
+    "desc_it": "Anello di fibrocartilagine sul bordo della glena della scapola. Ne aumenta la profondità e la superficie di contatto con la testa omerale; in alto vi si attacca il tendine del capo lungo del bicipite."
+  },
+  {
+    "key": "anterior talofibular ligament",
+    "desc_it": "Dal malleolo laterale al collo dell'astragalo. Impedisce lo scivolamento in avanti dell'astragalo e limita l'inversione a piede in flessione plantare: è il legamento più spesso lesionato nella distorsione di caviglia."
+  },
+  {
+    "key": "calcaneofibular ligament",
+    "desc_it": "Dall'apice del malleolo laterale alla faccia laterale del calcagno: scavalca sia la caviglia sia la sottoastragalica. Limita l'inversione, soprattutto a caviglia in posizione neutra o in flessione dorsale."
+  },
+  {
+    "key": "posterior talofibular ligament",
+    "desc_it": "Dalla fossa del malleolo laterale alla parte posteriore dell'astragalo. È il più robusto dei legamenti laterali della caviglia e impedisce lo scivolamento all'indietro dell'astragalo."
+  },
+  {
+    "key": "ulnar collateral ligament",
+    "desc_it": "Legamento collaterale mediale del gomito, dall'epicondilo mediale dell'omero all'ulna. Il suo fascio anteriore è il principale freno al valgo del gomito, molto sollecitato nei lanci sopra la testa."
+  },
+  {
+    "key": "radial collateral ligament",
+    "desc_it": "Legamento collaterale laterale del gomito, dall'epicondilo laterale dell'omero al legamento anulare. Si oppone al varo e stabilizza il gomito senza ostacolare la rotazione del radio."
+  },
+  {
+    "key": "annular ligament of radius",
+    "desc_it": "Anello fibroso attaccato ai margini dell'incisura radiale dell'ulna che circonda la testa del radio. La tiene contro l'ulna lasciandola ruotare nella prono-supinazione; nel bambino la testa del radio può sfuggirne (pronazione dolorosa)."
+  }
+]

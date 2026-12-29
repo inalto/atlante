@@ -1,0 +1,10 @@
+[workspace]
+resolver = "2"
+# Glob: the legacy atlas-* crates are not in the git repository, so they must
+# be optional members.
+members = ["crates/*"]
+# Only the new open-data crates are built by default; the legacy atlas-* crates
+# stay in the workspace untouched but are never built implicitly.
+default-members = ["crates/atlante-core", "crates/atlante-pack", "crates/atlante-render", "crates/atlante-app"]
+# Packaging no longer goes through cargo-quad-apk (Android uses cargo-ndk +
+# Gradle), so current cargo features such as workspace inheritance may be used.
