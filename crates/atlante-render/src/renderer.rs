@@ -3,6 +3,7 @@
 //! selection double rim).
 
 use crate::camera::{OrbitCamera, Viewport};
+use crate::material::Textures;
 use crate::scene::{ObjectState, Scene, SceneBuilder, Visibility, TEXTURE_WIDTH};
 use atlante_core::glam::Mat4;
 use atlante_core::{Aabb, Content, Pack, StructureId};
@@ -119,7 +120,9 @@ impl std::error::Error for RenderError {}
 struct Vertex {
     position: [f32; 3],
     normal: [i8; 4],
+    /// Object id (16 bits) | front-map weight (8) | secondary tissue (8).
     object: u32,
+    uv: [i16; 4],
 }
 
 #[repr(C)]
@@ -207,6 +210,10 @@ pub struct SceneRenderer {
     group0: wgpu::BindGroup,
     pass_groups: Vec<wgpu::BindGroup>,
     object_texture: wgpu::Texture,
+    materials: Textures,
+    materials_loaded: bool,
+    realistic: bool,
+    sampler: wgpu::Sampler,
     geometry: Option<Geometry>,
     uploaded_geometry: u64,
     targets: Option<Targets>,
@@ -264,6 +271,42 @@ impl SceneRenderer {
                     },
                     count: None,
                 },
+                wgpu::BindGroupLayoutEntry {
+                    binding: 2,
+                    visibility: wgpu::ShaderStages::FRAGMENT,
+                    ty: wgpu::BindingType::Texture {
+                        sample_type: wgpu::TextureSampleType::Float { filterable: true },
+                        view_dimension: wgpu::TextureViewDimension::D2Array,
+                        multisampled: false,
+                    },
+                    count: None,
+                },
+                wgpu::BindGroupLayoutEntry {
+                    binding: 3,
+                    visibility: wgpu::ShaderStages::FRAGMENT,
+                    ty: wgpu::BindingType::Texture {
+                        sample_type: wgpu::TextureSampleType::Float { filterable: true },
+                        view_dimension: wgpu::TextureViewDimension::D2Array,
+                        multisampled: false,
+                    },
+                    count: None,
+                },
+                wgpu::BindGroupLayoutEntry {
+                    binding: 4,
+                    visibility: wgpu::ShaderStages::FRAGMENT,
+                    ty: wgpu::BindingType::Texture {
+                        sample_type: wgpu::TextureSampleType::Float { filterable: true },
+                        view_dimension: wgpu::TextureViewDimension::D2,
+                        multisampled: false,
+                    },
+                    count: None,
+                },
+                wgpu::BindGroupLayoutEntry {
+                    binding: 5,
+                    visibility: wgpu::ShaderStages::FRAGMENT,
+                    ty: wgpu::BindingType::Sampler(wgpu::SamplerBindingType::Filtering),
+                    count: None,
+                },
             ],
         });
         let group1_layout = device.create_bind_group_layout(&wgpu::BindGroupLayoutDescriptor {
@@ -312,7 +355,7 @@ impl SceneRenderer {
         let vertex_layout = wgpu::VertexBufferLayout {
             array_stride: std::mem::size_of::<Vertex>() as u64,
             step_mode: wgpu::VertexStepMode::Vertex,
-            attributes: &wgpu::vertex_attr_array![0 => Float32x3, 1 => Snorm8x4, 2 => Uint32],
+            attributes: &wgpu::vertex_attr_array![0 => Float32x3, 1 => Snorm8x4, 2 => Uint32, 3 => Snorm16x4],
         };
         let multisample = wgpu::MultisampleState {
             count: sample_count,
@@ -457,7 +500,26 @@ impl SceneRenderer {
         });
 
         let object_texture = Self::make_object_texture(device, 1);
-        let group0 = Self::make_group0(device, &group0_layout, &uniforms, &object_texture);
+        let materials = Textures::placeholder(device);
+        let sampler = device.create_sampler(&wgpu::SamplerDescriptor {
+            label: Some("atlante materials"),
+            address_mode_u: wgpu::AddressMode::Repeat,
+            address_mode_v: wgpu::AddressMode::Repeat,
+            mag_filter: wgpu::FilterMode::Linear,
+            min_filter: wgpu::FilterMode::Linear,
+            mipmap_filter: wgpu::MipmapFilterMode::Linear,
+            // Fibres seen at a grazing angle; ignored where unsupported.
+            anisotropy_clamp: 4,
+            ..Default::default()
+        });
+        let group0 = Self::make_group0(
+            device,
+            &group0_layout,
+            &uniforms,
+            &object_texture,
+            &materials,
+            &sampler,
+        );
         Self {
             device: device.clone(),
             format: target_format,
@@ -474,6 +536,10 @@ impl SceneRenderer {
             group0,
             pass_groups,
             object_texture,
+            materials,
+            materials_loaded: false,
+            realistic: false,
+            sampler,
             geometry: None,
             uploaded_geometry: 0,
             targets: None,
@@ -507,6 +573,8 @@ impl SceneRenderer {
         layout: &wgpu::BindGroupLayout,
         uniforms: &wgpu::Buffer,
         tex: &wgpu::Texture,
+        materials: &Textures,
+        sampler: &wgpu::Sampler,
     ) -> wgpu::BindGroup {
         let view = tex.create_view(&wgpu::TextureViewDescriptor::default());
         device.create_bind_group(&wgpu::BindGroupDescriptor {
@@ -524,6 +592,22 @@ impl SceneRenderer {
                 wgpu::BindGroupEntry {
                     binding: 1,
                     resource: wgpu::BindingResource::TextureView(&view),
+                },
+                wgpu::BindGroupEntry {
+                    binding: 2,
+                    resource: wgpu::BindingResource::TextureView(&materials.color),
+                },
+                wgpu::BindGroupEntry {
+                    binding: 3,
+                    resource: wgpu::BindingResource::TextureView(&materials.surface),
+                },
+                wgpu::BindGroupEntry {
+                    binding: 4,
+                    resource: wgpu::BindingResource::TextureView(&materials.reflection),
+                },
+                wgpu::BindGroupEntry {
+                    binding: 5,
+                    resource: wgpu::BindingResource::Sampler(sampler),
                 },
             ],
         })
@@ -555,6 +639,7 @@ impl SceneRenderer {
     /// [`SceneRenderer::prepare`].
     pub fn set_scene(&mut self, scene: Scene) {
         self.scene = scene;
+        self.scene.set_realistic(self.realistic);
         self.uploaded_geometry = 0;
         self.runs = RunCache::default();
     }
@@ -566,6 +651,28 @@ impl SceneRenderer {
     /// Direct access to all state setters of [`Scene`].
     pub fn scene_mut(&mut self) -> &mut Scene {
         &mut self.scene
+    }
+
+    /// Switches between the flat "scientific plate" look (default) and the
+    /// realistic one. The textures are loaded the first time it is needed.
+    pub fn set_realistic(&mut self, on: bool) {
+        self.realistic = on;
+        self.scene.set_realistic(on);
+    }
+
+    pub fn realistic(&self) -> bool {
+        self.realistic
+    }
+
+    fn rebuild_group0(&mut self) {
+        self.group0 = Self::make_group0(
+            &self.device,
+            &self.group0_layout,
+            &self.uniforms,
+            &self.object_texture,
+            &self.materials,
+            &self.sampler,
+        );
     }
 
     // ------------------------------------------------------ state shortcuts
@@ -632,18 +739,18 @@ impl SceneRenderer {
     /// Uploads new geometry and dirty texels. Call once per frame before
     /// [`SceneRenderer::render`].
     pub fn prepare(&mut self, queue: &wgpu::Queue) {
+        if self.realistic && !self.materials_loaded {
+            self.materials = Textures::load(&self.device, queue);
+            self.materials_loaded = true;
+            self.rebuild_group0();
+        }
         if self.uploaded_geometry != self.scene.geometry_version() {
             self.upload_geometry();
             self.uploaded_geometry = self.scene.geometry_version();
             let rows = self.scene.texture_rows();
             if self.object_texture.height() != rows.max(1) {
                 self.object_texture = Self::make_object_texture(&self.device, rows);
-                self.group0 = Self::make_group0(
-                    &self.device,
-                    &self.group0_layout,
-                    &self.uniforms,
-                    &self.object_texture,
-                );
+                self.rebuild_group0();
             }
             // Fresh texture: rewrite everything.
             self.scene.take_dirty_rows();
@@ -717,7 +824,10 @@ impl SceneRenderer {
                 verts.push(Vertex {
                     position: s.positions()[v as usize],
                     normal: s.packed_normals()[v as usize],
-                    object: oi as u32,
+                    object: oi as u32
+                        | (s.surface()[v as usize].front as u32) << 16
+                        | (s.surface()[v as usize].second as u32) << 24,
+                    uv: s.surface()[v as usize].uv,
                 });
             }
         }
@@ -810,7 +920,7 @@ impl SceneRenderer {
                 if self.manual_srgb { 1.0 } else { 0.0 },
                 GHOST_ALPHA,
                 (camera.distance * 0.0006).clamp(0.0002, 0.003),
-                0.0,
+                if self.realistic { 1.0 } else { 0.0 },
             ],
             bg_inner: lin3(background.inner, 1.0),
             bg_outer: lin3(background.outer, 1.0),

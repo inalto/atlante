@@ -641,6 +641,7 @@ mod tests {
             normals: positions.clone(),
             positions,
             indices,
+            surface: Vec::new(),
         }
     }
 

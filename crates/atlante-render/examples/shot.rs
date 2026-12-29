@@ -3,7 +3,7 @@
 //! ```text
 //! cargo run -p atlante-render --release --example shot -- [PACK] [--lod N]
 //!     [--select KEY] [--msaa 1|4] [--size WxH] [--dir DIR] [--prefix P]
-//!     [--only NAME[,NAME…]] [--context K] [--light]
+//!     [--only NAME[,NAME…]] [--context K] [--light] [--realistic]
 //!     [--reveal KEY] [--movement ID] [--ghosts nearest|all]
 //!     [--yaw RAD] [--pitch RAD] [--with KEY[,KEY…]]
 //! ```
@@ -72,6 +72,7 @@ struct Args {
     lod: usize,
     select: String,
     light: bool,
+    realistic: bool,
     msaa: u32,
     size: (u32, u32),
     dir: PathBuf,
@@ -94,6 +95,7 @@ fn parse_args() -> Result<Args, String> {
         lod: 0,
         select: "biceps brachii".into(),
         light: false,
+        realistic: false,
         msaa: 4,
         size: (1280, 800),
         dir: PathBuf::from(SHOTS_DIR),
@@ -128,6 +130,7 @@ fn parse_args() -> Result<Args, String> {
                     .collect()
             }
             "--light" => a.light = true,
+            "--realistic" => a.realistic = true,
             "--msaa" => a.msaa = val("--msaa")?.parse().map_err(|e| format!("--msaa: {e}"))?,
             "--size" => {
                 let v = val("--size")?;
@@ -305,6 +308,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         args.msaa,
     );
     r.ghost_nearest_layer = !args.ghosts_all;
+    r.set_realistic(args.realistic);
     let t1 = Instant::now();
     r.load(&pack, &content, args.lod);
     let t_load = t1.elapsed();

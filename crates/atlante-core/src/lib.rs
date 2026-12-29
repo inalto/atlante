@@ -8,6 +8,7 @@ pub mod geometry;
 pub mod model;
 pub mod pack;
 pub mod search;
+pub mod tissue;
 
 pub use geometry::{Aabb, Ray};
 pub use model::{
@@ -15,6 +16,7 @@ pub use model::{
     MovementRef, MuscleCard, Role, Side, Structure, StructureId, System,
 };
 pub use pack::{LodEntry, MeshData, MeshEntry, Pack, PackError, PackWriter};
+pub use tissue::{SurfaceVertex, Tissue};
 pub use search::{SearchHit, SearchIndex, SearchTarget};
 
 /// Re-exported so dependants use the same glam version.

@@ -5,7 +5,9 @@
 use crate::camera::{OrbitCamera, Viewport};
 use atlante_core::geometry::{ray_aabb, ray_triangle};
 use atlante_core::glam::Vec3;
-use atlante_core::{Aabb, AttachmentKind, Content, Pack, Ray, StructureId, System};
+use atlante_core::{
+    Aabb, AttachmentKind, Content, Pack, Ray, StructureId, SurfaceVertex, System, Tissue,
+};
 use std::collections::HashMap;
 use std::ops::Range;
 use std::time::{Duration, Instant};
@@ -181,9 +183,21 @@ fn hsv_to_rgb([h, s, v]: [f32; 3]) -> [f32; 3] {
 /// deterministic variation (±5 % value, ±1.5 % hue, ±6 % saturation)
 /// derived from the id, so adjacent structures can be told apart.
 pub fn structure_tint(system: System, id: StructureId) -> [f32; 3] {
-    let h = splitmix(id.0 as u64 ^ 0xA71A_57E0);
-    let u = |shift: u32| ((h >> shift) & 0xFFFF) as f32 / 65535.0 * 2.0 - 1.0;
-    let [hh, s, v] = rgb_to_hsv(system.tint_f32());
+    vary(system.tint_f32(), splitmix(id.0 as u64 ^ 0xA71A_57E0), 1.0)
+}
+
+/// [`crate::material::natural_color`] with a smaller variation, by name: the
+/// two sides of the body match.
+fn natural_tint(tissue: Tissue, system: System, key: &str) -> [f32; 3] {
+    let h = key
+        .bytes()
+        .fold(0xA71A_57E0u64, |h, b| splitmix(h ^ b as u64));
+    vary(crate::material::natural_color(tissue, system, key), h, 0.6)
+}
+
+fn vary(color: [f32; 3], h: u64, amount: f32) -> [f32; 3] {
+    let u = |shift: u32| (((h >> shift) & 0xFFFF) as f32 / 65535.0 * 2.0 - 1.0) * amount;
+    let [hh, s, v] = rgb_to_hsv(color);
     let out = hsv_to_rgb([
         hh + 0.015 * u(0),
         (s * (1.0 + 0.06 * u(16))).clamp(0.0, 1.0),
@@ -218,6 +232,9 @@ struct StructState {
     system: System,
     parent: Option<StructureId>,
     base_tint: [f32; 3],
+    /// Natural colour, used instead of `base_tint` by the realistic look.
+    natural: [f32; 3],
+    key: String,
     tint_override: Option<[f32; 3]>,
     highlight: Option<[f32; 3]>,
     visibility: Visibility,
@@ -234,8 +251,11 @@ struct StructState {
 #[derive(Debug, Clone, Default)]
 pub struct Scene {
     positions: Vec<[f32; 3]>,
-    /// Normals as snorm8 ×4 (w unused), the GPU vertex format.
+    /// Normals as snorm8 ×4, the GPU vertex format; w = tissue code, +64
+    /// when the vertices have no texture coordinates.
     normals: Vec<[i8; 4]>,
+    surface: Vec<SurfaceVertex>,
+    realistic: bool,
     indices: Vec<u32>,
     objects: Vec<ObjectInfo>,
     chunks: Vec<Chunk>,
@@ -251,9 +271,9 @@ pub struct Scene {
 }
 
 /// Packs a unit normal into snorm8×4.
-fn pack_normal(n: [f32; 3]) -> [i8; 4] {
+fn pack_normal(n: [f32; 3], w: i8) -> [i8; 4] {
     let q = |v: f32| (v.clamp(-1.0, 1.0) * 127.0).round() as i8;
-    [q(n[0]), q(n[1]), q(n[2]), 0]
+    [q(n[0]), q(n[1]), q(n[2]), w]
 }
 
 #[derive(Debug, Clone, Copy)]
@@ -289,6 +309,8 @@ impl SceneBuilder {
                     system: s.system,
                     parent: s.parent,
                     base_tint: structure_tint(s.system, s.id),
+                    natural: [0.0; 3],
+                    key: s.key.clone(),
                     tint_override: None,
                     highlight: None,
                     visibility: Visibility::Visible,
@@ -397,6 +419,10 @@ impl SceneBuilder {
             &mesh.positions,
             &mesh.normals,
             &mesh.indices,
+            &mesh.surface,
+            pack.mesh_toc()
+                .get(job.mesh as usize)
+                .and_then(|e| e.tissue()),
         );
     }
 
@@ -424,12 +450,13 @@ impl Scene {
         b.jobs.clear();
         let mut scene = b.scene;
         for (owner, kind, p, n, i) in meshes {
-            scene.add_object(*owner, *kind, p, n, i);
+            scene.add_object(*owner, *kind, p, n, i, &[], None);
         }
         scene.finalize();
         scene
     }
 
+    #[allow(clippy::too_many_arguments)]
     fn add_object(
         &mut self,
         owner: StructureId,
@@ -437,20 +464,30 @@ impl Scene {
         positions: &[[f32; 3]],
         normals: &[[f32; 3]],
         indices: &[u32],
+        surface: &[SurfaceVertex],
+        tissue: Option<Tissue>,
     ) {
-        if !self.structs.contains_key(&owner) {
+        let Some(st) = self.structs.get_mut(&owner) else {
             self.warnings
                 .push(format!("{owner}: mesh without structure"));
             return;
+        };
+        let tissue = tissue.unwrap_or(Tissue::for_system(st.system));
+        if kind == ObjectKind::Structure {
+            st.natural = natural_tint(tissue, st.system, &st.key);
         }
+        let has_uv = surface.len() == positions.len() && tissue.is_fibrous();
+        let code = tissue as i8 + if has_uv { 0 } else { 64 };
         let obj = self.objects.len() as u32;
         let base = self.positions.len() as u32;
         let first_index = self.indices.len() as u32;
         self.positions.extend_from_slice(positions);
         self.normals.extend(
             (0..positions.len())
-                .map(|i| pack_normal(normals.get(i).copied().unwrap_or([0.0, 0.0, 1.0]))),
+                .map(|i| pack_normal(normals.get(i).copied().unwrap_or([0.0, 0.0, 1.0]), code)),
         );
+        self.surface
+            .extend((0..positions.len()).map(|i| surface.get(i).copied().unwrap_or_default()));
         let nv = positions.len() as u32;
         self.indices.extend(
             indices
@@ -543,6 +580,27 @@ impl Scene {
 
     pub fn packed_normals(&self) -> &[[i8; 4]] {
         &self.normals
+    }
+
+    pub fn surface(&self) -> &[SurfaceVertex] {
+        &self.surface
+    }
+
+    /// Natural tissue colours instead of the flat system tints.
+    pub fn set_realistic(&mut self, on: bool) {
+        if self.realistic != on {
+            self.realistic = on;
+            for o in 0..self.objects.len() as u32 {
+                self.write_object_texels(o);
+            }
+            if !self.texels.is_empty() {
+                self.dirty_rows = Some(0..self.texture_rows());
+            }
+        }
+    }
+
+    pub fn realistic(&self) -> bool {
+        self.realistic
     }
 
     pub fn indices(&self) -> &[u32] {
@@ -651,7 +709,11 @@ impl Scene {
         let s = &self.structs[&obj.owner];
         match obj.kind {
             ObjectKind::Structure => ObjectState {
-                tint: s.tint_override.unwrap_or(s.base_tint),
+                tint: s.tint_override.unwrap_or(if self.realistic {
+                    s.natural
+                } else {
+                    s.base_tint
+                }),
                 visibility: s.visibility,
                 selected: s.selected,
                 hovered: s.hovered,

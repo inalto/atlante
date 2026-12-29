@@ -35,6 +35,12 @@ pub struct RawObject {
     pub material: Option<String>,
     #[serde(default)]
     pub regions: Vec<String>,
+    /// Materials the faces really use, most used first.
+    #[serde(default)]
+    pub materials: Vec<String>,
+    /// Offset in `tissue.raw` of the per-vertex share of the secondary tissue.
+    #[serde(default)]
+    pub tissue: Option<u64>,
     /// Italian note shown as description (e.g. geometry from another source).
     #[serde(default)]
     pub note_it: Option<String>,
@@ -87,6 +93,37 @@ pub fn load_merged(
         }
     }
     Ok((man, bytes))
+}
+
+/// Share of the secondary tissue (tendon, cartilage, ...) by exact vertex
+/// position, from `dir/tissue.raw`; empty when the export has none. Call it
+/// before objects are split. By position, because splitting and decimation
+/// drop and reorder vertices but never move them.
+pub fn secondary_tissue(
+    dir: &Path,
+    objects: &[RawObject],
+    raw: &[u8],
+) -> anyhow::Result<HashMap<[u32; 3], u8>> {
+    let mut out = HashMap::new();
+    let path = dir.join("tissue.raw");
+    if !path.exists() {
+        return Ok(out);
+    }
+    let share = std::fs::read(&path)?;
+    for o in objects {
+        let Some(at) = o.tissue else { continue };
+        let n = o.vcount as usize;
+        let s = share
+            .get(at as usize..at as usize + n)
+            .ok_or_else(|| anyhow::anyhow!("{}: outside tissue.raw", o.name))?;
+        let m = crate::mesh::read_raw(raw, o.offset, o.vcount, o.tcount)?;
+        for (p, &s) in m.positions.iter().zip(s) {
+            if s > 0 {
+                out.insert(crate::uv::key(p), s);
+            }
+        }
+    }
+    Ok(out)
 }
 
 /// Objects the Z-Anatomy export files in the wrong place (checked against
@@ -300,6 +337,8 @@ mod tests {
             definition: None,
             material: None,
             regions: Vec::new(),
+            materials: Vec::new(),
+            tissue: None,
             note_it: None,
             note_source: None,
             name_it: None,

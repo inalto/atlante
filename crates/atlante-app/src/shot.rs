@@ -4,7 +4,7 @@
 //! atlante --shot <out.png> --size <WxH> --scale <pixels_per_point>
 //!         [--theme dark|light] [--screen <name>] [--select <key>]
 //!         [--script <actions>] [--pack <file>] [--lod 0|1] [--msaa 1|4]
-//!         [--loading]   (capture the loading screen part-way through)
+//!         [--look realistic|simple] [--loading]   (capture the loading screen part-way through)
 //! ```
 //!
 //! Runs exactly the windowed UI code path ([`App::frame`] + [`Gpu::draw`])
@@ -35,6 +35,8 @@ pub struct ShotArgs {
     pub pack: Option<PathBuf>,
     pub lod: Option<usize>,
     pub msaa: u32,
+    /// `--look realistic|simple`; default: the setting.
+    pub realistic: Option<bool>,
     /// Capture the loading screen instead of the loaded UI.
     pub loading: bool,
 }
@@ -281,6 +283,9 @@ pub fn run(args: ShotArgs) -> Result<(), String> {
             load_budget: std::time::Duration::from_millis(if args.loading { 1 } else { 40 }),
         },
     )?;
+    if args.realistic.is_some() {
+        app.state.settings.realistic = args.realistic;
+    }
     if let Some(t) = args.theme {
         app.state.settings.theme = t;
     }
@@ -383,6 +388,7 @@ pub fn parse_args(args: &[String]) -> Result<Option<ShotArgs>, String> {
         pack: None,
         lod: None,
         msaa: 4,
+        realistic: None,
         loading: false,
     };
     let mut it = args.iter();
@@ -426,6 +432,13 @@ pub fn parse_args(args: &[String]) -> Result<Option<ShotArgs>, String> {
             "--pack" => s.pack = Some(PathBuf::from(val("--pack")?)),
             "--lod" => s.lod = Some(val("--lod")?.parse().map_err(|e| format!("--lod: {e}"))?),
             "--loading" => s.loading = true,
+            "--look" => {
+                s.realistic = Some(match val("--look")?.as_str() {
+                    "realistic" => true,
+                    "simple" => false,
+                    o => return Err(format!("--look: valore sconosciuto «{o}»")),
+                })
+            }
             "--msaa" => s.msaa = val("--msaa")?.parse().map_err(|e| format!("--msaa: {e}"))?,
             o => return Err(format!("opzione sconosciuta «{o}»")),
         }

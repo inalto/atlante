@@ -49,6 +49,7 @@ pub fn read_raw(bytes: &[u8], offset: u64, vcount: u32, tcount: u32) -> anyhow::
         positions,
         normals,
         indices,
+        surface: Vec::new(),
     })
 }
 
@@ -180,6 +181,7 @@ pub fn decimate(m: &MeshData, target_tris: usize, max_error: f32) -> MeshData {
         positions: verts.iter().map(|v| v.p).collect(),
         normals: verts.iter().map(|v| v.n).collect(),
         indices,
+        surface: Vec::new(),
     }
 }
 
@@ -352,6 +354,7 @@ mod tests {
             positions,
             normals,
             indices,
+            surface: Vec::new(),
         }
     }
 

@@ -14,6 +14,8 @@
 //! all are placed by their centroid against skeletal landmarks measured on
 //! the model itself ([`Landmarks`]).
 
+use crate::uv::Layout;
+use atlante_core::Tissue;
 use atlante_core::System;
 
 pub const TESTA: &str = "Testa";
@@ -85,6 +87,50 @@ pub fn system_for(collections: &[String], material: Option<&str>, name: &str) ->
         "9" => System::Regioni,
         _ => return None,
     })
+}
+
+/// What the surface looks like. Z-Anatomy's material names say it better than
+/// the system: fasciae and the linea alba are filed among the muscles.
+pub fn tissue_for(o: &crate::raw::RawObject, system: Option<System>) -> Tissue {
+    let Some(system) = system else {
+        return Tissue::Bone; // attachment patches lie on bones
+    };
+    let mat = o
+        .materials
+        .first()
+        .or(o.material.as_ref())
+        .map(|m| m.to_lowercase())
+        .unwrap_or_default();
+    let has = |list: &[&str]| list.iter().any(|w| mat.starts_with(w));
+    if has(&["teeth", "nail"]) {
+        Tissue::Tooth
+    } else if has(&["cartilage"]) {
+        Tissue::Cartilage
+    } else if has(&["tendon", "ligament", "fascia", "articular capsule", "peritoneum"]) {
+        Tissue::Tendon
+    } else if has(&["bursa", "mucosa", "intestine", "eye", "cornea", "iris", "gallbladder", "lcr"]) {
+        Tissue::Mucosa
+    } else if system == System::Nervi
+        && has(&["brain", "cerebellum", "frontal", "temporal", "parietal", "occipital", "interlobar", "insula", "nucleus", "white matter"])
+    {
+        Tissue::Brain
+    } else if system == System::Organi && has(&["trapezius", "orbicularis", "ingestion"]) {
+        Tissue::Muscle // heart, muscles of the eye and pharynx
+    } else {
+        Tissue::for_system(system)
+    }
+}
+
+/// How the fibres run.
+pub fn fibre_layout(o: &crate::raw::RawObject, tissue: Tissue) -> Layout {
+    let n = o.base.to_lowercase();
+    if tissue == Tissue::Nerve {
+        Layout::Tree
+    } else if tissue == Tissue::Muscle && (n.contains("orbicularis") || n.contains("sphincter")) {
+        Layout::Ring
+    } else {
+        Layout::Along
+    }
 }
 
 /// Non-contractile bands that the export files among the muscles.

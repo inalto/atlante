@@ -1,7 +1,7 @@
-//! The `atlante.pack` container, ATLP version 1 (DESIGN.md §7).
+//! The `atlante.pack` container, ATLP version 2 (DESIGN.md §7).
 //!
 //! ```text
-//! "ATLP" | u32 version=1 | u32 n_sections                 (little-endian)
+//! "ATLP" | u32 version=2 | u32 n_sections                 (little-endian)
 //! n_sections × { [u8;8] tag | u64 offset | u64 len | u64 raw_len }
 //! data…
 //! ```
@@ -18,12 +18,15 @@
 //! * positions: `vcount × [u16;3]`, quantised on the mesh AABB
 //!   (`p = min + q / 65535 · (max − min)`);
 //! * normals: `vcount × [i8;2]`, octahedral encoding (snorm, /127);
-//! * indices: `icount × u16` if `vcount <= 65535`, else `icount × u32`.
+//! * indices: `icount × u16` if `vcount <= 65535`, else `icount × u32`;
+//! * with [`LodEntry::surface`]: `vcount × 10` bytes of [`SurfaceVertex`], see
+//!   `encode_surface`.
 //!
 //! Offsets are absolute file offsets. Unknown sections are ignored by the reader.
 
 use crate::geometry::Aabb;
 use crate::model::Content;
+use crate::tissue::{SurfaceVertex, Tissue};
 use glam::{Vec2, Vec3};
 use serde::{Deserialize, Serialize};
 use std::borrow::Cow;
@@ -31,7 +34,7 @@ use std::io::Write;
 use std::sync::Arc;
 
 pub const MAGIC: [u8; 4] = *b"ATLP";
-pub const VERSION: u32 = 1;
+pub const VERSION: u32 = 2;
 pub const TAG_CONTENT: [u8; 8] = *b"CONTENT ";
 pub const TAG_MESHTOC: [u8; 8] = *b"MESHTOC ";
 pub const TAG_MESHDATA: [u8; 8] = *b"MESHDATA";
@@ -108,12 +111,15 @@ pub struct LodEntry {
     pub vcount: u32,
     /// Number of indices (3 × triangles).
     pub icount: u32,
+    /// The blob ends with the [`SurfaceVertex`] streams.
+    #[serde(default)]
+    pub surface: bool,
 }
 
 impl LodEntry {
     /// Size the decompressed blob must have for these counts.
     pub fn expected_raw_len(&self) -> u64 {
-        blob_len(self.vcount as u64, self.icount as u64)
+        blob_len(self.vcount as u64, self.icount as u64, self.surface)
     }
 
     pub fn triangles(&self) -> u32 {
@@ -128,9 +134,16 @@ pub struct MeshEntry {
     pub aabb_min: [f32; 3],
     pub aabb_max: [f32; 3],
     pub lods: Vec<LodEntry>,
+    /// [`Tissue`] code; `None` in packs written before the realistic look.
+    #[serde(default)]
+    pub tissue: Option<u8>,
 }
 
 impl MeshEntry {
+    pub fn tissue(&self) -> Option<Tissue> {
+        self.tissue.and_then(Tissue::from_u8)
+    }
+
     pub fn aabb(&self) -> Aabb {
         Aabb::from_arrays(self.aabb_min, self.aabb_max)
     }
@@ -142,6 +155,8 @@ pub struct MeshData {
     pub positions: Vec<[f32; 3]>,
     pub normals: Vec<[f32; 3]>,
     pub indices: Vec<u32>,
+    /// One per vertex, or empty.
+    pub surface: Vec<SurfaceVertex>,
 }
 
 impl MeshData {
@@ -153,9 +168,48 @@ impl MeshData {
     }
 }
 
-fn blob_len(vcount: u64, icount: u64) -> u64 {
+fn blob_len(vcount: u64, icount: u64, surface: bool) -> u64 {
     let isize = if vcount <= 65535 { 2 } else { 4 };
-    vcount * 6 + vcount * 2 + icount * isize
+    vcount * 6 + vcount * 2 + icount * isize + if surface { vcount * 10 } else { 0 }
+}
+
+/// Appends the surface streams: each UV component as wrapped differences
+/// from the previous vertex (low bytes, then high bytes: compresses well),
+/// then the two weights.
+fn encode_surface(surface: &[SurfaceVertex], out: &mut Vec<u8>) {
+    for c in 0..4 {
+        let mut prev = 0i16;
+        let d: Vec<[u8; 2]> = surface
+            .iter()
+            .map(|s| {
+                let d = s.uv[c].wrapping_sub(prev);
+                prev = s.uv[c];
+                d.to_le_bytes()
+            })
+            .collect();
+        out.extend(d.iter().map(|b| b[0]));
+        out.extend(d.iter().map(|b| b[1]));
+    }
+    out.extend(surface.iter().map(|s| s.front));
+    out.extend(surface.iter().map(|s| s.second));
+}
+
+/// Inverse of [`encode_surface`]; `b` is exactly `v * 10` bytes.
+fn decode_surface(b: &[u8], v: usize) -> Vec<SurfaceVertex> {
+    let mut out = vec![SurfaceVertex::default(); v];
+    for c in 0..4 {
+        let mut prev = 0i16;
+        for (i, s) in out.iter_mut().enumerate() {
+            let at = c * 2 * v + i;
+            prev = prev.wrapping_add(i16::from_le_bytes([b[at], b[at + v]]));
+            s.uv[c] = prev;
+        }
+    }
+    for (i, s) in out.iter_mut().enumerate() {
+        s.front = b[8 * v + i];
+        s.second = b[9 * v + i];
+    }
+    out
 }
 
 // ---------------------------------------------------------------- encoding
@@ -280,7 +334,7 @@ pub fn encode_mesh_in(
 ) -> Result<Vec<u8>> {
     validate_mesh(positions, normals, indices)?;
     let vcount = positions.len();
-    let mut out = Vec::with_capacity(blob_len(vcount as u64, indices.len() as u64) as usize);
+    let mut out = Vec::with_capacity(blob_len(vcount as u64, indices.len() as u64, false) as usize);
     let (min, ext) = if aabb.is_empty() {
         (Vec3::ZERO, Vec3::ZERO)
     } else {
@@ -309,14 +363,17 @@ pub fn encode_mesh_in(
 }
 
 /// Decodes an uncompressed blob. Validates sizes and index ranges.
+/// The surface streams are read when the blob has their extra length.
 pub fn decode_mesh(blob: &[u8], vcount: u32, icount: u32, aabb: &Aabb) -> Result<MeshData> {
     let v = vcount as usize;
     let ic = icount as usize;
-    if blob.len() as u64 != blob_len(v as u64, ic as u64) {
+    let plain = blob_len(v as u64, ic as u64, false);
+    let has_surface = v > 0 && blob.len() as u64 == blob_len(v as u64, ic as u64, true);
+    if blob.len() as u64 != plain && !has_surface {
         return Err(PackError::InvalidMesh(format!(
             "blob is {} bytes, expected {} for vcount {v} icount {ic}",
             blob.len(),
-            blob_len(v as u64, ic as u64)
+            plain
         )));
     }
     if !ic.is_multiple_of(3) {
@@ -328,6 +385,12 @@ pub fn decode_mesh(blob: &[u8], vcount: u32, icount: u32, aabb: &Aabb) -> Result
         (Vec3::ZERO, Vec3::ZERO)
     } else {
         (aabb.min, aabb.extent())
+    };
+    let (blob, surface_bytes) = blob.split_at(plain as usize);
+    let surface = if has_surface {
+        decode_surface(surface_bytes, v)
+    } else {
+        Vec::new()
     };
     let (pos_bytes, rest) = blob.split_at(v * 6);
     let (nrm_bytes, idx_bytes) = rest.split_at(v * 2);
@@ -374,6 +437,7 @@ pub fn decode_mesh(blob: &[u8], vcount: u32, icount: u32, aabb: &Aabb) -> Result
         positions,
         normals,
         indices,
+        surface,
     })
 }
 
@@ -436,6 +500,11 @@ impl PackWriter {
     /// quantised on the union AABB. Returns the mesh index for
     /// `Structure::mesh` / `Attachment::mesh`.
     pub fn add_mesh(&mut self, lods: &[MeshData]) -> Result<u32> {
+        self.add_mesh_of(lods, None)
+    }
+
+    /// [`PackWriter::add_mesh`] with the tissue the mesh is made of.
+    pub fn add_mesh_of(&mut self, lods: &[MeshData], tissue: Option<Tissue>) -> Result<u32> {
         if lods.is_empty() {
             return Err(PackError::InvalidMesh("mesh without LODs".into()));
         }
@@ -444,7 +513,18 @@ impl PackWriter {
         });
         let mut entries = Vec::with_capacity(lods.len());
         for l in lods {
-            let blob = encode_mesh_in(&aabb, &l.positions, &l.normals, &l.indices)?;
+            let mut blob = encode_mesh_in(&aabb, &l.positions, &l.normals, &l.indices)?;
+            let surface = !l.surface.is_empty();
+            if surface {
+                if l.surface.len() != l.positions.len() {
+                    return Err(PackError::InvalidMesh(format!(
+                        "{} surface entries for {} positions",
+                        l.surface.len(),
+                        l.positions.len()
+                    )));
+                }
+                encode_surface(&l.surface, &mut blob);
+            }
             let compressed = lz4_flex::block::compress(&blob);
             entries.push(LodEntry {
                 offset: self.meshdata.len() as u64,
@@ -452,6 +532,7 @@ impl PackWriter {
                 raw_len: blob.len() as u64,
                 vcount: l.positions.len() as u32,
                 icount: l.indices.len() as u32,
+                surface,
             });
             self.meshdata.extend_from_slice(&compressed);
         }
@@ -466,6 +547,7 @@ impl PackWriter {
             aabb_min,
             aabb_max,
             lods: entries,
+            tissue: tissue.map(|t| t as u8),
         });
         Ok(idx)
     }
@@ -784,7 +866,33 @@ mod tests {
             positions,
             normals,
             indices,
+            surface: Vec::new(),
         }
+    }
+
+    #[test]
+    fn surface_round_trip() {
+        let mut rng = Rng(7);
+        let mut m = random_mesh(&mut rng, 500, 300);
+        m.surface = (0..500)
+            .map(|_| SurfaceVertex {
+                uv: [0; 4].map(|_: i32| rng.next() as i16),
+                front: rng.next() as u8,
+                second: rng.next() as u8,
+            })
+            .collect();
+        let plain = random_mesh(&mut rng, 20, 10);
+        let mut w = PackWriter::new();
+        w.add_mesh_of(std::slice::from_ref(&m), Some(Tissue::Muscle))
+            .unwrap();
+        w.add_mesh(std::slice::from_ref(&plain)).unwrap();
+        let p = Pack::from_vec(w.to_bytes().unwrap()).unwrap();
+        assert_eq!(p.load_mesh(0, 0).unwrap().surface, m.surface);
+        assert_eq!(p.mesh_toc()[0].tissue(), Some(Tissue::Muscle));
+        assert!(p.load_mesh(1, 0).unwrap().surface.is_empty());
+        assert_eq!(p.mesh_toc()[1].tissue(), None);
+        m.surface.pop();
+        assert!(w.add_mesh(&[m]).is_err());
     }
 
     fn angle_deg(a: [f32; 3], b: [f32; 3]) -> f32 {
@@ -844,7 +952,7 @@ mod tests {
         let mut rng = Rng(42);
         let mesh = random_mesh(&mut rng, 500, 900);
         let (blob, aabb) = encode_mesh(&mesh.positions, &mesh.normals, &mesh.indices).unwrap();
-        assert_eq!(blob.len() as u64, blob_len(500, 2700));
+        assert_eq!(blob.len() as u64, blob_len(500, 2700, false));
         let back = decode_mesh(&blob, 500, 2700, &aabb).unwrap();
         assert_eq!(back.indices, mesh.indices);
         let ext = aabb.extent();
@@ -988,12 +1096,15 @@ mod tests {
             Pack::from_vec(b"NOPE\x01\0\0\0\0\0\0\0".to_vec()),
             Err(PackError::BadMagic)
         ));
-        let mut v = bytes.clone();
-        v[4] = 2;
-        assert!(matches!(
-            Pack::from_vec(v),
-            Err(PackError::UnsupportedVersion(2))
-        ));
+        // Older and newer formats are refused.
+        for bad in [VERSION - 1, VERSION + 1] {
+            let mut v = bytes.clone();
+            v[4..8].copy_from_slice(&bad.to_le_bytes());
+            assert!(matches!(
+                Pack::from_vec(v),
+                Err(PackError::UnsupportedVersion(x)) if x == bad
+            ));
+        }
         let mut v = bytes.clone();
         v[8..12].copy_from_slice(&u32::MAX.to_le_bytes());
         assert!(matches!(

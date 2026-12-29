@@ -11,6 +11,7 @@ use crate::raw::{self, RawObject, Wiki};
 use crate::split;
 use crate::ta2::Ta2;
 use crate::text;
+use crate::uv;
 use anyhow::Context;
 use atlante_core::curated;
 use atlante_core::{
@@ -73,6 +74,7 @@ fn sys_name(s: Option<System>) -> &'static str {
 
 struct Processed {
     lods: [MeshData; 2],
+    tissue: atlante_core::Tissue,
     /// Mesh used by the layer (peel depth) test, see [`LAYER_MESH_RATIO`].
     occ: MeshData,
     fix: mesh::OrientFix,
@@ -115,6 +117,8 @@ pub fn run(args: &BuildArgs) -> anyhow::Result<()> {
     for l in &hierarchy_fixes {
         log(t0, format!("hierarchy fix: {l}"));
     }
+    let second = raw::secondary_tissue(&args.raw, &manifest.objects, &raw_bytes)?;
+    log(t0, format!("{} vertices of a secondary tissue", second.len()));
     // Objects made of several loose parts that are separate structures.
     let split_report = split::apply(&mut manifest.objects, &mut raw_bytes)?;
     for (from, to) in &split_report.split {
@@ -186,14 +190,30 @@ pub fn run(args: &BuildArgs) -> anyhow::Result<()> {
 
     // ------------------------------------------------ meshes (parallel)
     log(t0, format!("decimating {} meshes", objs.len()));
+    // Attachment patches by muscle: they tell where the fibres start and end.
+    let mut ends: HashMap<(String, Option<String>), uv::Ends> = HashMap::new();
+    for (o, _) in objs.iter().filter(|(o, _)| o.is_attachment()) {
+        let Some(of) = &o.attach_of else { continue };
+        let m = mesh::read_raw(&raw_bytes, o.offset, o.vcount, o.tcount)?;
+        let e = ends
+            .entry((normalize_key(of), o.side.clone()))
+            .or_default();
+        let list = if o.kind == "attachment_origin" {
+            &mut e.origin
+        } else {
+            &mut e.insertion
+        };
+        list.extend(m.positions.iter().map(|p| atlante_core::glam::Vec3::from(*p)));
+    }
+    let no_ends = uv::Ends::default();
     let processed: Vec<Processed> = objs
         .par_iter()
         .enumerate()
-        .map(|(i, (o, _))| -> anyhow::Result<Processed> {
+        .map(|(i, (o, sys))| -> anyhow::Result<Processed> {
             let mut m = mesh::read_raw(&raw_bytes, o.offset, o.vcount, o.tcount)
                 .with_context(|| o.name.clone())?;
             let fix = mesh::orient(&mut m);
-            let l0 = mesh::decimate(&m, t_lod0[i], LOD0_MAX_ERROR);
+            let mut l0 = mesh::decimate(&m, t_lod0[i], LOD0_MAX_ERROR);
             let mut l1 = mesh::decimate(&m, t_lod1[i].min(l0.triangles()), LOD1_MAX_ERROR);
             if l1.triangles() > l0.triangles() {
                 l1 = l0.clone();
@@ -203,10 +223,21 @@ pub fn run(args: &BuildArgs) -> anyhow::Result<()> {
             } else {
                 mesh::decimate(&m, t_occ[i].min(l0.triangles()), LOD1_MAX_ERROR)
             };
+            let tissue = classify::tissue_for(o, *sys);
+            if sys.is_some() {
+                let e = ends
+                    .get(&(normalize_key(&o.base), o.side.clone()))
+                    .unwrap_or(&no_ends);
+                let layout = classify::fibre_layout(o, tissue);
+                for l in [&mut l0, &mut l1] {
+                    l.surface = uv::surface(l, tissue, layout, e, &second);
+                }
+            }
             let bb = atlante_core::Aabb::from_points(&l0.positions);
             Ok(Processed {
                 raw_tris: m.triangles(),
                 lods: [l0, l1],
+                tissue,
                 occ,
                 fix,
                 aabb_min: bb.min_array(),
@@ -603,7 +634,7 @@ pub fn run(args: &BuildArgs) -> anyhow::Result<()> {
     }
     for (i, (_, sys)) in objs.iter().enumerate() {
         let p = &processed[i];
-        let idx = writer.add_mesh(&p.lods)?;
+        let idx = writer.add_mesh_of(&p.lods, Some(p.tissue))?;
         let e = tri_totals.entry(sys_name(*sys)).or_insert([0; 3]);
         e[0] += p.raw_tris;
         e[1] += p.lods[0].triangles();

@@ -166,7 +166,7 @@ pub fn parse_desktop_args(args: &[String]) -> Result<DesktopArgs, String> {
                 println!(
                     "atlante [--pack FILE] [--lod 0|1] [--msaa 1|4]\n\
                      atlante --shot OUT.png --size LxA --scale S [--theme dark|light] \
-                     [--screen explore|search|browse|study|more] [--select CHIAVE] [--script AZIONI] [--loading]"
+                     [--screen explore|search|browse|study|more] [--select CHIAVE] [--script AZIONI] [--look realistic|simple] [--loading]"
                 );
                 std::process::exit(0);
             }

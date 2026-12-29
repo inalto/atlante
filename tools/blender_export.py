@@ -16,6 +16,10 @@ Extra manifest fields beyond the contract (safe to ignore):
   "regions"   leaf names of the body-region collections the object is linked to
   "nerve_group" for non-nerve objects (mostly muscles) filed under a nerve collection:
               that collection's name (Z-Anatomy groups muscles by supplying nerve)
+  "materials" names of the materials the faces really use, most used first
+  "tissue"    offset in tissue.raw of one byte per vertex: 255 = all faces around the
+              vertex are of the secondary tissue (tendon on a muscle, cartilage on a
+              bone, root of a tooth, inside of the brain), 0 = none; null = one tissue only
 An export_log.json with skipped/excluded objects and statistics is written too.
 """
 
@@ -286,6 +290,25 @@ def classify(o, name, top_colls):
 
 
 # ---------------------------------------------------------------- export
+SECONDARY = {"Tendon", "Cartilage", "Teeth-roots", "Brain-Inner"}
+
+
+def face_materials(o, me, nt):
+    """Per triangle: is its material a secondary tissue? And the names in use."""
+    names = [s.material.name if s.material else "" for s in o.material_slots]
+    if not names:
+        return None, []
+    poly = np.empty(nt, dtype=np.int32)
+    me.loop_triangles.foreach_get("polygon_index", poly)
+    mat = np.empty(len(me.polygons), dtype=np.int32)
+    me.polygons.foreach_get("material_index", mat)
+    mat = np.minimum(mat[poly], len(names) - 1)
+    count = np.bincount(mat, minlength=len(names))
+    used = [names[i] for i in np.argsort(-count, kind="stable") if count[i]]
+    sec = np.array([n in SECONDARY for n in names])[mat]
+    return sec, used
+
+
 exported_names = {o.name for o in candidates}
 objects = []
 raw_path = os.path.join(OUTDIR, "meshes.raw")
@@ -293,6 +316,7 @@ offset = 0
 tot_v = tot_t = 0
 bad_normals = 0
 
+tissue_raw = bytearray()
 with open(raw_path, "wb") as raw:
     for o in candidates:
         name = o.name
@@ -317,6 +341,7 @@ with open(raw_path, "wb") as raw:
         me.vertex_normals.foreach_get("vector", nrm)
         tri = np.empty(nt * 3, dtype=np.int64)
         me.loop_triangles.foreach_get("vertices", tri)
+        sec, materials = face_materials(o, me, nt)
         eo.to_mesh_clear()
 
         co = co.reshape(-1, 3).astype(np.float64)
@@ -396,6 +421,13 @@ with open(raw_path, "wb") as raw:
         raw.write(idx.tobytes())
         vcount, tcount = pos.shape[0], idx.shape[0]
 
+        tissue = None
+        if sec is not None and sec.any() and not sec.all():
+            hit = np.bincount(tri[sec].ravel(), minlength=vcount)
+            tot = np.bincount(tri.ravel(), minlength=vcount)
+            tissue = len(tissue_raw)
+            tissue_raw += np.round(255.0 * hit / np.maximum(tot, 1)).astype(np.uint8).tobytes()
+
         objects.append({
             "name": name,
             "base": base,
@@ -410,12 +442,17 @@ with open(raw_path, "wb") as raw:
             "offset": int(offset),
             "definition": None if kind.startswith("attachment") else definition_for(base),
             "material": first_material(o),
+            "materials": materials,
+            "tissue": tissue,
             "regions": regions,
             "nerve_group": nerve_group,
         })
         offset += vcount * 24 + tcount * 12
         tot_v += vcount
         tot_t += tcount
+
+with open(os.path.join(OUTDIR, "tissue.raw"), "wb") as f:
+    f.write(tissue_raw)
 
 # parent references must point to exported objects (some may have been dropped late)
 final_names = {d["name"] for d in objects}

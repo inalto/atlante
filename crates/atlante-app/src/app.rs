@@ -54,6 +54,12 @@ pub fn default_lod() -> usize {
     }
 }
 
+/// Realistic tissues by default? On mobile the extra texture reads per pixel
+/// have not been measured, so they are opt-in there.
+pub fn default_realistic() -> bool {
+    !cfg!(any(target_os = "android", target_os = "ios"))
+}
+
 /// Default MSAA sample count for this platform.
 pub fn default_msaa() -> u32 {
     if cfg!(any(target_os = "android", target_os = "ios")) {
@@ -422,6 +428,7 @@ impl App {
             return;
         }
         self.synced_rev = self.state.scene_rev;
+        r.set_realistic(self.state.settings.realistic.unwrap_or_else(default_realistic));
         sync_scene(&self.state, r.scene_mut());
     }
 

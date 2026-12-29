@@ -12,6 +12,10 @@
 //! * Stylised "scientific plate" shading: half-Lambert with warm key, cool
 //!   fill and cool rim lights fixed to the camera, hemispheric ambient, mild
 //!   filmic tonemap, sRGB output for both sRGB and linear surface formats.
+//! * Optional realistic look ([`SceneRenderer::set_realistic`]): natural
+//!   colours, tissue textures with bump and roughness, studio reflections;
+//!   fibrous tissues use the pack's fibre-aligned UVs, the others are
+//!   projected from the three axes.
 //! * [`OrbitCamera`]: turntable camera with orbit / pan / zoom-to-cursor and
 //!   450 ms animated framing that respects panels covering the viewport.
 //! * CPU picking against per-object AABBs, per-chunk AABBs, then triangles.
@@ -24,6 +28,7 @@
 //! ```
 
 pub mod camera;
+pub mod material;
 pub mod renderer;
 pub mod scene;
 pub mod synthetic;

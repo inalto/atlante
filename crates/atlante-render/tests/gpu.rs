@@ -239,3 +239,55 @@ fn viewport_subrect_leaves_outside_as_background() {
         .count();
     assert!(right_distinct > 1000);
 }
+
+/// The realistic look changes the picture, keeps the silhouettes, works for
+/// meshes without texture coordinates, and switching it off restores the
+/// flat look exactly.
+#[test]
+fn realistic_look_toggles() {
+    let Some((device, queue)) = device() else {
+        return;
+    };
+    let (mut r, cam) = setup(&device, &queue, wgpu::TextureFormat::Rgba8UnormSrgb, 1);
+    let vp = Viewport::full(W, H);
+    let bg = Background::dark();
+    let flat = r.render_to_rgba(&queue, (W, H), &vp, &cam, &bg).unwrap();
+    r.set_realistic(true);
+    assert!(r.realistic() && r.scene().realistic());
+    let real = r.render_to_rgba(&queue, (W, H), &vp, &cam, &bg).unwrap();
+    let changed = flat
+        .chunks_exact(4)
+        .zip(real.chunks_exact(4))
+        .filter(|(a, b)| a != b)
+        .count();
+    let (mut hidden, _) = setup(&device, &queue, wgpu::TextureFormat::Rgba8UnormSrgb, 1);
+    hidden.scene_mut().set_visibility_all(Visibility::Hidden);
+    let empty = hidden
+        .render_to_rgba(&queue, (W, H), &vp, &cam, &bg)
+        .unwrap();
+    let body = count_diff(&flat, &empty);
+    assert!(body > 500, "synthetic scene too small ({body})");
+    assert!(changed * 10 > body * 9, "{changed} of {body} changed");
+    // Background pixels are untouched, and nothing turned black or NaN.
+    assert_eq!(count_diff(&real, &empty), body);
+    let black = real.chunks_exact(4).filter(|p| p[..3] == [0, 0, 0]).count();
+    assert_eq!(black, 0);
+
+    // A highlight still dominates the texture.
+    r.set_highlight(synthetic::FRONT_SPHERE, Some([0.1, 0.9, 0.2]));
+    let hl = r.render_to_rgba(&queue, (W, H), &vp, &cam, &bg).unwrap();
+    let green = count(&hl, |p| p[1] > p[0].saturating_add(40) && p[1] > p[2].saturating_add(40));
+    assert!(green > 100, "highlight lost ({green})");
+    r.set_highlight(synthetic::FRONT_SPHERE, None);
+
+    r.set_realistic(false);
+    let back = r.render_to_rgba(&queue, (W, H), &vp, &cam, &bg).unwrap();
+    assert_eq!(back, flat);
+}
+
+fn count_diff(a: &[u8], b: &[u8]) -> usize {
+    a.chunks_exact(4)
+        .zip(b.chunks_exact(4))
+        .filter(|(a, b)| a != b)
+        .count()
+}

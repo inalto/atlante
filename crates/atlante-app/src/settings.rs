@@ -46,6 +46,9 @@ pub struct Settings {
     /// Level of detail override (0 = full, 1 = light); `None` = automatic
     /// (0 on desktop, 1 on mobile). Applied live (the scene is rebuilt).
     pub lod: Option<u8>,
+    /// Tissue textures, relief and reflections; `None` = automatic (on
+    /// desktop, off on mobile, where the extra work per pixel costs battery).
+    pub realistic: Option<bool>,
     /// Ghosted structures can be picked ("Seleziona attraverso").
     pub pick_ghosts: bool,
     /// Quiz difficulty: 0 Base, 1 Intermedio, 2 Avanzato.
@@ -61,6 +64,7 @@ impl Default for Settings {
             left_handed: false,
             name_lang: NameLang::It,
             lod: None,
+            realistic: None,
             pick_ghosts: false,
             quiz_level: 0,
         }
@@ -227,6 +231,7 @@ mod tests {
                 left_handed: true,
                 name_lang: NameLang::La,
                 lod: Some(1),
+                realistic: Some(false),
                 pick_ghosts: true,
                 quiz_level: 2,
             },

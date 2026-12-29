@@ -92,6 +92,7 @@ pub enum Action {
     /// `None` = automatic. Applied live: the app rebuilds the scene in the
     /// background (progress in [`AppState::lod_reload`]).
     SetLod(Option<u8>),
+    SetRealistic(Option<bool>),
     SetPickGhosts(bool),
     /// Quiz difficulty (0 Base, 1 Intermedio, 2 Avanzato).
     SetQuizLevel(u8),
@@ -367,6 +368,10 @@ impl AppState {
             A::SetLeftHanded(b) => self.set_setting(|s| s.left_handed = b),
             A::SetNameLang(l) => self.set_setting(|s| s.name_lang = l),
             A::SetLod(l) => self.set_setting(|s| s.lod = l),
+            A::SetRealistic(r) => {
+                self.set_setting(|s| s.realistic = r);
+                self.touch_scene();
+            }
             A::SetQuizLevel(l) => self.set_setting(|s| s.quiz_level = l),
             A::SetPickGhosts(b) => {
                 self.set_setting(|s| s.pick_ghosts = b);

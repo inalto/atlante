@@ -17,6 +17,12 @@ La condizione di condivisione alle stesse condizioni riguarda i dati (il pack e 
 Non si estende automaticamente al codice sorgente dell'applicazione, che è un'opera separata: vedi
 la sezione "Codice sorgente".
 
+## Texture
+
+Le immagini in `assets/textures/` (colore, rilievo, rugosità, riflessi) sono opera originale del progetto, generate da
+`tools/make_textures.py` senza fotografie né immagini di terzi. Non fanno parte del pack; per la loro licenza vale
+quanto scritto in "Codice sorgente".
+
 ## Modifiche rispetto alle fonti
 
 Il pack è prodotto da `atlante-pack` a partire dalla scena Blender di Z-Anatomy: i modelli sono

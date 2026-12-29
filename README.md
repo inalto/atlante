@@ -46,11 +46,11 @@ crates/
   atlante-render   renderer wgpu: scena, camera, picking, contorni, ghost
   atlante-app      winit + egui: interfaccia adattiva; libreria (android_main, atlante_ios_main) + binario `atlante`
   atlas-*          codice precedente, NON parte di Atlante (non compilarlo, non usarlo)
-tools/             blender_export.py, import_bp3d.py, model_original.py, check_raw.py, check_brainder.py, fetch_wikidata.py, script di build (build-*.ps1/.sh)
+tools/             make_textures.py (texture dei tessuti), blender_export.py, import_bp3d.py, model_original.py, check_raw.py, check_brainder.py, fetch_wikidata.py, script di build (build-*.ps1/.sh)
 data/curated/      JSON scritti a mano (muscoli, cinesiologia, descrizioni, glossario, crediti)
 data/wikidata/     export normalizzati (CC0 / estratti Wikipedia)
 build-data/        sorgenti scaricate, export grezzo, screenshot (grande, non versionato)
-assets/            atlante.pack, fonts/
+assets/            atlante.pack, textures/, fonts/
 android/           progetto Gradle (GameActivity)
 ios/               project.yml per XcodeGen
 packaging/         .desktop Linux, note sul bundle macOS e sui pacchetti di sistema
@@ -70,7 +70,7 @@ Il pack incluso (`assets/atlante.pack`) è già pronto; questi passi servono sol
    ```
    blender -b --factory-startup --disable-autoexec <Startup.blend> --python tools/blender_export.py -- build-data/raw
    ```
-   produce `build-data/raw/manifest.json`, `meshes.raw` ed `export_log.json` (contratto in `docs/DESIGN.md`, sezione 5).
+   produce `build-data/raw/manifest.json`, `meshes.raw`, `tissue.raw` ed `export_log.json` (contratto in `docs/DESIGN.md`, sezione 5).
    Controllo: `python tools/check_raw.py` (serve numpy; va bene il Python incluso in Blender).
 3. **Reni da BodyParts3D** (facoltativo): scaricare dall'archivio ufficiale
    <https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/> `partof_BP3D_4.0_obj_99.zip` e
@@ -167,7 +167,25 @@ tutte le schermate, caricamento e testo al 200 %) si rigenera con `tools/shots-m
 in `build-data/ui-shots/final/`. `ATLANTE_BIN=<eseguibile>` usa un'altra build (utile se
 `target/release/atlante.exe` è in esecuzione e quindi bloccato).
 
+## Aspetto realistico e texture
+
+Altro › Impostazioni › Grafica 3D › «Aspetto dei tessuti»: **Realistico** (fibre, rilievo, rugosità e riflessi),
+**Semplice** (tinte piatte per sistema) o **Automatico** (realistico sul computer, semplice su telefono e tablet).
+Negli screenshot: `--look realistic|simple`.
+
+Le texture in `assets/textures/` sono disegnate da zero da uno script e incorporate nell'eseguibile; per rigenerarle
+(circa 50 s, serve numpy: va bene il Python incluso in Blender) e poi ricompilare l'app:
+```
+python tools/make_textures.py [--only bone]
+```
+
 ## Stato della verifica
+
+**29 dicembre 2026, texture e aspetto realistico**: pack in formato 2 (24 990 930 byte, rigenerato identico,
+0 problemi di validazione); 196 test superati, 0 falliti; `clippy` senza avvisi; circa venti schermate dell'app
+controllate a vista. Fotogramma 1920×1200 su RTX 3080 Ti Laptop: LOD 0 con MSAA 4× 1,50 ms (semplice 1,08 ms), LOD 1
+senza MSAA 0,62 ms (semplice 0,47 ms). **Non provato** su telefono, su WebGL/GLES e nella finestra interattiva; la
+matrice completa di screenshot non è stata rigenerata.
 
 **29 dicembre 2026**, dopo l'aggiunta dei 48 modelli originali (stessa macchina): pack con 3446 strutture e 3993 mesh, 0 problemi
 di validazione, 136/136 capsule, legamenti e cartilagini delle articolazioni risolti; 190 test superati, 0 falliti; `clippy`

@@ -9,7 +9,7 @@ publish = false
 atlante-core = { path = "../atlante-core" }
 wgpu = "30.0.2"
 bytemuck = { version = "1", features = ["derive"] }
+png = "0.18"
 
 [dev-dependencies]
 pollster = "0.4"
-png = "0.18"

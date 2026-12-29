@@ -202,8 +202,24 @@ fn settings_tab(ui: &mut Ui, app: &mut AppState, st: &mut MoreState) {
                 );
             });
 
-            widgets::section_header(ui, "Prestazioni");
+            widgets::section_header(ui, "Grafica 3D");
             widgets::card(ui, |ui| {
+                field_label(ui, "Aspetto dei tessuti");
+                ui.add_space(space::S);
+                let options = [
+                    (None, "Automatico"),
+                    (Some(true), "Realistico"),
+                    (Some(false), "Semplice"),
+                ];
+                if let Some(real) = choice(ui, app.settings.realistic, &options) {
+                    app.apply(Action::SetRealistic(real));
+                }
+                ui.add_space(space::S);
+                widgets::caption(
+                    ui,
+                    "Realistico: fibre, rilievo e riflessi. Semplice: tinte piatte per sistema, più leggero. Automatico: realistico sul computer, semplice su telefono e tablet.",
+                );
+                ui.add_space(space::M);
                 field_label(ui, "Qualità 3D");
                 ui.add_space(space::S);
                 let options = [
