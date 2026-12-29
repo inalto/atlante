@@ -104,6 +104,51 @@ pub const EXPLICIT: &[(&str, &str)] = &[
         "transverse frontopolar gyrus and sulcus",
         "Giro e solco frontopolare trasverso",
     ),
+    // Original Atlante models (tools/model_original.py) without a TA2 entry.
+    (
+        "articular cartilage of head of femur",
+        "Cartilagine articolare della testa del femore",
+    ),
+    (
+        "articular cartilage of acetabulum",
+        "Cartilagine articolare dell'acetabolo",
+    ),
+    (
+        "articular cartilage of head of humerus",
+        "Cartilagine articolare della testa dell'omero",
+    ),
+    (
+        "articular cartilage of glenoid cavity",
+        "Cartilagine articolare della cavità glenoidea",
+    ),
+    (
+        "articular cartilage of distal end of femur",
+        "Cartilagine articolare dell'estremità distale del femore",
+    ),
+    (
+        "articular cartilage of proximal end of tibia",
+        "Cartilagine articolare dell'estremità prossimale della tibia",
+    ),
+    (
+        "articular cartilage of patella",
+        "Cartilagine articolare della rotula",
+    ),
+    (
+        "articular cartilage of trochlea of talus",
+        "Cartilagine articolare della troclea dell'astragalo",
+    ),
+    (
+        "articular cartilage of distal end of tibia",
+        "Cartilagine articolare dell'estremità distale della tibia",
+    ),
+    (
+        "anterolateral ligament of knee",
+        "Legamento anterolaterale del ginocchio",
+    ),
+    (
+        "medial patellofemoral ligament",
+        "Legamento patellofemorale mediale",
+    ),
     // Arteries.
     ("artery of central sulcus", "Arteria del solco centrale"),
     (
@@ -179,6 +224,15 @@ pub const FIX_IT: &[(&str, &str)] = &[
     (
         "Opponente del quindo dito del piede",
         "Opponente del quinto dito del piede",
+    ),
+    // Wrong gender/term in TA2; standard Italian names of the deltoid parts.
+    (
+        "Legamento tibioastragalica anteriore",
+        "Legamento tibioastragalico anteriore",
+    ),
+    (
+        "Legamento tibioastragalica posteriore",
+        "Legamento tibioastragalico posteriore",
     ),
     // TA2's Italian column repeats the Latin; the Italian term is standard.
     ("Chorda tympani", "Corda del timpano"),

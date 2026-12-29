@@ -21,6 +21,7 @@ state compilate (vedi la tabella di verifica).
 | Brevi testi introduttivi | Wikipedia (it) | CC BY-SA 4.0 |
 | Brevi descrizioni in inglese (definizioni incluse in Z-Anatomy) | Wikipedia (en) | CC BY-SA 3.0 |
 | Schede muscolo, cinesiologia (con capsule e legamenti di ogni articolazione), descrizioni di legamenti, capsule e parti di muscolo, glossario | scritti per Atlante (`data/curated/`) | CC BY-SA 4.0 |
+| 18 modelli 3D originali: legamenti cranio-cervicali, cartilagini articolari di anca, spalla, ginocchio e caviglia, tre legamenti di ginocchio e caviglia (schematici, non da scansione) | costruiti per Atlante sulle ossa di Z-Anatomy (`tools/model_original.py`) | CC BY-SA 4.0 |
 | Caratteri Inter e Source Serif 4 | — | SIL OFL 1.1 |
 | Icone dell'interfaccia (parte dell'app, non del pack) | Phosphor Icons via `egui-phosphor` | MIT |
 
@@ -32,7 +33,8 @@ state compilate (vedi la tabella di verifica).
   rene di Z-Anatomy (sostituito dal rene di BodyParts3D) e sostanza bianca cerebrale. I **nervi cranici** (54 oggetti) sono inclusi per decisione del proprietario,
   con la licenza CC BY 4.0 dichiarata da Z-Anatomy per il modello dell'Università di Dundee, non verificabile
   alla fonte (vedi `LICENSE-DATA.md`).
-* **Le cartelle `crates/atlas-*` (e il loro `assets`) sono codice precedente e NON fanno parte
+* **Le cartelle `crates/atlas-*` (e il loro `assets`) e `meshes/` (modelli estratti da un'app commerciale, comprese le
+  versioni rielaborate in `meshes/improved`) non sono nel repository. Le prime sono codice precedente e NON fanno parte
   dell'app a dati aperti**: Atlante non le usa, non le legge e non le distribuisce.
 
 ## Struttura del repository
@@ -44,7 +46,7 @@ crates/
   atlante-render   renderer wgpu: scena, camera, picking, contorni, ghost
   atlante-app      winit + egui: interfaccia adattiva; libreria (android_main, atlante_ios_main) + binario `atlante`
   atlas-*          codice precedente, NON parte di Atlante (non compilarlo, non usarlo)
-tools/             blender_export.py, import_bp3d.py, check_raw.py, check_brainder.py, fetch_wikidata.py, script di build (build-*.ps1/.sh)
+tools/             blender_export.py, import_bp3d.py, model_original.py, check_raw.py, check_brainder.py, fetch_wikidata.py, script di build (build-*.ps1/.sh)
 data/curated/      JSON scritti a mano (muscoli, cinesiologia, descrizioni, glossario, crediti)
 data/wikidata/     export normalizzati (CC0 / estratti Wikipedia)
 build-data/        sorgenti scaricate, export grezzo, screenshot (grande, non versionato)
@@ -75,6 +77,9 @@ Il pack incluso (`assets/atlante.pack`) è già pronto; questi passi servono sol
    `isa_BP3D_4.0_obj_99.zip`, estrarli in `build-data/sources/bp3d/obj/`, poi
    `python tools/import_bp3d.py` (numpy). Scrive `build-data/raw_bp3d/` (stesso contratto dell'export,
    più `validation.json` con le distanze di controllo); il packer la usa da sola se esiste.
+   **Modelli originali Atlante**: `blender -b --factory-startup --python tools/model_original.py` (circa 20 s) scrive
+   `build-data/raw_atlante/`; anche questa cartella viene usata da sola se esiste. Legge solo `build-data/raw` e si ferma
+   se un pezzo non è chiuso, non tocca le ossa a cui si fissa o entra nell'osso per più di 2 mm.
 4. **Dati Wikidata** (facoltativo, già in `data/wikidata/`): `python tools/fetch_wikidata.py` (solo libreria standard).
 5. **Costruzione del pack**:
    ```
@@ -83,7 +88,7 @@ Il pack incluso (`assets/atlante.pack`) è già pronto; questi passi servono sol
    ```
    I percorsi predefiniti sono relativi alla radice del repository (`--raw`, `--extra-raw`, `--curated`,
    `--wikidata`, `--ta2`, `--out`, `--report`). `--extra-raw` sostituisce l'export aggiuntivo predefinito
-   (`build-data/raw_bp3d`; una stessa cartella si carica una volta sola), `--no-extra-raw` costruisce dal solo `--raw`.
+   (`build-data/raw_bp3d` e `build-data/raw_atlante`; una stessa cartella si carica una volta sola), `--no-extra-raw` costruisce dal solo `--raw`.
    Il rapporto è in `build-data/pack_report.json` (anche le suddivisioni fatte, sezione `split`, i gruppi d'organo,
    `organ_groups`, le correzioni alla gerarchia dell'export, `hierarchy_fixes`, e gli oggetti esclusi per licenza,
    `excluded_licence`).
@@ -164,6 +169,11 @@ in `build-data/ui-shots/final/`. `ATLANTE_BIN=<eseguibile>` usa un'altra build (
 
 ## Stato della verifica
 
+**29 dicembre 2026**, dopo l'aggiunta dei 18 modelli originali (stessa macchina): pack con 3380 strutture e 3933 mesh, 0 problemi
+di validazione, 131/131 capsule, legamenti e cartilagini delle articolazioni risolti; 190 test superati, 0 falliti; `clippy`
+senza avvisi; nuove parti controllate a vista in alcune schermate dell'app. La matrice completa di screenshot non è stata
+rigenerata. La tabella riporta le prove dell'8 e 9 dicembre.
+
 Eseguito su **questa macchina Windows 11 (x86_64)** l'8 e il 9 dicembre 2026. "Provato" significa eseguito qui con esito reale.
 
 | Cosa | Esito |
@@ -208,10 +218,10 @@ Limiti noti:
   Terminologia Anatomica, anche se la sua mesh si trova all'altezza del midollo allungato. Sinonimi comuni non presenti nei nomi si aggiungono a
   mano in `SYNONYMS` (`atlante-core/src/search.rs`): tendine di Achille, cervello → encefalo, reni, tendine rotuleo,
   menischi interno/esterno, collaterali di ginocchio e gomito, legamento di Bertin, sesamoidi tibiale/peroneale.
-  Termini di strutture che il pack non ha (legamento alare, cuffia degli estensori, pulegge A1–A5, lacerto
+  Termini di strutture che il pack non ha (cuffia degli estensori, pulegge A1–A5, lacerto
   fibroso) non trovano nulla.
-* Le capsule e i legamenti delle articolazioni (`ligaments` in `kinesiology.json`) coprono 18 articolazioni su 20:
-  le craniovertebrali non ne hanno perché il modello non contiene legamenti cranio-cervicali; la trapezio-metacarpale
+* Le capsule e i legamenti delle articolazioni (`ligaments` in `kinesiology.json`) coprono 19 articolazioni su 20:
+  la trapezio-metacarpale
   del pollice non ha una capsula propria nel modello.
 * Alcuni nomi italiani di TA2 erano sbagliati (vena polmonare chiamata «polmone», «valvola canina», cuspidi
   aortiche dette «valvola», refusi nei bronchi e nelle arterie polmonari): quelli trovati sono corretti in

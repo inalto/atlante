@@ -7,7 +7,7 @@ use std::path::{Path, PathBuf};
 const USAGE: &str = "usage:
   atlante-pack build [--raw DIR] [--extra-raw DIR]... [--no-extra-raw] [--curated DIR] [--wikidata DIR] [--ta2 FILE] [--out FILE] [--report FILE]
   atlante-pack info [PACK] [--json CONTENT_OUT.json]
-Defaults are relative to the repository root: build-data/raw (+ build-data/raw_bp3d if present), data/curated, data/wikidata,
+Defaults are relative to the repository root: build-data/raw (+ build-data/raw_bp3d and build-data/raw_atlante if present), data/curated, data/wikidata,
 build-data/sources/zanatomy/TA2.csv, assets/atlante.pack, build-data/pack_report.json.
 --extra-raw replaces the default extra export (repeat it for several; the same folder is loaded once);
 --no-extra-raw builds from --raw alone.";
@@ -54,7 +54,7 @@ fn real_main() -> anyhow::Result<i32> {
         "build" => {
             let mut b = BuildArgs {
                 raw: root.join("build-data/raw"),
-                extra_raw: ["build-data/raw_bp3d"]
+                extra_raw: ["build-data/raw_bp3d", "build-data/raw_atlante"]
                     .iter()
                     .map(|d| root.join(d))
                     .filter(|d| d.join("manifest.json").is_file())

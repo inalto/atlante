@@ -2179,3 +2179,15 @@ Nervi cranici (rimossi, vedi sopra), legamenti e membrane cranio-cervicali, caps
 ### Aggiornamento del 09/12/2026: nervi cranici reintegrati
 
 Per decisione del proprietario i 54 oggetti della collezione "Cranial nerves" di Z-Anatomy sono di nuovo nel pack, con attribuzione al modello dell'Università di Dundee secondo quanto dichiara Z-Anatomy (CC BY 4.0, non verificata alla fonte). La riga della tabella qui sopra che li dà per rimossi è superata.
+
+### Aggiornamento del 29/12/2026: 18 modelli originali
+
+`tools/model_original.py` costruisce da zero, sulle ossa di Z-Anatomy e secondo l'anatomia dei testi, 18 strutture che nessuna fonte aperta allineata offriva (31 mesh contando i due lati):
+
+- **Cranio-cervicali**: legamento trasverso dell'atlante, legamenti alari, legamento apicale del dente, membrana tettoria, membrane atlanto-occipitali anteriore e posteriore.
+- **Cartilagini articolari**: testa del femore, acetabolo, testa dell'omero, cavità glenoidea, femore distale, tibia prossimale, rotula, troclea dell'astragalo, tibia distale.
+- **Ginocchio e caviglia**: legamento anterolaterale, legamento patellofemorale mediale, legamento tibioastragalico anteriore.
+
+Sono modelli schematici, non scansioni; la scheda lo dichiara. La cartella `meshes/` non è stata usata, nemmeno come riferimento: `meshes/models` è estratta da un'app commerciale e `meshes/improved` ne conserva i vertici, aggiungendo suddivisioni.
+
+Ancora mancanti fra le priorità 1 e 2: fascicoli longitudinali del crociato, legamenti atlanto-assiali, capsule atlanto-occipitali, atlanto-assiali e zigapofisarie, legamenti radiolunati e sternocostali raggiati, cartilagini delle altre articolazioni, aponeurosi bicipitale, espansioni degli estensori, placche volari MCF, pulegge A1-A5. La frase «Nessuna struttura è stata ricostruita a mano» qui sopra è superata.

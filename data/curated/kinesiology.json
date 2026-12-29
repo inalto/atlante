@@ -125,6 +125,14 @@
         "atlas (c1)",
         "axis (c2)"
       ],
+      "ligaments": [
+        "alar ligaments",
+        "transverse ligament of atlas",
+        "apical ligament of dens",
+        "tectorial membrane of cervical vertebral column",
+        "anterior atlanto-occipital membrane",
+        "posterior atlanto-occipital membrane"
+      ],
       "movements": [
         {
           "id": "cv_flexion",
@@ -716,7 +724,9 @@
         "middle glenohumeral ligament",
         "inferior glenohumeral ligament",
         "coracohumeral ligament",
-        "glenoid labrum"
+        "glenoid labrum",
+        "articular cartilage of head of humerus",
+        "articular cartilage of glenoid cavity"
       ],
       "movements": [
         {
@@ -1505,7 +1515,9 @@
         "ischiofemoral ligament",
         "acetabular labrum",
         "transverse acetabular ligament",
-        "ligament of head of femur"
+        "ligament of head of femur",
+        "articular cartilage of head of femur",
+        "articular cartilage of acetabulum"
       ],
       "movements": [
         {
@@ -1681,7 +1693,12 @@
         "arcuate popliteal ligament",
         "patellar ligament",
         "medial patellar retinaculum",
-        "lateral patellar retinaculum"
+        "lateral patellar retinaculum",
+        "anterolateral ligament of knee",
+        "medial patellofemoral ligament",
+        "articular cartilage of distal end of femur",
+        "articular cartilage of proximal end of tibia",
+        "articular cartilage of patella"
       ],
       "movements": [
         {
@@ -1793,7 +1810,10 @@
         "anterior tibiofibular ligament",
         "posterior tibiofibular ligament",
         "transverse tibiofibular ligament",
-        "interosseous membrane of leg"
+        "interosseous membrane of leg",
+        "anterior tibiotalar ligament",
+        "articular cartilage of distal end of tibia",
+        "articular cartilage of trochlea of talus"
       ],
       "movements": [
         {
