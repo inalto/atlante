@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Marchio originale: una "A" con un arco (fibra muscolare) come traversa. Stesso disegno dell'icona Android. -->
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="#12161C"/>
+  <g transform="translate(512 512) scale(10.6) translate(-54 -54)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M34 80 54 28 74 80" stroke="#E8ECF2" stroke-width="6"/>
+    <path d="M40 64Q54 52 68 64" stroke="#D9534F" stroke-width="5"/>
+  </g>
+</svg>

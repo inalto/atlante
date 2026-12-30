@@ -1,0 +1,368 @@
+[
+ {
+  "object": "Urinary bladder",
+  "why": "Il corpo femminile ha la sua versione",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Trigone of bladder",
+  "why": "Il corpo femminile ha la sua versione",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Ureter",
+  "why": "Il corpo femminile ha la sua versione",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Parietal peritoneum",
+  "why": "Il corpo femminile ha la sua versione",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Umbilical artery.l",
+  "why": "Nel corpo femminile segue utero, vagina e vescica: ha la sua versione",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Superior vesical arteries.l",
+  "why": "Nel corpo femminile segue utero, vagina e vescica: ha la sua versione",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Occluded part of umbilical artery.l",
+  "why": "Nel corpo femminile segue utero, vagina e vescica: ha la sua versione",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Inferior vesical artery.l",
+  "why": "Nel corpo femminile segue utero, vagina e vescica: ha la sua versione",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Umbilical artery.r",
+  "why": "Nel corpo femminile segue utero, vagina e vescica: ha la sua versione",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Superior vesical arteries.r",
+  "why": "Nel corpo femminile segue utero, vagina e vescica: ha la sua versione",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Occluded part of umbilical artery.r",
+  "why": "Nel corpo femminile segue utero, vagina e vescica: ha la sua versione",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Inferior vesical artery.r",
+  "why": "Nel corpo femminile segue utero, vagina e vescica: ha la sua versione",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Ileum",
+  "why": "Il corpo femminile ha la sua versione, spostata per far posto a utero e annessi",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Jejunum",
+  "why": "Il corpo femminile ha la sua versione, spostata per far posto a utero e annessi",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Caecum",
+  "why": "Il corpo femminile ha la sua versione, spostata per far posto a utero e annessi",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Vermiform appendix",
+  "why": "Il corpo femminile ha la sua versione, spostata per far posto a utero e annessi",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Rectum",
+  "why": "Il corpo femminile ha la sua versione, spostata per far posto a utero e annessi",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Sigmoid colon",
+  "why": "Il corpo femminile ha la sua versione, spostata per far posto a utero e annessi",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Descending colon",
+  "why": "Il corpo femminile ha la sua versione, spostata per far posto a utero e annessi",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Free taenia",
+  "why": "Il corpo femminile ha la sua versione, spostata per far posto a utero e annessi",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Mesocolic taenia",
+  "why": "Il corpo femminile ha la sua versione, spostata per far posto a utero e annessi",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Omental taenia",
+  "why": "Il corpo femminile ha la sua versione, spostata per far posto a utero e annessi",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Omental appendices",
+  "why": "Il corpo femminile ha la sua versione, spostata per far posto a utero e annessi",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Mesentery",
+  "why": "Il corpo femminile ha la sua versione, spostata per far posto a utero e annessi",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Meso-appendix",
+  "why": "Il corpo femminile ha la sua versione, spostata per far posto a utero e annessi",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Sigmoid mesocolon",
+  "why": "Il corpo femminile ha la sua versione, spostata per far posto a utero e annessi",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Greater omentum",
+  "why": "Il corpo femminile ha la sua versione, spostata per far posto a utero e annessi",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Appendicular artery",
+  "why": "Il corpo femminile ha la sua versione, spostata per far posto a utero e annessi",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Ileal arteries",
+  "why": "Il corpo femminile ha la sua versione, spostata per far posto a utero e annessi",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Ileal veins",
+  "why": "Il corpo femminile ha la sua versione, spostata per far posto a utero e annessi",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Jejunal arteries",
+  "why": "Il corpo femminile ha la sua versione, spostata per far posto a utero e annessi",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Jejunal veins",
+  "why": "Il corpo femminile ha la sua versione, spostata per far posto a utero e annessi",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Sigmoid arteries",
+  "why": "Il corpo femminile ha la sua versione, spostata per far posto a utero e annessi",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Sigmoid veins",
+  "why": "Il corpo femminile ha la sua versione, spostata per far posto a utero e annessi",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Superior anorectal artery",
+  "why": "Il corpo femminile ha la sua versione, spostata per far posto a utero e annessi",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Superior anorectal vein",
+  "why": "Il corpo femminile ha la sua versione, spostata per far posto a utero e annessi",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Superior anorectal nodes",
+  "why": "Il corpo femminile ha la sua versione, spostata per far posto a utero e annessi",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Middle anorectal artery.l",
+  "why": "Il corpo femminile ha la sua versione, spostata per far posto a utero e annessi",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Middle anorectal artery.r",
+  "why": "Il corpo femminile ha la sua versione, spostata per far posto a utero e annessi",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Postvesical nodes",
+  "why": "Il corpo femminile ha la sua versione, spostata per far posto a utero e annessi",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Appendicular nodes",
+  "why": "Il corpo femminile ha la sua versione, spostata per far posto a utero e annessi",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Juxta-intestinal mesenteric nodes",
+  "why": "Il corpo femminile ha la sua versione, spostata per far posto a utero e annessi",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Paracolic superior mesenteric nodes",
+  "why": "Il corpo femminile ha la sua versione, spostata per far posto a utero e annessi",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Vesical venous plexus",
+  "why": "Il corpo femminile ha la sua versione, spostata per far posto a utero e annessi",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Prevesical nodes",
+  "why": "Il corpo femminile ha la sua versione, spostata per far posto a utero e annessi",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Lateral vesical nodes.l",
+  "why": "Il corpo femminile ha la sua versione, spostata per far posto a utero e annessi",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Lateral vesical nodes.r",
+  "why": "Il corpo femminile ha la sua versione, spostata per far posto a utero e annessi",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Median umbilical ligament",
+  "why": "Il corpo femminile ha la sua versione, spostata per far posto a utero e annessi",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Trigone of bladder (female)",
+  "why": "Parte del corpo femminile",
+  "parent": "Urinary bladder (female)"
+ },
+ {
+  "object": "Superior vesical arteries (female).l",
+  "why": "Parte del corpo femminile",
+  "parent": "Umbilical artery (female).l"
+ },
+ {
+  "object": "Occluded part of umbilical artery (female).l",
+  "why": "Parte del corpo femminile",
+  "parent": "Umbilical artery (female).l"
+ },
+ {
+  "object": "Superior vesical arteries (female).r",
+  "why": "Parte del corpo femminile",
+  "parent": "Umbilical artery (female).r"
+ },
+ {
+  "object": "Occluded part of umbilical artery (female).r",
+  "why": "Parte del corpo femminile",
+  "parent": "Umbilical artery (female).r"
+ },
+ {
+  "object": "Meso-appendix (female)",
+  "why": "Parte del corpo femminile",
+  "parent": "Mesentery (female)"
+ }
+]

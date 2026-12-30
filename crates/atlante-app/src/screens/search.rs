@@ -82,6 +82,8 @@ struct CacheKey {
 
 #[derive(Default)]
 struct SearchState {
+    /// Structures only the other body has for a query (see [`other_body_hint`]).
+    other: Option<(String, usize)>,
     last_time: f64,
     filter: Option<System>,
     recent: Vec<String>,
@@ -655,6 +657,7 @@ fn run(ui: &mut egui::Ui, app: &mut AppState, st: &mut SearchState) {
                 empty_query_view(ui, &tk, st, &mut chosen, &mut reuse);
             } else if st.groups.is_empty() {
                 no_results(ui, st, &query);
+                other_body_hint(ui, app, st, &query);
             } else {
                 let mut idx = 0usize;
                 for g in &st.groups {
@@ -679,6 +682,7 @@ fn run(ui: &mut egui::Ui, app: &mut AppState, st: &mut SearchState) {
                         );
                     }
                 }
+                other_body_hint(ui, app, st, &query);
                 ui.add_space(space::L);
             }
         });
@@ -689,6 +693,39 @@ fn run(ui: &mut egui::Ui, app: &mut AppState, st: &mut SearchState) {
     }
     if let Some(row) = chosen.or(activate) {
         open_row(app, st, &row, host_kind);
+    }
+}
+
+/// Structures the search would find in the other body only: how many, and a
+/// button that shows it.
+fn other_body_hint(ui: &mut egui::Ui, app: &mut AppState, st: &mut SearchState, query: &str) {
+    if query.is_empty() || !app.all.has_bodies() {
+        return;
+    }
+    if st.other.as_ref().is_none_or(|(q, _)| q != query) {
+        let hits = app.other_search().search(query, 600);
+        let only_there = |h: &&atlante_core::SearchHit| {
+            matches!(h.target, SearchTarget::Structure(id) if app.content.structure(id).is_none())
+        };
+        st.other = Some((query.to_owned(), hits.iter().filter(only_there).count()));
+    }
+    let n = st.other.as_ref().map_or(0, |o| o.1);
+    if n == 0 {
+        return;
+    }
+    let other = app.settings.body.other();
+    ui.add_space(space::M);
+    widgets::caption(
+        ui,
+        &format!(
+            "Altri {n} risultati nel corpo {}.",
+            other.name_it().to_lowercase()
+        ),
+    );
+    ui.add_space(space::S);
+    let label = format!("Passa al corpo {}", other.name_it().to_lowercase());
+    if widgets::action_button(ui, "", &label, widgets::ButtonKind::Tonal, None).clicked() {
+        app.queue(crate::actions::Action::SetBody(other));
     }
 }
 

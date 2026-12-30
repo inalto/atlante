@@ -538,6 +538,69 @@ def weave(out):  # 50 mm: strands 1-3 mm that cross and interlace, few vessels
     save(out, "weave", h, c, .24 - .015 * strand, .2)
 
 
+def rugae(out):  # 24 mm: low folds 1-2 mm apart that cross u, fork and end
+    fold = noise(3.2, 15, 3.2) + .55 * noise(4.5, 17, 3.2, 12) + .55 * noise(4.5, 17, 3.2, -12)
+    fold = fold / fold.std()
+    wart = noise(34, 34, 2)  # each fold is beaded by fine papillae
+    slow, mid = noise(3, 3, 2), noise(10, 10, 2)
+    ridge = smooth(-2.3, 2.0, fold)
+    valley = smooth(-.2, -1.5, fold)
+    red = strokes(grow(5, 150, .012, .5), .0026, .0065)
+    h = norm01(ridge + .055 * wart * ridge + .05 * slow)
+    c = tint((ridge, [.030, .036, .034]), (valley, [-.030, -.055, -.050]), (mid, [.008, .008, .008]),
+             (wart, [.004, .005, .005]))
+    c = paint(c, .20 * red * (1 - .6 * ridge), 0x9E2F35, 0xCB736F)
+    save(out, "rugae", h, c, .20 + .05 * valley + .012 * wart, .55)
+
+
+def velvet(out):  # 16 mm: soft nap dotted with the mouths of glands 0.15 mm
+    nap = noise(75, 75, 1.3)
+    soft, slow = noise(16, 16, 2.2), noise(4, 4, 2)
+    d, _, _ = cells(620, 1, .004, 2)
+    mouths = np.zeros((N, N))
+    for p in spread(620, 2):
+        r = RNG.uniform(.0040, .0062)
+        at, dx, dy = window(p, r * 1.8)
+        mouths[at] = np.maximum(mouths[at], RNG.uniform(.55, 1) * smooth(1.5, .4, np.hypot(dx, dy) / r))
+    flush = smooth(.2, 1.7, noise(7, 7, 2.2))
+    red = strokes(grow(7, 150, .011, .7), .0028, .0065)
+    h = norm01(.30 * soft + .10 * nap + .22 * np.sqrt(d)) * (1 - .55 * mouths)
+    c = tint((nap, [.010, .011, .011]), (soft, [.014, .012, .012]), (slow, [.008, .006, .006]),
+             (mouths, [-.085, -.120, -.110]), (flush, [-.012, -.060, -.050]))
+    c = paint(c, .28 * blur(red, .0012), 0x7E1F2A, 0xB5504E)
+    save(out, "velvet", h, c, .33 + .05 * mouths + .018 * nap, .5)
+
+
+def ovary(out):  # 30 mm: pearly coat, puckered scars, a few follicles
+    slow, mid, fine = noise(3, 3, 2), noise(11, 11, 2.2), noise(70, 70, 1.4)
+    scar, rim, bend = np.zeros((N, N)), np.zeros((N, N)), (noise(14, 14, 2.5), noise(14, 14, 2.5))
+    for p in spread(30, 3):  # a sunken pit with short wrinkles around it
+        r = RNG.uniform(.018, .052)
+        at, dx, dy = window(p, r * 2.9)
+        dx, dy = dx + .35 * r * bend[0][at], dy + .35 * r * bend[1][at]
+        q = np.hypot(dx, dy * RNG.uniform(1, 1.8)) / r
+        pit = smooth(.75, .05, q)
+        for a in RNG.uniform(0, 2 * np.pi, RNG.integers(1, 4)):
+            u = np.array([np.cos(a), np.sin(a)]) * r * RNG.uniform(1.0, 2.3)
+            t = np.clip((dx * u[0] + dy * u[1]) / (u @ u), 0, 1)
+            pit = np.maximum(pit, .8 * (1 - t) * smooth(.26 * r, .02 * r, np.hypot(dx - t * u[0], dy - t * u[1])))
+        scar[at] = np.maximum(scar[at], pit * RNG.uniform(.5, 1))
+        rim[at] = np.maximum(rim[at], np.exp(-((q - 1.1) / .5) ** 2) * (1 - pit))
+    scar = blur(scar, .0022)
+    follicle = np.zeros((N, N))
+    for p in spread(6, 2):
+        r = RNG.uniform(.045, .075)
+        at, dx, dy = window(p, r)
+        follicle[at] = np.maximum(follicle[at], np.clip(1 - np.hypot(dx, dy) ** 2 / r ** 2, 0, 1))
+    wrinkle = smooth(.16, .0, np.abs(noise(9, 9, 2.6))) * smooth(.1, 1.2, noise(5, 5, 2))
+    red = strokes(grow(5, 80, .012, .5), .0022, .0050)
+    h = norm01(.26 * slow + .16 * mid + .02 * fine + .40 * follicle - 1.5 * scar + .22 * rim - .28 * wrinkle)
+    c = tint((slow, [.007, .008, .009]), (mid, [.008, .010, .012]), (scar, [-.050, -.105, -.110]),
+             (rim, [.016, .018, .020]), (follicle, [-.012, -.006, .002]), (wrinkle, [-.014, -.024, -.028]))
+    c = paint(c, .30 * red, 0xB0524A, 0xE2D3C7)
+    save(out, "ovary", h, c, .22 + .07 * scar + .010 * fine, .45)
+
+
 # --------------------------------------------------------------- reflection
 def studio(d):
     """Light arriving from direction d (view space, +z towards the viewer)."""
@@ -590,7 +653,8 @@ def reflection(out):
 
 
 ALL = [muscle, tendon, bone, cartilage, vessel, nerve, organ, skin, brain, reflection,
-       fat, gland, serosa, capsule, lung, white, heart, tongue, marrow, weave]
+       fat, gland, serosa, capsule, lung, white, heart, tongue, marrow, weave,
+       rugae, velvet, ovary]
 
 
 def draw(i, out):

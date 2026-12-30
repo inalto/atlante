@@ -202,6 +202,7 @@ impl Runner {
             Cmd::Theme(t) => Action::SetTheme(*t),
             Cmd::TextScale(x) => Action::SetTextScale(*x),
             Cmd::Lang(l) => Action::SetNameLang(*l),
+            Cmd::Body(b) => Action::SetBody(*b),
             Cmd::LeftHanded(b) => Action::SetLeftHanded(*b),
             Cmd::ReduceMotion(b) => Action::SetReduceMotion(*b),
             Cmd::Wait(n) => {
@@ -211,6 +212,10 @@ impl Runner {
                 return Ok(());
             }
             Cmd::Back => Action::Back,
+            Cmd::Update(v) => {
+                self.app.state.updates.pretend(*v);
+                return Ok(());
+            }
         };
         self.app.state.apply(a);
         Ok(())

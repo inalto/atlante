@@ -6,7 +6,7 @@ si può ruotare e ingrandire il corpo, selezionare le strutture, isolarle o sfum
 gli strati uno alla volta e vedere i movimenti articolari con i ruoli di agonisti, sinergisti e antagonisti.
 L'interfaccia è in italiano e si adatta a telefono, tablet e desktop.
 
-Stato: **versione 0.2.0, in sviluppo**. Tutte le schermate (Esplora, Cerca, Sfoglia, Studio con preferiti e quiz,
+Stato: **versione 0.2.0, in sviluppo**; il ramo principale contiene già parti della prossima versione, fra cui il corpo femminile (provvisorio, vedi Limiti noti). Tutte le schermate (Esplora, Cerca, Sfoglia, Studio con preferiti e quiz,
 Altro con impostazioni, glossario e crediti) funzionano su desktop; le piattaforme mobili non sono ancora
 state compilate (vedi la tabella di verifica).
 
@@ -17,6 +17,7 @@ state compilate (vedi la tabella di verifica).
 | Modelli 3D, zone di inserzione, nomi multilingue | Z-Anatomy (si basa su BodyParts3D) | CC BY-SA 4.0 |
 | Modello 3D dei reni (file FJ3145, FJ3147), identificativi FMA | BodyParts3D 4.0 | CC BY 4.0 (verificata sulla pagina ufficiale, aggiornata il 27/02/2025). Il `License.txt` di Z-Anatomy cita per BodyParts3D la licenza precedente, CC BY-SA 2.1 JP: i crediti riportano entrambe le attribuzioni |
 | Superfici della corteccia cerebrale (giri e solchi, tramite Z-Anatomy) | "Brain for Blender" di Anderson M. Winkler (brainder.org) | CC BY-SA 3.0 (verificata sulla pagina della fonte; provenienza controllata con `tools/check_brainder.py`) |
+| Lobi della ghiandola mammaria, dotti e seni galattofori | Human Reference Atlas (HuBMAP), K. Browne e H. Schlehlein | CC BY 4.0 (geometria adattata) |
 | Fatti sui muscoli (origine, inserzione, innervazione, azione) | Wikidata | CC0 |
 | Brevi testi introduttivi | Wikipedia (it) | CC BY-SA 4.0 |
 | Brevi descrizioni in inglese (definizioni incluse in Z-Anatomy) | Wikipedia (en) | CC BY-SA 3.0 |
@@ -84,9 +85,13 @@ Il pack incluso (`assets/atlante.pack`) è già pronto; questi passi servono sol
    se un pezzo non è chiuso, non tocca le ossa a cui si fissa o entra nell'osso per più di 2 mm.
    **Parti aggiunte per area**: `blender -b --factory-startup --python tools/parts_<area>.py` scrive `build-data/raw_<area>/`.
    Alcune aree si adattano a quelle già scritte, quindi l'ordine conta: `testa`, `encefalo`, `muscoli`, `torace`, `digestivo`,
-   `urogenitale`, `vasi`, `nervi`. Blender esce con codice 0 anche se lo script si ferma: controllare nel registro la riga
+   `urogenitale`, `vasi`, `nervi`, `pelle`, poi `femminile_interni`, `femminile_perineo`, `femminile_vasi`. Blender esce con codice 0 anche se lo script si ferma: controllare nel registro la riga
    `wrote N objects`. Le correzioni agli oggetti di Z-Anatomy (lato, nome, oggetti doppi o fuori posto) sono dichiarate in
    `data/curated/corrections/*.json`; una regola che non trova il suo oggetto ferma la costruzione del pack.
+   **Mammella**: il modello finito (`mammella_femminile.glb` e `parti.json`, prodotti da `tools/parts_femminile_mammella.py`
+   con i modelli dello Human Reference Atlas in `build-data/sources/hra/female`) sta in `build-data/consegna_mammella/`;
+   `blender -b --factory-startup --python tools/import_mammella.py` lo converte in `build-data/raw_femminile_mammella/`,
+   aggiunge il lato destro e apre il tessuto sottocutaneo del torace. Specifica in `docs/prompt-mammella-femminile.md`.
 4. **Dati Wikidata** (facoltativo, già in `data/wikidata/`): `python tools/fetch_wikidata.py` (solo libreria standard).
 5. **Costruzione del pack**:
    ```
@@ -188,6 +193,12 @@ python tools/make_textures.py [--only bone]
 
 ## Stato della verifica
 
+**30 dicembre 2026, corpo femminile (non ancora in una release)**: pack con 4450 strutture (258 solo femminili, 152 solo
+maschili; 51,2 MB), 0 problemi di validazione, 233 schede di muscolo su 233 con il modello; 216 test superati, 0 falliti;
+`clippy` senza avvisi. Nomi, descrizioni e livelli del corpo maschile non cambiano con l'aggiunta della mammella. Le giunzioni
+della pelle del torace femminile sono state controllate con misure sulle mesh e un'analisi automatica di cinque viste, **non a
+vista**. **Nessun anatomista** ha rivisto il corpo femminile.
+
 **29 dicembre 2026, versione 0.2.0** (circa 1000 parti aggiunte o rifatte): pack con 4195 strutture e 4044 modelli 3D
 (LOD 0 3 001 139 triangoli, LOD 1 800 127; 44,9 MB), 0 problemi di validazione, 136/136 capsule, legamenti e cartilagini
 delle articolazioni risolti, 230 schede di muscolo su 233 con il modello; 207 test superati, 0 falliti; `clippy` senza
@@ -231,6 +242,11 @@ Eseguito su **questa macchina Windows 11 (x86_64)** l'8 e il 9 dicembre 2026. "P
 | Tastiera su schermo (IME) e inset su Android | **Non provati**; note in `docs/research/stack.md` |
 | Clic e tasti reali dentro Cerca, Sfoglia e Studio | **Non provati** a mano: coperti da test unitari e dai ganci degli screenshot |
 
+**Controllo aggiornamenti** (`crates/atlante-app/src/update.rs`, solo computer): all'apertura l'app chiede a GitHub l'ultima
+release pubblica e, se è più recente, propone di aprirne la pagina; non scarica né installa nulla da sola e non invia dati
+personali. Si disattiva in Altro > Impostazioni. Provato con un server locale nei test e con una richiesta vera. La versione è quella di `Cargo.toml`; il tag della
+release deve essere `vX.Y.Z`.
+
 Limiti noti:
 
 * **BodyParts3D**: la pagina ufficiale della licenza (aggiornata il 27/02/2025) indica CC BY 4.0; il `License.txt`
@@ -238,12 +254,17 @@ Limiti noti:
   CC-BY-SA 2.1 Japan». `credits.json` riporta entrambe le attribuzioni (dettagli in `LICENSE-DATA.md`).
   La licenza del codice sorgente non è ancora stata scelta.
 * **Nervi cranici**: inclusi per decisione del proprietario; la licenza CC BY 4.0 del modello di origine (Università di Dundee) è dichiarata da Z-Anatomy ma non verificata alla fonte (vedi `LICENSE-DATA.md`).
-* **Il corpo è maschile**: gli organi genitali femminili non sono modellati e i tre muscoli del perineo femminile hanno
-  la scheda ma non il modello 3D («Senza modello 3D»): non si possono inquadrare, isolare né usare nel quiz.
+* **Il corpo femminile è provvisorio.** Si sceglie fra corpo maschile e femminile; il femminile ha organi interni, perineo, vasi e
+  mammella propri e usa per il resto le strutture del maschile (scheletro, muscoli, proporzioni). Difetti aperti:
+  * perineo: arterie e vene perineali e pudende esterne superficiali passano dentro i muscoli della coscia, i bulbi sono
+    staccati dalla membrana perineale, si vedono giunzioni nella pelle e il vestibolo taglia il glande del clitoride;
+  * mammella: alcuni vasi e nervi passano dentro il grande pettorale, i lobi modellati sono 10 invece di 15-20, il confine
+    fra regione pettorale e regione laterale del torace è a zig-zag, un legamento affiora di circa 1 mm;
+  * alcune schede comuni ai due corpi descrivono solo l'anatomia maschile (per esempio nervo ileo-inguinale e retto).
 * **Molte parti aggiunte sono schematiche**: posizione, forma e misure seguono l'anatomia tipica descritta dalle fonti, non
   una scansione; la scheda di ogni parte lo dice. Restano piccole compenetrazioni fra parti morbide vicine (per lo
   più sotto i 3 mm, fino a circa 1 cm fra mesentere, anse e loro vasi). Le varianti anatomiche non sono rappresentate.
-* Circa 1660 strutture su 4195 hanno solo la descrizione inglese di Wikipedia (l'app lo scrive) e circa 670 non ne hanno
+* Circa 1660 strutture su 4450 hanno solo la descrizione inglese di Wikipedia (l'app lo scrive) e circa 660 non ne hanno
   alcuna (soprattutto legamenti, arterie e regioni della cute). I testi nuovi sono originali; i fatti principali sono stati confrontati con fonti in rete, non riga per riga.
 * Borse, guaine e retinacoli sono nel sistema Legamenti (il modello non ha sistemi dedicati): in Cerca e
   nelle schede una borsa, per esempio la «Borsa bicipitoradiale», compare quindi come «Legamenti».

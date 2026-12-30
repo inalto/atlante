@@ -76,10 +76,13 @@ pub enum Cmd {
     Theme(ThemePref),
     TextScale(f32),
     Lang(NameLang),
+    Body(atlante_core::Body),
     LeftHanded(bool),
     ReduceMotion(bool),
     Wait(u32),
     Back,
+    /// Shows the offer of this release, as if the check had found it.
+    Update(crate::update::Version),
 }
 
 fn on_off(v: &str) -> Result<bool, String> {
@@ -219,6 +222,11 @@ fn parse_one(cmd: &str) -> Result<Cmd, String> {
             "la" => NameLang::La,
             o => return Err(format!("lingua sconosciuta «{o}»")),
         }),
+        "body" => Cmd::Body(match need("m|f")?.to_lowercase().as_str() {
+            "m" | "male" | "maschile" => atlante_core::Body::Male,
+            "f" | "female" | "femminile" => atlante_core::Body::Female,
+            o => return Err(format!("corpo sconosciuto «{o}»")),
+        }),
         "lefthanded" => Cmd::LeftHanded(on_off(need("on/off")?)?),
         "reducemotion" => Cmd::ReduceMotion(on_off(need("on/off")?)?),
         "wait" => Cmd::Wait(
@@ -227,6 +235,9 @@ fn parse_one(cmd: &str) -> Result<Cmd, String> {
                 .map_err(|e| format!("wait: {e}"))?,
         ),
         "back" => Cmd::Back,
+        "update" => Cmd::Update(
+            crate::update::Version::parse(need("una versione")?).ok_or("update: versione non valida")?,
+        ),
         o => return Err(format!("comando sconosciuto «{o}»")),
     })
 }

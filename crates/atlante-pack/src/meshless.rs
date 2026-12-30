@@ -61,6 +61,9 @@ mod tests {
             without_note(Some(&format!("Incostante. {NOTE}"))).as_deref(),
             Some("Incostante.")
         );
-        assert_eq!(without_note(Some("Incostante.")).as_deref(), Some("Incostante."));
+        assert_eq!(
+            without_note(Some("Incostante.")).as_deref(),
+            Some("Incostante.")
+        );
     }
 }

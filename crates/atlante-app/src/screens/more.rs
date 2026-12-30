@@ -27,6 +27,8 @@ pub struct MoreState {
     licence_open: [bool; 2],
     /// The licence texts, reflowed once for wrapped display.
     licence_text: Option<[String; 2]>,
+    /// Publisher's logo and whether it is the one for the dark theme.
+    logo: Option<(bool, egui::TextureHandle)>,
     /// Screenshot hook already applied (see [`licence_sections`]).
     shot_hook_done: bool,
 }
@@ -187,6 +189,11 @@ fn settings_tab(ui: &mut Ui, app: &mut AppState, st: &mut MoreState) {
                 }
             });
 
+            if app.all.has_bodies() {
+                widgets::section_header(ui, "Corpo");
+                widgets::card(ui, |ui| crate::viewport::body_choice(ui, app));
+            }
+
             widgets::section_header(ui, "Nomi");
             widgets::card(ui, |ui| {
                 field_label(ui, "Lingua dei nomi");
@@ -234,6 +241,11 @@ fn settings_tab(ui: &mut Ui, app: &mut AppState, st: &mut MoreState) {
                 widgets::caption(ui, &lod_caption(app.lod_reload));
             });
 
+            if crate::update::SUPPORTED {
+                widgets::section_header(ui, "Aggiornamenti");
+                widgets::card(ui, |ui| crate::update::settings_card(ui, app));
+            }
+
             widgets::section_header(ui, "Informazioni");
             widgets::card(ui, |ui| {
                 let tk = theme::tokens(ui.ctx());
@@ -261,9 +273,49 @@ fn settings_tab(ui: &mut Ui, app: &mut AppState, st: &mut MoreState) {
                      non sostituisce il parere di un medico o di un altro professionista \
                      sanitario.",
                 );
+                ui.add_space(space::L);
+                publisher(ui, &tk, st);
             });
             ui.add_space(space::XL);
         });
+}
+
+const PUBLISHER_URL: &str = "https://martini-multimedia.net/";
+/// Logo from the publisher's site (`assets/branding/*.svg`), drawn at three
+/// times the size it has here: for light and for dark cards.
+const PUBLISHER_LOGO: [&[u8]; 2] = [
+    include_bytes!("../../../../assets/branding/martini-multimedia.png"),
+    include_bytes!("../../../../assets/branding/martini-multimedia-white.png"),
+];
+
+fn decode_png(bytes: &[u8]) -> Option<egui::ColorImage> {
+    let mut r = png::Decoder::new(std::io::Cursor::new(bytes)).read_info().ok()?;
+    let mut buf = vec![0; r.output_buffer_size()?];
+    let i = r.next_frame(&mut buf).ok()?;
+    (i.color_type == png::ColorType::Rgba).then(|| {
+        egui::ColorImage::from_rgba_unmultiplied([i.width as usize, i.height as usize], &buf[..i.buffer_size()])
+    })
+}
+
+/// Who publishes the app: logo, company and link to the site.
+fn publisher(ui: &mut Ui, tk: &Tokens, st: &mut MoreState) {
+    let dark = tk.pal.dark;
+    if st.logo.as_ref().is_none_or(|(d, _)| *d != dark) {
+        st.logo = decode_png(PUBLISHER_LOGO[dark as usize])
+            .map(|i| (dark, ui.ctx().load_texture("martini-multimedia", i, egui::TextureOptions::LINEAR)));
+    }
+    if let Some((_, t)) = &st.logo {
+        let size = t.resolution_vec2();
+        let w = (ui.available_width()).min(size.x / 3.0);
+        ui.add(egui::Image::new((t.id(), egui::vec2(w, w * size.y / size.x))).alt_text("Martini Multimedia"));
+        ui.add_space(space::S);
+    }
+    widgets::body_text(ui, "Martini Multimedia s.a.s.");
+    ui.add_space(space::S);
+    let label = "martini-multimedia.net";
+    if widgets::action_button(ui, icon::ARROW_SQUARE_OUT, label, widgets::ButtonKind::Ghost, None).clicked() {
+        ui.ctx().open_url(egui::OpenUrl::new_tab(PUBLISHER_URL));
+    }
 }
 
 /// Text-scale slider (85 %–200 %) with a live sample. The UI itself

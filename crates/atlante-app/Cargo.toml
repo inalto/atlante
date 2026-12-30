@@ -32,6 +32,10 @@ pollster = "0.4"
 png = "0.18"
 
 # --- desktop -----------------------------------------------------------------
+# HTTPS client of the update check (`update.rs`); phones update from the stores.
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+ureq = "3.6"
+
 [target.'cfg(any(target_os = "windows", target_os = "macos"))'.dependencies]
 egui-winit = { version = "0.38.0", default-features = false, features = ["clipboard", "links"] }
 directories = "6"

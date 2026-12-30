@@ -3,7 +3,7 @@
 //! screens read fields directly.
 
 use crate::settings::{FavoriteRef, NameLang, Persisted, Settings};
-use atlante_core::{Aabb, Content, Role, SearchIndex, Side, Structure, StructureId, System};
+use atlante_core::{Aabb, Body, Content, Role, SearchIndex, Side, Structure, StructureId, System};
 use atlante_render::{is_face_part, Insets, OrbitCamera, Viewport, Visibility};
 use std::any::{Any, TypeId};
 use std::collections::HashMap;
@@ -278,6 +278,9 @@ const COVERS: &[&str] = &[
     "fibrous pericardium",
     "greater omentum",
     "laryngeal mucosa",
+    "mesometrium",
+    "mesosalpinx",
+    "mesovarium",
     "orbital fat body",
     "orbital septum",
     "palmar carpal ligament",
@@ -312,6 +315,21 @@ pub fn default_system_on(s: System) -> bool {
 }
 
 impl VisibilityModel {
+    /// The same switches and overrides over the content of another body;
+    /// the undo history does not follow.
+    pub fn carried_to(&self, content: &Content) -> Self {
+        let mut m = Self::new(content);
+        m.systems = self.systems;
+        m.fasciae = self.fasciae;
+        m.peel = self.peel.min(m.max_layer);
+        for (i, id) in m.ids.iter().enumerate() {
+            if let Some(&j) = self.index.get(id) {
+                m.overrides[i] = self.overrides[j];
+            }
+        }
+        m
+    }
+
     pub fn new(content: &Content) -> Self {
         let n = content.structures.len();
         let mut m = Self {
@@ -737,8 +755,14 @@ impl MovementView {
 
 /// Everything the UI shows and edits.
 pub struct AppState {
+    /// Both bodies: what the pack holds and the scene draws from.
+    pub all: Arc<Content>,
+    /// The body on screen; every list, search and quiz reads this one.
     pub content: Arc<Content>,
     pub search: Arc<SearchIndex>,
+    /// Bodies shown so far, indexed like [`Body::ALL`] (kept, so that the
+    /// address of a content identifies it).
+    bodies: [Option<(Arc<Content>, Arc<SearchIndex>)>; 2],
     pub settings: Settings,
     pub favorites: Vec<FavoriteRef>,
     /// Current destination.
@@ -760,6 +784,8 @@ pub struct AppState {
     pub quiz: Option<Box<dyn Any + Send>>,
     /// Typed per-screen state, see [`Slots`].
     pub slots: Slots,
+    /// Check for a newer release.
+    pub updates: crate::update::Updates,
     /// Seconds since start (fixed step in screenshot mode).
     pub time: f64,
     /// Live change of the 3D quality: loading progress (0..=1) of the new
@@ -788,6 +814,8 @@ impl AppState {
     pub fn new(content: Arc<Content>, search: Arc<SearchIndex>, persisted: Persisted) -> Self {
         let vis = VisibilityModel::new(&content);
         Self {
+            all: content.clone(),
+            bodies: Default::default(),
             content,
             search,
             settings: persisted.settings.sanitized(),
@@ -805,6 +833,7 @@ impl AppState {
             ui: UiState::default(),
             quiz: None,
             slots: Slots::default(),
+            updates: Default::default(),
             time: 0.0,
             lod_reload: None,
             reveal_pending: false,
@@ -814,6 +843,60 @@ impl AppState {
             persist_dirty: false,
             needs_initial_frame: true,
         }
+    }
+
+    /// State over the content of a pack, on the body of the settings.
+    pub fn open(all: Arc<Content>, persisted: Persisted) -> Self {
+        let body = persisted.settings.body;
+        let mut bodies = Default::default();
+        let (content, search) = Self::body_content(&all, &mut bodies, body);
+        let mut st = Self::new(content, search, persisted);
+        st.all = all;
+        st.bodies = bodies;
+        st
+    }
+
+    fn body_content(
+        all: &Arc<Content>,
+        bodies: &mut [Option<(Arc<Content>, Arc<SearchIndex>)>; 2],
+        body: Body,
+    ) -> (Arc<Content>, Arc<SearchIndex>) {
+        bodies[(body == Body::Female) as usize]
+            .get_or_insert_with(|| {
+                let c = if all.has_bodies() { Arc::new(all.for_body(body)) } else { all.clone() };
+                let search = Arc::new(SearchIndex::build(&c));
+                (c, search)
+            })
+            .clone()
+    }
+
+    /// Search index of the body that is not on screen.
+    pub fn other_search(&mut self) -> Arc<SearchIndex> {
+        Self::body_content(&self.all, &mut self.bodies, self.settings.body.other()).1
+    }
+
+    /// Shows the other body. Selection, visibility and favourites stay for
+    /// what both have; a running quiz ends, since its questions may not.
+    pub(crate) fn set_body(&mut self, body: Body) {
+        if body == self.settings.body {
+            return;
+        }
+        self.slots = Slots::default();
+        self.quiz = None;
+        self.movement = None;
+        self.ui.context_menu = None;
+        self.hover = None;
+        self.settings.body = body;
+        self.persist_dirty = true;
+        let (content, search) = Self::body_content(&self.all, &mut self.bodies, body);
+        self.vis = self.vis.carried_to(&content);
+        self.content = content;
+        self.search = search;
+        self.selection.retain(|&id| self.content.structure(id).is_some());
+        for h in &mut self.history {
+            h.selection.retain(|&id| self.content.structure(id).is_some());
+        }
+        self.touch_scene();
     }
 
     /// Queues an action, applied right after the current frame's UI code.
@@ -1078,6 +1161,7 @@ pub(crate) mod tests {
             desc_it: None,
             desc_en: None,
             desc_source: None,
+            body: None,
         }
     }
 

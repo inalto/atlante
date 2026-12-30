@@ -167,7 +167,9 @@ pub fn shell_normals(m: &mut MeshData) {
     let mut edges: HashMap<(u32, u32), usize> = HashMap::with_capacity(m.indices.len());
     for (i, t) in tris.iter().enumerate() {
         for (a, b) in [(t[0], t[1]), (t[1], t[2]), (t[2], t[0])] {
-            let Some(j) = edges.insert((a.min(b), a.max(b)), i) else { continue };
+            let Some(j) = edges.insert((a.min(b), a.max(b)), i) else {
+                continue;
+            };
             let flat = area[i].normalize_or_zero().dot(area[j].normalize_or_zero()) > SHELL_EDGE;
             if flat {
                 let (x, y) = (root(&mut side, i), root(&mut side, j));
@@ -221,7 +223,10 @@ impl Joint {
     pub fn add(&mut self, m: &MeshData) {
         for (p, n) in m.positions.iter().zip(&m.normals) {
             let p = Vec3::from(*p);
-            self.0.entry(Self::cell(p)).or_default().push((p, Vec3::from(*n)));
+            self.0
+                .entry(Self::cell(p))
+                .or_default()
+                .push((p, Vec3::from(*n)));
         }
     }
 

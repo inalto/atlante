@@ -24,6 +24,7 @@ pub mod shell;
 pub mod shot;
 pub mod state;
 pub mod theme;
+pub mod update;
 pub mod viewport;
 pub mod widgets;
 #[cfg(test)]

@@ -3,6 +3,7 @@
 //! input and on-demand redraw.
 
 use crate::app::{default_msaa, App, Gpu};
+use crate::update::Status;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 use winit::application::ApplicationHandler;
@@ -291,6 +292,12 @@ impl ApplicationHandler for Platform {
             log::error!("{e}");
             eprintln!("Atlante: {e}");
             event_loop.exit();
+            return;
+        }
+        // Once per run (Android resumes many times, but does not check).
+        let st = &mut self.app.state;
+        if st.settings.check_updates && st.updates.status == Status::Idle {
+            st.updates.start();
         }
     }
 

@@ -7,7 +7,7 @@ use crate::settings::{Persisted, Storage};
 use crate::shell::{self, Loading, ShellState};
 use crate::state::{AppState, SceneBounds};
 use crate::theme::{self, Palette, Tokens};
-use atlante_core::{Content, Pack, Role, SearchIndex};
+use atlante_core::{Content, Pack, Role};
 use atlante_render::{Background, OutlineColors, Scene, SceneBuilder, SceneRenderer, Visibility};
 use std::sync::Arc;
 use std::time::Duration;
@@ -128,14 +128,13 @@ impl App {
     pub fn new(pack: Pack, opts: AppOptions) -> Result<Self, String> {
         let content: Content = pack.content().map_err(|e| format!("contenuti del pack: {e}"))?;
         let content = Arc::new(content);
-        let search = Arc::new(SearchIndex::build(&content));
         let persisted: Persisted = opts.storage.load();
         let lod = opts
             .lod
             .or(persisted.settings.lod.map(usize::from))
             .unwrap_or_else(default_lod);
         let lod_setting = persisted.settings.lod;
-        let state = AppState::new(content.clone(), search, persisted);
+        let state = AppState::open(content.clone(), persisted);
         let ctx = egui::Context::default();
         theme::install_fonts(&ctx);
         ctx.options_mut(|o| {
@@ -188,14 +187,14 @@ impl App {
         match &mut self.phase {
             Phase::Loading(b) => {
                 if want != self.lod {
-                    **b = SceneBuilder::new(&self.state.content, want);
+                    **b = SceneBuilder::new(&self.state.all, want);
                     self.lod = want;
                 }
                 return;
             }
             Phase::Built(_) if want != self.lod => {
                 // Not on screen yet: load the right one instead.
-                self.phase = Phase::Loading(Box::new(SceneBuilder::new(&self.state.content, want)));
+                self.phase = Phase::Loading(Box::new(SceneBuilder::new(&self.state.all, want)));
                 self.lod = want;
                 return;
             }
@@ -213,7 +212,7 @@ impl App {
         }
         self.reload = Some(Reload {
             lod: want,
-            phase: Phase::Loading(Box::new(SceneBuilder::new(&self.state.content, want))),
+            phase: Phase::Loading(Box::new(SceneBuilder::new(&self.state.all, want))),
         });
         self.state.lod_reload = Some(0.0);
         self.state.toast("Aggiornamento della qualità 3D…");
@@ -256,7 +255,7 @@ impl App {
             ..
         }) = self.reload.take()
         {
-            self.state.bounds = SceneBounds::from_scene(&scene, &self.state.content);
+            self.state.bounds = SceneBounds::from_scene(&scene, &self.state.all);
             log::info!(
                 "qualità 3D cambiata: {} triangoli (LOD {lod})",
                 scene.triangle_count()
@@ -362,7 +361,7 @@ impl App {
                     for w in scene.warnings().iter().take(5) {
                         log::warn!("{w}");
                     }
-                    self.state.bounds = SceneBounds::from_scene(&scene, &self.state.content);
+                    self.state.bounds = SceneBounds::from_scene(&scene, &self.state.all);
                     log::info!(
                         "scena pronta: {} triangoli (LOD {}) in {:.2} s",
                         scene.triangle_count(),
@@ -495,6 +494,12 @@ pub(crate) fn sync_scene(st: &AppState, scene: &mut Scene) {
             if !s.attachments.is_empty() {
                 scene.show_attachments(s.id, attach.contains(&s.id));
             }
+        }
+        // The other body's structures are in the scene too.
+        for s in st.all.structures.iter().filter(|s| s.body == Some(st.settings.body.other())) {
+            scene.set_visibility(s.id, Visibility::Hidden);
+            scene.set_highlight(s.id, None);
+            scene.show_attachments(s.id, false);
         }
         scene.set_selection(&st.selection_targets());
         scene.set_hover(st.hover);

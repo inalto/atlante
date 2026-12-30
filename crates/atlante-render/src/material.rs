@@ -43,6 +43,9 @@ const LAYERS: &[(&[u8], &[u8], f32)] = layers!(
     "tongue" 0.34,
     "marrow" 0.40,
     "weave" 0.10,
+    "rugae" 0.30,
+    "velvet" 0.10,
+    "ovary" 0.12,
 );
 const MUSCLE: u8 = 0;
 const TENDON: u8 = 1;
@@ -63,6 +66,9 @@ const HEART: u8 = 15;
 const TONGUE: u8 = 16;
 const MARROW: u8 = 17;
 const WEAVE: u8 = 18;
+const RUGAE: u8 = 19;
+const VELVET: u8 = 20;
+const OVARY: u8 = 21;
 
 const REFLECTION: &[u8] = include_bytes!("../../../assets/textures/reflection.png");
 
@@ -105,9 +111,11 @@ const fn material(layer: u8, tile: f32) -> Material {
     }
 }
 
-/// First the tissues in the order of [`Tissue`], then the variants that
-/// [`look`] picks by name. The shader knows by number: 0 muscle, 2 bone,
-/// 8 brain, 9 tooth, 17 heart, 18 tongue, 22 iris, 30 sclera.
+/// First the tissues up to `Marrow` in the order of [`Tissue`], then the
+/// variants that [`look`] picks by name and the later tissues ([`row`]). The
+/// shader knows by number: 0 muscle, 2 bone, 7 skin, 8 brain, 9 tooth,
+/// 17 heart, 18 tongue, 22 iris, 28 muscular wall, 30 sclera, 39 cerebellum,
+/// 40 vagina, 41 genital skin.
 const MATERIALS: &[Material] = &[
     // 0 muscle
     Material {
@@ -427,9 +435,98 @@ const MATERIALS: &[Material] = &[
         tone: [0.03, 0.045, 0.05],
         ..material(BRAIN, 60.0)
     },
+    // 40 vagina: wet folds; its outer coat is drawn as material 28
+    Material {
+        rough: -0.04,
+        gloss: 1.35,
+        soft: [0.050, 0.012, 0.011],
+        tone: [0.04, 0.07, 0.06],
+        drift: 14.0,
+        ..material(RUGAE, 24.0)
+    },
+    // 41 genital skin: as material 7, which it borders; the pigment comes
+    // from the secondary tissue
+    Material {
+        gloss: 0.6,
+        soft: [0.050, 0.016, 0.009],
+        tone: [0.025, -0.020, -0.020],
+        drift: 22.0,
+        ..material(SKIN, 30.0)
+    },
+    // 42 endometrium: a soft nap with the mouths of its glands
+    Material {
+        rough: 0.10,
+        gloss: 0.80,
+        soft: [0.070, 0.012, 0.012],
+        tone: [0.06, 0.12, 0.10],
+        drift: 9.0,
+        ..material(VELVET, 16.0)
+    },
+    // 43 folded mucosa of the fimbriae and of the cervical canal
+    Material {
+        rough: -0.13,
+        gloss: 1.3,
+        bump: 0.6,
+        contrast: 0.7,
+        soft: [0.055, 0.012, 0.010],
+        tone: [0.05, 0.08, 0.07],
+        drift: 8.0,
+        ..material(VELVET, 12.0)
+    },
+    // 44 uterus and tubes under the peritoneum: smooth, few vessels
+    Material {
+        rough: -0.04,
+        gloss: 1.4,
+        contrast: 0.40,
+        bump: 0.6,
+        soft: [0.050, 0.014, 0.012],
+        tone: [0.05, 0.08, 0.07],
+        drift: 24.0,
+        ..material(SEROSA, 60.0)
+    },
+    // 45 ovary: pearly, with the scars of the ovulations
+    Material {
+        gloss: 1.25,
+        soft: [0.018, 0.010, 0.009],
+        tone: [0.02, 0.04, 0.05],
+        drift: 12.0,
+        ..material(OVARY, 26.0)
+    },
+    // 46 labia minora, prepuce of the clitoris: hairless, finely creased
+    Material {
+        rough: -0.14,
+        gloss: 0.95,
+        contrast: 1.3,
+        soft: [0.055, 0.014, 0.011],
+        tone: [0.05, 0.08, 0.07],
+        drift: 9.0,
+        ..material(SKIN, 15.0)
+    },
+    // 47 vestibule, hymen, glans of the clitoris, ectocervix: thin wet lining
+    Material {
+        rough: -0.06,
+        gloss: 1.4,
+        contrast: 0.40,
+        bump: 0.5,
+        soft: [0.055, 0.013, 0.012],
+        tone: [0.04, 0.08, 0.07],
+        drift: 8.0,
+        ..material(SEROSA, 26.0)
+    },
+    // 48 erectile tissue: blood spaces between fine trabeculae
+    Material {
+        rough: -0.12,
+        gloss: 1.2,
+        contrast: 0.38,
+        bump: 0.35,
+        soft: [0.030, 0.006, 0.012],
+        tone: [0.09, 0.07, 0.10],
+        drift: 9.0,
+        ..material(MARROW, 14.0)
+    },
 ];
 /// Length of the table in the uniform buffer.
-pub(crate) const LOOKS: usize = 40;
+pub(crate) const LOOKS: usize = 49;
 const _: () = assert!(MATERIALS.len() <= LOOKS && LOOKS <= 64);
 
 /// The table as the shader reads it (`Material` in scene.wgsl).
@@ -451,6 +548,29 @@ pub(crate) fn uniforms() -> [[[f32; 4]; 4]; LOOKS] {
 /// Words of a key and their material, for the structures that differ from
 /// their tissue; the first match wins.
 const LOOK_WORDS: &[(&str, u8)] = &[
+    // Female genital organs. The ligaments bear the names of the organs.
+    ("ligament of uterus", 1),
+    ("ligament of ovary", 1),
+    ("endometrium", 42),
+    ("uterine cavity", 42),
+    ("cervical canal", 43),
+    // Not the fimbria of the hippocampus.
+    ("fimbriae of uterine tube", 43),
+    ("ovarian fimbria", 43),
+    ("of uterine tube", 44),
+    ("supravaginal part of cervix", 44),
+    ("vaginal part of cervix", 47),
+    ("of uterus", 44),
+    ("ovary", 45),
+    ("labium minus", 46),
+    ("prepuce of clitoris", 46),
+    ("vestibule of vagina", 47),
+    ("hymen", 47),
+    ("glans of clitoris", 47),
+    ("body of clitoris", 31),
+    ("crus of clitoris", 31),
+    ("greater vestibular gland", 26),
+    ("paraurethral gland", 26),
     ("upper lip", 38),
     ("lower lip", 38),
     ("renal medulla", 36),
@@ -526,7 +646,11 @@ const INSIDE_EYE: &[&str] = &[
 /// Eyes and lips, by key: organs that belong to the face, so they show with
 /// the skin as well, and in their natural colours in both looks.
 pub fn is_face_part(key: &str) -> bool {
-    EYE.contains(&key) || is_inside_eye(key) || matches!(key, "upper lip" | "lower lip")
+    EYE.contains(&key) || is_inside_eye(key) || is_lip(key)
+}
+
+pub(crate) fn is_lip(key: &str) -> bool {
+    matches!(key, "upper lip" | "lower lip")
 }
 
 /// Shut in by the sclera and the iris.
@@ -567,12 +691,29 @@ const CEREBELLUM: &[&str] = &[
     "flocculus",
 ];
 
+/// Bodies of the vulva that fill with blood, named by what is inside.
+const ERECTILE: &[&str] = &[
+    "corpus cavernosum of clitoris",
+    "bulb of vestibule",
+    "commissure of bulbs",
+];
+
+/// Row of [`MATERIALS`] of a tissue without a variant of its own.
+fn row(tissue: Tissue) -> u8 {
+    match tissue {
+        Tissue::Vagina => 40,
+        Tissue::GenitalSkin => 41,
+        t => t as u8,
+    }
+}
+
 /// Row of [`MATERIALS`] for a structure.
 pub(crate) fn look(tissue: Tissue, system: System, key: &str) -> u8 {
     let k = key.to_lowercase();
     match (tissue, system) {
         (Tissue::Vessel, System::Vene) => 20,
         (Tissue::Vessel, System::Arterie) if is_large_artery(&k) => 21,
+        (_, System::Organi) if ERECTILE.contains(&k.as_str()) => 48,
         // Bile and pancreatic ducts.
         (Tissue::Vessel, System::Organi) => Tissue::Mucosa as u8,
         (Tissue::Brain, System::Nervi) if DEEP_GREY.iter().any(|w| k.contains(w)) => {
@@ -582,16 +723,16 @@ pub(crate) fn look(tissue: Tissue, system: System, key: &str) -> u8 {
         // Names of organs are also found in those of their vessels, nerves,
         // muscles and bones; the heart has its own ventricles.
         (Tissue::Vessel | Tissue::Nerve | Tissue::Muscle | Tissue::Bone | Tissue::Myocardium, _) => {
-            tissue as u8
+            row(tissue)
         }
         // Synovial bursae: a thin sac, not a gut.
         (Tissue::Serosa, System::Legamenti) => Tissue::Mucosa as u8,
-        (_, System::Ossa | System::Muscoli | System::Legamenti) => tissue as u8,
-        (_, System::Linfatico) if k.contains("node") => tissue as u8,
+        (_, System::Ossa | System::Muscoli | System::Legamenti) => row(tissue),
+        (_, System::Linfatico) if k.contains("node") => row(tissue),
         _ => LOOK_WORDS
             .iter()
             .find(|(w, _)| k.contains(w))
-            .map_or(tissue as u8, |(_, l)| *l),
+            .map_or(row(tissue), |(_, l)| *l),
     }
 }
 
@@ -702,10 +843,38 @@ const ORGANS: &[(&str, u32)] = &[
     ("glans", 0xC47A76),
     // The cavernous bodies are seen in their white tunica albuginea, which
     // is thin over the spongy body.
+    ("corpus cavernosum of clitoris", 0x8A3A44),
     ("corpus cavernosum", 0xDCC4BA),
     ("corpus spongiosum", 0xC68E88),
-    ("uterus", 0xCF8F86),
-    ("ovary", 0xDCC3B4),
+    // Smooth muscle makes these ligaments pink.
+    ("ligament of uterus", 0xDBAC9C),
+    ("ovarian ligament", 0xDBAC9C),
+    ("ligament of ovary", 0xDDBFAE),
+    ("uterosacral ligament", 0xDDBFAE),
+    ("cardinal ligament", 0xDDBFAE),
+    // Lining of the uterus: deep red in the cavity, paler in the neck.
+    ("endometrium", 0xB04D4E),
+    ("uterine cavity", 0xA84547),
+    ("cervical canal", 0xC96F6A),
+    ("supravaginal part of cervix", 0xD98F88),
+    ("vaginal part of cervix", 0xDB9690),
+    ("fimbria", 0xCC6C67),
+    ("of uterine tube", 0xDC9A91),
+    ("uterus", 0xD98F88),
+    ("ovary", 0xE3D0C4),
+    ("of vagina", 0xCB736F),
+    ("vaginal fornix", 0xCB736F),
+    ("hymen", 0xD0817B),
+    // The folds of the broad ligament are thin peritoneum.
+    ("mesometrium", 0xDFB5A8),
+    ("mesosalpinx", 0xDFB5A8),
+    ("mesovarium", 0xDFB5A8),
+    // Blood shows through the thin coat of the bulbs, not through the tunica
+    // albuginea.
+    ("bulb of vestibule", 0x7B3645),
+    ("commissure of bulbs", 0x7B3645),
+    ("body of clitoris", 0xDCC4BA),
+    ("crus of clitoris", 0xDCC4BA),
     // Eye and ear.
     ("sclera", 0xF0ECE4),
     ("segment of eyeball", 0xF0ECE4),
@@ -805,6 +974,8 @@ pub fn natural_color(tissue: Tissue, system: System, key: &str) -> [f32; 3] {
                 ("nipple", 0x94604A),
                 ("areola", 0xA8745A),
                 ("scrotum", 0xC08B72),
+                ("prepuce of clitoris", 0xBC7F6E),
+                ("labium minus", 0xB57669),
                 ("prepuce", 0xC48C76),
                 ("skin of penis", 0xCC977E),
                 ("nail", 0xE3B0A2),
@@ -845,11 +1016,12 @@ pub fn natural_color(tissue: Tissue, system: System, key: &str) -> [f32; 3] {
         (Tissue::Vessel, _) if is_large_artery(&k) => 0xBA4B40,
         (Tissue::Vessel, _) => 0xC5433A,
         (Tissue::Nerve, _) => 0xEBD488,
-        (Tissue::Skin, _) => 0xDDAE92,
+        (Tissue::Skin | Tissue::GenitalSkin, _) => 0xDDAE92,
         (Tissue::Brain, _) => 0xD9AE9B,
         (Tissue::Tooth, _) => 0xEFE7D3,
         (Tissue::Mucosa | Tissue::Serosa, System::Legamenti) => 0xC6D3D3,
         (Tissue::Mucosa, _) => 0xCC7F7C,
+        (Tissue::Vagina, _) => 0xCB736F,
         (Tissue::Organ, _) => 0xC98F7E,
         (Tissue::Fat, _) => 0xEDC25F,
         (Tissue::Gland, _) => 0xD6A98C,
@@ -1009,7 +1181,7 @@ impl Textures {
     }
 
     /// Decodes the embedded textures and uploads them with their mipmaps
-    /// (about 53 MB of video memory).
+    /// (about 62 MB of video memory).
     pub fn load(device: &wgpu::Device, queue: &wgpu::Queue) -> Textures {
         let mips = SIZE.ilog2() + 1;
         let n = LAYERS.len() as u32;
@@ -1139,6 +1311,16 @@ mod tests {
             (Tissue::WhiteMatter, Nervi, "corpus callosum", 0xEFE6D6),
             (Tissue::Tendon, Nervi, "falx cerebri", 0xDCC6A4),
             (Tissue::Tooth, Regioni, "nail plate", 0xE3B0A2),
+            (Tissue::Mucosa, Organi, "endometrium", 0xB04D4E),
+            (Tissue::Vagina, Organi, "posterior wall of vagina", 0xCB736F),
+            (Tissue::Tendon, Organi, "round ligament of uterus", 0xDBAC9C),
+            (Tissue::Vessel, Organi, "corpus cavernosum of clitoris", 0x8A3A44),
+            (Tissue::Capsule, Organi, "ovary", 0xE3D0C4),
+            (Tissue::GenitalSkin, Regioni, "labium majus", 0xDDAE92),
+            (Tissue::Skin, Regioni, "labium minus", 0xB57669),
+            (Tissue::Skin, Regioni, "prepuce of penis", 0xC48C76),
+            (Tissue::Vessel, Organi, "bulb of vestibule", 0x7B3645),
+            (Tissue::Capsule, Organi, "right corpus cavernosum of penis", 0xDCC4BA),
             (Tissue::Myocardium, Organi, "left ventricle", 0x8E3A2F),
         ] {
             assert_eq!(c(t, s, key), hex(want), "{key}");
@@ -1176,6 +1358,38 @@ mod tests {
         assert_eq!(l(Tissue::Tongue, System::Organi, "upper lip"), 38);
         assert_eq!(l(Tissue::Vessel, System::Organi, "bile duct"), 10);
         assert!(is_face_part("cornea") && is_face_part("upper lip") && !is_face_part("suspensory ligament of eyeball"));
+        // Female genital organs: ligaments and vessels keep their tissue.
+        for (t, s, key, want) in [
+            (Tissue::Vagina, System::Organi, "anterior wall of vagina", 40),
+            (Tissue::GenitalSkin, System::Regioni, "labium majus", 41),
+            (Tissue::Mucosa, System::Organi, "endometrium", 42),
+            (Tissue::Mucosa, System::Organi, "ovarian fimbria", 43),
+            (Tissue::Serosa, System::Organi, "fundus of uterus", 44),
+            (Tissue::Serosa, System::Organi, "isthmus of uterine tube", 44),
+            (Tissue::Serosa, System::Organi, "supravaginal part of cervix", 44),
+            (Tissue::Mucosa, System::Organi, "vaginal part of cervix", 47),
+            (Tissue::Capsule, System::Organi, "ovary", 45),
+            (Tissue::Skin, System::Regioni, "labium minus", 46),
+            (Tissue::Vessel, System::Organi, "bulb of vestibule", 48),
+            (Tissue::Vessel, System::Organi, "corpus cavernosum of clitoris", 48),
+            (Tissue::Capsule, System::Organi, "left corpus cavernosum of penis", 31),
+            (Tissue::Tendon, System::Organi, "round ligament of uterus", 1),
+            (Tissue::Tendon, System::Organi, "suspensory ligament of ovary", 1),
+            (Tissue::Vessel, System::Arterie, "artery of bulb of vestibule", 4),
+            (Tissue::Vessel, System::Vene, "uterine veins", 20),
+            (Tissue::Serosa, System::Organi, "tunica vaginalis testis", 31),
+            (Tissue::Mucosa, System::Organi, "vestibular fold", 10),
+        ] {
+            assert_eq!(l(t, s, key), want, "{key}");
+        }
+        // The shader draws the outer coat of the vagina with material 28 and
+        // must not see a border where the genital skin begins.
+        let (a, b) = (&MATERIALS[7], &MATERIALS[41]);
+        assert_eq!(format!("{a:?}"), format!("{b:?}"));
+        assert_eq!(MATERIALS[28].layer, WEAVE);
+        for t in Tissue::ALL {
+            assert!((row(t) as usize) < MATERIALS.len(), "{t:?}");
+        }
         // The table in the shader has the same length.
         let wgsl = include_str!("scene.wgsl");
         assert!(wgsl.contains(&format!("array<Material, {LOOKS}>")));

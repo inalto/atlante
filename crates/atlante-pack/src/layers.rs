@@ -28,6 +28,7 @@
 
 use atlante_core::glam::Vec3;
 use atlante_core::MeshData;
+use std::collections::HashSet;
 
 pub const SAMPLES: usize = 48;
 pub const MAX_DIST: f32 = 0.12;
@@ -195,8 +196,14 @@ fn intersect(o: Vec3, d: Vec3, tri: &Tri) -> Option<f32> {
 
 /// Depth of one mesh (see module doc). `own` is the occluder id of the mesh
 /// itself (hits on it are ignored); `blocked_by_bone` discards rays that
-/// meet a bone before leaving.
-pub fn depth_of(bvh: &Bvh, mesh: &MeshData, own: Option<u32>, blocked_by_bone: bool) -> u8 {
+/// meet a bone before leaving; `absent` are the occluders of the other body.
+pub fn depth_of(
+    bvh: &Bvh,
+    mesh: &MeshData,
+    own: Option<u32>,
+    blocked_by_bone: bool,
+    absent: &HashSet<u32>,
+) -> u8 {
     let ntri = mesh.triangles();
     if ntri == 0 {
         return 0;
@@ -228,7 +235,7 @@ pub fn depth_of(bvh: &Bvh, mesh: &MeshData, own: Option<u32>, blocked_by_bone: b
                 }
                 continue;
             }
-            if Some(o) != own && !owners.contains(&o) {
+            if Some(o) != own && !absent.contains(&o) && !owners.contains(&o) {
                 owners.push(o);
             }
         }
@@ -309,13 +316,14 @@ fn mirror_where(
     s: &mut [atlante_core::Structure],
     keep: impl Fn(&atlante_core::Structure) -> bool,
 ) -> usize {
-    use atlante_core::{Side, System};
+    use atlante_core::{Body, Side, System};
     use std::collections::HashMap;
-    // (key, system) -> (shallowest layer, number of sided copies)
-    let mut min: HashMap<(String, System), (u8, u8)> = HashMap::new();
+    // (key, system, body) -> (shallowest layer, number of sided copies): the
+    // two bodies may both have a structure of this name.
+    let mut min: HashMap<(String, System, Option<Body>), (u8, u8)> = HashMap::new();
     for x in s.iter().filter(|x| x.side != Side::None && keep(x)) {
         let e = min
-            .entry((x.key.clone(), x.system))
+            .entry((x.key.clone(), x.system, x.body))
             .or_insert((u8::MAX, 0));
         e.0 = e.0.min(x.layer);
         e.1 = e.1.saturating_add(1);
@@ -325,7 +333,7 @@ fn mirror_where(
         if !keep(x) {
             continue;
         }
-        if let Some(&(l, n)) = min.get(&(x.key.clone(), x.system)) {
+        if let Some(&(l, n)) = min.get(&(x.key.clone(), x.system, x.body)) {
             if n > 1 && x.layer != l {
                 x.layer = l;
                 changed += 1;
@@ -353,7 +361,7 @@ fn mirror_where(
 /// Returns the number of structures whose layer changed.
 pub fn refine_muscle_layers(s: &mut [atlante_core::Structure]) -> usize {
     use crate::keys::{composite_parent, part_of_pattern};
-    use atlante_core::{Side, System};
+    use atlante_core::{Body, Side, System};
     use std::collections::HashMap;
 
     let before: Vec<u8> = s.iter().map(|x| x.layer).collect();
@@ -363,16 +371,16 @@ pub fn refine_muscle_layers(s: &mut [atlante_core::Structure]) -> usize {
     mirror_where(s, muscle);
 
     // 1. parts of one muscle peel together.
-    let mut whole_min: HashMap<(String, Side), u8> = HashMap::new();
+    let mut whole_min: HashMap<(String, Side, Option<Body>), u8> = HashMap::new();
     for x in s.iter().filter(|x| muscle(x)) {
         if let Some(w) = part_of_pattern(&x.key) {
-            let e = whole_min.entry((w, x.side)).or_insert(u8::MAX);
+            let e = whole_min.entry((w, x.side, x.body)).or_insert(u8::MAX);
             *e = (*e).min(x.layer);
         }
     }
     for x in s.iter_mut().filter(|x| muscle(x)) {
         if let Some(w) = part_of_pattern(&x.key) {
-            x.layer = whole_min[&(w, x.side)];
+            x.layer = whole_min[&(w, x.side, x.body)];
         }
     }
 
@@ -435,6 +443,7 @@ mod tests {
             desc_it: None,
             desc_en: None,
             desc_source: None,
+            body: None,
         }
     }
 
@@ -443,6 +452,23 @@ mod tests {
             .find(|s| s.key == key && s.side == side)
             .unwrap()
             .layer
+    }
+
+    #[test]
+    fn the_two_bodies_do_not_share_layers() {
+        use atlante_core::{Body, Side};
+        let mut s: Vec<_> = [(Body::Male, 2), (Body::Female, 1)]
+            .iter()
+            .flat_map(|&(b, l)| [(b, Side::Left, l), (b, Side::Right, l + 1)])
+            .enumerate()
+            .map(|(i, (b, side, l))| {
+                let mut x = st(i as u32, "pubococcygeus", side, l);
+                x.body = Some(b);
+                x
+            })
+            .collect();
+        refine_muscle_layers(&mut s);
+        assert_eq!(s.iter().map(|x| x.layer).collect::<Vec<_>>(), [2, 2, 1, 1]);
     }
 
     #[test]
@@ -653,14 +679,15 @@ mod tests {
         let mid = cuboid([-0.03; 3], [0.03; 3]);
         let sup = cuboid([-0.04; 3], [0.04; 3]);
         let bvh = Bvh::build(&[(BLOCKER, &bone), (0, &deep), (1, &mid), (2, &sup)]);
-        assert_eq!(depth_of(&bvh, &sup, Some(2), true), 0);
-        assert_eq!(depth_of(&bvh, &mid, Some(1), true), 1);
-        assert_eq!(depth_of(&bvh, &deep, Some(0), true), 2);
+        let none = HashSet::new();
+        assert_eq!(depth_of(&bvh, &sup, Some(2), true, &none), 0);
+        assert_eq!(depth_of(&bvh, &mid, Some(1), true, &none), 1);
+        assert_eq!(depth_of(&bvh, &deep, Some(0), true, &none), 2);
         // Something inside the bone, not blocked (e.g. a vessel): 3 muscles.
-        assert_eq!(depth_of(&bvh, &bone, None, false), 3);
+        assert_eq!(depth_of(&bvh, &bone, None, false, &none), 3);
         // Far away rays (beyond MAX_DIST) do not count.
         let far = cuboid([1.0; 3], [1.02; 3]);
-        assert_eq!(depth_of(&bvh, &far, None, false), 0);
+        assert_eq!(depth_of(&bvh, &far, None, false, &none), 0);
     }
 
     #[test]

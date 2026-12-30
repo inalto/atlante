@@ -217,6 +217,7 @@ pub const EXPLICIT: &[(&str, &str)] = &[
 /// Corrections of Italian TA2 terms (abbreviations, typos), by the term as
 /// it appears after outer parentheses are removed.
 pub const FIX_IT: &[(&str, &str)] = &[
+    ("Tube di Falloppio", "Tuba uterina"),
     (
         "Fascia del muscolom piriforme",
         "Fascia del muscolo piriforme",
@@ -320,7 +321,10 @@ pub const FIX_IT: &[(&str, &str)] = &[
     ),
     // Mistranslations in TA2's Italian column (heart and great vessels).
     // "Vena pulmonalis dextra superior" is a vein, not a lung.
-    ("Polmone superiore destro", "Vena polmonare superiore destra"),
+    (
+        "Polmone superiore destro",
+        "Vena polmonare superiore destra",
+    ),
     // The right atrioventricular valve is the tricuspid ("canina" is a
     // mistranslation, "destra" is redundant).
     (

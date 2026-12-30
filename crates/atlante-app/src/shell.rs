@@ -203,6 +203,7 @@ pub fn ui(
     // ---- overlays
     viewport::context_menu(&ctx, app);
     viewport::keyboard(&ctx, app);
+    crate::update::overlay(&ctx, app, &lay);
     if let Some(t) = app.ui.toast.clone() {
         let left = t.until - app.time;
         if left <= 0.0 {

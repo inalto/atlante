@@ -5,7 +5,7 @@
 //! logged and ignored (the app then runs with defaults / without saving).
 
 use crate::theme::ThemePref;
-use atlante_core::Side;
+use atlante_core::{Body, Side};
 use serde::{Deserialize, Serialize};
 use std::path::{Path, PathBuf};
 
@@ -43,6 +43,8 @@ pub struct Settings {
     /// Mirrors the floating controls to the left edge.
     pub left_handed: bool,
     pub name_lang: NameLang,
+    /// Which of the two bodies is shown.
+    pub body: Body,
     /// Level of detail override (0 = full, 1 = light); `None` = automatic
     /// (0 on desktop, 1 on mobile). Applied live (the scene is rebuilt).
     pub lod: Option<u8>,
@@ -53,6 +55,10 @@ pub struct Settings {
     pub pick_ghosts: bool,
     /// Quiz difficulty: 0 Base, 1 Intermedio, 2 Avanzato.
     pub quiz_level: u8,
+    /// Look for a newer release when the window opens (desktop).
+    pub check_updates: bool,
+    /// Release the user does not want to be told about again.
+    pub skip_version: Option<crate::update::Version>,
 }
 
 impl Default for Settings {
@@ -63,10 +69,13 @@ impl Default for Settings {
             reduce_motion: false,
             left_handed: false,
             name_lang: NameLang::It,
+            body: Body::Male,
             lod: None,
             realistic: None,
             pick_ghosts: false,
             quiz_level: 0,
+            check_updates: true,
+            skip_version: None,
         }
     }
 }
@@ -230,9 +239,12 @@ mod tests {
                 reduce_motion: true,
                 left_handed: true,
                 name_lang: NameLang::La,
+                body: Body::Female,
                 lod: Some(1),
                 realistic: Some(false),
                 pick_ghosts: true,
+                check_updates: false,
+                skip_version: Some(crate::update::Version(0, 3, 0)),
                 quiz_level: 2,
             },
             favorites: vec![FavoriteRef {

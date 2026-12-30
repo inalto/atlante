@@ -18,6 +18,12 @@
     "attribution": "Superfici della corteccia cerebrale (giri e solchi) dei modelli di Z-Anatomy, che le cita come \"Brainder\": \"Brain for Blender\" di Anderson M. Winkler (brainder.org), licenza Creative Commons Attribution-ShareAlike 3.0 Unported. Z-Anatomy ne ha semplificato la geometria e l'ha resa simmetrica. La provenienza è stata verificata confrontando le regioni della corteccia del pack con quelle del modello originale (tools/check_brainder.py). Le immagini di risonanza da cui deriva il modello sono state acquisite al Research Imaging Institute, University of Texas Health Science Center at San Antonio."
   },
   {
+    "name": "Human Reference Atlas (HuBMAP)",
+    "license": "CC BY 4.0",
+    "url": "https://humanatlas.io/3d-reference-library",
+    "attribution": "Lobi della ghiandola mammaria, dotti e seni galattofori del corpo femminile: modello della ghiandola mammaria femminile sinistra di K. Browne e H. Schlehlein, Human Reference Atlas (HuBMAP), licenza CC BY 4.0, https://doi.org/10.48539/HBM533.BNJL.834. La geometria è stata adattata dalla posizione supina a quella eretta e al torace dell'atlante, semplificata e specchiata per il lato destro."
+  },
+  {
     "name": "Wikidata",
     "license": "CC0 1.0",
     "url": "https://www.wikidata.org",
@@ -63,6 +69,6 @@
     "name": "Contenuti originali Atlante",
     "license": "CC BY-SA 4.0",
     "url": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "attribution": "Schede muscolo, cinesiologia e glossario scritti per il progetto Atlante. Inoltre 48 modelli 3D originali (legamenti cranio-cervicali, cartilagini articolari di anca, spalla, ginocchio e caviglia, legamenti anterolaterale, patellofemorale mediale e tibioastragalico anteriore, pulegge A1–A5, placche palmari ed espansioni degli estensori delle dita, aponeurosi bicipitale), ricostruiti sulle ossa e sui tendini di Z-Anatomy (tools/model_original.py, tools/model_hand.py): sono schematici e non derivano da una scansione. Licenza CC BY-SA 4.0."
+    "attribution": "Schede muscolo, cinesiologia e glossario scritti per il progetto Atlante. Inoltre 48 modelli 3D originali (legamenti cranio-cervicali, cartilagini articolari di anca, spalla, ginocchio e caviglia, legamenti anterolaterale, patellofemorale mediale e tibioastragalico anteriore, pulegge A1–A5, placche palmari ed espansioni degli estensori delle dita, aponeurosi bicipitale), ricostruiti sulle ossa e sui tendini di Z-Anatomy (tools/model_original.py, tools/model_hand.py): sono schematici e non derivano da una scansione. Sono originali o adattate dalle strutture di Z-Anatomy anche le altre parti aggiunte per area e quelle del corpo femminile, salvo dove la scheda indica un'altra fonte (tools/parts_*.py). Licenza CC BY-SA 4.0."
   }
 ]

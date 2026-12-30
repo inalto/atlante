@@ -16,7 +16,8 @@ use crate::uv;
 use anyhow::Context;
 use atlante_core::curated;
 use atlante_core::{
-    Attachment, AttachmentKind, Content, MeshData, PackWriter, Side, Structure, StructureId, System,
+    Attachment, AttachmentKind, Body, Content, MeshData, PackWriter, Side, Structure, StructureId,
+    System,
 };
 use rayon::prelude::*;
 use serde_json::json;
@@ -24,7 +25,9 @@ use std::collections::{BTreeMap, HashMap, HashSet};
 use std::path::PathBuf;
 use std::time::Instant;
 
-/// Triangle budgets (DESIGN.md §7).
+/// Triangle budgets (DESIGN.md §7) of what the male body shows. The parts of
+/// the female body are decimated at the same ratio and come on top, so that
+/// they take no detail from the others; only one body is drawn at a time.
 pub const LOD0_BUDGET: usize = 3_000_000;
 pub const LOD1_BUDGET: usize = 800_000;
 /// Maximum simplification error relative to the mesh extent.
@@ -115,7 +118,10 @@ pub fn run(args: &BuildArgs) -> anyhow::Result<()> {
     let objects_in_manifest = manifest.objects.len();
     let rules = fixes::load(&args.curated.join("corrections"))?;
     let fixed = fixes::apply(&rules, &mut manifest.objects)?;
-    log(t0, format!("{} corrections on {fixed} objects", rules.len()));
+    log(
+        t0,
+        format!("{} corrections on {fixed} objects", rules.len()),
+    );
     // Export slips: lost collection paths, misfiled objects, left parts
     // parented to the right twin.
     let hierarchy_fixes = raw::fix_hierarchy(&mut manifest.objects);
@@ -123,7 +129,10 @@ pub fn run(args: &BuildArgs) -> anyhow::Result<()> {
         log(t0, format!("hierarchy fix: {l}"));
     }
     let second = raw::secondary_tissue(&args.raw, &manifest.objects, &raw_bytes)?;
-    log(t0, format!("{} vertices of a secondary tissue", second.len()));
+    log(
+        t0,
+        format!("{} vertices of a secondary tissue", second.len()),
+    );
     // Objects made of several loose parts that are separate structures.
     let split_report = split::apply(&mut manifest.objects, &mut raw_bytes)?;
     for (from, to) in &split_report.split {
@@ -186,8 +195,19 @@ pub fn run(args: &BuildArgs) -> anyhow::Result<()> {
             })
             .collect()
     };
-    let t_lod0 = mesh::allocate(&spec(0), LOD0_BUDGET);
-    let (t_lod1, lod1_ratio) = mesh::allocate_ratio(&spec(1), LOD1_BUDGET);
+    let targets = |lod: usize, budget: usize| {
+        let all = spec(lod);
+        let one_body: Vec<_> = objs
+            .iter()
+            .zip(&all)
+            .filter(|((o, _), _)| o.set.body != Some(Body::Female))
+            .map(|(_, x)| *x)
+            .collect();
+        let ratio = mesh::allocate_ratio(&one_body, budget).1;
+        (mesh::targets_for_ratio(&all, ratio), ratio)
+    };
+    let (t_lod0, _) = targets(0, LOD0_BUDGET);
+    let (t_lod1, lod1_ratio) = targets(1, LOD1_BUDGET);
     log(t0, format!("LOD1 ratio {lod1_ratio:.6}"));
     // Layer meshes: LOD1-like, but at a fixed ratio, so adding or splitting
     // objects elsewhere (which moves the LOD1 ratio) does not change the
@@ -201,23 +221,30 @@ pub fn run(args: &BuildArgs) -> anyhow::Result<()> {
     for (o, _) in objs.iter().filter(|(o, _)| o.is_attachment()) {
         let Some(of) = &o.attach_of else { continue };
         let m = mesh::read_raw(&raw_bytes, o.offset, o.vcount, o.tcount)?;
-        let e = ends
-            .entry((normalize_key(of), o.side.clone()))
-            .or_default();
+        let e = ends.entry((normalize_key(of), o.side.clone())).or_default();
         let list = if o.kind == "attachment_origin" {
             &mut e.origin
         } else {
             &mut e.insertion
         };
-        list.extend(m.positions.iter().map(|p| atlante_core::glam::Vec3::from(*p)));
+        list.extend(
+            m.positions
+                .iter()
+                .map(|p| atlante_core::glam::Vec3::from(*p)),
+        );
     }
     let no_ends = uv::Ends::default();
-    let mut joint = mesh::Joint::default();
+    // The skin of each body meets the shared one and its own.
+    let mut joints = [mesh::Joint::default(), mesh::Joint::default()];
     for (o, _) in objs.iter().filter(|(_, s)| *s == Some(System::Regioni)) {
         let mut m = mesh::read_raw(&raw_bytes, o.offset, o.vcount, o.tcount)?;
         if mesh::orient(&mut m).closed {
             mesh::shell_normals(&mut m);
-            joint.add(&m);
+            for (b, joint) in Body::ALL.into_iter().zip(&mut joints) {
+                if o.set.body.is_none_or(|x| x == b) {
+                    joint.add(&m);
+                }
+            }
         }
     }
     let processed: Vec<Processed> = objs
@@ -229,7 +256,7 @@ pub fn run(args: &BuildArgs) -> anyhow::Result<()> {
             let fix = mesh::orient(&mut m);
             if *sys == Some(System::Regioni) && fix.closed {
                 mesh::shell_normals(&mut m);
-                joint.smooth(&mut m);
+                joints[(o.set.body == Some(Body::Female)) as usize].smooth(&mut m);
             }
             let mut l0 = mesh::decimate(&m, t_lod0[i], LOD0_MAX_ERROR);
             let mut l1 = mesh::decimate(&m, t_lod1[i].min(l0.triangles()), LOD1_MAX_ERROR);
@@ -319,6 +346,7 @@ pub fn run(args: &BuildArgs) -> anyhow::Result<()> {
         };
         let mut s = names.structure(structures.len() as u32, &key, &base, sys);
         s.side = Side::from_raw(o.side.as_deref());
+        s.body = o.set.body;
         if let Some(n) = &o.name_it {
             names.replace_name(&mut s, n);
         }
@@ -550,12 +578,23 @@ pub fn run(args: &BuildArgs) -> anyhow::Result<()> {
         }
     }
     let bvh = Bvh::build(&occluders);
+    // What the other body has does not cover this one's; the shared
+    // structures count the male one, as they did before there were two.
+    let absent = Body::ALL.map(|b| -> HashSet<u32> {
+        structures
+            .iter()
+            .enumerate()
+            .filter(|(_, s)| s.body == Some(b.other()))
+            .map(|(i, _)| i as u32)
+            .collect()
+    });
     let depth: Vec<(usize, u8)> = objs
         .par_iter()
         .enumerate()
         .filter_map(|(i, (_, sys))| {
             let si = obj_struct[i]?;
             let m = &processed[i].occ;
+            let absent = &absent[(structures[si].body == Some(Body::Female)) as usize];
             let d = match (*sys)? {
                 System::Muscoli => {
                     let own = keys::is_contractile(&structures[si].key).then(|| {
@@ -563,10 +602,10 @@ pub fn run(args: &BuildArgs) -> anyhow::Result<()> {
                             .and_then(|pk| split_owner.get(&(pk, structures[si].side)).copied())
                             .unwrap_or(si as u32)
                     });
-                    layers::depth_of(&bvh, m, own, true)
+                    layers::depth_of(&bvh, m, own, true, absent)
                 }
                 System::Regioni | System::Ossa | System::Legamenti => 0,
-                _ => layers::depth_of(&bvh, m, None, false),
+                _ => layers::depth_of(&bvh, m, None, false, absent),
             };
             Some((si, d))
         })
@@ -612,6 +651,20 @@ pub fn run(args: &BuildArgs) -> anyhow::Result<()> {
         } else {
             group_layer[i]
         };
+    }
+    // A group whose parts are all of one body is of that body.
+    let mut again = true;
+    while again {
+        again = false;
+        for i in n_mesh_structures..structures.len() {
+            let id = Some(StructureId(i as u32));
+            let mut of = structures.iter().filter(|c| c.parent == id).map(|c| c.body);
+            let first = of.next().flatten();
+            if structures[i].body.is_none() && first.is_some() && of.all(|b| b == first) {
+                structures[i].body = first;
+                again = true;
+            }
+        }
     }
     // Groups inherit region from a child when missing.
     for i in n_mesh_structures..structures.len() {
@@ -1026,6 +1079,7 @@ impl Names<'_> {
             desc_it: None,
             desc_en: None,
             desc_source: None,
+            body: None,
         }
     }
 }
@@ -1435,6 +1489,7 @@ mod tests {
             desc_it: None,
             desc_en: Some("English".into()),
             desc_source: Some("Wikipedia".into()),
+            body: None,
         }
     }
 

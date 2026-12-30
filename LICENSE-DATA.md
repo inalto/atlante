@@ -46,6 +46,11 @@ Altre modifiche alla geometria:
   ciascuna parte (con i file FJ di BodyParts3D) è nella scheda e negli script. Orecchio interno e sostanza bianca sono modelli
   originali: gli oggetti esclusi di Z-Anatomy non sono stati usati. Sono opere derivate con licenza CC BY-SA 4.0,
   schematiche, non da scansione. Le pagine web consultate sono servite solo a verificare i fatti.
+* **Corpo femminile** (`tools/parts_femminile_*.py`, `tools/import_mammella.py`): 258 strutture proprie del corpo femminile
+  (organi interni, perineo, vasi e nervi, mammella e pelle vicina). Sono originali o adattate da Z-Anatomy, tranne lobi,
+  dotti e seni galattofori, che derivano dal modello della ghiandola mammaria dello Human Reference Atlas (CC BY 4.0,
+  <https://doi.org/10.48539/HBM533.BNJL.834>), adattato alla posizione eretta e al torace dell'atlante, semplificato e
+  specchiato a destra. Sono schematiche e non sono state riviste da un anatomista.
 * **Correzioni dichiarate** (`data/curated/corrections/*.json`): lato, nome, gruppo o eliminazione di oggetti di Z-Anatomy
   sbagliati, doppi o sostituiti, con il motivo di ciascuna.
 * **Suddivisione di oggetti Z-Anatomy in parti separate** (`crates/atlante-pack/src/split.rs`): gli
@@ -81,6 +86,7 @@ Chi ridistribuisce il pack o un'applicazione che lo contiene deve riportare alme
 | **Z-Anatomy** — <https://github.com/Z-Anatomy/Models-of-human-anatomy> | CC BY-SA 4.0 | Modelli 3D e nomi anatomici multilingue: Z-Anatomy, di Gauthier Kervyn. Il progetto si basa su BodyParts3D. Licenza CC BY-SA 4.0. |
 | **BodyParts3D** — <https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html> | CC BY 4.0 (CC BY-SA 2.1 JP secondo Z-Anatomy, vedi nota) | BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International. Per la geometria ricevuta tramite Z-Anatomy, anche: BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan |
 | **Brainder** (Anderson M. Winkler) — <https://brainder.org/research/brain-for-blender/> | CC BY-SA 3.0 | Superfici della corteccia cerebrale (giri e solchi) dei modelli di Z-Anatomy, che le cita come "Brainder": "Brain for Blender" di Anderson M. Winkler (brainder.org), licenza CC BY-SA 3.0 Unported, semplificate e rese simmetriche da Z-Anatomy. |
+| **Human Reference Atlas (HuBMAP)** — <https://humanatlas.io/3d-reference-library> | CC BY 4.0 | Lobi della ghiandola mammaria, dotti e seni galattofori: modello della ghiandola mammaria femminile sinistra di K. Browne e H. Schlehlein, Human Reference Atlas (HuBMAP), CC BY 4.0, <https://doi.org/10.48539/HBM533.BNJL.834>. Geometria modificata. |
 | **Wikidata** — <https://www.wikidata.org> | CC0 1.0 | Fatti su origine, inserzione, innervazione e azione dei muscoli: Wikidata, dominio pubblico (CC0). |
 | **Wikipedia** (it) — <https://it.wikipedia.org> | CC BY-SA 4.0 | Testi introduttivi dagli articoli indicati nelle singole schede. |
 | **Wikipedia (en) via Z-Anatomy** — <https://en.wikipedia.org> | CC BY-SA 3.0 | Brevi descrizioni in inglese tratte dalle definizioni incluse in Z-Anatomy, che le attribuisce a Wikipedia con licenza CC BY-SA 3.0; il collegamento all'articolo originale è indicato in ogni scheda. |

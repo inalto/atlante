@@ -65,6 +65,9 @@ pub mod flags {
     pub const CLEAR: u8 = 1 << 5;
     /// Inside a closed eyeball: no light, so that the pupil is black.
     pub const DARK: u8 = 1 << 6;
+    /// Skin, nails, hair and lips: drawn a little nearer to the eye, so that thin
+    /// deep parts (fasciae) do not show through where they graze the surface.
+    pub const SKIN: u8 = 1 << 7;
 }
 
 /// Effective per-object parameters, as packed into the data texture.
@@ -80,6 +83,8 @@ pub struct ObjectState {
     pub clear: bool,
     /// See [`flags::DARK`].
     pub dark: bool,
+    /// See [`flags::SKIN`].
+    pub skin: bool,
     /// Role highlight colour (sRGB), mixed over the tint.
     pub highlight: Option<[f32; 3]>,
 }
@@ -114,6 +119,9 @@ pub fn pack_texels(s: &ObjectState) -> [u8; 8] {
     if s.dark {
         f |= flags::DARK;
     }
+    if s.skin {
+        f |= flags::SKIN;
+    }
     let h = s.highlight.unwrap_or([0.0; 3]);
     [
         to_u8(s.tint[0]),
@@ -143,6 +151,7 @@ pub fn unpack_texels(t: &[u8; 8]) -> ObjectState {
         attachment: f & flags::ATTACHMENT != 0,
         clear: f & flags::CLEAR != 0,
         dark: f & flags::DARK != 0,
+        skin: f & flags::SKIN != 0,
         highlight: (t[7] != 0).then(|| [c(4), c(5), c(6)]),
     }
 }
@@ -281,6 +290,7 @@ struct StructState {
     object: Option<u32>,
     attachments: Vec<u32>,
     clear: bool,
+    skin: bool,
     /// Eyes and lips: natural colours in both looks.
     face: bool,
     /// Sclera and iris that keep the light out of this part of the eye.
@@ -367,6 +377,7 @@ impl SceneBuilder {
                     object: None,
                     attachments: Vec::new(),
                     clear: organ && crate::material::is_clear(&s.key),
+                    skin: s.system == System::Regioni || crate::material::is_lip(&s.key),
                     face: organ && crate::material::is_face_part(&s.key),
                     shell: (organ && crate::material::is_inside_eye(&s.key))
                         .then(|| shell(s.side))
@@ -828,6 +839,7 @@ impl Scene {
                 dark: s
                     .shell
                     .is_some_and(|c| c.iter().all(|&i| self.visibility(i) == Visibility::Visible)),
+                skin: s.skin,
                 highlight: s.highlight,
             },
             kind => ObjectState {
@@ -849,6 +861,7 @@ impl Scene {
                 attachment: true,
                 clear: false,
                 dark: false,
+                skin: false,
                 highlight: None,
             },
         }
@@ -1311,19 +1324,20 @@ mod tests {
             attachment: true,
             clear: true,
             dark: false,
+            skin: true,
             highlight: Some([1.0, 0.0, 0.5]),
         };
         let t = pack_texels(&s);
         assert_eq!(
             t[3],
-            flags::STATE_GHOST | flags::SELECTED | flags::ATTACHMENT | flags::CLEAR
+            flags::STATE_GHOST | flags::SELECTED | flags::ATTACHMENT | flags::CLEAR | flags::SKIN
         );
         assert_eq!(&t[0..3], &[51, 128, 255]);
         assert_eq!(t[7], 255);
         let back = unpack_texels(&t);
         assert_eq!(back.visibility, Visibility::Ghost);
         assert!(back.selected && !back.hovered && back.attachment);
-        assert!(back.clear && !back.dark);
+        assert!(back.clear && !back.dark && back.skin);
         assert!((back.tint[1] - 0.5).abs() < 0.003);
         assert_eq!(back.highlight.map(|h| h[0]), Some(1.0));
         for v in [Visibility::Visible, Visibility::Ghost, Visibility::Hidden] {

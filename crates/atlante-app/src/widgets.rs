@@ -1108,7 +1108,7 @@ mod tests {
         // Wrapped narrowly, no line begins with the dot.
         let ctx = egui::Context::default();
         theme::install_fonts(&ctx);
-        let _ = ctx.run_ui(Default::default(), |ui| {
+        let mut full = ctx.run_ui(Default::default(), |ui| {
             // From the width where the longest unbreakable chunk
             // ("superiore" + no-break space + "·") fits: below it egui
             // breaks inside words anyway.
@@ -1125,6 +1125,7 @@ mod tests {
                 }
             }
         });
+        full.textures_delta.clear();
     }
 
     #[test]

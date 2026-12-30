@@ -767,6 +767,7 @@ pub mod logic {
                 desc_it: None,
                 desc_en: None,
                 desc_source: None,
+                body: None,
             }
         }
 

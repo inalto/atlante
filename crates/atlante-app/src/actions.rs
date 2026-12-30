@@ -89,6 +89,8 @@ pub enum Action {
     SetReduceMotion(bool),
     SetLeftHanded(bool),
     SetNameLang(NameLang),
+    /// Male or female body.
+    SetBody(atlante_core::Body),
     /// `None` = automatic. Applied live: the app rebuilds the scene in the
     /// background (progress in [`AppState::lod_reload`]).
     SetLod(Option<u8>),
@@ -96,6 +98,11 @@ pub enum Action {
     SetPickGhosts(bool),
     /// Quiz difficulty (0 Base, 1 Intermedio, 2 Avanzato).
     SetQuizLevel(u8),
+    SetCheckUpdates(bool),
+    /// Do not offer this release again.
+    SkipVersion(crate::update::Version),
+    /// Looks for a newer release now (also shows a skipped one again).
+    CheckUpdates,
 }
 
 /// Extra framing context around a focused structure (× its size).
@@ -369,12 +376,20 @@ impl AppState {
             A::SetReduceMotion(b) => self.set_setting(|s| s.reduce_motion = b),
             A::SetLeftHanded(b) => self.set_setting(|s| s.left_handed = b),
             A::SetNameLang(l) => self.set_setting(|s| s.name_lang = l),
+            A::SetBody(b) => self.set_body(b),
             A::SetLod(l) => self.set_setting(|s| s.lod = l),
             A::SetRealistic(r) => {
                 self.set_setting(|s| s.realistic = r);
                 self.touch_scene();
             }
             A::SetQuizLevel(l) => self.set_setting(|s| s.quiz_level = l),
+            A::SetCheckUpdates(b) => self.set_setting(|s| s.check_updates = b),
+            A::SkipVersion(v) => self.set_setting(|s| s.skip_version = Some(v)),
+            A::CheckUpdates => {
+                self.set_setting(|s| s.skip_version = None);
+                self.updates.later = false;
+                self.updates.start();
+            }
             A::SetPickGhosts(b) => {
                 self.set_setting(|s| s.pick_ghosts = b);
                 self.touch_scene();

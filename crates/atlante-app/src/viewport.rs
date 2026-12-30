@@ -16,7 +16,7 @@ use crate::layout::{fab_column, ShellLayout, SizeClass};
 use crate::state::AppState;
 use crate::theme::{self, radius, space, TextSize, Weight};
 use crate::widgets::{self, ButtonKind};
-use atlante_core::{Role, StructureId, System};
+use atlante_core::{Body, Role, StructureId, System};
 use atlante_render::{Scene, ViewPreset};
 use egui::{pos2, vec2, Align2, Context, Key, PointerButton, Pos2, Rect, Sense, Ui};
 use egui_phosphor::regular as icon;
@@ -717,6 +717,19 @@ fn layers_popover(ctx: &Context, app: &mut AppState, layout: &ShellLayout, ancho
     }
 }
 
+/// Male / female switch (layers panel and settings).
+pub fn body_choice(ui: &mut Ui, app: &mut AppState) {
+    let mut i = (app.settings.body == Body::Female) as usize;
+    if widgets::segmented(ui, &mut i, &Body::ALL.map(Body::name_it)) {
+        app.apply(Action::SetBody(Body::ALL[i]));
+    }
+    ui.add_space(space::S);
+    widgets::caption(
+        ui,
+        "Scheletro e muscoli sono gli stessi nei due corpi: il bacino è quello maschile.",
+    );
+}
+
 fn layers_content(ui: &mut Ui, app: &mut AppState) {
     let tk = theme::tokens(ui.ctx());
     ui.horizontal(|ui| {
@@ -756,6 +769,10 @@ fn layers_content(ui: &mut Ui, app: &mut AppState) {
             }
         });
     });
+    if app.all.has_bodies() {
+        widgets::section_header(ui, "Corpo");
+        body_choice(ui, app);
+    }
     widgets::section_header(ui, "Sistemi");
     for s in System::ALL {
         let mut on = app.vis.system_on(s);

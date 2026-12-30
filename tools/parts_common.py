@@ -380,7 +380,9 @@ class Parts:
         `source`: "own", "za" or a BodyParts3D "FJnnnn, FMAnnnn" text.
         `kw`: name_it, name_la, group, parent, color, material, replaces
         (list; with `both_sides` use names ending in .l), and region, system,
-        tissue (overrides)."""
+        tissue, body (overrides). body="female": the part is only in the female
+        body, and its object is called "<base> (female)", so that it can share
+        the base (hence card, names and description) with a male one."""
         if self.only and not any(w.lower() in base.lower() for w in self.only):
             return
         t = time.time()
@@ -407,7 +409,7 @@ class Parts:
                 "volume_mm3": round(volume(v, f), 1), "min_mm": v.min(0).round(1).tolist(), "max_mm": v.max(0).round(1).tolist()}
         f = f[k]
         bad = not np.isfinite(v).all() or not len(f) or (not open_ok and (info["open_edges"] or info["volume_mm3"] <= 0))
-        name = base + ("." + side if side else "")
+        name = base + (" (female)" if kw.get("body") == "female" else "") + ("." + side if side else "")
         print("%s%-58s %5.1f s %s" % ("BAD  " if bad else "", name, secs, info), flush=True)
         self.list.append(dict(name=name, base=base, side=side, v=v, f=f, like=like, desc=desc, source=source, kw=kw, info=info, bad=bool(bad)))
 
@@ -419,10 +421,12 @@ class Parts:
                 like, kw = self.R.by[p["like"]], p["kw"]
                 own = p["source"] == "own"
                 src = {"own": SRC_OWN % self.script, "za": SRC_ZA % self.script}.get(p["source"])
+                if src is None and p["source"].startswith("Modello 3D"):
+                    src = p["source"]  # a whole attribution (hra.source)
                 if src is None:
                     fj, fma = [x.strip() for x in p["source"].rsplit(",", 1)]
                     src = SRC_BP3D % (fj, fma)
-                over = {k: kw.pop(k) for k in ("region", "system", "tissue") if k in kw}
+                over = {k: kw.pop(k) for k in ("region", "system", "tissue", "body") if k in kw}
                 over["desc_it"] = p["desc"] + (" " + NOTE_OWN if own else "")
                 over["desc_source"] = src
                 fh.write((p["v"] / 1000).astype("<f4").tobytes())

@@ -43,6 +43,7 @@ fn structure(id: u32, key: &str, name: &str, system: System) -> Structure {
         desc_it: None,
         desc_en: None,
         desc_source: None,
+        body: None,
     }
 }
 

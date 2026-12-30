@@ -43,10 +43,16 @@ pub enum Tissue {
     Tongue = 18,
     /// Spongy bone, marrow, cut kidney medulla: fine open mesh.
     Marrow = 19,
+    /// Mucosa of the vagina with its transverse rugae. Secondary tissue: the
+    /// fibromuscular coat on the outside.
+    Vagina = 20,
+    /// Skin of the vulva and around the anus. Secondary tissue: the darker
+    /// pigment, which fades out before the borders with the other regions.
+    GenitalSkin = 21,
 }
 
 impl Tissue {
-    pub const ALL: [Tissue; 20] = [
+    pub const ALL: [Tissue; 22] = [
         Tissue::Muscle,
         Tissue::Tendon,
         Tissue::Bone,
@@ -67,6 +73,8 @@ impl Tissue {
         Tissue::Myocardium,
         Tissue::Tongue,
         Tissue::Marrow,
+        Tissue::Vagina,
+        Tissue::GenitalSkin,
     ];
 
     pub fn from_u8(v: u8) -> Option<Tissue> {

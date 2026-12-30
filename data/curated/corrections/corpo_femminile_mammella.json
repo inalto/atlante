@@ -1,0 +1,58 @@
+[
+ {
+  "object": "Mammary region",
+  "why": "Il corpo femminile ha la sua versione, che segue la mammella",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Pectoral region",
+  "why": "Il corpo femminile ha la sua versione, che segue la mammella",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Presternal region",
+  "why": "Il corpo femminile ha la sua versione, che segue la mammella",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Inframammary region",
+  "why": "Il corpo femminile ha la sua versione, che segue la mammella",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Lateral region of thorax",
+  "why": "Il corpo femminile ha la sua versione, che segue la mammella",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Areola",
+  "why": "Il corpo femminile ha la sua versione, che segue la mammella",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Nipple",
+  "why": "Il corpo femminile ha la sua versione, che segue la mammella",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Subcutaneous tissue of thorax",
+  "why": "Nel corpo femminile il corpo adiposo della mammella ne prende il posto",
+  "set": {
+   "body": "male"
+  }
+ }
+]

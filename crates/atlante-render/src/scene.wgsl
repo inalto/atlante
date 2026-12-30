@@ -27,7 +27,7 @@ struct Globals {
     bg_outer: vec4<f32>,
     bg_center: vec4<f32>,
     // Length: LOOKS in material.rs.
-    materials: array<Material, 40>,
+    materials: array<Material, 49>,
 };
 
 struct PassParams {
@@ -51,6 +51,8 @@ const TEXTURE_WIDTH: u32 = 512u;
 const OBJECTS_PER_ROW: u32 = 256u;
 // tissue::UV_RANGE
 const UV_RANGE: f32 = 32.0;
+// How much nearer to the eye the skin is drawn (m).
+const SKIN_LIFT: f32 = 0.0015;
 
 struct VsIn {
     @location(0) position: vec3<f32>,
@@ -118,6 +120,7 @@ fn vs_main(v: VsIn) -> VsOut {
     let attachment = (flags & 16u) != 0u;
     let clear = (flags & 32u) != 0u;
     let dark = (flags & 64u) != 0u;
+    let skin = (flags & 128u) != 0u;
     let mode = u32(pass_u.mode.x + 0.5);
 
     var keep = false;
@@ -140,6 +143,11 @@ fn vs_main(v: VsIn) -> VsOut {
         // the bone even where the decimated bone (LOD 1) bulges past the
         // decimated patch.
         p = p + n * g.params.z + normalize(g.eye.xyz - p) * (g.params.z * 4.0);
+    }
+    if (skin) {
+        // Towards the eye, so the silhouette stays: thin fasciae that graze
+        // the skin from below stay hidden.
+        p = p + normalize(g.eye.xyz - p) * SKIN_LIFT;
     }
     var clip = g.view_proj * vec4<f32>(p, 1.0);
     if (mode == 2u) {
@@ -246,6 +254,9 @@ const FOLIA: u32 = 39u;
 const FASTIGIUM: vec3<f32> = vec3<f32>(0.0, 1.587, -0.030);
 const FOLIA_PER_TURN: f32 = 130.0;
 const SCLERA: u32 = 30u;
+const MUSCULAR_WALL: u32 = 28u;
+const VAGINA: u32 = 40u;
+const GENITAL_SKIN: u32 = 41u;
 // Radii of the iris, mm.
 const IRIS_PUPIL: f32 = 1.5;
 const IRIS_ROOT: f32 = 6.6;
@@ -492,6 +503,26 @@ fn shade_real(in: VsOut) -> Lit {
             slope = mix(slope, fat.slope * 0.30, share);
             rough = mix(rough, fat.rough - 0.03, share);
             cavity = mix(cavity, mix(1.0, fat.cavity, 0.5), share);
+        }
+    } else if (tissue == GENITAL_SKIN) {
+        if (second > 0.0) {
+            // Melanin darkens the furrows most and spreads in soft patches.
+            let share = clamp(second * (1.0 + 0.16 * drift(in.p_model, 330.0)) + (0.5 - tx.height) * 0.16 * second, 0.0, 1.0);
+            if (!marked) { albedo = albedo * mix(vec3<f32>(1.0), vec3<f32>(0.70, 0.53, 0.52), share); }
+            rough = rough - 0.07 * second;
+        }
+    } else if (tissue == VAGINA) {
+        if (second > 0.0) {
+            // Outside: strands of smooth muscle and connective tissue.
+            let w = g.materials[MUSCULAR_WALL];
+            let coat = triplanar(i32(w.map.x), vec2<f32>(0.0), in.p_model * w.map.y, normalize(in.n_model), mx * w.map.y, my * w.map.y);
+            var pale = vec3<f32>(0.61, 0.29, 0.245) * coat.color * (1.0 + 0.05 * wander);
+            if (marked) { pale = mix(pale, base, 0.8); }
+            albedo = mix(albedo, pale, second);
+            slope = mix(slope, coat.slope * w.light.z, second);
+            rough = mix(rough, coat.rough + w.light.x, second);
+            cavity = mix(cavity, coat.cavity, second);
+            gloss = mix(gloss, w.light.y, second);
         }
     } else if (tissue == IRIS) {
         if (has_uv && !marked) {

@@ -81,6 +81,9 @@ pub struct Overrides {
     pub system: Option<atlante_core::System>,
     #[serde(default)]
     pub tissue: Option<atlante_core::Tissue>,
+    /// `"male"` or `"female"`: the only body that has it.
+    #[serde(default)]
+    pub body: Option<atlante_core::Body>,
     /// Description, with the attribution that goes with it.
     #[serde(default)]
     pub desc_it: Option<String>,
@@ -94,6 +97,7 @@ impl Overrides {
         self.region = o.region.clone().or(self.region.take());
         self.system = o.system.or(self.system);
         self.tissue = o.tissue.or(self.tissue);
+        self.body = o.body.or(self.body);
         self.desc_it = o.desc_it.clone().or(self.desc_it.take());
         self.desc_source = o.desc_source.clone().or(self.desc_source.take());
     }

@@ -624,3 +624,26 @@ fn an_isolated_group_comes_without_its_coverings() {
     st.apply(Action::Isolate);
     assert_eq!((vis(&st, wall), vis(&st, sac)), (V::Hidden, V::Visible));
 }
+
+#[test]
+fn the_other_body_replaces_only_its_own_parts() {
+    use atlante_core::Body;
+    let mut st = AppState::open(fixture().content.clone(), Persisted::default());
+    st.bounds = fixture().bounds.clone();
+    let (prostate, humerus) = (id(&st, "prostate"), id(&st, "humerus"));
+    st.apply(Action::SetSystem(System::Nervi, true));
+    st.apply(Action::Select(humerus));
+    let male = st.content.clone();
+    st.apply(Action::SetBody(Body::Female));
+    assert!(st.content.structure(prostate).is_none());
+    assert_eq!(st.vis.effective(prostate), V::Hidden);
+    assert!(st.search.search("prostata", 20).iter().all(|h| {
+        !matches!(h.target, atlante_core::SearchTarget::Structure(i) if i == prostate)
+    }));
+    assert_eq!(st.selection, vec![humerus], "what both bodies have stays selected");
+    assert!(st.vis.system_on(System::Nervi), "the switches stay");
+    assert!(st.persisted().settings.body == Body::Female);
+    st.apply(Action::SetBody(Body::Male));
+    assert!(Arc::ptr_eq(&st.content, &male), "the same content comes back");
+    assert!(st.content.structure(prostate).is_some());
+}

@@ -374,5 +374,53 @@
   {
     "key": "hepatic veins",
     "desc_it": "Le tre vene principali, destra, intermedia e sinistra, che portano il sangue dal fegato alla vena cava inferiore subito sotto il diaframma."
+  },
+  {
+    "key": "uterus",
+    "desc_it": "Organo muscolare cavo al centro della pelvi, fra la vescica e il retto. Si distinguono fondo, corpo, istmo e collo; il corpo è inclinato in avanti sopra la vescica (antiversione) e piegato sul collo (antiflessione), la posizione più comune. Accoglie l'embrione e il feto durante la gravidanza; fuori dalla gravidanza la mucosa si sfalda con la mestruazione."
+  },
+  {
+    "key": "uterine tube",
+    "desc_it": "Condotto muscolare lungo circa 10 cm, detto anche tuba di Falloppio, che va dall'angolo dell'utero all'ovaio nel margine superiore del legamento largo. Comprende la parte uterina, l'istmo, l'ampolla e l'infundibolo con le fimbrie. Raccoglie l'ovocita, è la sede abituale della fecondazione e porta l'embrione verso l'utero."
+  },
+  {
+    "key": "vagina",
+    "desc_it": "Condotto fibromuscolare lungo 7-10 cm che va dal collo dell'utero al vestibolo della vulva, fra la vescica e l'uretra davanti e il retto dietro. A riposo le pareti anteriore e posteriore si toccano; in alto il fornice circonda il collo dell'utero. È la via del flusso mestruale, del rapporto sessuale e del parto."
+  },
+  {
+    "key": "broad ligament of uterus",
+    "desc_it": "Doppia piega di peritoneo che va dal margine dell'utero alla parete laterale della pelvi. Si divide in mesometrio, mesosalpinge e mesovario, cioè le parti legate a utero, tuba e ovaio. Fra i due foglietti passano i vasi uterini e ovarici, il legamento rotondo e il legamento proprio dell'ovaio."
+  },
+  {
+    "key": "vulva",
+    "desc_it": "Insieme dei genitali esterni femminili, detto anche pudendo femminile. Comprende il monte del pube, le grandi e le piccole labbra, il clitoride, il vestibolo con gli orifizi dell'uretra e della vagina, i bulbi e le ghiandole vestibolari. La forma e le dimensioni variano molto da persona a persona."
+  },
+  {
+    "key": "clitoris",
+    "desc_it": "Organo erettile sensitivo all'estremità anteriore della vulva. È formato da due radici attaccate ai rami dell'ischio e del pube, che si uniscono nel corpo, e dal glande, la sola parte visibile, coperta dal prepuzio. È innervato dal nervo dorsale del clitoride, ramo del nervo pudendo."
+  },
+  {
+    "key": "sigmoid arteries",
+    "desc_it": "Da due a quattro rami dell'arteria mesenterica inferiore. Scendono verso sinistra nel mesocolon sigmoideo e irrorano la parte bassa del colon discendente e il colon sigmoideo. Si uniscono ad arcata con l'arteria colica sinistra e con la rettale superiore."
+  },
+  {
+    "key": "sigmoid veins",
+    "desc_it": "Vene che raccolgono il sangue del colon sigmoideo e della parte bassa del colon discendente. Risalgono nel mesocolon sigmoideo insieme alle arterie e sboccano nella vena mesenterica inferiore, quindi nel sistema portale."
+  },
+  {
+    "key": "superior anorectal artery",
+    "desc_it": "Ramo terminale dell'arteria mesenterica inferiore, detto anche arteria rettale superiore. Incrocia i vasi iliaci comuni di sinistra, scende nel mesocolon sigmoideo e dietro il retto si divide in due rami. Irrora il retto e la mucosa della parte alta del canale anale."
+  },
+  {
+    "key": "prevesical nodes",
+    "desc_it": "Piccoli linfonodi nello spazio fra la vescica e la sinfisi pubica. Ricevono la linfa della parete anteriore della vescica e la mandano ai linfonodi iliaci."
+  },
+  {
+    "key": "lateral vesical nodes",
+    "desc_it": "Piccoli linfonodi ai lati della vescica, lungo il tratto finale dell'arteria ombelicale. Ricevono la linfa della vescica e la mandano ai linfonodi iliaci interni ed esterni."
+  },
+  {
+    "key": "breast",
+    "desc_it": "Organo pari della parete anteriore del torace, davanti al muscolo grande pettorale, fra la seconda e la sesta costa. È formata dalla ghiandola mammaria, da grasso e da setti fibrosi che la uniscono alla pelle e alla fascia pettorale. Al centro sporge il capezzolo, circondato dall'areola. La maggior parte della linfa va ai linfonodi ascellari. Forma e volume variano molto da persona a persona; il modello mostra una sola forma tipica."
   }
 ]

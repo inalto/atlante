@@ -72,9 +72,8 @@ fn least_squares(edges: &[Edge], d: &[f32], x: &mut [f32], fixed: &[bool], iters
             }
         })
         .collect();
-    let dot = |a: &[f32], b: &[f32]| -> f64 {
-        a.iter().zip(b).map(|(x, y)| *x as f64 * *y as f64).sum()
-    };
+    let dot =
+        |a: &[f32], b: &[f32]| -> f64 { a.iter().zip(b).map(|(x, y)| *x as f64 * *y as f64).sum() };
     let mut z: Vec<f32> = r.iter().zip(&pre).map(|(r, p)| r * p).collect();
     let mut p = z.clone();
     let mut rz = dot(&r, &z);
@@ -174,10 +173,7 @@ impl Piece {
                 *w.entry((i.min(j), i.max(j))).or_insert(0.0) += (0.5 * cot).clamp(0.02, 5.0);
             }
         }
-        let mut edges: Vec<Edge> = w
-            .into_iter()
-            .map(|((a, b), w)| Edge { a, b, w })
-            .collect();
+        let mut edges: Vec<Edge> = w.into_iter().map(|((a, b), w)| Edge { a, b, w }).collect();
         edges.sort_by_key(|e| (e.a, e.b)); // same result at every run
         for n in &mut nrm {
             *n = n.normalize_or(Vec3::Y);
@@ -411,7 +407,10 @@ impl Piece {
                     })
                     .collect();
                 let mut x: Vec<f32> = if along {
-                    self.pos.iter().map(|p| (*p - centre).dot(long) / tile).collect()
+                    self.pos
+                        .iter()
+                        .map(|p| (*p - centre).dot(long) / tile)
+                        .collect()
                 } else {
                     vec![0.0; self.pos.len()]
                 };
@@ -463,9 +462,58 @@ impl Piece {
     }
 }
 
+/// Distance from `p` to the segment `a`-`b`.
+fn segment_distance(p: Vec3, a: Vec3, b: Vec3) -> f32 {
+    let u = b - a;
+    let t = ((p - a).dot(u) / u.length_squared()).clamp(0.0, 1.0);
+    p.distance(a + u * t)
+}
+
+/// Pigment of the genital skin: full along the cleft and around the anus,
+/// none 17 mm beside it, where the skin of the thigh begins.
+fn pigment(p: Vec3) -> f32 {
+    // Commissures of the labia majora and anus, model space (m).
+    const PATH: [Vec3; 3] = [
+        Vec3::new(0.0, 0.795, 0.046),
+        Vec3::new(0.0, 0.785, -0.026),
+        Vec3::new(0.0, 0.792, -0.055),
+    ];
+    // Slower along the midline than to the sides.
+    let near = |v: Vec3| Vec3::new(v.x, v.y * 0.6, v.z * 0.6);
+    let d = PATH
+        .windows(2)
+        .map(|s| segment_distance(near(p), near(s[0]), near(s[1])))
+        .fold(f32::MAX, f32::min);
+    1.0 - smoothstep(0.004, 0.0165, d)
+}
+
+/// Share of the outer coat on the wall of the vagina: 1 outside, 0 on the
+/// side of the lumen.
+fn vaginal_coat(p: Vec3, n: Vec3) -> f32 {
+    // Orifice and end of the straight part (external os), model space (m).
+    const LOW: Vec3 = Vec3::new(0.0, 0.800, 0.003);
+    const TOP: Vec3 = Vec3::new(0.0, 0.870, -0.0215);
+    // Walls: depth under the flattened outer tube, which is 26 to 32 mm wide
+    // and 9 to 10 mm thick.
+    let axis = (TOP - LOW).normalize();
+    let q = p - LOW;
+    let s = q.dot(axis);
+    let across = q.dot(axis.cross(Vec3::X));
+    let t = (s / 0.066).clamp(0.0, 1.0);
+    let (w, d) = (0.0132 + 0.003 * t, 0.0047 + 0.0004 * t);
+    let r = ((q.x / w).abs().powf(2.7) + (across / d).abs().powf(2.5)).powf(1.0 / 2.6);
+    let wall = smoothstep(0.62, 0.84, r);
+    // Fornix: the lumen faces the cervix, which stands on the axis.
+    let c = LOW + axis * 0.058;
+    let vault = smoothstep(-0.15, 0.25, n.dot((p - c).normalize_or_zero()));
+    let k = smoothstep(0.058, 0.064, s);
+    wall + (vault - wall) * k
+}
+
 /// Fills `m.surface`: fibre-aligned UVs for fibrous tissues (polar ones for
 /// every [`Layout::Ring`], such as the iris), and the share
-/// of the secondary tissue looked up by position in `second`.
+/// of the secondary tissue looked up by position in `second` (worked out
+/// here for the vagina and the genital skin).
 pub fn surface(
     m: &MeshData,
     tissue: Tissue,
@@ -481,6 +529,17 @@ pub fn surface(
             ..Default::default()
         })
         .collect();
+    let share: Option<fn(Vec3, Vec3) -> f32> = match tissue {
+        Tissue::Vagina => Some(vaginal_coat),
+        Tissue::GenitalSkin => Some(|p, _| pigment(p)),
+        _ => None,
+    };
+    if let Some(share) = share {
+        for ((s, p), n) in out.iter_mut().zip(&m.positions).zip(&m.normals) {
+            let w = share(Vec3::from(*p), Vec3::from(*n));
+            s.second = s.second.max((w * 255.0).round() as u8);
+        }
+    }
     if !tissue.is_fibrous() && layout != Layout::Ring {
         if out.iter().all(|s| s.second == 0) {
             out.clear();
@@ -542,7 +601,11 @@ pub fn surface(
             })
             .collect();
         let piece = Piece::new(back.iter().map(|&i| pos[i as usize]).collect(), t);
-        for (i, r) in piece.unwrap(layout, ends, tissue.tile()).into_iter().enumerate() {
+        for (i, r) in piece
+            .unwrap(layout, ends, tissue.tile())
+            .into_iter()
+            .enumerate()
+        {
             uv[back[i] as usize] = r;
         }
     }
@@ -560,13 +623,17 @@ fn stretch(m: &MeshData, s: &[SurfaceVertex], tile: f32) -> Vec<f32> {
     let mut out = Vec::new();
     for t in m.indices.as_chunks::<3>().0 {
         for back in [0usize, 2] {
-            if t.iter().any(|&i| s[i as usize].front == if back == 0 { 0 } else { 255 }) {
+            if t.iter()
+                .any(|&i| s[i as usize].front == if back == 0 { 0 } else { 255 })
+            {
                 continue;
             }
             for k in 0..3 {
                 let (a, b) = (t[k] as usize, t[(k + 1) % 3] as usize);
                 let d = |c: usize| {
-                    (s[b].uv[back + c] as f32 - s[a].uv[back + c] as f32) / 32767.0 * UV_RANGE * tile
+                    (s[b].uv[back + c] as f32 - s[a].uv[back + c] as f32) / 32767.0
+                        * UV_RANGE
+                        * tile
                 };
                 let real = Vec3::from(m.positions[a]).distance(Vec3::from(m.positions[b]));
                 out.push(d(0).hypot(d(1)) / real);
@@ -585,7 +652,9 @@ mod tests {
         let (rings, seg) = (40u32, 24u32);
         let mut m = MeshData::default();
         for i in 0..=rings {
-            let r = atlante_core::glam::Mat3::from_rotation_z(i as f32 / rings as f32 * std::f32::consts::FRAC_PI_2);
+            let r = atlante_core::glam::Mat3::from_rotation_z(
+                i as f32 / rings as f32 * std::f32::consts::FRAC_PI_2,
+            );
             for j in 0..seg {
                 let a = j as f32 / seg as f32 * std::f32::consts::TAU;
                 let n = Vec3::new(a.cos(), 0.0, a.sin());
@@ -606,7 +675,13 @@ mod tests {
     #[test]
     fn bent_tube_keeps_scale_and_direction() {
         let m = bent_tube();
-        let s = surface(&m, Tissue::Muscle, Layout::Along, &Ends::default(), &HashMap::new());
+        let s = surface(
+            &m,
+            Tissue::Muscle,
+            Layout::Along,
+            &Ends::default(),
+            &HashMap::new(),
+        );
         assert_eq!(s.len(), m.positions.len());
         let mut r = stretch(&m, &s, Tissue::Muscle.tile());
         r.sort_by(f32::total_cmp);
@@ -616,7 +691,10 @@ mod tests {
         // Going from ring to ring moves v, not u.
         let (mut du, mut dv) = (0.0, 0.0);
         for i in 0..m.positions.len() - 24 {
-            for (c, w) in [(0, s[i].front.min(s[i + 24].front)), (2, 255 - s[i].front.max(s[i + 24].front))] {
+            for (c, w) in [
+                (0, s[i].front.min(s[i + 24].front)),
+                (2, 255 - s[i].front.max(s[i + 24].front)),
+            ] {
                 if w > 0 {
                     du += (s[i].uv[c] as f32 - s[i + 24].uv[c] as f32).abs();
                     dv += (s[i].uv[c + 1] as f32 - s[i + 24].uv[c + 1] as f32).abs();
@@ -624,6 +702,29 @@ mod tests {
             }
         }
         assert!(du < 0.12 * dv, "u {du} v {dv}");
+    }
+
+    #[test]
+    fn female_shares() {
+        // Skin: dark in the midline, bare at the borders with the thigh and
+        // the abdomen.
+        let v = Vec3::new;
+        assert!(pigment(v(0.004, 0.785, 0.01)) > 0.95);
+        assert!(pigment(v(0.0, 0.790, -0.055)) > 0.95);
+        for p in [v(0.0176, 0.79, 0.0), v(0.02, 0.84, 0.05), v(0.0, 0.84, 0.066), v(0.0, 0.74, -0.03)] {
+            assert_eq!(pigment(p), 0.0, "{p}");
+        }
+        // Vagina at mid length: front, lumen, side, back.
+        let c = Vec3::new(0.0, 0.8354, -0.0094);
+        let front = Vec3::new(0.0, 0.330, 0.944);
+        assert!(vaginal_coat(c + front * 0.0047, front) > 0.95);
+        assert!(vaginal_coat(c + front * 0.0006, -front) < 0.05);
+        assert!(vaginal_coat(c - front * 0.0047, -front) > 0.95);
+        assert!(vaginal_coat(c + Vec3::X * 0.0145, Vec3::X) > 0.9);
+        let m = bent_tube();
+        let s = |t| surface(&m, t, Layout::Along, &Ends::default(), &HashMap::new());
+        assert_eq!(s(Tissue::Vagina).len(), m.positions.len());
+        assert!(s(Tissue::Skin).is_empty());
     }
 
     #[test]
@@ -640,7 +741,13 @@ mod tests {
         assert!(b(&HashMap::new()).is_empty());
         assert_eq!(b(&second).len(), m.positions.len());
         // A ring needs its coordinates on any tissue (iris).
-        let ring = surface(&m, Tissue::Mucosa, Layout::Ring, &Ends::default(), &HashMap::new());
+        let ring = surface(
+            &m,
+            Tissue::Mucosa,
+            Layout::Ring,
+            &Ends::default(),
+            &HashMap::new(),
+        );
         assert!(ring.iter().any(|s| s.uv != [0; 4]));
     }
 }

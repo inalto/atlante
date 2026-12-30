@@ -119,6 +119,34 @@ impl fmt::Display for System {
     }
 }
 
+/// One of the two bodies of the atlas. They share skeleton, muscles and
+/// most organs; see [`Structure::body`] and [`Content::for_body`].
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Body {
+    #[default]
+    Male,
+    Female,
+}
+
+impl Body {
+    pub const ALL: [Body; 2] = [Body::Male, Body::Female];
+
+    pub fn name_it(self) -> &'static str {
+        match self {
+            Body::Male => "Maschile",
+            Body::Female => "Femminile",
+        }
+    }
+
+    pub fn other(self) -> Body {
+        match self {
+            Body::Male => Body::Female,
+            Body::Female => Body::Male,
+        }
+    }
+}
+
 /// Body side of a structure. `None` = midline / unpaired.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
@@ -217,6 +245,9 @@ pub struct Structure {
     /// Attribution of the description text (source + licence).
     #[serde(default)]
     pub desc_source: Option<String>,
+    /// The only body that has it; `None` = both.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub body: Option<Body>,
 }
 
 impl Structure {
@@ -379,6 +410,42 @@ pub struct Content {
 }
 
 impl Content {
+    /// Whether some structures belong to one body only.
+    pub fn has_bodies(&self) -> bool {
+        self.structures.iter().any(|s| s.body.is_some())
+    }
+
+    /// The atlas of one body: without the structures of the other one and
+    /// without whatever refers to them. Ids stay the same.
+    pub fn for_body(&self, body: Body) -> Content {
+        let mut c = self.clone();
+        c.structures.retain(|s| s.body.is_none_or(|b| b == body));
+        let ids: std::collections::HashSet<StructureId> = c.structures.iter().map(|s| s.id).collect();
+        for s in &mut c.structures {
+            s.parent = s.parent.filter(|p| ids.contains(p));
+        }
+        let keys = |c: &Content| -> std::collections::HashSet<String> {
+            c.structures.iter().map(|s| s.key.to_ascii_lowercase()).collect()
+        };
+        let here = keys(&c);
+        // Only keys this body lacks and the other one has.
+        let gone: std::collections::HashSet<String> = keys(self).difference(&here).cloned().collect();
+        let keep = |k: &String| !gone.contains(&k.to_ascii_lowercase());
+        c.muscles.retain(|m| keep(&m.key));
+        for m in &mut c.muscles {
+            m.antagonists.retain(keep);
+        }
+        for j in &mut c.joints {
+            j.ligaments.retain(keep);
+            for m in &mut j.movements {
+                m.agonists.retain(keep);
+                m.synergists.retain(keep);
+                m.antagonists.retain(keep);
+            }
+        }
+        c
+    }
+
     /// Structure by id. O(1) when `structures[i].id == i` (what the packer
     /// emits), otherwise falls back to a binary/linear search.
     pub fn structure(&self, id: StructureId) -> Option<&Structure> {
@@ -387,13 +454,10 @@ impl Content {
                 return Some(s);
             }
         }
-        if self.structures.windows(2).all(|w| w[0].id < w[1].id) {
-            self.structures
-                .binary_search_by_key(&id, |s| s.id)
-                .ok()
-                .map(|i| &self.structures[i])
-        } else {
-            self.structures.iter().find(|s| s.id == id)
+        // Ids are in order in one body's content too, with gaps.
+        match self.structures.binary_search_by_key(&id, |s| s.id) {
+            Ok(i) => Some(&self.structures[i]),
+            Err(_) => self.structures.iter().find(|s| s.id == id),
         }
     }
 
@@ -604,6 +668,10 @@ impl Content {
                 if !ids.contains(&p) {
                     problems.push(format!("{} '{}': parent {} not found", s.id, s.key, p));
                 }
+                let of = self.structure(p).and_then(|p| p.body);
+                if of.is_some() && of != s.body {
+                    problems.push(format!("{} '{}': parent {} is of one body only", s.id, s.key, p));
+                }
             }
             if let Some(n) = mesh_count {
                 let meshes = s
@@ -685,6 +753,7 @@ pub(crate) mod tests {
             desc_it: None,
             desc_en: None,
             desc_source: None,
+            body: None,
         }
     }
 
@@ -1047,6 +1116,30 @@ pub(crate) mod tests {
             ]
         );
         assert!(c.movements_for_muscle("humerus").is_empty());
+    }
+
+    #[test]
+    fn each_body_leaves_out_the_other() {
+        let mut c = sample();
+        assert!(!c.has_bodies());
+        assert_eq!(c.for_body(Body::Female), c);
+        let key = c.muscles[0].key.clone();
+        let n = c.structures.len();
+        for s in c.structures.iter_mut().filter(|s| s.key == key) {
+            s.body = Some(Body::Male);
+        }
+        let (m, f) = (c.for_body(Body::Male), c.for_body(Body::Female));
+        assert_eq!(m, c);
+        assert!(f.structures.len() < n);
+        assert!(f.structures.iter().all(|s| s.key != key));
+        assert!(f.muscles.iter().all(|m| m.key != key && !m.antagonists.contains(&key)));
+        assert!(f.joints.iter().flat_map(|j| &j.movements).all(|m| m.role_of(&key).is_none()));
+        assert_eq!(f.validate(None), Vec::<String>::new());
+        for s in &c.structures {
+            assert_eq!(f.structure(s.id).is_some(), s.body.is_none());
+        }
+        let back: Content = serde_json::from_str(&serde_json::to_string(&c).unwrap()).unwrap();
+        assert_eq!(back, c);
     }
 
     #[test]

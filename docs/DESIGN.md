@@ -28,6 +28,7 @@ Android: GameActivity + `cargo-ndk` + progetto Gradle in `android/`. iOS: static
 |---|---|---|
 | Mesh 3D, zone di inserzione, nomi multilingue (`TA2.csv`) | Z-Anatomy | CC BY-SA 4.0 |
 | ID FMA (facoltativo); mesh dei reni (`tools/import_bp3d.py` → `build-data/raw_bp3d`, stesso contratto della sezione 5) | BodyParts3D 4.0 | CC BY 4.0 |
+| Lobi, dotti e seni galattofori (`tools/parts_femminile_mammella.py`) | Human Reference Atlas (HuBMAP) | CC BY 4.0 |
 | Fatti sui muscoli (origine, inserzione, nervo, arteria, azione) | Wikidata | CC0 |
 | Estratti descrittivi (facoltativi, attribuiti) | Wikipedia it/en | CC BY-SA 4.0 |
 | Schede muscolo in italiano, cinesiologia, glossario | scritti ex novo per questo progetto (`data/curated/`) | CC BY-SA 4.0 |
@@ -85,7 +86,8 @@ cartilagine su un osso, radice su un dente, parte interna sull'encefalo). Esport
 `build-data/raw_bp3d` e le `build-data/raw_<area>` scritte da `tools/parts_<area>.py`) vengono unite dal packer (`--extra-raw`;
 di serie tutte le `build-data/raw_*`). Altri campi facoltativi: `replaces` (oggetti che la parte sostituisce) e `set`
 (regione, sistema, tessuto, descrizione imposti). `data/curated/corrections/*.json` contiene le correzioni dichiarate
-(`atlante-pack/src/fixes.rs`: lato, nome, gruppo, genitore, eliminazione), applicate prima di tutto il resto. Il packer divide in strutture
+(`atlante-pack/src/fixes.rs`: lato, nome, gruppo, genitore, eliminazione), applicate prima di tutto il resto. `set.body` (`male` | `female`) lega l'oggetto a un solo corpo; senza, è comune ai due. La versione femminile di un oggetto si chiama
+`<base> (female)` e ne condivide la voce. Il packer divide in strutture
 separate gli oggetti elencati in `crates/atlante-pack/src/split.rs` (parti staccate di uno stesso oggetto).
 
 ## 6. Dati curati (contratto autori → packer)
@@ -148,9 +150,10 @@ Struttura (in CONTENT): `id u32`, `key`, `name_it`, `name_la`, `name_en`, `syste
 - Un solo vertex buffer + index buffer per tutta la scena; ogni vertice porta l'id oggetto.
   Parametri per oggetto (tinta, stato: visibile/ghost/nascosto, selezionato, hover) in una **data texture** letta con `textureLoad` → 2–3 draw call per frame anche su telefono, nessuno storage buffer.
 - Passate: sfondo a gradiente radiale → opachi → ghost (alpha 12 %, fresnel, senza depth write) → contorno selezione a doppio bordo (hull invertito: bianco interno, scuro esterno) → egui.
+- La cute (sistema Regioni e labbra, flag `SKIN`) è spostata di 1,5 mm verso l'occhio (`SKIN_LIFT` in `scene.wgsl`), così le fasce sottili che la toccano non affiorano.
 - Ombreggiatura stilizzata "tavola scientifica": half-Lambert a 3 luci (key calda, fill fredda, rim), ambient emisferico (aspetto «Semplice»).
 - Aspetto «Realistico» (`SceneRenderer::set_realistic`; automatico = acceso su desktop, spento su mobile): colori
-  naturali per tessuto (`material.rs`), due texture array 512² × 19 tessuti (colore + cavità; normale + rugosità +
+  naturali per tessuto (`material.rs`), due texture array 512² × 22 strati (colore + cavità; normale + rugosità +
   altezza) con mipmap e una mappa di riflessione da studio a 5 livelli di sfocatura. Muscoli, tendini e nervi usano
   le UV del pack; gli altri tessuti sono proiettati dai tre assi. Contorni, ghost ed evidenziazioni non cambiano;
   le zone di origine/inserzione restano a tinta piatta. Iride e lamelle del cervelletto sono disegnate dallo shader; cornea,
