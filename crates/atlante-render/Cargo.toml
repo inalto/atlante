@@ -2,6 +2,7 @@
 name = "atlante-render"
 version = "0.2.0"
 edition = "2021"
+license = "GPL-3.0-or-later"
 description = "Atlante: wgpu 3D renderer (scene, orbit camera, CPU picking, ghost, selection outline)."
 publish = false
 

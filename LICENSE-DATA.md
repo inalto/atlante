@@ -149,10 +149,16 @@ I testi delle licenze dei font sono in `assets/fonts/Inter-OFL.txt` e `assets/fo
 
 ## Codice sorgente
 
-> **DA DECIDERE DAL PROPRIETARIO: scegliere la licenza del codice sorgente di Atlante**
-> (crate `atlante-*`, script in `tools/`, progetti in `android/` e `ios/`) e aggiungere qui e in un
-> file `LICENSE` il testo scelto. Finché non viene scelta, il codice non ha alcuna licenza
-> concessa e tutti i diritti sono riservati al proprietario. Questo file non assegna una licenza al codice.
+Copyright © 2026 Martini Multimedia s.a.s.
+
+Il codice di Atlante (crate `atlante-*`, script in `tools/`, file in `packaging/`, progetti in `android/` e `ios/`) e le
+texture in `assets/textures/` sono software libero: si possono ridistribuire e modificare secondo la **GNU General Public
+License, versione 3 o, a scelta, successiva** (`GPL-3.0-or-later`), senza alcuna garanzia. Il testo completo è nel file
+[`LICENSE`](LICENSE) e nell'app in Altro > Crediti.
+
+La GPL non riguarda i dati: `assets/atlante.pack` e i contenuti di `data/curated/` restano CC BY-SA 4.0, anche quando il
+pack è incorporato nell'eseguibile, e i caratteri restano SIL OFL 1.1. Il nome e il logo Martini Multimedia
+(`assets/branding/martini-multimedia*`) identificano l'editore: la GPL non concede diritti sui marchi.
 
 Le dipendenze Rust di terze parti (egui, wgpu, winit, ecc.) mantengono le proprie licenze
 (in prevalenza MIT/Apache-2.0); un elenco completo si ottiene con `cargo tree` o `cargo about`.

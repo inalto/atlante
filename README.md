@@ -30,7 +30,8 @@ state compilate (vedi la tabella di verifica).
 * **Pack dati** (`assets/atlante.pack`): CC BY-SA 4.0. Chi lo ridistribuisce deve attribuire le fonti
   e mantenere la stessa licenza. Dettagli e testi di attribuzione in [`LICENSE-DATA.md`](LICENSE-DATA.md);
   l'app li mostra in Altro > Crediti.
-* **Codice sorgente**: la licenza **non è ancora stata scelta** dal proprietario (vedi `LICENSE-DATA.md`).
+* **Codice sorgente** e texture: [GNU GPL, versione 3 o successiva](LICENSE) (`GPL-3.0-or-later`), © 2026 Martini Multimedia s.a.s.
+  La GPL non riguarda i dati, che restano CC BY-SA 4.0 (vedi `LICENSE-DATA.md`).
 * Escluse dal pack perché derivate da fonti non commerciali o senza licenza verificabile: orecchio interno,
   rene di Z-Anatomy (sostituito dal rene di BodyParts3D) e sostanza bianca cerebrale. Orecchio interno e sostanza bianca
   presenti nell'atlante sono modelli originali. I **nervi cranici** (54 oggetti) sono inclusi per decisione del proprietario,
@@ -171,7 +172,7 @@ Comandi dello script (`nome[:argomento]`): `select`, `open`, `hover`, `focus`, `
 `--loading` cattura la schermata di caricamento a circa il 40 %. Ganci per i test visivi (variabili d'ambiente,
 inattive se assenti): `ATLANTE_SFOGLIA` apre una pagina di Sfoglia (es. `movimenti:elbow/elbow_flexion`),
 `ATLANTE_STUDIO_DEMO` esegue passi del quiz (es. `level:i;start:a;pick:1;verify`), `ATLANTE_CREDITI=licenze` apre
-il testo della licenza del primo font in Crediti, `ATLANTE_CONFIG_DIR` rende persistenti le preferenze anche in
+il testo della licenza del primo font in Crediti (`gpl` quello della GPL), `ATLANTE_CONFIG_DIR` rende persistenti le preferenze anche in
 modalità screenshot.
 
 La matrice completa (telefono 390×844 pt a 2×, tablet 820×1180, desktop 1440×900; tema scuro e chiaro;
@@ -252,7 +253,6 @@ Limiti noti:
 * **BodyParts3D**: la pagina ufficiale della licenza (aggiornata il 27/02/2025) indica CC BY 4.0; il `License.txt`
   di Z-Anatomy, scritto prima, chiede l'attribuzione «BodyParts3D - The Database Center for Life Science -
   CC-BY-SA 2.1 Japan». `credits.json` riporta entrambe le attribuzioni (dettagli in `LICENSE-DATA.md`).
-  La licenza del codice sorgente non è ancora stata scelta.
 * **Nervi cranici**: inclusi per decisione del proprietario; la licenza CC BY 4.0 del modello di origine (Università di Dundee) è dichiarata da Z-Anatomy ma non verificata alla fonte (vedi `LICENSE-DATA.md`).
 * **Il corpo femminile è provvisorio.** Si sceglie fra corpo maschile e femminile; il femminile ha organi interni, perineo, vasi e
   mammella propri e usa per il resto le strutture del maschile (scheletro, muscoli, proporzioni). Difetti aperti:

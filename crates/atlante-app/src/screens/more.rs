@@ -23,13 +23,13 @@ pub struct MoreState {
     scale_drag: Option<f32>,
     /// Glossary search text (accents ignored when filtering).
     glossary_query: String,
-    /// Which font licence texts are expanded in Crediti (Inter, Source Serif 4).
-    licence_open: [bool; 2],
+    /// Which licence texts are expanded in Crediti (see [`LICENCES`]).
+    licence_open: [bool; LICENCES.len()],
     /// The licence texts, reflowed once for wrapped display.
-    licence_text: Option<[String; 2]>,
+    licence_text: Option<[String; LICENCES.len()]>,
     /// Publisher's logo and whether it is the one for the dark theme.
     logo: Option<(bool, egui::TextureHandle)>,
-    /// Screenshot hook already applied (see [`licence_sections`]).
+    /// Screenshot hook already applied (see [`licence_section`]).
     shot_hook_done: bool,
 }
 
@@ -38,6 +38,20 @@ pub struct MoreState {
 /// font software), shown in Altro > Crediti.
 const OFL_INTER: &str = include_str!("../../../../assets/fonts/Inter-OFL.txt");
 const OFL_SERIF: &str = include_str!("../../../../assets/fonts/SourceSerif4-OFL.txt");
+/// Licence of the app's own code: phones have no file beside the program,
+/// so the copy the GPL asks for travels inside it.
+const GPL: &str = include_str!("../../../../LICENSE");
+
+/// Name, licence and full text of each expandable entry in Crediti.
+const LICENCES: [(&str, &str, &str); 3] = [
+    ("Inter", "SIL Open Font License 1.1", OFL_INTER),
+    ("Source Serif 4", "SIL Open Font License 1.1", OFL_SERIF),
+    ("Atlante", "GNU General Public License, versione 3 (in inglese)", GPL),
+];
+const LICENCE_FONTS: std::ops::Range<usize> = 0..2;
+const LICENCE_APP: std::ops::Range<usize> = 2..3;
+
+const SOURCE_URL: &str = "https://github.com/inalto/atlante";
 
 /// Joins the hard-wrapped lines of a licence text into paragraphs (a new
 /// line starts at a blank line or at a numbered clause "1)") so it wraps to
@@ -542,7 +556,7 @@ fn credits_tab(ui: &mut Ui, app: &mut AppState, st: &mut MoreState) {
                 widgets::body_text(
                     ui,
                     "Il pack dei dati anatomici (atlante.pack) è distribuito con licenza \
-                     CC BY-SA 4.0. Il codice dell'applicazione è separato dai dati.",
+                     CC BY-SA 4.0. Il codice dell'applicazione ha una licenza propria.",
                 );
                 ui.add_space(space::S);
                 widgets::body_text(
@@ -571,6 +585,26 @@ fn credits_tab(ui: &mut Ui, app: &mut AppState, st: &mut MoreState) {
                 );
             }
 
+            widgets::section_header(ui, "Codice dell'applicazione");
+            widgets::card(ui, |ui| {
+                widgets::body_text(
+                    ui,
+                    "Copyright © 2026 Martini Multimedia s.a.s. Atlante è software libero: \
+                     puoi usarlo, studiarlo, modificarlo e ridistribuirlo secondo la GNU \
+                     General Public License, versione 3 o, a tua scelta, successiva.",
+                );
+                ui.add_space(space::S);
+                widgets::body_text(
+                    ui,
+                    "È distribuito senza alcuna garanzia, nei limiti consentiti dalla legge. \
+                     Il codice sorgente è pubblico:",
+                );
+                ui.add_space(space::S);
+                link_row(ui, SOURCE_URL);
+            });
+            ui.add_space(space::S);
+            licence_section(ui, st, LICENCE_APP);
+
             widgets::section_header(ui, "Licenze dei caratteri");
             widgets::card(ui, |ui| {
                 widgets::body_text(
@@ -583,31 +617,31 @@ fn credits_tab(ui: &mut Ui, app: &mut AppState, st: &mut MoreState) {
                 link_row(ui, "https://openfontlicense.org");
             });
             ui.add_space(space::S);
-            licence_sections(ui, st);
+            licence_section(ui, st, LICENCE_FONTS);
             ui.add_space(space::XL);
         });
 }
 
-/// Expandable full licence texts of the bundled fonts.
-fn licence_sections(ui: &mut Ui, st: &mut MoreState) {
+/// Expandable full licence texts: the given entries of [`LICENCES`].
+fn licence_section(ui: &mut Ui, st: &mut MoreState, entries: std::ops::Range<usize>) {
     let tk = theme::tokens(ui.ctx());
     let texts = st
         .licence_text
-        .get_or_insert_with(|| [reflow(OFL_INTER), reflow(OFL_SERIF)]);
-    // Screenshot hook (like ATLANTE_SFOGLIA): ATLANTE_CREDITI=licenze opens
-    // the first licence text on the first frame.
+        .get_or_insert_with(|| LICENCES.map(|(_, _, text)| reflow(text)));
+    // Screenshot hook (like ATLANTE_SFOGLIA), on the first frame:
+    // ATLANTE_CREDITI=licenze opens the first font licence, =gpl the app's.
+    let first = entries.start;
+    let hook = if entries == LICENCE_APP { "gpl" } else { "licenze" };
     let mut scroll_here = false;
-    if !st.shot_hook_done {
+    if !st.shot_hook_done && std::env::var("ATLANTE_CREDITI").is_ok_and(|v| v.contains(hook)) {
         st.shot_hook_done = true;
-        if std::env::var("ATLANTE_CREDITI").is_ok_and(|v| v.contains("licenze")) {
-            st.licence_open[0] = true;
-            scroll_here = true;
-        }
+        st.licence_open[first] = true;
+        scroll_here = true;
     }
-    let fonts = ["Inter", "Source Serif 4"];
-    for (i, name) in fonts.iter().enumerate() {
+    for i in entries {
+        let (name, licence, _) = LICENCES[i];
         let open = st.licence_open[i];
-        if scroll_here && i == 0 {
+        if scroll_here && i == first {
             ui.scroll_to_cursor(Some(egui::Align::Min));
         }
         let title = format!("{name}: testo completo della licenza");
@@ -618,7 +652,7 @@ fn licence_sections(ui: &mut Ui, st: &mut MoreState) {
                 icon: Some(icon::FILE_TEXT),
                 icon_color: None,
                 title: &title,
-                subtitle: Some("SIL Open Font License 1.1"),
+                subtitle: Some(licence),
                 subtitle_latin: false,
                 trailing: Some(if open { icon::CARET_UP } else { icon::CARET_DOWN }),
                 selected: open,
@@ -712,6 +746,9 @@ mod tests {
         }
         assert!(OFL_INTER.contains("Inter Project Authors"));
         assert!(OFL_SERIF.contains("Source"));
+        assert!(GPL.contains("GNU GENERAL PUBLIC LICENSE"));
+        assert!(GPL.contains("Version 3, 29 June 2007"));
+        assert!(GPL.contains("END OF TERMS AND CONDITIONS"));
     }
 
     #[test]
@@ -748,5 +785,6 @@ mod tests {
         // No words lost.
         let words = |t: &str| t.split_whitespace().filter(|w| !w.chars().all(|c| c == '-')).count();
         assert_eq!(words(&r), words(OFL_INTER));
+        assert_eq!(words(&reflow(GPL)), words(GPL));
     }
 }
