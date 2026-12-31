@@ -2855,7 +2855,7 @@ def ducts():
     e = c[-1, :3]
     t = thread([e, (-8, -18, 1074), (-16, -14, 1067), (-21, -14, 1058)], 1.0, [surf(BONES), VC, AA, "Psoas major.r"], gap=.2)
     add("Right lumbar lymphatic trunk", bead(t[:, :3], 1.0, 14), N, "Tronco linfatico lombare destro", "Truncus lymphaticus lumbalis dexter",
-        "Raccoglie la linfa dell'arto inferiore destro, della pelvi, del rene e del testicolo dai linfonodi lombari destri, e sale dietro la vena cava fino alla cisterna del chilo.", parent="Cisterna chyli", **kw)
+        "Raccoglie la linfa dell'arto inferiore destro, della pelvi, del rene e del testicolo o dell'ovaio dai linfonodi lombari destri, e sale dietro la vena cava fino alla cisterna del chilo.", parent="Cisterna chyli", **kw)
     t = thread([e, (5, -18, 1075), (14, -17, 1067), (20, -20, 1058)], 1.0, [surf(BONES), VC, AA, "Psoas major.l"], gap=.2)
     add("Left lumbar lymphatic trunk", bead(t[:, :3], 1.0, 14), N, "Tronco linfatico lombare sinistro", "Truncus lymphaticus lumbalis sinister",
         "Porta alla cisterna del chilo la linfa dei linfonodi lombari sinistri, passando dietro l'aorta.", parent="Cisterna chyli", **kw)
@@ -3042,7 +3042,7 @@ def lymph_trunk():
         for a, b in ((0, 1), (1, 3), (3, 2)):
             out.append(bead(route(ac(a, b, k), .5, clear=[AA, VC], gap=.3, step=4, rounds=14)[:, :3], .5, 6, 11))
     add("Lumbar lymphatic plexus", join(*out), "Lateral aortic nodes", "Plesso linfatico lombare", "Plexus lymphaticus lumbalis",
-        "Rete di vasi che unisce i linfonodi attorno all'aorta e alla vena cava inferiore. Riceve la linfa degli arti inferiori, della pelvi, dei reni e dei testicoli e la porta ai tronchi lombari.", region="Addome", **LY)
+        "Rete di vasi che unisce i linfonodi attorno all'aorta e alla vena cava inferiore. Riceve la linfa degli arti inferiori, della pelvi, dei reni e dei testicoli o delle ovaie e la porta ai tronchi lombari.", region="Addome", **LY)
     J = line("Internal jugular vein.l")
     out = []
     for d, u in ((5.0, (.8, -.8, 0)), (5.4, (-.2, -1, 0))):
@@ -3063,9 +3063,9 @@ def lymph_nodes():
     kw = dict(system="Linfatico")
     # Groups the source puts inside or on the wrong side of the great vessels.
     for n, x, y, it, la, d in (
-            ("Lateral aortic nodes", 1, 0, "Linfonodi aortici laterali", "Nodi aortici laterales", "Lungo il fianco sinistro dell'aorta addominale. Ricevono la linfa del rene, della ghiandola surrenale e del testicolo sinistri e quella dei linfonodi iliaci comuni."),
+            ("Lateral aortic nodes", 1, 0, "Linfonodi aortici laterali", "Nodi aortici laterales", "Lungo il fianco sinistro dell'aorta addominale. Ricevono la linfa del rene, della ghiandola surrenale e del testicolo o dell'ovaio sinistri e quella dei linfonodi iliaci comuni."),
             ("Pre-aortic nodes", 0, -1, "Linfonodi preaortici", "Nodi preaortici", "Davanti all'aorta addominale, attorno all'origine dei rami per i visceri. Ricevono la linfa dell'apparato digerente."),
-            ("Lateral caval nodes", -1, 0, "Linfonodi cavali laterali", "Nodi cavales laterales", "Lungo il lato destro della vena cava inferiore. Ricevono la linfa del rene, della ghiandola surrenale e del testicolo destri.")):
+            ("Lateral caval nodes", -1, 0, "Linfonodi cavali laterali", "Nodi cavales laterales", "Lungo il lato destro della vena cava inferiore. Ricevono la linfa del rene, della ghiandola surrenale e del testicolo o dell'ovaio destri.")):
         V = VC if "caval" in n else AA
         cs = []
         for i, q in enumerate(centres(n)):

@@ -922,7 +922,7 @@ def splanchnic():
             net.append(nerve(route(m3(s, [a, a * [1, .85, 1] + [6, 0, -7], t]), lev + [(S("Sacrum"), .8)], 1.8, soft=3), .55, .5, sides=8))
         put("Inferior hypogastric plexus", join(*net), sd("Sympathetic trunk", s),
             "Rete nervosa a lato del retto e della vescica, dove i nervi ipogastrici incontrano i nervi splancnici pelvici da S2 a S4. "
-            "Controlla vescica, retto, prostata ed erezione.",
+            "Controlla vescica, retto e organi genitali: nell'uomo la prostata e l'erezione, nella donna l'utero, la vagina e i tessuti erettili.",
             "Plesso ipogastrico inferiore", "Plexus hypogastricus inferior", "Pelvi", side=k)
 
 
@@ -1110,8 +1110,8 @@ def lumbar():
     end = route(ii[k2:], [(S("Pectineus muscle.l"), .8), (S("Femoral vein.l"), .8), (S("Femoral artery.l"), .8), (S("Great saphenous vein.l"), .6)], 1.8,
                 ends=(True, False), soft=2)
     rewrite("Ilio-inguinal nerve", nerve(np.vstack([d[:-1], ii[k:k2], end]), .8, .5),
-            "Nasce da L1 e percorre il canale inguinale accanto al funicolo spermatico. Dà sensibilità alla radice del pene, alla parte anteriore dello scroto e "
-            "alla vicina pelle della coscia.", "Nervo ileoinguinale", "Nervus ilioinguinalis", "Arto inferiore")
+            "Nasce da L1 e percorre il canale inguinale accanto al funicolo spermatico nell'uomo, al legamento rotondo dell'utero nella donna. "
+            "Dà sensibilità alla vicina pelle della coscia e, davanti, ai genitali esterni: radice del pene e scroto nell'uomo, monte di Venere e grande labbro nella donna.", "Nervo ileoinguinale", "Nervus ilioinguinalis", "Arto inferiore")
 
     # Lateral femoral cutaneous nerve: out of the lateral border of the psoas, over the iliacus to the anterior superior iliac spine.
     lf = old("Lateral femoral cutaneous nerve.l")

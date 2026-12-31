@@ -364,5 +364,12 @@
   "object": "Meso-appendix (female)",
   "why": "Parte del corpo femminile",
   "parent": "Mesentery (female)"
+ },
+ {
+  "object": "Rectum (female)",
+  "set": {
+   "desc_it": "Tratto dell'intestino crasso lungo circa 12 cm che segue la concavità del sacro dalla terza vertebra sacrale al pavimento pelvico, dietro l'utero e la vagina; in alto li separa lo scavo rettouterino. Non ha tenie né haustra e in basso si allarga nell'ampolla rettale prima di continuare nel canale anale."
+  },
+  "why": "Il testo del corpo maschile nomina ghiandole seminali e prostata."
  }
 ]

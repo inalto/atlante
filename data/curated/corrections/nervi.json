@@ -480,7 +480,7 @@
  {
   "object": "Ilio-inguinal nerve",
   "set": {
-   "desc_it": "Nasce da L1 e percorre il canale inguinale accanto al funicolo spermatico. Dà sensibilità alla radice del pene, alla parte anteriore dello scroto e alla vicina pelle della coscia.",
+   "desc_it": "Nasce da L1 e percorre il canale inguinale accanto al funicolo spermatico nell'uomo, al legamento rotondo dell'utero nella donna. Dà sensibilità alla vicina pelle della coscia e, davanti, ai genitali esterni: radice del pene e scroto nell'uomo, monte di Venere e grande labbro nella donna.",
    "desc_source": "Testo originale del progetto Atlante"
   },
   "why": "Nervo principale senza testo italiano."
@@ -488,7 +488,7 @@
  {
   "object": "Genitofemoral nerve",
   "set": {
-   "desc_it": "Nasce da L1 e L2, attraversa il grande psoas e scende sulla sua faccia anteriore. Si divide in un ramo genitale, che muove il cremastere, e in un ramo femorale per la pelle sotto l'inguine.",
+   "desc_it": "Nasce da L1 e L2, attraversa il grande psoas e scende sulla sua faccia anteriore. Si divide in un ramo femorale, per la pelle sotto l'inguine, e in un ramo genitale: nell'uomo muove il cremastere e raggiunge lo scroto, nella donna raggiunge il monte di Venere e il grande labbro.",
    "desc_source": "Testo originale del progetto Atlante"
   },
   "why": "Nervo principale senza testo italiano."

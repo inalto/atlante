@@ -422,5 +422,25 @@
   {
     "key": "breast",
     "desc_it": "Organo pari della parete anteriore del torace, davanti al muscolo grande pettorale, fra la seconda e la sesta costa. È formata dalla ghiandola mammaria, da grasso e da setti fibrosi che la uniscono alla pelle e alla fascia pettorale. Al centro sporge il capezzolo, circondato dall'areola. La maggior parte della linfa va ai linfonodi ascellari. Forma e volume variano molto da persona a persona; il modello mostra una sola forma tipica."
+  },
+  {
+    "key": "inferior gluteal nodes",
+    "desc_it": "Linfonodi del gruppo iliaco interno, lungo l'arteria glutea inferiore. Ricevono la linfa della parte profonda della natica e di organi pelvici: nell'uomo la prostata, nella donna la vagina."
+  },
+  {
+    "key": "lateral sacral nodes",
+    "desc_it": "Linfonodi del gruppo iliaco interno, davanti al sacro, lungo le arterie sacrali laterali. Ricevono la linfa della parete posteriore della pelvi e di organi pelvici: nell'uomo la prostata, nella donna il collo dell'utero."
+  },
+  {
+    "key": "postvesical nodes",
+    "desc_it": "Piccoli linfonodi dietro la vescica. Ricevono la linfa della sua parete posteriore e la mandano ai linfonodi iliaci."
+  },
+  {
+    "key": "arcuate artery",
+    "desc_it": "Ramo dell'arteria dorsale del piede che si incurva in fuori sopra le basi dei metatarsi. Dà le arterie metatarsali dorsali per il secondo, terzo e quarto spazio; in molte persone è sottile o manca."
+  },
+  {
+    "key": "palm",
+    "desc_it": "Faccia anteriore della mano, dal polso alla base delle dita. La pelle è spessa, senza peli, e aderisce all'aponeurosi palmare: per questo non scivola quando si afferra un oggetto."
   }
 ]

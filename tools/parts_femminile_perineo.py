@@ -1313,8 +1313,9 @@ def add_perineum():
           "sfinteri; sostiene la parete posteriore della vagina e può lacerarsi durante il parto.", name_it="Corpo perineale",
           name_la="Corpus perineale", **kt)
     for n, it, la, text in (
-            ("Pubo-analis muscle", "Muscolo puboanale", "Musculus puboanalis",
-             "Parte mediale dell'elevatore dell'ano, dal pube alla parete del canale anale. Nella donna i suoi margini passano ai lati "
+            ("Pubo-analis muscle", "Puborettale", "Musculus puborectalis",
+             "Parte dell'elevatore dell'ano che dal pube gira ad ansa dietro la giunzione anorettale, dove incontra quella dell'altro "
+             "lato; tira in avanti il retto e contribuisce alla continenza. Nella donna passa ai lati "
              "dell'uretra e della vagina e lo iato è più largo che nell'uomo."),
             ("Pubococcygeus muscle", "Muscolo pubococcigeo", "Musculus pubococcygeus",
              "Parte dell'elevatore dell'ano che va dal pube al coccige. Nella donna passa a lato della vagina, che sostiene insieme agli "

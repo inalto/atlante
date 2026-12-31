@@ -1143,7 +1143,7 @@ def inguinal_falx():
 
 
 P.add("Inguinal falx", inguinal_falx, "Transversus abdominis muscle.l",
-      "Fibre tendinee più basse dell'obliquo interno e del trasverso dell'addome, che scavalcano ad arco il funicolo spermatico e scendono "
+      "Fibre tendinee più basse dell'obliquo interno e del trasverso dell'addome, che scavalcano ad arco il funicolo spermatico (nella donna il legamento rotondo dell'utero) e scendono "
       "dietro di esso fino alla cresta e al pettine del pube. Rinforzano la parete posteriore del canale inguinale, dietro l'anello "
       "superficiale.",
       both_sides=True, name_it="Falce inguinale (tendine congiunto)", name_la="Falx inguinalis", region="Addome", tissue="Tendon")
@@ -1212,7 +1212,7 @@ P.add("Superior pubic ligament", lambda: pubic(True), "Superior pubic ligament",
       name_la="Ligamentum pubicum superius")
 P.add("Inferior pubic ligament", lambda: pubic(False), "Inferior pubic ligament",
       "Robusto arco fibroso sotto la sinfisi, teso fra i rami inferiori delle due ossa pubiche; arrotonda l'angolo sottopubico. Fra il suo "
-      "margine inferiore e il perineo passa la vena dorsale profonda del pene.",
+      "margine inferiore e il perineo passa la vena dorsale profonda del pene o del clitoride.",
       replaces=["Inferior pubic ligament"], group="Pubic symphysis", region="Pelvi", name_it="Legamento pubico inferiore",
       name_la="Ligamentum pubicum inferius")
 
