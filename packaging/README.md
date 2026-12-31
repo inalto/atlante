@@ -14,33 +14,28 @@ Per eseguire servono solo: un driver Vulkan (o OpenGL) per la GPU, `libxkbcommon
 (`wayland-dlopen` è attivo: le librerie Wayland si caricano a runtime).
 La feature `clipboard` di egui-winit usa X11/Wayland; senza di essi il copia/incolla non funziona.
 
-NON verificato: la build completa di `atlante-app` su Linux (su Windows e' stato provato solo
-`cargo check --target x86_64-unknown-linux-gnu`, che passa; il collegamento no).
+`tools/build-desktop.sh` compila e prepara `dist-open/linux-<arch>/` e `dist-open/atlante-<versione>-linux-<arch>.tar.gz`
+con la somma SHA-256. Dopo averlo estratto, `sh installa.sh` copia Atlante in `~/.local/share/atlante` e lo aggiunge al menu
+delle applicazioni; `sh installa.sh --rimuovi` lo toglie.
 
-Installazione manuale del lanciatore (dopo `tools/build-desktop.sh`):
+## macOS
 
-```
-install -Dm755 dist-open/linux-x86_64/atlante ~/.local/bin/atlante
-install -Dm644 dist-open/linux-x86_64/atlante.pack ~/.local/bin/atlante.pack
-install -Dm644 packaging/linux/atlante.desktop ~/.local/share/applications/atlante.desktop
-# Icona: copiare un PNG 256x256 (da produrre) in ~/.local/share/icons/hicolor/256x256/apps/atlante.png
-```
-
-## macOS (bundle .app, NON TESTATO)
-
-Struttura minima, da creare a mano dopo `tools/build-desktop.sh` (richiede Mac):
+Sul Mac servono Rust con i due target e gli strumenti da riga di comando di Xcode:
 
 ```
-Atlante.app/Contents/Info.plist
-Atlante.app/Contents/MacOS/atlante
-Atlante.app/Contents/Resources/atlante.pack      (facoltativo: il pack e' gia' incorporato)
-Atlante.app/Contents/Resources/Atlante.icns      (da produrre)
+rustup target add aarch64-apple-darwin x86_64-apple-darwin
+tools/build-desktop.sh
 ```
 
-`Info.plist` minimo: `CFBundleExecutable=atlante`, `CFBundleIdentifier=app.atlante.anatomia`,
-`CFBundleName=Atlante`, `CFBundlePackageType=APPL`, `CFBundleShortVersionString=0.2.0`,
-`LSMinimumSystemVersion=11.0`, `NSHighResolutionCapable=true`.
+Lo script crea `Atlante.app` universale (Apple Silicon e Intel, macOS 11 o successivo), con icona e `Info.plist`
+(`packaging/macos/Info.plist`, versione presa da `Cargo.toml`), e lo zip con la somma SHA-256.
 
-Firma e notarizzazione: `codesign --deep --options runtime --sign "Developer ID Application: ..." Atlante.app`
-poi `xcrun notarytool submit`. Binario universale: compilare `aarch64-apple-darwin` e `x86_64-apple-darwin`
-e unirli con `lipo -create`. Il pack e' gia' incorporato nell'eseguibile (include_bytes), quindi il file accanto e' facoltativo.
+Senza altre indicazioni la firma è locale («ad hoc») e su un altro Mac Gatekeeper blocca l'app. Per distribuirla serve un
+certificato «Developer ID Application» e un profilo di `notarytool`:
+
+```
+xcrun notarytool store-credentials atlante        # una volta sola; chiede le credenziali Apple
+FIRMA="Developer ID Application: ..." NOTARIZZA=atlante tools/build-desktop.sh
+```
+
+Va eseguito nel Terminale del Mac: da SSH il portachiavi è bloccato e la firma non riesce.

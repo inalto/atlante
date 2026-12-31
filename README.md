@@ -6,7 +6,7 @@ si può ruotare e ingrandire il corpo, selezionare le strutture, isolarle o sfum
 gli strati uno alla volta e vedere i movimenti articolari con i ruoli di agonisti, sinergisti e antagonisti.
 L'interfaccia è in italiano e si adatta a telefono, tablet e desktop.
 
-Stato: **versione 0.2.0, in sviluppo**; il ramo principale contiene già parti della prossima versione, fra cui il corpo femminile (provvisorio, vedi Limiti noti). Tutte le schermate (Esplora, Cerca, Sfoglia, Studio con preferiti e quiz,
+Stato: **versione 0.3.0, in sviluppo**. La novità principale è il corpo femminile (provvisorio, vedi Limiti noti). Tutte le schermate (Esplora, Cerca, Sfoglia, Studio con preferiti e quiz,
 Altro con impostazioni, glossario e crediti) funzionano su desktop; le piattaforme mobili non sono ancora
 state compilate (vedi la tabella di verifica).
 
@@ -126,7 +126,7 @@ tools/build-desktop.sh           # produce dist-open/linux-<arch>/
 ```
 ### macOS
 ```
-tools/build-desktop.sh           # produce dist-open/macos-<arch>/ ; per il bundle .app vedi packaging/README.md
+tools/build-desktop.sh           # produce dist-open/macos-universal/Atlante.app e lo zip; firma: vedi packaging/README.md
 ```
 ### Android
 Prerequisiti (lo script li controlla e dà istruzioni in italiano): target Rust
@@ -194,11 +194,12 @@ python tools/make_textures.py [--only bone]
 
 ## Stato della verifica
 
-**30 dicembre 2026, corpo femminile (non ancora in una release)**: pack con 4452 strutture (260 solo femminili, 148 solo
+**31 dicembre 2026, versione 0.3.0** (corpo femminile): pack con 4452 strutture (260 solo femminili, 148 solo
 maschili; 51,8 MB), 0 problemi di validazione, 233 schede di muscolo su 233 con il modello; 216 test superati, 0 falliti;
 `clippy` senza avvisi. Nomi, descrizioni e livelli del corpo maschile non cambiano con l'aggiunta della mammella. Le giunzioni
 della pelle del torace femminile sono state controllate con misure sulle mesh e un'analisi automatica di cinque viste, **non a
-vista**. **Nessun anatomista** ha rivisto il corpo femminile.
+vista**. **Nessun anatomista** ha rivisto il corpo femminile. Le descrizioni delle strutture comuni ai due corpi
+sono state rilette per i riferimenti a organi di un solo sesso: 16 testi riscritti o aggiunti.
 
 **29 dicembre 2026, versione 0.2.0** (circa 1000 parti aggiunte o rifatte): pack con 4195 strutture e 4044 modelli 3D
 (LOD 0 3 001 139 triangoli, LOD 1 800 127; 44,9 MB), 0 problemi di validazione, 136/136 capsule, legamenti e cartilagini
@@ -220,7 +221,7 @@ di validazione, 136/136 capsule, legamenti e cartilagini delle articolazioni ris
 senza avvisi; nuove parti controllate a vista in alcune schermate dell'app. La matrice completa di screenshot non è stata
 rigenerata. La tabella riporta le prove dell'8 e 9 dicembre.
 
-Eseguito su **questa macchina Windows 11 (x86_64)** l'8 e il 9 dicembre 2026. "Provato" significa eseguito qui con esito reale.
+La tabella riguarda le prove su **questa macchina Windows 11 (x86_64)** dell'8 e 9 dicembre 2026, salvo dove indicato. "Provato" significa eseguito qui con esito reale.
 
 | Cosa | Esito |
 |---|---|
@@ -237,8 +238,9 @@ Eseguito su **questa macchina Windows 11 (x86_64)** l'8 e il 9 dicembre 2026. "P
 | `cargo check -p atlante-core -p atlante-render --target aarch64-linux-android` | Provato in una passata precedente: riuscito |
 | `tools/build-android.ps1 -ControllaSolo` | Provato in una passata precedente: elenca i prerequisiti mancanti e trova il JDK di Android Studio |
 | Build dell'APK, progetto Gradle, versioni di AGP/Kotlin, installazione su dispositivo o emulatore | **Non provato** (NDK, Gradle e cargo-ndk assenti) |
-| Build Linux completa (collegamento), esecuzione su Linux, `.desktop`, `tools/build-desktop.sh` | **Non provato** (solo `bash -n` sulla sintassi) |
-| macOS, bundle `.app`, iOS (`ios/project.yml`, `tools/build-ios.sh`, `atlante_ios_main`, logger NSLog) | **Non provato** (nessun Mac) |
+| Build Linux (x86_64) con `tools/build-desktop.sh` | Provato il 31 dicembre 2026: compila e disegna una schermata fuori schermo. **Non provati** la finestra interattiva e il lanciatore nel menu |
+| Build macOS universale con `tools/build-desktop.sh` | Provato il 31 dicembre 2026 su un Mac Apple Silicon: gli eseguibili arm64 e x86_64 (questo con Rosetta) disegnano la schermata iniziale. **Non provati** la finestra interattiva e un Mac Intel vero |
+| iOS (`ios/project.yml`, `tools/build-ios.sh`, `atlante_ios_main`, logger NSLog) | **Non provato** |
 | Prestazioni su telefono reale con 0,5–1,5 M triangoli | **Non misurate** |
 | Tastiera su schermo (IME) e inset su Android | **Non provati**; note in `docs/research/stack.md` |
 | Clic e tasti reali dentro Cerca, Sfoglia e Studio | **Non provati** a mano: coperti da test unitari e dai ganci degli screenshot |
@@ -259,8 +261,7 @@ Limiti noti:
   * perineo: sotto il grande labbro la fascia lata femminile rientra e l'adduttore lungo affiora per circa 1,5 cm² per
     lato, fino a 5 mm; restano contatti fino a circa 3 mm fra parti vicine;
   * mammella: alcuni vasi e nervi passano dentro il grande pettorale, i lobi modellati sono 10 invece di 15-20, il confine
-    fra regione pettorale e regione laterale del torace è a zig-zag, un legamento affiora di circa 1 mm;
-  * alcune schede comuni ai due corpi descrivono solo l'anatomia maschile (per esempio nervo ileo-inguinale e retto).
+    fra regione pettorale e regione laterale del torace è a zig-zag, un legamento affiora di circa 1 mm.
 * **Molte parti aggiunte sono schematiche**: posizione, forma e misure seguono l'anatomia tipica descritta dalle fonti, non
   una scansione; la scheda di ogni parte lo dice. Restano piccole compenetrazioni fra parti morbide vicine (per lo
   più sotto i 3 mm, fino a circa 1 cm fra mesentere, anse e loro vasi). Le varianti anatomiche non sono rappresentate.
@@ -298,4 +299,4 @@ Limiti noti:
 * Il livello di dettaglio cambia dal vivo, ma la scena viene ricostruita a pezzi per qualche istante
   (avanzamento in un avviso e in Impostazioni); provato dal test automatico, non a mano.
 * Il logger per logcat (Android) e per il registro di iOS è scritto ma non è mai stato compilato.
-* Le icone del lanciatore (Android: vettoriali; Linux/macOS/iOS: nessuna) sono segnaposto.
+* Le icone del lanciatore per Android sono segnaposto; iOS non ne ha.
