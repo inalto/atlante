@@ -587,13 +587,14 @@ BONES = ("Hip bone", "Inferior pubic ligament", "Interpubic disc")
 @once
 def dorsal(S):
     """Dorsal artery of the clitoris: end of the internal pudendal artery,
-    along the ramus above the crus, then on the back of the clitoris."""
+    along the ramus above the perineal membrane, through it in front of the
+    crus, then on the back of the clitoris."""
     body = S["Body of clitoris"]
     lie = [(lambda h: h[0] + h[1] * .75)(body.near(p)) for p in ((3.2, -26, 824), (2.8, -31, 825), (2.4, -36.5, 823), (2.1, -41, 817))]
     g = S["Glans of clitoris"].near((1.8, -43, 811))
-    clear = S.all(*BONES, "Crus of clitoris", "Body of clitoris", "Ischiocavernosus muscle", "Suspensory ligament of clitoris")
-    p = [S.line("Internal pudendal artery")[-1, :3], (27.5, 18.5, 811.5), (18.6, 1.5, 812), (12.5, -8, 816), (7.5, -17.5, 819)] + lie + [g[0] + g[1] * .3, g[0] - g[1] * .6]
-    return route(p, np.linspace(.8, .4, len(p)), clear=clear, gap=.12, step=1.3, stiff=.35)
+    clear = S.all(*BONES, "Crus of clitoris", "Bulb of vestibule", "Body of clitoris", "Ischiocavernosus muscle", "Suspensory ligament of clitoris")
+    p = [S.line("Internal pudendal artery")[-1, :3], (27.5, 18.5, 811.5), (18.6, 1.5, 816.6), (12.5, -8, 820.9), (10, -13, 821.2), (7.5, -17.5, 821.4)] + lie + [g[0] + g[1] * .3, g[0] - g[1] * .6]
+    return route(p, np.linspace(.8, .4, len(p)), clear=clear, gap=.12, step=1.3, stiff=.35, deep=3)
 
 
 @once
@@ -612,9 +613,9 @@ def bulbar(S):
     a = dorsal(S)
     s = V.on(a, A([25.5, 15, 811.5]))
     b = S["Bulb of vestibule"]
-    q, m, _ = b.near((15, 6, 803))
+    q, m, _ = b.near((15, 6, 805.8))
     p = [s, (21.5, 12.5, 809.5), (17.5, 9, 806), q + m * .3, q - m * 2.2, q - m * 1.6 + A([.8, -6, 2])]
-    return [route(p, [.7, .65, .6, .5, .45, .3], clear=S.all("Perineal membrane", "Crus of clitoris", "Posterior wall of vagina"), gap=.1, step=1.2, stiff=.3)]
+    return [route(p, [.7, .65, .6, .5, .45, .3], clear=S.all("Crus of clitoris", "Posterior wall of vagina"), gap=.1, step=1.2, stiff=.3)]
 
 
 PV = "Internal pudendal vein"
@@ -695,8 +696,8 @@ def dorsal_nerve(S):
         out.append(a[i, :3] + u * 1.7)
     g = S["Glans of clitoris"].near((3, -42, 810))
     out += [g[0] + g[1] * .2, g[0] - g[1] * .8]
-    clear = S.all(*BONES, "Crus of clitoris", "Body of clitoris", "Ischiocavernosus muscle") + [pipe_surf(a)]
-    m = route(out, np.linspace(.85, .5, len(out)), clear=clear, gap=.1, step=1.3, stiff=.3)
+    clear = S.all(*BONES, "Crus of clitoris", "Bulb of vestibule", "Body of clitoris", "Ischiocavernosus muscle") + [pipe_surf(a)]
+    m = route(out, np.linspace(.85, .5, len(out)), clear=clear, gap=.1, step=1.3, stiff=.3, deep=3)
     b = S["Body of clitoris"]
     e = [b.near(q) for q in ((4.5, -34, 820), (5, -36, 816.5))]
     return [m, leave(m, .8, *[q + w * .3 for q, w, _ in e], r=(.42, .22))]

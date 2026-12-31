@@ -193,8 +193,8 @@ python tools/make_textures.py [--only bone]
 
 ## Stato della verifica
 
-**30 dicembre 2026, corpo femminile (non ancora in una release)**: pack con 4450 strutture (258 solo femminili, 152 solo
-maschili; 51,2 MB), 0 problemi di validazione, 233 schede di muscolo su 233 con il modello; 216 test superati, 0 falliti;
+**30 dicembre 2026, corpo femminile (non ancora in una release)**: pack con 4452 strutture (260 solo femminili, 148 solo
+maschili; 51,8 MB), 0 problemi di validazione, 233 schede di muscolo su 233 con il modello; 216 test superati, 0 falliti;
 `clippy` senza avvisi. Nomi, descrizioni e livelli del corpo maschile non cambiano con l'aggiunta della mammella. Le giunzioni
 della pelle del torace femminile sono state controllate con misure sulle mesh e un'analisi automatica di cinque viste, **non a
 vista**. **Nessun anatomista** ha rivisto il corpo femminile.
@@ -256,15 +256,15 @@ Limiti noti:
 * **Nervi cranici**: inclusi per decisione del proprietario; la licenza CC BY 4.0 del modello di origine (Università di Dundee) è dichiarata da Z-Anatomy ma non verificata alla fonte (vedi `LICENSE-DATA.md`).
 * **Il corpo femminile è provvisorio.** Si sceglie fra corpo maschile e femminile; il femminile ha organi interni, perineo, vasi e
   mammella propri e usa per il resto le strutture del maschile (scheletro, muscoli, proporzioni). Difetti aperti:
-  * perineo: arterie e vene perineali e pudende esterne superficiali passano dentro i muscoli della coscia, i bulbi sono
-    staccati dalla membrana perineale, si vedono giunzioni nella pelle e il vestibolo taglia il glande del clitoride;
+  * perineo: sotto il grande labbro la fascia lata femminile rientra e l'adduttore lungo affiora per circa 1,5 cm² per
+    lato, fino a 5 mm; restano contatti fino a circa 3 mm fra parti vicine;
   * mammella: alcuni vasi e nervi passano dentro il grande pettorale, i lobi modellati sono 10 invece di 15-20, il confine
     fra regione pettorale e regione laterale del torace è a zig-zag, un legamento affiora di circa 1 mm;
   * alcune schede comuni ai due corpi descrivono solo l'anatomia maschile (per esempio nervo ileo-inguinale e retto).
 * **Molte parti aggiunte sono schematiche**: posizione, forma e misure seguono l'anatomia tipica descritta dalle fonti, non
   una scansione; la scheda di ogni parte lo dice. Restano piccole compenetrazioni fra parti morbide vicine (per lo
   più sotto i 3 mm, fino a circa 1 cm fra mesentere, anse e loro vasi). Le varianti anatomiche non sono rappresentate.
-* Circa 1660 strutture su 4450 hanno solo la descrizione inglese di Wikipedia (l'app lo scrive) e circa 660 non ne hanno
+* Circa 1660 strutture su 4452 hanno solo la descrizione inglese di Wikipedia (l'app lo scrive) e circa 660 non ne hanno
   alcuna (soprattutto legamenti, arterie e regioni della cute). I testi nuovi sono originali; i fatti principali sono stati confrontati con fonti in rete, non riga per riga.
 * Borse, guaine e retinacoli sono nel sistema Legamenti (il modello non ha sistemi dedicati): in Cerca e
   nelle schede una borsa, per esempio la «Borsa bicipitoradiale», compare quindi come «Legamenti».

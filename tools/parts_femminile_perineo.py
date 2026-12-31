@@ -75,7 +75,7 @@ def lean(m, most):
     """Fewer triangles, same shape."""
     v, f = m
     if len(f) <= most:
-        return m
+        return separate_edges(*compact(*pc.weld(v, f)))
     import bpy
     me = bpy.data.meshes.new("t")
     me.from_pydata(v.tolist(), [], f.tolist())
@@ -90,7 +90,29 @@ def lean(m, most):
     g = np.array([t.vertices[:] for t in e.loop_triangles], int)
     bpy.data.objects.remove(ob)
     bpy.data.meshes.remove(me)
-    return compact(*pc.weld(w, g))
+    return separate_edges(*compact(*pc.weld(w, g)))
+
+
+def separate_edges(v, f):
+    """Split collapse pinches into independent arcs, pairing opposite half-edges."""
+    edges = np.sort(np.vstack([f[:, [i, (i+1)%3]] for i in range(3)]), 1)
+    pairs, count = np.unique(edges, axis=0, return_counts=True)
+    for a, b in pairs[count > 2]:
+        hit = np.flatnonzero((f == a).any(1) & (f == b).any(1))
+        sides = {a: [], b: []}
+        for i in hit:
+            t = f[i]
+            k = next(k for k in range(3) if t[k] not in (a, b))
+            sides[t[(k+1)%3]].append((i, t[k]))
+        mid = (v[a] + v[b]) / 2
+        for i, c in sides[a]:
+            j, d = max(sides[b], key=lambda h: np.linalg.norm(v[c]-v[h[1]]))
+            sides[b].remove((j,d))
+            m = len(v)
+            v = np.vstack([v, mid + .015 * unit(v[c] + v[d] - 2*mid)])
+            f[i], f[j] = [a,m,c], [b,m,d]
+            f = np.vstack([f, [m,b,c], [m,a,d]])
+    return v, f
 
 
 # ------------------------------------------------------------------ skin: the sheet between the thighs
@@ -249,8 +271,8 @@ def lookup(d, lo, step):
 LABY = [-60, -54, -46, -37, -25, -10, 5, 15, 23]
 LABX = [6.6, 7.4, 7.4, 6.8, 6.4, 6.1, 5.7, 5.2, 4.6]
 LABZ = [806, 802, 797, 793, 790, 789, 790, 791, 791.5]
-LARX = [6.0, 6.8, 6.9, 6.1, 5.8, 5.5, 5.2, 4.4, 3.4]
-LARZ = [7.5, 9.5, 11.5, 12.8, 13.3, 13, 11.5, 9, 6]
+LARX = [5.4, 6.7, 7.1, 6.8, 6.2, 5.4, 4.6, 3.5, 2.4]
+LARZ = [6.6, 9.3, 12.0, 13.5, 13.6, 12.6, 10.6, 8, 5]
 ROOFY = [-64, -57, -48, -41, -36, -19, -3, 8, 14, 21, 25]
 ROOFZ = [806.5, 806.0, 805.5, 805.5, 804.5, 803, 800.2, 798.6, 794, 787.5, 785]
 
@@ -298,7 +320,6 @@ def smax(a, b, k):
 
 def raw_body(p):
     g = base_grid()(p)
-    g = g - lift(p)
     y = p[:, 1]
     k = 3.0 + 4.5 * (1 - step01(y, -62, -46))
     a, b = g, lobe(p)
@@ -306,14 +327,6 @@ def raw_body(p):
     s = b + (a - b) * h - k * h * (1 - h)
     s = smax(s, -cleft(p), 1.8)
     return smax(s, -anal_funnel(p), 1.5)
-
-
-def lift(p):
-    """The thin Z-Anatomy skin beside the labia lets the adductor longus and
-    the gracilis out: here the female skin runs on over it, up to 1.9 mm thicker."""
-    q = ax(p)
-    r = np.sqrt(((q[:, 1] + 36) / 30) ** 2 + ((q[:, 2] - 796) / 36) ** 2 + (np.maximum(q[:, 0] - 14, 0) / 19) ** 2)
-    return 2.0 * (1 - step01(r, .3, 1.12)) * (1 - step01(q[:, 2], 817, 824))
 
 
 @once
@@ -373,14 +386,19 @@ def region_back(p):
 
 
 def region_lobe(p):
-    return lobe(p) - 1.7
+    q = ax(p)
+    # The anterior fold continues to the thigh seam. Restrict its lateral
+    # extension to the superficial sheet so it cannot fill the inner thigh.
+    apron = np.maximum.reduce([q[:,1]+23, 781-q[:,2], q[:,2]-799,
+                               outside()(p), -body(p)-2.5])
+    return np.minimum(lobe(p) - 1.7, apron)
 
 
 def region_vestibule(p):
     q = ax(p)
     w = ip(q[:, 1], MINY, MINX) - .3
     top = ip(q[:, 1], ROOFY, ROOFZ)
-    return np.max([q[:, 0] - w, top - 2.2 - q[:, 2], q[:, 2] - top - 4, -43.5 - q[:, 1], q[:, 1] - 12.8], 0)
+    return np.max([q[:, 0] - w, top - 2.2 - q[:, 2], q[:, 2] - top - 4, np.hypot(q[:, 0], q[:, 1] - np.clip(q[:, 1], -31, 8)) - 5], 0)
 
 
 def region_anal(p):
@@ -391,20 +409,22 @@ def region_anal(p):
 def beyond(p, *higher):
     """Positive inside the regions that go first, but for a hidden lap."""
     d = body(p)
-    return np.max([np.minimum(-h(p), np.maximum(-h(p) - 1.2, d + .4)) for h in higher], 0)
+    return np.max([np.minimum(-value, np.maximum(-value - 1.2, d + .4))
+                   for value in (h(p) for h in higher)], 0)
 
 
 def outside():
     """Positive outside the hole of the neighbouring skin, read at the surface
-    right above the point; the cover of the poking muscles belongs to it."""
+    right above the point."""
     def f(p):
         e = .4
         g = np.stack([body(p + e * k) - body(p - e * k) for k in np.eye(3)], 1)
         n = np.linalg.norm(g, axis=1)
         q = p - body(p)[:, None] * g / np.maximum(n, .3)[:, None]
         e = ends()(q)
-        e = np.minimum(e, np.maximum(e - 2.0, body(p) + .35))    # a hidden lap under the neighbours
-        return np.minimum(e, (.06 - lift(q)) * 6)
+        # Recess the anterior seam beneath the mons and inguinal skin.
+        lap = step01(-q[:,1], 29, 42) * 1.8
+        return np.minimum(e, np.maximum(e - lap, body(p) + .35))
     return f
 
 
@@ -426,7 +446,7 @@ def ends():
 BOX = np.array([-35.2, -77.0, 739.0]), np.array([35.2, 76.0, 841.0])
 
 
-def skin_part(region, thick=2.2, higher=(), side=None, box=None, most=9000, step=.8, extra=None, rounds=2):
+def skin_part(region, thick=2.2, higher=(), side=None, box=None, most=9000, step=.8, extra=None, rounds=2, split=False):
     """Closed piece of the skin solid: `thick` deep, inside `region`, outside the regions that go first."""
     s = SIDES.get(side, 0)
 
@@ -447,7 +467,10 @@ def skin_part(region, thick=2.2, higher=(), side=None, box=None, most=9000, step
         hi[0] = 1.2
     lo = BOX[0] + np.round((lo - BOX[0]) / step) * step  # one lattice for all, so equal faces get equal points
     m = isosurface(f, lo, hi, step, rounds)
-    return lean(join(*[q for q in pieces(*m) if len(q[0]) > 250]), most)
+    parts = pieces(*m)
+    if split:
+        return [lean(part, most) for part in parts if len(part[0]) > 75]
+    return lean(join(*(part for part in parts if len(part[0]) > 250)), most)
 
 
 def under(p):
@@ -455,11 +478,18 @@ def under(p):
     return np.min([bulb(p), crus(p), body_axis(p), bulbo_shell(p), ischio(p), bartholin_field(p) - .2], 0)
 
 
+# Use one triangulation for both sides of the symmetric skin. This keeps
+# the folds and seam normals identical after decimation.
+@once
 def labium_majus(side):
+    if side == "l":
+        return pc.mirror(*labium_majus("r"))
     def deep(p):
-        return np.maximum(.5 - under(p), p[:, 2] - 806 + .12 * p[:, 1])
-    return skin_part(region_lobe, 30, (region_mons, region_front, region_back, region_vestibule), side,
-                     ([-16, -68, 772], [16, 28, 816]), 16000, .7, deep, 3)
+        return np.max([.5 - under(p), .35 - vagina_field(p), p[:, 2] - 806 + .12 * p[:, 1]], 0)
+    core = skin_part(region_lobe, 30, (region_mons, region_front, region_back, region_vestibule), side,
+                     ([-19, -68, 772], [19, 30, 816]), 16000, .7, deep, 3)
+    # The anterior patches separated by the labial fold belong to this labium.
+    return join(core, *urogenital_parts(side)[1:])
 
 
 def mons():
@@ -477,14 +507,73 @@ def commissure(region):
     return skin_part(region, 4.0, (), None, (lo, hi), 4000, .5)
 
 
+def inner_clearance(p):
+    # Evaluate costly tube fields only in the bounds of the underlying organs.
+    k = (np.abs(p[:,0]) < 22) & (p[:,2] > 796) & (p[:,1] > -29) & (p[:,1] < 22)
+    d = np.full(len(p), -10.)
+    d[k] = .35 - np.minimum(vagina_field(p[k]), bulb(p[k]))
+    # Feather the inner face where the sheet ends at the lower thigh rim.
+    return np.maximum(d, -body(p) - .55 - 2.1 * step01(p[:,2], 740, 746))
+
+
+def fit_seam(mesh, neighbour):
+    """Relax the return of a closed skin sheet toward the neighbouring shell.
+    Only move along the neighbour normal. Diffuse corrections along the mesh
+    to preserve the transition from the return to the outer surface.
+    """
+    v, f = mesh
+    v = v.copy()
+    nearest = atlas().surf(neighbour).b.find_nearest
+    for _ in range(16):
+        w = v[f]
+        n = unit(np.cross(w[:, 1] - w[:, 0], w[:, 2] - w[:, 0]))
+        delta = np.zeros_like(v)
+        weight = np.zeros((len(v), 1))
+        for i, p in enumerate(w.mean(1)):
+            q, k, _, distance = nearest(p.tolist(), 4.5)
+            if q is None or k.dot(pc.Vector(n[i])) < .68:
+                continue
+            offset = (pc.Vector(p) - q).dot(k)
+            if abs(offset) < .16 or distance**2 - offset**2 > 4:
+                continue
+            delta[f[i]] -= np.array(k) * np.clip(offset, -.45, .45)
+            weight[f[i]] += 1
+        if not weight.any():
+            break
+        v += smooth(delta / np.maximum(weight, 1), f, 3, .45)
+    return v, f
+
+
+@once
 def urogenital(side):
-    return skin_part(lambda p: np.maximum(outside()(p), -region_anal(p)), 2.6,
-                     (region_mons, region_front, region_back, region_lobe, region_vestibule), side, None, 16000, .6)
+    if side == "l":
+        return pc.mirror(*urogenital("r"))
+    return fit_seam(urogenital_parts(side)[0], "Anterior region of thigh." + side)
 
 
+@once
+def urogenital_parts(side):
+    def region(p):
+        return np.maximum(outside()(p), -region_anal(p))
+    return skin_part(region, 2.6,
+                     (region_mons, region_front, region_back, region_lobe, region_vestibule), side, None, 16000, .6,
+                     inner_clearance, split=True)
+
+
+@once
 def anal(side):
-    return skin_part(lambda p: np.max([outside()(p), region_anal(p), p[:, 1] * -1 + 8], 0), 2.2, (region_back,), side,
-                     ([-20, 8, 739], [20, 76, 800]), 12000, .7)
+    if side == "l":
+        return pc.mirror(*anal("r"))
+    def fold(p):
+        # Taper the return of the skin into the gluteal cleft.
+        x, y, z = ax(p).T
+        gap = step01(y, 63, 69) * (1 - step01(x, 0, 5))
+        rim = np.interp(x, [0, 3, 8, 12, 14], [67.8, 70, 72.3, 71.3, 69])
+        return np.maximum.reduce([outside()(p), region_anal(p), 8-y, -body(p)-2.2+1.6*gap,
+                                  y-rim, z-782.2-1.6*x-1.9*np.maximum(0, 67.8-y)])
+    patch = skin_part(fold, 2.2, (region_back,), side,
+                      ([-20, 8, 739], [20, 76, 800]), 12000, .7)
+    return fit_seam(patch, "Gluteal region." + side)
 
 
 def add_skin():
@@ -510,7 +599,7 @@ def add_skin():
           "corpo del clitoride.", name_it="Commessura anteriore delle grandi labbra", name_la="Commissura labiorum anterior",
           group="Vulva", **kw)
     P.add("Posterior commissure of labia majora", lambda: commissure(region_back), reg,
-          "Ponte di pelle che unisce in dietro le grandi labbra, davanti al corpo perineale. Lo spazio fra essa e l'ano è il perineo "
+          "Ponte di pelle che unisce posteriormente le grandi labbra, davanti al corpo perineale. Lo spazio fra essa e l'ano è il perineo "
           "ginecologico, lungo in media circa 3 cm.", name_it="Commessura posteriore delle grandi labbra",
           name_la="Commissura labiorum posterior", group="Vulva", **kw)
 
@@ -551,7 +640,7 @@ def labium_minus(side):
 
     def f(p):
         lateral = p[:, 0] * s - ip(p[:, 1], MINY, MINX) - 1.7
-        return np.max([minus_field(side)(p), .15 - prepuce_field(p), lateral, body(p) * -1 - 1.0, .2 - under(p)], 0)
+        return np.max([minus_field(side)(p), .15 - prepuce_field(p), lateral, body(p) * -1 - 1.0, .35 - under(p), .35 - vagina_field(p)], 0)
     return lean(largest(isosurface(f, lo, hi, .5, 3)), 12000)
 
 
@@ -571,7 +660,7 @@ def vestibule():
         d = body(p)
         near = 1 - step01(np.abs(p[:, 1] - ORIFICE[1]), 6, 9)      # laid on the end of the vagina
         return np.max([d - .35 - .5 * near, -d - 1.3, .1 - np.maximum(vagina_field(p), 800.4 - p[:, 2]), region_vestibule(p), -in_orifice(p, 5.5, 6.0),
-                       3.6 - np.linalg.norm((p - MEATUS)[:, :2], axis=1), .1 - clit_outer(p),
+                       2.27 - np.linalg.norm((p - MEATUS)[:, :2] * [1, 2.5/3.1], axis=1), .65 - clit_outer(p),
                        .1 - minus_field("l")(p), .1 - minus_field("r")(p), .1 - bartholin_field(p)], 0)
     return lean(join(*[q for q in pieces(*isosurface(f, [-10, -46, 791], [10, 15, 812], .5, 3)) if len(q[0]) > 60]), 9000)
 
@@ -692,7 +781,7 @@ def add_urethra():
     for s in "lr":
         P.add("Paraurethral gland", lambda s=s: skene(s), org,
               "Gruppo di piccole ghiandole mucose ai lati dell'ultimo tratto dell'uretra, dette di Skene. Il dotto si apre accanto "
-              "all'orifizio uretrale esterno. Corrispondono alla prostata maschile.", side=s, name_it="Ghiandola parauretrale",
+              "all'orifizio uretrale esterno. Queste ghiandole corrispondono alla prostata maschile.", side=s, name_it="Ghiandola parauretrale",
               name_la="Glandula paraurethralis", tissue="Gland", **kw)
 
 
@@ -725,8 +814,7 @@ def crus_line():
     pts = []
     for y, r in zip(ys, [4.0, 3.8, 3.6, 3.6, 3.6, 3.3, 2.6]):
         xm = np.interp(y, g[:, 0, 1], np.abs(g[:, 0, 0]))
-        zm = np.interp(y, g[:, 0, 1], g[:, 0, 2])
-        c = np.array([xm + .4, y, zm - 8.6])
+        c = np.array([xm + .4, y, membrane_z(y) - r - .9])
         for _ in range(6):
             q, n, d = hip().near(c)
             sd = d if (c - q) @ n >= 0 else -d
@@ -738,10 +826,13 @@ def crus_line():
             e = vagina_field(e)
             c = c + unit(e[:3] - e[3:] + 1e-9) * max(0, r + .3 - float(vagina_field(c[None])[0]))
             c[1] = y
+        c[2] = membrane_z(y) - r - .9
         pts.append(c)
     line = np.vstack([[2.3, -24.0, 815.3], [6.4, -21.6, 813.9], pts[0] * [.96, 1, 1] + [0, 0, -.6], pts[1:]])
     for _ in range(3):
         line[2:-1] = line[2:-1] * .5 + (line[1:-2] + line[3:]) * .25
+    # Restore the anterior attachment softened by smoothing at the bend.
+    line[3, 2] += .65
     return spline(line, 60)
 
 
@@ -749,7 +840,10 @@ CRUS_R = np.interp(np.linspace(0, 1, 60), [0, .12, .35, .7, .9, 1], [3.3, 3.6, 3
 
 
 def crus(p):
-    return sd_tube(crus_line()[::3], CRUS_R[::3])(ax(p))
+    # The medial face flattens against the bulb below the membrane.
+    lateral = ip(p[:,1], [-22,-17,-12,-6,0,6,12], [0,5,7.8,11.3,16.2,16,14])
+    return np.maximum.reduce([sd_tube(crus_line()[::3], CRUS_R[::3])(ax(p)),
+                              lateral - abs(p[:, 0]), p[:, 2] - membrane_z(p[:, 1]) + .85])
 
 
 def ligament(p):
@@ -789,7 +883,10 @@ def body_axis(p):
 def glans_field(p):
     a = GLANS_AX
     side = np.array([1.0, 0, 0])
-    return sd_ellipsoid(GLANS, [2.9, 2.9, 3.4], [side, np.cross(a, side), a])(p)
+    q = p - GLANS
+    z = q @ a
+    width = 2.85 - .19 * z
+    return (np.hypot(np.hypot(q @ side, q @ np.cross(a, side)) / width.clip(1), z / 3.4) - 1) * 2.85
 
 
 def clit_outer(p):
@@ -817,8 +914,8 @@ def prepuce():
     m = largest(isosurface(prepuce_field, [-8, -48, 799], [8, -30, 824], .4, 3))
     f = []
     for s in (1, -1):   # frenulum: two small folds from under the glans to the labia minora
-        f.append(tube([[.5 * s, -37.7, 806.2], [1.2 * s, -36.6, 804.2], [2.1 * s, -34.6, 801.0], [2.8 * s, -32.2, 798.4]],
-                      [.7, .75, .75, .6], 10, .6, flat=.6))
+        f.append(tube([[.36 * s, -38, 805.9], [1.8 * s, -37.1, 805.1], [3.3 * s, -36.6, 803.9], [3.8 * s, -35.2, 802.6]],
+                      [.48, .85, .92, .6], 12, .35, flat=.4))
     return lean(join(m, *f), 11000)
 
 
@@ -839,7 +936,7 @@ def glans():
 def crus_part(side):
     f = soft(.5, lambda p: crus(p), lambda p: .15 - body_axis(p), lambda p: .25 - ligament(p), lambda p: .2 - ug.hip_field()(ax(p)),
              lambda p: .3 - p[:, 0] * SIDES[side], lambda p: .2 - thigh(p), lambda p: .25 - vagina_field(p))
-    lo, hi = np.array([-.5, -30, 792]), np.array([42, 22, 822])
+    lo, hi = np.array([-.5, -30, 792]), np.array([42, 22, 830])
     if side == "r":
         lo[0], hi[0] = -42, .5
     return lean(largest(isosurface(f, lo, hi, .6, 3)), 8000)
@@ -855,21 +952,22 @@ def cavernosum(side):
     return tube(line * [s, 1, 1], r, 14, 1.3)
 
 
-BULB = np.array([[11.6, 8.0, 797.8], [13.0, 3.0, 797.8], [13.2, -3.0, 798.6], [12.0, -9.5, 802.4], [10.0, -15.0, 806.6],
-                 [7.0, -20.0, 808.6], [3.8, -24.0, 809.6]])
-BULB_R = [2.6, 3.4, 3.4, 3.2, 2.8, 2.2, 1.4]
+BULB = np.array([[14, 8, 806.2], [15, 6, 805.8], [14.9, 0, 807.5], [10, -6, 810.6],
+                 [6.6, -12, 814.4], [5.1, -17, 812.1], [6.8, -21, 810.5], [3.8, -24, 809.9]])
+BULB_R = [2.6, 3.2, 3.65, 3.65, 3.4, 2.6, 2.0, 1.4]
 
 
 @once
 def bulb_line():
     c = spline(BULB, 28)
-    return c, np.interp(np.linspace(0, 1, 28), np.linspace(0, 1, 7), BULB_R)
+    length = np.r_[0, np.cumsum(np.linalg.norm(np.diff(BULB, axis=0), axis=1))]
+    return c, np.interp(np.linspace(0, length[-1], len(c)), length, BULB_R)
 
 
 def bulb_core(p):
     c, r = bulb_line()
-    k = np.array([1, 1, 1 / 1.4])
-    return sd_tube(c * k, r)(ax(p) * k)
+    k = np.array([1, 1, 1 / 2.0])
+    return np.maximum(sd_tube(c * k, r)(ax(p) * k), p[:, 2] - membrane_z(p[:, 1]) + .9)
 
 
 def bulb(p):
@@ -880,19 +978,19 @@ def bulb_part(side):
     s = SIDES[side]
     f = soft(.5, bulb_core, lambda p: .25 - vagina_field(p), lambda p: .25 - crus(p), lambda p: .25 - body_axis(p),
              lambda p: .4 - body(p) * -1, lambda p: 3.4 - p[:, 0] * s, lambda p: .2 - thigh(p), lambda p: .25 - bartholin_field(p))
-    lo, hi = np.array([2.0, -30, 790]), np.array([20, 14, 816])
+    lo, hi = np.array([2.0, -30, 790]), np.array([23, 14, 827])
     if s < 0:
-        lo[0], hi[0] = -20, -2.0
+        lo[0], hi[0] = -23, -2.0
     return lean(largest(isosurface(f, lo, hi, .55, 3)), 9000)
 
 
 def bulb_commissure():
     """Thin venous bridge between the two bulbs, in front of the urethra."""
-    c = np.array([[-3.9, -23.8, 809.6], [-1.8, -25.6, 810.0], [0, -26.1, 810.1], [1.8, -25.6, 810.0], [3.9, -23.8, 809.6]])
+    c = np.array([[-3.9, -23.8, 809.9], [-1.8, -25.6, 810.0], [0, -26.1, 810.1], [1.8, -25.6, 810.0], [3.9, -23.8, 809.9]])
     return tube(c, [1.3, 1.0, .9, 1.0, 1.3], 14, .7)
 
 
-BART = np.array([11.0, 12.8, 799.6])
+BART = np.array([12.0, 12.8, 802.6])
 
 
 def bartholin_field(p):
@@ -970,7 +1068,7 @@ def bulbo_shell(p):
     """Thin sleeve on the free side of the bulb, with its two ends."""
     q = ax(p)
     c, _ = bulb_line()
-    cx, cz = ip(q[:, 1], c[::-1, 1][::-1][::-1], c[::-1, 0]), ip(q[:, 1], c[::-1, 1], c[::-1, 2])
+    cx, cz = ip(q[:, 1], c[::-1, 1], c[::-1, 0]), ip(q[:, 1], c[::-1, 1], c[::-1, 2])
     b = bulb_core(q)
     away = (q[:, 0] - cx) * .80 - (q[:, 2] - cz) * .60       # outwards and down
     shell = np.max([b - 2.1, .25 - b, -1.6 - away, q[:, 1] - 8.5, -19 - q[:, 1]], 0)
@@ -1017,12 +1115,12 @@ def strap(line, out, r, half, thick, high, near, squeeze, rows=64, cols=21):
 
 
 def bulbospongiosus(side):
-    line = [[4.6, 25.4, 803.2], [7.2, 20.5, 801.2], [9.8, 14.5, 799.4], [12.0, 8.0, 798.2], [13.0, 3.0, 797.9], [13.2, -3.0, 798.7],
-            [12.0, -9.5, 802.4], [10.0, -15.0, 806.6], [6.9, -21.0, 809.6], [4.6, -27.0, 813.0], [3.6, -33.0, 815.6]]
+    line = [[4.6, 22, 804], [8, 17, 803], [12, 12, 803.8], *BULB[[0,1,2,3,4,6]].tolist(),
+            [3, -26, 813.6], [1.1, -31, 816.6]]
     out = [[.5, 0, -.86], [.6, 0, -.8], [.7, 0, -.7], [.8, 0, -.6], [.82, 0, -.57], [.82, 0, -.57], [.8, 0, -.6], [.85, 0, -.52],
            [.9, 0, -.43], [.95, 0, -.3], [1, 0, -.1]]
     v, f = strap(line, out, [1.6, 2.6, 4.0, 4.5, 4.6, 4.6, 4.4, 4.0, 3.5, 3.4, 3.0], [50, 62, 72, 78, 80, 80, 78, 70, 55, 42, 34],
-                 [1.9, 2.0, 1.9, 1.9, 1.9, 1.9, 1.8, 1.7, 1.5, 1.2, .9], [1.1, 1.2, 1.25, 1.35, 1.4, 1.4, 1.4, 1.35, 1.2, 1.1, 1.0],
+                 [1.9, 2.0, 1.9, 1.9, 1.9, 1.9, 1.8, 1.7, 1.5, 1.2, .9], [1.1, 1.2, 1.25, 1.65, 1.8, 1.85, 1.8, 1.7, 1.2, 1.1, 1.0],
                  [bulb_core, crus, vagina_field, body_axis, bartholin_field, skene_core, lambda p: -body(p) - .4,
                   lambda p: ug.hip_field()(ax(p))], thigh)
     return (v, f) if side == "l" else pc.mirror(v, f)
@@ -1064,6 +1162,7 @@ def membrane():
     g[:, :, 2] = membrane_z(g[:, :, 1])
     v, f = subdivide(g.reshape(-1, 3), grid_faces(*g.shape[:2]), 1.4)
     v[:, 2] = smooth(membrane_z(v[:, 1])[:, None], f, 4)[:, 0]
+    v, f, _ = clip_(v, f, v[:, 1] + 24)
     v, f, _ = clip_(v, f, urethra_field(v) - .15)
     v, f, _ = clip_(v, f, vagina_field(v) - .15)
     return sheet(*largest((v, f)), .9)
@@ -1133,9 +1232,23 @@ def deep_transverse(side):
 
 
 def perineal_body():
-    c = np.array([0, 28.6, 805.6])
-    f = soft(1.5, sd_ellipsoid(c, [7.2, 15.4, 6.0]), lambda p: .4 - vagina_field(p), lambda p: 1.0 + body(p))
-    return lean(isosurface(f, c - [10, 19, 9], c + [10, 19, 9], 1.0, 3), 4000)
+    def wedge(p):
+        x, y, z = p.T
+        h = (z - 798) / 19
+        # Rounded basal pad, narrowing between the walls toward the apex.
+        width = 8.3 - 1.7 * np.exp(-((y - 18)/6)**2) - 4.4*h
+        front, back = 1.55 + 5*h, 34 - 14*h
+        depth = (back-front) / 2
+        longitudinal = (y - (front+back)/2) / depth
+        cross = np.hypot(x / width, longitudinal)
+        return (np.hypot(cross**1.4, (z - 807.5) / 9.5) - 1) * width
+    f = soft(1.3, wedge, lambda p: .25 - vagina_field(p), lambda p: 1 + body(p))
+    return lean(largest(isosurface(f, [-10, 0, 795], [10, 36, 820], .65, 4)), 5000)
+
+
+def superficial_transverse():
+    return tube([[31, 31, 802], [27, 29, 802], [19, 24, 803], [11, 19, 804], [4, 16, 805]],
+                [1.3, 2.1, 2.4, 2, 1.3], 16, .7, flat=.76)
 
 
 def widened(name):
@@ -1176,12 +1289,12 @@ def add_perineum():
           name_la="Sphincter externus urethrae femininae", **kw)
     P.add("Compressor urethrae", compressor, mus + "l",
           "Nastro muscolare che dal ramo ischiopubico di ciascun lato passa ad arco davanti all'uretra, sopra la membrana perineale. "
-          "Contraendosi la schiaccia contro la vagina.", name_it="Compressore dell'uretra", name_la="Musculus compressor urethrae", **kw)
+          "Contraendosi la schiaccia contro la vagina.", name_it="Compressore dell'uretra", name_la="Compressor urethrae", **kw)
     P.add("Sphincter urethrovaginalis", urethrovaginalis, mus + "l",
           "Nastro muscolare che parte dal corpo perineale, passa ai lati della vagina e si chiude davanti all'uretra, sotto il "
           "compressore. Stringe insieme l'uretra e la vagina.", name_it="Sfintere uretrovaginale",
-          name_la="Musculus sphincter urethrovaginalis", **kw)
-    P.add("Superficial transverse perineal muscle", ug.superficial_transverse, mus + "l",
+          name_la="Sphincter urethrovaginalis", **kw)
+    P.add("Superficial transverse perineal muscle", superficial_transverse, mus + "l",
           "Sottile fascetto teso fra la tuberosità ischiatica e il corpo perineale, dietro l'orificio della vagina. Stabilizza il centro "
           "del perineo.", both_sides=True, name_it="Trasverso superficiale del perineo",
           name_la="Musculus transversus superficialis perinei", **kw)
@@ -1210,30 +1323,94 @@ def add_perineum():
             P.add(n, lambda n=n, s=s: widened(n + "." + s), n + "." + s, text, side=s, source="za", **kw)
 
 
-def shortened(name):
-    """A vessel or nerve of the atlas that runs down to the scrotum: here it ends inside the labium majus."""
-    from parts_common import clip, close
-    v, f = subdivide(*atlas().mesh(name), 1.6)
-    d = np.where((np.abs(v[:, 0]) < 33) & (v[:, 2] < 838) & (v[:, 2] > 741), body(v), -9.0)
-    d = np.where(v[:, 2] <= 741, 9.0, d)
-    v, f, _ = clip(v, f, -d - 1.2)
-    v, f = close(*pieces(v, f)[0])
-    if name.startswith("Perineal"):              # beside the erectile bodies, not through them
-        s = np.sign(v[:, 0].mean())
-        w = v * [s, 1, 1]
-        for _ in range(10):
-            e = .3
-            g = lambda p: np.min([crus(p), bulb_core(p), bulbo_shell(p)], 0)  # noqa: E731
-            d = g(w)
-            n = np.stack([g(w + e * k) - g(w - e * k) for k in np.eye(3)], 1)
-            push = unit(n + 1e-9) * np.clip(.5 - d, 0, 1.5)[:, None]
-            w = w + smooth(push, f, 60, .5) * 2.4
-        v = w * [s, 1, 1]
+def refine_margin(v, f, edge):
+    # Local version of model_original.subdivide, preserving distant triangles.
+    """Splits each local edge longer than `edge` at its midpoint (shared by both
+    triangles, so no cracks) until none is left; short edges stay."""
+    for _ in range(12):
+        e = np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]])
+        u, inv = np.unique(np.sort(e, 1), axis=0, return_inverse=True)
+        long = np.linalg.norm(v[u[:, 0]] - v[u[:, 1]], axis=1) > edge
+        x, y, z = v[u].mean(1).T
+        long &= (abs(x)<40) & (y>-62) & (y<36) & (z>776) & (z<830)
+        if not long.any():
+            break
+        mid = np.where(long, np.cumsum(long) - 1 + len(v), -1)
+        v = np.concatenate([v, (v[u[long, 0]] + v[u[long, 1]]) / 2])
+        m = mid[inv.ravel()].reshape(3, -1).T  # midpoints of edges 01, 12, 20
+        cnt = (m >= 0).sum(1)
+        out = [f[cnt == 0]]
+        t, q = f[cnt == 3], m[cnt == 3]
+        out += [np.stack(x, 1) for x in ((t[:, 0], q[:, 0], q[:, 2]), (q[:, 0], t[:, 1], q[:, 1]),
+                                         (q[:, 2], q[:, 1], t[:, 2]), (q[:, 0], q[:, 1], q[:, 2]))]
+        for r in range(3):
+            o = [r, (r + 1) % 3, (r + 2) % 3]
+            k = (cnt == 1) & (m[:, r] >= 0)
+            t, q = f[k][:, o], m[k, r]
+            out += [np.stack((t[:, 0], q, t[:, 2]), 1), np.stack((q, t[:, 1], t[:, 2]), 1)]
+            k = (cnt == 2) & (m[:, (r + 2) % 3] < 0)  # edges r and r+1 are split
+            t, x, y = f[k][:, o], m[k, r], m[k, (r + 1) % 3]
+            out += [np.stack((x, t[:, 1], y), 1), np.stack((t[:, 0], x, y), 1), np.stack((t[:, 0], y, t[:, 2]), 1)]
+        f = np.concatenate(out)
     return v, f
+
+def fascia(side):
+    """Preserve the saphenous opening and refine only the pubic attachment."""
+    v, f = refine_margin(*pc.weld(*atlas().mesh("Fascia lata." + side)), 1.15)
+    x, y, z = v.T
+    # Rounded medial opening. Narrow superiorly toward the body of the pubis.
+    width = ip(z, [780, 788, 802, 809, 819, 826], [16, 15, 14.4, 14.5, 9.1, 6])
+    margin = (abs(x)/width)**6 + ((z-801.7)/21.65)**14 + ((y+10)/32.5)**8 + (np.maximum(y+20,0)/26)**2 * (np.maximum(798-z,0)/9)**2 - 1
+    v, f, _ = pc.clip(v, f, margin)
+    v, f = largest((v, f))
+    x, y, z = v.T
+    # Recess the anterior sheet along the sloping inner surface of the fold.
+    u = abs(x)
+    crest = ip(u, [10, 15, 18, 22, 27, 33, 39], [807,810,813,815,817,820,820])
+    depth = ip(u, [10, 15, 18, 22, 27, 33, 39], [5.6,7.8,7.5,6.8,5.6,2.7,0])
+    rise = step01(z-crest, -8, -1)
+    fall = 1-step01(z-crest, 1, 10)
+    v[:,1] += depth * rise * fall * step01(z,803,808) * step01(826-z,0,6) * step01(-y,24,34)
+    # Relax narrow triangles along the new edge before giving it thickness.
+    blend_width = step01(19-abs(x), 0, 4) * step01(z,780,784) * step01(826-z,0,3) * step01(29-y,0,6)
+    v += blend_width[:,None] * (smooth(v, f, 3, .32) - v)
+    return v, f  # one open sheet, as the original: two walls .2 mm apart cross each other once simplified
+
+
+def branch(name, side):
+    if name == "Perineal nerve":
+        v, f = subdivide(*atlas().mesh(name + "." + side), 1.6)
+        d = np.where((np.abs(v[:, 0]) < 33) & (v[:, 2] < 838), body(v), -9.)
+        v, f, _ = pc.clip(v, f, np.where(v[:, 2] <= 741, -10., -d - 1.2))
+        return pc.close(*largest((v, f)))
+    if name == "Perineal artery":
+        m = tube([[42.9,43.9,820.3], [41.2,42.5,816.9]], [.76,.6], 16, .4)
+    elif name.startswith("Genital"):
+        path = [[41.2,-20.1,1015.4],[39,-22.4,1004],[36.6,-23,994],[37.6,-26.6,974],
+                [41.3,-30.9,954],[44,-35.1,934],[43.8,-39,914],[44,-42,899],
+                [44.5,-49,880],[37.4,-53,870],[27.5,-56,860],[20,-57,850],
+                [14.5,-55.5,840],[10.3,-52.5,830],[6.6,-50.5,820],[3.4,-50,810]]
+        m = tube(path, [.55]*12 + [.48,.42,.33,.18], 12, .85)
+    elif name.startswith("Superficial"):
+        path = [[51.8,-46.6,853.4],[47.3,-50.4,848.8],[42.4,-52.3,843.7],[39.2,-54,837.1],
+                [34.9,-58.1,831.5],[27.8,-55.9,829.8],[20.8,-52.1,828.9],[13.8,-49.7,828]]
+        m = join(tube(path, [1.2,1.1,1,.9,.8,.7,.6,.48], 16, .55),
+                 tube([path[-1],[12,-48,822],[10,-46,816],[8,-45,811]], [.46,.4,.32,.16], 10, .6),
+                 tube([path[-1],[12,-55,825],[9,-59,822],[7,-61,818]], [.42,.35,.28,.15], 10, .6))
+    else:
+        path = [[35.8,-55.5,839.1],[31.8,-56.9,836],[27.8,-56.2,833.2],[23.7,-54.5,831.1],
+                [19.6,-52.5,830],[15.6,-50,829.7],[11.4,-47.9,829.7],[6.7,-46.8,830]]
+        m = join(tube(path, [1.45,1.3,1.15,1,.85,.7,.56,.32], 16, .55),
+                 tube([path[-2],[9,-48,824],[8,-49,818],[7,-50,812]], [.57,.49,.35,.19], 12, .55))
+    return m if side == "l" else pc.mirror(*m)
 
 
 def add_branches():
     A = atlas()
+    for side in "lr":
+        P.add("Fascia lata", lambda side=side: fascia(side), "Fascia lata." + side,
+              "Fascia profonda della coscia, fissata medialmente al pube e al ramo ischiopubico.",
+              side=side, source="za", body="female", open_ok=True)
     for n, like, system, tissue, text in (
             ("Perineal nerve", "Genitofemoral nerve", "Nervi", "Nerve",
              "Ramo del pudendo che si dirige in avanti nel perineo. Innerva i muscoli del perineo e, con i nervi labiali posteriori, la "
@@ -1252,7 +1429,7 @@ def add_branches():
         for s in "lr":
             o = A.at[n + "." + s].by[n + "." + s]
             own = "Modello 3D originale" in (o.get("note_source") or "")
-            P.add(n, lambda n=n, s=s: shortened(n + "." + s), like + "." + s, text, side=s, source="own" if own else "za",
+            P.add(n, lambda n=n, s=s: branch(n, s), like + "." + s, text, side=s, source="own" if own else "za",
                   **{k: o[k] for k in ("name_it", "name_la") if o.get(k)}, color=o.get("color"), material=o.get("material"), parent=o.get("parent"),
                   system=system, tissue=tissue, region="Pelvi", body="female")
 
@@ -1263,32 +1440,21 @@ def pubic_hair():
     """Tufted coat over the mons and the front of the labia majora, with the
     flat upper border usual in women."""
     surfs = [Surf(*skin()[0]), Surf(*around())]
-    xs, zs = np.arange(-46, 46.1, 1.3), np.arange(794, 876, 1.3)
-    g = np.zeros((len(zs), len(xs), 3))
-    for i, z in enumerate(zs):
-        for j, x in enumerate(xs):
-            h = [t.b.ray_cast(pc.Vector((x, -140, z + .003)), pc.Vector((0, 1, 0)))[0] for t in surfs]
-            g[i, j] = x, min([q[1] for q in h if q is not None] or [-45.0]), z
-    f, v = grid_faces(*g.shape[:2]), g.reshape(-1, 3)
-    for _ in range(5):                                      # over the cleft, not into it
-        w = smooth(v, f, 1, .5)
-        v[:, 1] = np.minimum(v[:, 1], w[:, 1])
-    v = smooth(v, f, 3, .5)
-    x, z = np.abs(v[:, 0]), v[:, 2]
-    top = 866 + 1.6 * np.sin(v[:, 0] * .41) + 1.3 * np.sin(v[:, 0] * .93 + 1)
-    side = 37 - 1.0 * np.maximum(0, 862 - z) * .62 + 1.8 * np.sin(z * .55 + np.sign(v[:, 0])) + 1.1 * np.sin(z * 1.27)
-    side = np.maximum(side, 5.0 + .24 * (z - 796) + 1.2 * np.sin(z * .9))
-    from parts_common import clip
-    v, f, _ = clip(v, f, np.minimum.reduce([top - z, side - x, z - 797.5 - .8 * np.sin(v[:, 0] * 1.1)]))
-    v, f = largest((v, f))
-    z = v[:, 2]
-    edge = ug.border_fade(v, f, 0, 9)
-    n = unit(smooth(vnormals(v, f), f, 4))
-    lock = np.sin(v[:, 0] * 1.15 + 1.3 * np.sin(z * .23)) * np.sin(z * .37 + 1.1 * np.sin(v[:, 0] * .31))
-    t = .9 + edge * (2.4 + 1.0 * lock)
-    n = np.where((n[:, 1] < 0)[:, None], n, -n)
-    out = v + n * (t / 2 + .15)[:, None]
-    return lean(sheet(out, f, t), 9000)
+    rng = np.random.default_rng(42)
+    tufts = []
+    for z in np.arange(802, 866, 2.45):
+        width = 6 + .5 * (z - 802)
+        for x in np.arange(-width, width, 2.35):
+            a, h = x + rng.uniform(-1,1), z + rng.uniform(-1,1)
+            hits = [t.b.ray_cast(pc.Vector((a,-140,h)), pc.Vector((0,1,0)))[0] for t in surfs]
+            y = min([q[1] for q in hits if q is not None] or [0])
+            if y > -48 or rng.random() < .32 * step01(h,859,866):
+                continue
+            root = np.array([a,y,h])
+            dx = rng.uniform(-1.6,1.6)
+            path = root + [[0,0,.2],[dx,-1.2,-1],[dx+.6,-1.6,-2.5],[dx-.3,-1.1,-4]]
+            tufts.append(tube(path, [.48,.72,.44,.07], 6, 1, flat=.65))
+    return join(*tufts)
 
 
 def add_hair():

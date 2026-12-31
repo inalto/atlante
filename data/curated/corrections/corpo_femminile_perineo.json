@@ -84,22 +84,8 @@
   }
  },
  {
-  "object": "Anterior region of thigh",
-  "why": "Tocca il perineo: il corpo femminile ha la sua versione, con lo stesso margine della regione urogenitale",
-  "set": {
-   "body": "male"
-  }
- },
- {
-  "object": "Femoral triangle",
-  "why": "Tocca il perineo: il corpo femminile ha la sua versione, con lo stesso margine della regione urogenitale",
-  "set": {
-   "body": "male"
-  }
- },
- {
   "object": "Fascia lata",
-  "why": "Attraverserebbe i bulbi e le grandi labbra: nel corpo femminile finisce al ramo ischiopubico",
+  "why": "Il corpo femminile ha la sua versione",
   "set": {
    "body": "male"
   }
