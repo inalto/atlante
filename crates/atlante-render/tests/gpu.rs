@@ -276,7 +276,9 @@ fn realistic_look_toggles() {
     // A highlight still dominates the texture.
     r.set_highlight(synthetic::FRONT_SPHERE, Some([0.1, 0.9, 0.2]));
     let hl = r.render_to_rgba(&queue, (W, H), &vp, &cam, &bg).unwrap();
-    let green = count(&hl, |p| p[1] > p[0].saturating_add(40) && p[1] > p[2].saturating_add(40));
+    let green = count(&hl, |p| {
+        p[1] > p[0].saturating_add(40) && p[1] > p[2].saturating_add(40)
+    });
     assert!(green > 100, "highlight lost ({green})");
     r.set_highlight(synthetic::FRONT_SPHERE, None);
 

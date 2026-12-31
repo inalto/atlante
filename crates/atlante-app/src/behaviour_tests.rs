@@ -47,7 +47,8 @@ fn state() -> AppState {
 }
 
 fn id(st: &AppState, key: &str) -> StructureId {
-    st.find_structure(key).unwrap_or_else(|| panic!("{key} non trovato"))
+    st.find_structure(key)
+        .unwrap_or_else(|| panic!("{key} non trovato"))
 }
 
 fn vis(st: &AppState, i: StructureId) -> V {
@@ -80,7 +81,10 @@ fn isolate_hide_undo_and_show_all_on_real_data() {
     st.apply(Action::Hide);
     assert!(heads.iter().all(|&h| vis(&st, h) == V::Hidden));
     st.apply(Action::Undo);
-    assert!(heads.iter().all(|&h| vis(&st, h) == V::Visible), "undo restores after hide");
+    assert!(
+        heads.iter().all(|&h| vis(&st, h) == V::Visible),
+        "undo restores after hide"
+    );
 
     st.apply(Action::Select(deltoid));
     st.apply(Action::GhostOthers);
@@ -88,7 +92,11 @@ fn isolate_hide_undo_and_show_all_on_real_data() {
     st.apply(Action::Select(biceps));
     st.apply(Action::Hide);
     st.apply(Action::ShowAll);
-    assert_eq!(vis(&st, heads[0]), V::Visible, "Mostra tutto clears hide and ghost");
+    assert_eq!(
+        vis(&st, heads[0]),
+        V::Visible,
+        "Mostra tutto clears hide and ghost"
+    );
     assert_eq!(vis(&st, deltoid), V::Visible);
 }
 
@@ -107,16 +115,30 @@ fn peeling_removes_superficial_muscles_first() {
         ("gluteus maximus", "gluteus minimus"),
     ];
     for (a, b) in pairs {
-        assert!(layer(a) < layer(b), "{a} ({}) sopra {b} ({})", layer(a), layer(b));
+        assert!(
+            layer(a) < layer(b),
+            "{a} ({}) sopra {b} ({})",
+            layer(a),
+            layer(b)
+        );
     }
     let deltoid = id(&st, "deltoid");
     let supra = id(&st, "supraspinatus");
     let target = layer("deltoid") + 1;
     st.apply(Action::SetLayer(target));
-    assert_eq!(vis(&st, deltoid), V::Hidden, "the superficial muscle goes first");
+    assert_eq!(
+        vis(&st, deltoid),
+        V::Hidden,
+        "the superficial muscle goes first"
+    );
     assert_eq!(vis(&st, supra), V::Visible, "the deeper one stays");
     // Every visible muscle is at least as deep as the peel depth.
-    for s in st.content.structures.iter().filter(|s| s.system == System::Muscoli) {
+    for s in st
+        .content
+        .structures
+        .iter()
+        .filter(|s| s.system == System::Muscoli)
+    {
         if s.layer < target {
             assert_eq!(vis(&st, s.id), V::Hidden, "{}", s.key);
         }
@@ -133,7 +155,10 @@ fn temp_dir(name: &str) -> std::path::PathBuf {
 
 fn run_frame(app: &mut App) {
     let raw = egui::RawInput {
-        screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(390.0, 844.0))),
+        screen_rect: Some(egui::Rect::from_min_size(
+            egui::Pos2::ZERO,
+            egui::vec2(390.0, 844.0),
+        )),
         time: Some(0.0),
         ..Default::default()
     };
@@ -162,7 +187,10 @@ fn favourites_persist_across_two_runs() {
     assert!(text.contains("biceps brachii"), "{text}");
     {
         let app = App::new(Pack::from_static(EMBEDDED_PACK).unwrap(), opts()).unwrap();
-        assert!(app.state.is_favorite(biceps), "favourite restored on the second run");
+        assert!(
+            app.state.is_favorite(biceps),
+            "favourite restored on the second run"
+        );
         assert_eq!(app.state.favorite_ids(), vec![biceps]);
     }
     let _ = std::fs::remove_dir_all(&dir);
@@ -184,8 +212,12 @@ fn tap_on_the_biceps_picks_the_biceps() {
     (cam.yaw, cam.pitch) = ViewPreset::Front.angles();
     cam.frame_now(&a, &vp, &Insets::default());
     // The belly of the muscle: a bit above the centre of its box.
-    let p = cam.project(&vp, a.center()).expect("in front of the camera");
-    let (hit, _) = scene.pick(&cam, &vp, p.x, p.y).expect("something under the finger");
+    let p = cam
+        .project(&vp, a.center())
+        .expect("in front of the camera");
+    let (hit, _) = scene
+        .pick(&cam, &vp, p.x, p.y)
+        .expect("something under the finger");
     assert!(
         family.contains(&hit),
         "atteso il bicipite, colpito {:?}",
@@ -212,7 +244,10 @@ fn attachments_show_the_bones_the_muscle_attaches_to() {
         .into_iter()
         .filter(|i| st.bounds.patches.contains_key(i))
         .collect();
-    assert!(!owners.is_empty(), "the biceps has origin/insertion patches");
+    assert!(
+        !owners.is_empty(),
+        "the biceps has origin/insertion patches"
+    );
     let bones = st.bounds.bones_under_patches(&st.content, &owners, 0.004);
     let keys: Vec<&str> = bones
         .iter()
@@ -236,7 +271,12 @@ fn opening_a_posterior_muscle_turns_the_model() {
         assert_eq!(st.facing_side(&t), want, "{key}");
     }
     // Front muscles never turn the model round.
-    for key in ["biceps brachii", "rectus abdominis", "pectoralis major", "quadriceps femoris"] {
+    for key in [
+        "biceps brachii",
+        "rectus abdominis",
+        "pectoralis major",
+        "quadriceps femoris",
+    ] {
         let t = st.mesh_targets(id(&st, key));
         assert_ne!(st.facing_side(&t), Some(ViewPreset::Back), "{key}");
     }
@@ -269,7 +309,13 @@ fn hidden_fraction(st: &AppState, scene: &Scene) -> f32 {
     let vp = st.view.viewport;
     let t = st.selection_targets();
     scene
-        .occlusion(&st.camera.settled(), &vp, &vp, &t, crate::actions::REVEAL_SAMPLES)
+        .occlusion(
+            &st.camera.settled(),
+            &vp,
+            &vp,
+            &t,
+            crate::actions::REVEAL_SAMPLES,
+        )
         .hidden_fraction()
 }
 
@@ -283,10 +329,16 @@ fn check_auto_reveal(key: &str) -> (AppState, Scene) {
     st.apply(Action::OpenStructure(target));
     crate::app::sync_scene(&st, &mut scene);
     let before = hidden_fraction(&st, &scene);
-    assert!(before > crate::actions::REVEAL_MIN_HIDDEN, "{key}: coperto solo al {before}");
+    assert!(
+        before > crate::actions::REVEAL_MIN_HIDDEN,
+        "{key}: coperto solo al {before}"
+    );
     let hidden_before = st.vis.count(V::Hidden);
     let t0 = std::time::Instant::now();
-    assert!(st.resolve_auto_reveal(&scene), "{key}: nessuna struttura sfumata");
+    assert!(
+        st.resolve_auto_reveal(&scene),
+        "{key}: nessuna struttura sfumata"
+    );
     let ms = t0.elapsed().as_secs_f64() * 1e3;
     crate::app::sync_scene(&st, &mut scene);
     // < 5 ms is the budget in release; debug builds are ~10× slower.
@@ -301,9 +353,15 @@ fn check_auto_reveal(key: &str) -> (AppState, Scene) {
         assert!(!st.vis.is_auto_ghost(t));
     }
     let after = hidden_fraction(&st, &scene);
-    assert!(after < 0.15, "{key}: still {after} covered after the reveal");
     assert!(
-        st.ui.toast.as_ref().is_some_and(|t| t.text.contains("Sfumat")),
+        after < 0.15,
+        "{key}: still {after} covered after the reveal"
+    );
+    assert!(
+        st.ui
+            .toast
+            .as_ref()
+            .is_some_and(|t| t.text.contains("Sfumat")),
         "{key}: {:?}",
         st.ui.toast
     );
@@ -329,13 +387,20 @@ fn auto_reveal_supraspinatus() {
         .filter(|s| st.vis.is_auto_ghost(s.id))
         .map(|s| s.key.as_str())
         .collect();
-    assert!(keys.iter().any(|k| k.contains("trapezius") || k.contains("deltoid")), "{keys:?}");
+    assert!(
+        keys.iter()
+            .any(|k| k.contains("trapezius") || k.contains("deltoid")),
+        "{keys:?}"
+    );
 }
 
 #[test]
 fn auto_reveal_psoas_major() {
     let (st, _) = check_auto_reveal("psoas major");
-    assert!(st.camera.settled().yaw.cos() > 0.0, "the psoas is seen from the front");
+    assert!(
+        st.camera.settled().yaw.cos() > 0.0,
+        "the psoas is seen from the front"
+    );
 }
 
 #[test]
@@ -368,9 +433,17 @@ fn auto_reveal_is_undoable_and_cleared() {
     let biceps = id(&st, "biceps brachii");
     st.apply(Action::Select(biceps));
     end_frame(&mut st, &mut scene2);
-    assert_eq!(st.vis.auto_ghost_count(), 0, "a superficial muscle needs no reveal");
+    assert_eq!(
+        st.vis.auto_ghost_count(),
+        0,
+        "a superficial muscle needs no reveal"
+    );
     st.apply(Action::Undo);
-    assert_eq!(st.vis.auto_ghost_count(), 0, "undo must not restore an old reveal");
+    assert_eq!(
+        st.vis.auto_ghost_count(),
+        0,
+        "undo must not restore an old reveal"
+    );
 
     // "Mostra tutto" clears it.
     let (mut st, _) = check_auto_reveal("diaphragm");
@@ -383,7 +456,8 @@ fn auto_reveal_is_undoable_and_cleared() {
     let mut st2 = state();
     st2.view.viewport = Viewport::full(1440, 900);
     st2.vis.push_undo();
-    st2.vis.set_override(first, crate::state::VisOverride::Visible);
+    st2.vis
+        .set_override(first, crate::state::VisOverride::Visible);
     st2.apply(Action::OpenStructure(id(&st2, "diaphragm")));
     end_frame(&mut st2, &mut scene);
     assert!(st2.vis.auto_ghost_count() > 0);
@@ -436,7 +510,10 @@ fn tap_on_a_muscle_ghosted_by_attachments_keeps_it_selected() {
     st.apply(Action::SetAttachments(true));
     end_frame(&mut st, &mut scene);
     let heads = st.selection_targets();
-    assert!(heads.iter().all(|&h| scene.visibility(h) == V::Ghost), "muscle ghosted");
+    assert!(
+        heads.iter().all(|&h| scene.visibility(h) == V::Ghost),
+        "muscle ghosted"
+    );
     let family = st.attachment_family(biceps);
     let a = st.bounds.union(&heads);
     let vp = Viewport::full(800, 1200);
@@ -445,7 +522,11 @@ fn tap_on_a_muscle_ghosted_by_attachments_keeps_it_selected() {
     cam.frame_now(&a, &vp, &Insets::default());
     let p = cam.project(&vp, a.center()).unwrap();
     let (hit, _) = scene.pick(&cam, &vp, p.x, p.y).expect("hit");
-    assert!(family.contains(&hit), "{:?}", st.content.structure(hit).map(|s| &s.key));
+    assert!(
+        family.contains(&hit),
+        "{:?}",
+        st.content.structure(hit).map(|s| &s.key)
+    );
 }
 
 #[test]
@@ -463,7 +544,9 @@ fn tap_through_auto_reveal_ghosts_reaches_the_deep_structure() {
         if !targets.contains(&s.id) {
             continue;
         }
-        let Some(a) = scene.structure_aabb(s.id) else { continue };
+        let Some(a) = scene.structure_aabb(s.id) else {
+            continue;
+        };
         for i in 0..64 {
             let f = |k: u32| (((i * 7 + k * 13) % 64) as f32 + 0.5) / 64.0;
             let q = a.min + (a.max - a.min) * atlante_core::glam::Vec3::new(f(1), f(2), f(3));
@@ -502,11 +585,13 @@ fn tap_through_auto_reveal_ghosts_reaches_the_deep_structure() {
 
 #[test]
 fn quality_change_applies_live_keeping_selection_visibility_and_camera() {
-    let Some((_a, device, queue)) = pollster::block_on(atlante_render::request_headless_device()) else {
+    let Some((_a, device, queue)) = pollster::block_on(atlante_render::request_headless_device())
+    else {
         eprintln!("SKIPPED: no wgpu adapter available");
         return;
     };
-    let mut r = atlante_render::SceneRenderer::new(&device, &queue, wgpu::TextureFormat::Rgba8Unorm, 1);
+    let mut r =
+        atlante_render::SceneRenderer::new(&device, &queue, wgpu::TextureFormat::Rgba8Unorm, 1);
     let mut app = App::new(
         Pack::from_static(EMBEDDED_PACK).unwrap(),
         AppOptions {
@@ -518,7 +603,10 @@ fn quality_change_applies_live_keeping_selection_visibility_and_camera() {
     .unwrap();
     let frame = |app: &mut App, r: &mut atlante_render::SceneRenderer| {
         let raw = egui::RawInput {
-            screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1440.0, 900.0))),
+            screen_rect: Some(egui::Rect::from_min_size(
+                egui::Pos2::ZERO,
+                egui::vec2(1440.0, 900.0),
+            )),
             ..Default::default()
         };
         let (mut out, _) = app.frame(raw, Some(r));
@@ -549,7 +637,12 @@ fn quality_change_applies_live_keeping_selection_visibility_and_camera() {
     assert!(app.is_reloading(), "a background reload starts");
     assert!(!app.is_loading(), "no loading screen");
     assert!(app.state.lod_reload.is_some());
-    assert!(app.state.ui.toast.as_ref().is_some_and(|t| t.text.contains("qualità 3D")));
+    assert!(app
+        .state
+        .ui
+        .toast
+        .as_ref()
+        .is_some_and(|t| t.text.contains("qualità 3D")));
     guard = 0;
     while app.is_reloading() {
         // The old scene stays drawable meanwhile.
@@ -560,16 +653,31 @@ fn quality_change_applies_live_keeping_selection_visibility_and_camera() {
     }
     assert_eq!(app.lod, 0);
     assert!(app.state.lod_reload.is_none());
-    assert!(r.scene().triangle_count() > tris_light, "the detailed scene is on screen");
+    assert!(
+        r.scene().triangle_count() > tris_light,
+        "the detailed scene is on screen"
+    );
     assert_eq!(app.state.selection, vec![biceps]);
     assert_eq!(app.state.camera.yaw, cam.yaw);
     assert_eq!(app.state.camera.distance, cam.distance);
     let d = app.state.content.structure(deltoid).unwrap();
-    assert_eq!(app.state.effective_visibility(d), V::Hidden, "visibility kept");
+    assert_eq!(
+        app.state.effective_visibility(d),
+        V::Hidden,
+        "visibility kept"
+    );
     for t in app.state.mesh_targets(deltoid) {
-        assert_eq!(r.scene().visibility(t), V::Hidden, "renderer synced after the swap");
+        assert_eq!(
+            r.scene().visibility(t),
+            V::Hidden,
+            "renderer synced after the swap"
+        );
     }
-    assert!(r.scene().selection().iter().all(|s| app.state.selection_targets().contains(s)));
+    assert!(r
+        .scene()
+        .selection()
+        .iter()
+        .all(|s| app.state.selection_targets().contains(s)));
     assert!(!r.scene().selection().is_empty());
     // Back to the same level: nothing to do.
     app.state.apply(Action::SetLod(None)); // automatic = 0 on desktop
@@ -581,7 +689,11 @@ fn quality_change_applies_live_keeping_selection_visibility_and_camera() {
 fn the_skin_comes_with_eyes_and_lips() {
     let mut st = state();
     let find = |st: &AppState, key: &str, side: Side| {
-        let s = st.content.structures.iter().find(|s| s.key == key && s.side == side);
+        let s = st
+            .content
+            .structures
+            .iter()
+            .find(|s| s.key == key && s.side == side);
         s.unwrap_or_else(|| panic!("{key} non trovato")).id
     };
     let mut face: Vec<StructureId> = ["sclera", "iris", "cornea", "choroid"]
@@ -640,10 +752,17 @@ fn the_other_body_replaces_only_its_own_parts() {
     assert!(st.search.search("prostata", 20).iter().all(|h| {
         !matches!(h.target, atlante_core::SearchTarget::Structure(i) if i == prostate)
     }));
-    assert_eq!(st.selection, vec![humerus], "what both bodies have stays selected");
+    assert_eq!(
+        st.selection,
+        vec![humerus],
+        "what both bodies have stays selected"
+    );
     assert!(st.vis.system_on(System::Nervi), "the switches stay");
     assert!(st.persisted().settings.body == Body::Female);
     st.apply(Action::SetBody(Body::Male));
-    assert!(Arc::ptr_eq(&st.content, &male), "the same content comes back");
+    assert!(
+        Arc::ptr_eq(&st.content, &male),
+        "the same content comes back"
+    );
     assert!(st.content.structure(prostate).is_some());
 }

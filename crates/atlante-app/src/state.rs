@@ -353,7 +353,8 @@ impl VisibilityModel {
             m.system.push(s.system);
             m.layer.push(s.layer);
             m.veil.push(is_veiling(s));
-            m.face.push(s.system == System::Organi && is_face_part(&s.key));
+            m.face
+                .push(s.system == System::Organi && is_face_part(&s.key));
             if s.mesh.is_some() {
                 m.max_layer = m.max_layer.max(s.layer);
             }
@@ -863,7 +864,11 @@ impl AppState {
     ) -> (Arc<Content>, Arc<SearchIndex>) {
         bodies[(body == Body::Female) as usize]
             .get_or_insert_with(|| {
-                let c = if all.has_bodies() { Arc::new(all.for_body(body)) } else { all.clone() };
+                let c = if all.has_bodies() {
+                    Arc::new(all.for_body(body))
+                } else {
+                    all.clone()
+                };
                 let search = Arc::new(SearchIndex::build(&c));
                 (c, search)
             })
@@ -892,9 +897,11 @@ impl AppState {
         self.vis = self.vis.carried_to(&content);
         self.content = content;
         self.search = search;
-        self.selection.retain(|&id| self.content.structure(id).is_some());
+        self.selection
+            .retain(|&id| self.content.structure(id).is_some());
         for h in &mut self.history {
-            h.selection.retain(|&id| self.content.structure(id).is_some());
+            h.selection
+                .retain(|&id| self.content.structure(id).is_some());
         }
         self.touch_scene();
     }
@@ -991,10 +998,14 @@ impl AppState {
             .iter()
             .copied()
             .filter(|t| {
-                self.selection.contains(t) || self.content.structure(*t).is_none_or(|s| !is_veiling(s))
+                self.selection.contains(t)
+                    || self.content.structure(*t).is_none_or(|s| !is_veiling(s))
             })
             .collect();
-        if bare.iter().any(|&t| self.content.structure(t).is_some_and(|s| s.mesh.is_some())) {
+        if bare
+            .iter()
+            .any(|&t| self.content.structure(t).is_some_and(|s| s.mesh.is_some()))
+        {
             bare
         } else {
             all
@@ -1170,14 +1181,56 @@ pub(crate) mod tests {
     pub(crate) fn content() -> Content {
         let mut s = vec![
             st(0, "humerus", "Omero", System::Ossa, Side::Left),
-            st(1, "biceps brachii", "Bicipite brachiale", System::Muscoli, Side::Left),
-            st(2, "long head of biceps brachii", "Capo lungo", System::Muscoli, Side::Left),
-            st(3, "short head of biceps brachii", "Capo breve", System::Muscoli, Side::Left),
-            st(4, "triceps brachii", "Tricipite brachiale", System::Muscoli, Side::Left),
+            st(
+                1,
+                "biceps brachii",
+                "Bicipite brachiale",
+                System::Muscoli,
+                Side::Left,
+            ),
+            st(
+                2,
+                "long head of biceps brachii",
+                "Capo lungo",
+                System::Muscoli,
+                Side::Left,
+            ),
+            st(
+                3,
+                "short head of biceps brachii",
+                "Capo breve",
+                System::Muscoli,
+                Side::Left,
+            ),
+            st(
+                4,
+                "triceps brachii",
+                "Tricipite brachiale",
+                System::Muscoli,
+                Side::Left,
+            ),
             st(5, "brachialis", "Brachiale", System::Muscoli, Side::Left),
-            st(6, "brachial fascia", "Fascia brachiale", System::Muscoli, Side::Left),
-            st(7, "radial nerve", "Nervo radiale", System::Nervi, Side::Left),
-            st(8, "biceps brachii", "Bicipite brachiale", System::Muscoli, Side::Right),
+            st(
+                6,
+                "brachial fascia",
+                "Fascia brachiale",
+                System::Muscoli,
+                Side::Left,
+            ),
+            st(
+                7,
+                "radial nerve",
+                "Nervo radiale",
+                System::Nervi,
+                Side::Left,
+            ),
+            st(
+                8,
+                "biceps brachii",
+                "Bicipite brachiale",
+                System::Muscoli,
+                Side::Right,
+            ),
         ];
         s[0].layer = 2;
         s[5].layer = 1;
@@ -1239,10 +1292,23 @@ pub(crate) mod tests {
     #[test]
     fn veils_are_fasciae_and_aponeuroses_not_the_tensor_fasciae_latae() {
         let mk = |key: &str| st(0, key, key, System::Muscoli, Side::Left);
-        for k in ["fascia lata", "brachial fascia", "palmar aponeurosis", "superficial layer of temporal fascia", "renal fascia", "fibrous pericardium", "subcutaneous tissue of thigh"] {
+        for k in [
+            "fascia lata",
+            "brachial fascia",
+            "palmar aponeurosis",
+            "superficial layer of temporal fascia",
+            "renal fascia",
+            "fibrous pericardium",
+            "subcutaneous tissue of thigh",
+        ] {
             assert!(is_veiling(&mk(k)), "{k}");
         }
-        for k in ["tensor fasciae latae", "biceps brachii", "sclera", "subcutaneous olecranon bursa"] {
+        for k in [
+            "tensor fasciae latae",
+            "biceps brachii",
+            "sclera",
+            "subcutaneous olecranon bursa",
+        ] {
             assert!(!is_veiling(&mk(k)), "{k}");
         }
     }
@@ -1297,14 +1363,22 @@ pub(crate) mod tests {
         m.ghost_others(&[StructureId(5)]);
         assert_eq!(m.effective(StructureId(5)), Visibility::Visible);
         assert_eq!(m.effective(StructureId(0)), Visibility::Ghost);
-        assert_eq!(m.effective(StructureId(7)), Visibility::Hidden, "hidden stays hidden");
+        assert_eq!(
+            m.effective(StructureId(7)),
+            Visibility::Hidden,
+            "hidden stays hidden"
+        );
         m.show_all();
         m.set_peel(1);
         assert_eq!(m.effective(StructureId(2)), Visibility::Hidden);
         assert_eq!(m.effective(StructureId(5)), Visibility::Visible);
         m.set_peel(99);
         assert_eq!(m.peel(), 2);
-        assert_eq!(m.effective(StructureId(0)), Visibility::Visible, "bones last");
+        assert_eq!(
+            m.effective(StructureId(0)),
+            Visibility::Visible,
+            "bones last"
+        );
         m.set_peel(0);
         m.set_system(System::Nervi, true);
         assert_eq!(m.effective(StructureId(7)), Visibility::Visible);

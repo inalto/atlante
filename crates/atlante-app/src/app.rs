@@ -126,7 +126,9 @@ pub struct App {
 
 impl App {
     pub fn new(pack: Pack, opts: AppOptions) -> Result<Self, String> {
-        let content: Content = pack.content().map_err(|e| format!("contenuti del pack: {e}"))?;
+        let content: Content = pack
+            .content()
+            .map_err(|e| format!("contenuti del pack: {e}"))?;
         let content = Arc::new(content);
         let persisted: Persisted = opts.storage.load();
         let lod = opts
@@ -299,13 +301,25 @@ impl App {
     /// rim of the UX spec around it. Selection is still shown by shape (the
     /// double rim), never by colour alone.
     pub fn outline_colors(&self) -> OutlineColors {
-        outline_colors_for(if self.is_dark() { &Palette::DARK } else { &Palette::LIGHT })
+        outline_colors_for(if self.is_dark() {
+            &Palette::DARK
+        } else {
+            &Palette::LIGHT
+        })
     }
 
     /// Background colour behind the UI while nothing 3D is drawn.
     pub fn clear_color(&self) -> [f32; 3] {
-        let c = if self.is_dark() { Palette::DARK.bg0 } else { Palette::LIGHT.bg0 };
-        [c.r() as f32 / 255.0, c.g() as f32 / 255.0, c.b() as f32 / 255.0]
+        let c = if self.is_dark() {
+            Palette::DARK.bg0
+        } else {
+            Palette::LIGHT.bg0
+        };
+        [
+            c.r() as f32 / 255.0,
+            c.g() as f32 / 255.0,
+            c.b() as f32 / 255.0,
+        ]
     }
 
     fn update_tokens(&mut self, raw: &egui::RawInput) {
@@ -427,7 +441,12 @@ impl App {
             return;
         }
         self.synced_rev = self.state.scene_rev;
-        r.set_realistic(self.state.settings.realistic.unwrap_or_else(default_realistic));
+        r.set_realistic(
+            self.state
+                .settings
+                .realistic
+                .unwrap_or_else(default_realistic),
+        );
         sync_scene(&self.state, r.scene_mut());
     }
 
@@ -466,14 +485,15 @@ pub(crate) fn sync_scene(st: &AppState, scene: &mut Scene) {
             .copied()
             .filter(|id| st.bounds.patches.contains_key(id))
             .collect();
-        let footprint_bones: std::collections::HashSet<_> = if owners.is_empty() || st.movement.is_some() {
-            Default::default()
-        } else {
-            st.bounds
-                .bones_under_patches(&content, &owners, 0.004)
-                .into_iter()
-                .collect()
-        };
+        let footprint_bones: std::collections::HashSet<_> =
+            if owners.is_empty() || st.movement.is_some() {
+                Default::default()
+            } else {
+                st.bounds
+                    .bones_under_patches(&content, &owners, 0.004)
+                    .into_iter()
+                    .collect()
+            };
         scene.set_pick_ghosts(st.settings.pick_ghosts);
         for s in &content.structures {
             let mut v = st.effective_visibility(s);
@@ -496,7 +516,12 @@ pub(crate) fn sync_scene(st: &AppState, scene: &mut Scene) {
             }
         }
         // The other body's structures are in the scene too.
-        for s in st.all.structures.iter().filter(|s| s.body == Some(st.settings.body.other())) {
+        for s in st
+            .all
+            .structures
+            .iter()
+            .filter(|s| s.body == Some(st.settings.body.other()))
+        {
             scene.set_visibility(s.id, Visibility::Hidden);
             scene.set_highlight(s.id, None);
             scene.show_attachments(s.id, false);
@@ -562,9 +587,9 @@ impl Gpu {
             .create_command_encoder(&wgpu::CommandEncoderDescriptor {
                 label: Some("atlante frame"),
             });
-        let extra = self
-            .egui
-            .update_buffers(&self.device, &self.queue, &mut encoder, &jobs, &screen);
+        let extra =
+            self.egui
+                .update_buffers(&self.device, &self.queue, &mut encoder, &jobs, &screen);
         debug_assert!(extra.is_empty());
         if app.is_loading() {
             let c = app.clear_color();
@@ -642,9 +667,17 @@ fn srgb_to_linear(c: f32) -> f32 {
 /// muscles it would vanish next to the dark rim, so the 3D rim always uses
 /// the bright amber (#FFB84D, the dark theme's `selection`).
 pub(crate) fn outline_colors_for(pal: &Palette) -> OutlineColors {
-    let c = if pal.dark { pal.selection } else { Palette::DARK.selection };
+    let c = if pal.dark {
+        pal.selection
+    } else {
+        Palette::DARK.selection
+    };
     OutlineColors {
-        inner: [c.r() as f32 / 255.0, c.g() as f32 / 255.0, c.b() as f32 / 255.0],
+        inner: [
+            c.r() as f32 / 255.0,
+            c.g() as f32 / 255.0,
+            c.b() as f32 / 255.0,
+        ],
         outer: atlante_render::renderer::OUTLINE_DARK,
     }
 }

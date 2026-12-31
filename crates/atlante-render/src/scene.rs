@@ -223,7 +223,11 @@ fn natural_tint(tissue: Tissue, system: System, key: &str) -> [f32; 3] {
         Tissue::Muscle | Tissue::Bone | Tissue::Vessel | Tissue::Nerve | Tissue::Tendon => 0.6,
         _ => 0.15,
     };
-    vary(crate::material::natural_color(tissue, system, key), h, amount)
+    vary(
+        crate::material::natural_color(tissue, system, key),
+        h,
+        amount,
+    )
 }
 
 fn vary(color: [f32; 3], h: u64, amount: f32) -> [f32; 3] {
@@ -355,7 +359,12 @@ impl SceneBuilder {
         let mut jobs = Vec::new();
         let mut attach_jobs = Vec::new();
         let shell = |side| {
-            let part = |key| content.structures.iter().find(|s| s.side == side && s.key == key);
+            let part = |key| {
+                content
+                    .structures
+                    .iter()
+                    .find(|s| s.side == side && s.key == key)
+            };
             Some([part("sclera")?.id, part("iris")?.id])
         };
         for s in &content.structures {
@@ -626,7 +635,9 @@ impl Scene {
                 && !k.contains("valve")
             {
                 walls.push((range, k.contains("right ventricle")));
-            } else if (!k.contains("branch") || k.starts_with("circumflex")) && CORONARY.iter().any(|w| k.contains(w)) {
+            } else if (!k.contains("branch") || k.starts_with("circumflex"))
+                && CORONARY.iter().any(|w| k.contains(w))
+            {
                 for p in self.positions[range].iter().step_by(3) {
                     grid.entry(cell((*p).into())).or_default().push((*p).into());
                 }
@@ -1068,7 +1079,8 @@ impl Scene {
     /// The clear media of the eye let the ray through to what is seen behind
     /// them, and are hit only when nothing is.
     pub fn pick_ray(&self, ray: &Ray) -> Option<(StructureId, f32)> {
-        self.pick_among(ray, false).or_else(|| self.pick_among(ray, true))
+        self.pick_among(ray, false)
+            .or_else(|| self.pick_among(ray, true))
     }
 
     fn pick_among(&self, ray: &Ray, clear: bool) -> Option<(StructureId, f32)> {
@@ -1200,7 +1212,10 @@ impl Scene {
                 if rem < n {
                     let first = self.objects[o as usize].indices.start as usize + rem as usize * 3;
                     let vi = |j: usize| self.indices[first + j] as usize;
-                    let p = (0..3).map(|j| Vec3::from(self.positions[vi(j)])).sum::<Vec3>() / 3.0;
+                    let p = (0..3)
+                        .map(|j| Vec3::from(self.positions[vi(j)]))
+                        .sum::<Vec3>()
+                        / 3.0;
                     let nrm = (0..3)
                         .map(|j| {
                             let q = self.normals[vi(j)];
@@ -1226,7 +1241,9 @@ impl Scene {
         // Evenly thinned to the wanted count.
         if points.len() > max_samples {
             let n = points.len();
-            points = (0..max_samples).map(|i| points[i * n / max_samples]).collect();
+            points = (0..max_samples)
+                .map(|i| points[i * n / max_samples])
+                .collect();
         }
         // Candidate occluders: visible structure meshes (not targets) whose
         // box meets the box spanned by the eye and the sample points.
@@ -1235,7 +1252,8 @@ impl Scene {
         for &p in &points {
             span.extend(p);
         }
-        let overlaps = |a: &Aabb| (0..3).all(|i| a.min[i] <= span.max[i] && span.min[i] <= a.max[i]);
+        let overlaps =
+            |a: &Aabb| (0..3).all(|i| a.min[i] <= span.max[i] && span.min[i] <= a.max[i]);
         let cands: Vec<u32> = (0..self.objects.len() as u32)
             .filter(|&o| {
                 let obj = &self.objects[o as usize];
@@ -1268,7 +1286,9 @@ impl Scene {
                 }
             }
             if !hidden {
-                hidden = known.iter().any(|&o| self.object_hit_before(o, &ray, max_t));
+                hidden = known
+                    .iter()
+                    .any(|&o| self.object_hit_before(o, &ray, max_t));
             }
             if hidden {
                 out.occluded += 1;
@@ -1278,7 +1298,10 @@ impl Scene {
                 break;
             }
         }
-        out.occluders = known.iter().map(|&o| self.objects[o as usize].owner).collect();
+        out.occluders = known
+            .iter()
+            .map(|&o| self.objects[o as usize].owner)
+            .collect();
         out.occluders.sort_by_key(|id| id.0);
         out.occluders.dedup();
         out
@@ -1507,7 +1530,10 @@ mod tests {
             sc.texels[((y * TEXTURE_WIDTH + x) * 4 + 3) as usize]
         };
         assert_ne!(flag(&sc, retina) & flags::DARK, 0);
-        assert_eq!(flag(&sc, cornea) & (flags::DARK | flags::CLEAR), flags::CLEAR);
+        assert_eq!(
+            flag(&sc, cornea) & (flags::DARK | flags::CLEAR),
+            flags::CLEAR
+        );
         for part in shell {
             sc.set_visibility(part, Visibility::Hidden);
             assert_eq!(flag(&sc, retina) & flags::DARK, 0, "texel rewritten");
@@ -1530,7 +1556,11 @@ mod tests {
             "a selected ghost is still hit"
         );
         sc.set_visibility(synthetic::FRONT_SPHERE, Visibility::Hidden);
-        assert_eq!(sc.pick_ray(&ray).unwrap().0, synthetic::BACK_BOX, "hidden never");
+        assert_eq!(
+            sc.pick_ray(&ray).unwrap().0,
+            synthetic::BACK_BOX,
+            "hidden never"
+        );
     }
 
     #[test]
@@ -1564,7 +1594,11 @@ mod tests {
         let o = sc.occlusion_limited(&cam, &vp, &vp, &[synthetic::FRONT_SPHERE], 64, 0);
         assert!(o.gave_up && o.samples < 64, "{o:?}");
         // Unknown / meshless targets: nothing to test.
-        assert_eq!(sc.occlusion(&cam, &vp, &vp, &[synthetic::GROUP], 64).samples, 0);
+        assert_eq!(
+            sc.occlusion(&cam, &vp, &vp, &[synthetic::GROUP], 64)
+                .samples,
+            0
+        );
     }
 
     #[test]

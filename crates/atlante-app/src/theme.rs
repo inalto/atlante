@@ -177,12 +177,14 @@ impl Palette {
 
     /// `accent` at low opacity, for selected rows and active nav items.
     pub fn accent_soft(&self) -> Color32 {
-        self.accent.gamma_multiply(if self.dark { 0.18 } else { 0.14 })
+        self.accent
+            .gamma_multiply(if self.dark { 0.18 } else { 0.14 })
     }
 
     /// `selection` at low opacity (selected structure row background).
     pub fn selection_soft(&self) -> Color32 {
-        self.selection.gamma_multiply(if self.dark { 0.16 } else { 0.12 })
+        self.selection
+            .gamma_multiply(if self.dark { 0.16 } else { 0.12 })
     }
 }
 
@@ -294,12 +296,18 @@ impl Tokens {
     /// (bounded) with the text-size setting, see [`Tokens::icon_scale`].
     /// Use [`Tokens::icon_font_fixed`] inside fixed-size chrome.
     pub fn icon_font(&self, px: f32) -> FontId {
-        FontId::new(px * self.icon_scale(), FontFamily::Name(family::ICON.into()))
+        FontId::new(
+            px * self.icon_scale(),
+            FontFamily::Name(family::ICON.into()),
+        )
     }
 
     /// Filled Phosphor icons (e.g. a filled star), scaled like [`Tokens::icon_font`].
     pub fn icon_fill_font(&self, px: f32) -> FontId {
-        FontId::new(px * self.icon_scale(), FontFamily::Name(family::ICON_FILL.into()))
+        FontId::new(
+            px * self.icon_scale(),
+            FontFamily::Name(family::ICON_FILL.into()),
+        )
     }
 
     /// Icon at an exact size (navigation bar, floating buttons: chrome
@@ -642,17 +650,44 @@ mod tests {
                 // text3 carries 12-pt captions and section headers: body ratio.
                 check(&mut fails, th, &format!("text3/{n}"), p.text3, bg, BODY);
                 check(&mut fails, th, &format!("accent/{n}"), p.accent, bg, BODY);
-                check(&mut fails, th, &format!("selection/{n}"), p.selection, bg, BODY);
+                check(
+                    &mut fails,
+                    th,
+                    &format!("selection/{n}"),
+                    p.selection,
+                    bg,
+                    BODY,
+                );
                 check(&mut fails, th, &format!("danger/{n}"), p.danger, bg, BODY);
                 check(&mut fails, th, &format!("success/{n}"), p.success, bg, BODY);
                 check(&mut fails, th, &format!("border/{n}"), p.border, bg, LARGE);
                 for sys in System::ALL {
-                    let t = Tokens { pal: p, ..Tokens::default() };
-                    check(&mut fails, th, &format!("system {sys:?}/{n}"), t.system_color(sys), bg, LARGE);
+                    let t = Tokens {
+                        pal: p,
+                        ..Tokens::default()
+                    };
+                    check(
+                        &mut fails,
+                        th,
+                        &format!("system {sys:?}/{n}"),
+                        t.system_color(sys),
+                        bg,
+                        LARGE,
+                    );
                 }
                 for r in [Role::Agonist, Role::Synergist, Role::Antagonist] {
-                    let t = Tokens { pal: p, ..Tokens::default() };
-                    check(&mut fails, th, &format!("role {r:?}/{n}"), t.role_color(r), bg, LARGE);
+                    let t = Tokens {
+                        pal: p,
+                        ..Tokens::default()
+                    };
+                    check(
+                        &mut fails,
+                        th,
+                        &format!("role {r:?}/{n}"),
+                        t.role_color(r),
+                        bg,
+                        LARGE,
+                    );
                 }
             }
             // The highest surface (pressed / hovered controls).
@@ -661,7 +696,14 @@ mod tests {
             check(&mut fails, th, "text3/bg3", p.text3, p.bg3, LARGE);
             check(&mut fails, th, "border/bg3", p.border, p.bg3, LARGE);
             // Filled accent buttons and chips.
-            check(&mut fails, th, "on_accent/accent", p.on_accent, p.accent, BODY);
+            check(
+                &mut fails,
+                th,
+                "on_accent/accent",
+                p.on_accent,
+                p.accent,
+                BODY,
+            );
             // Floating controls over the 3D view (translucent over both
             // extremes of the background gradient).
             for under in [p.bg0, p.bg3] {
@@ -672,25 +714,65 @@ mod tests {
             // Soft tints behind selected rows and active chips.
             for (n, bg) in surfaces {
                 let acc = over(p.accent_soft(), bg);
-                check(&mut fails, th, &format!("text/accent_soft@{n}"), p.text, acc, BODY);
-                check(&mut fails, th, &format!("text2/accent_soft@{n}"), p.text2, acc, BODY);
+                check(
+                    &mut fails,
+                    th,
+                    &format!("text/accent_soft@{n}"),
+                    p.text,
+                    acc,
+                    BODY,
+                );
+                check(
+                    &mut fails,
+                    th,
+                    &format!("text2/accent_soft@{n}"),
+                    p.text2,
+                    acc,
+                    BODY,
+                );
                 let sel = over(p.selection_soft(), bg);
-                check(&mut fails, th, &format!("text/selection_soft@{n}"), p.text, sel, BODY);
-                check(&mut fails, th, &format!("text2/selection_soft@{n}"), p.text2, sel, BODY);
+                check(
+                    &mut fails,
+                    th,
+                    &format!("text/selection_soft@{n}"),
+                    p.text,
+                    sel,
+                    BODY,
+                );
+                check(
+                    &mut fails,
+                    th,
+                    &format!("text2/selection_soft@{n}"),
+                    p.text2,
+                    sel,
+                    BODY,
+                );
             }
         }
-        assert!(fails.is_empty(), "WCAG failures:
-{}", fails.join("
-"));
+        assert!(
+            fails.is_empty(),
+            "WCAG failures:
+{}",
+            fails.join(
+                "
+"
+            )
+        );
     }
 
     #[test]
     fn icons_scale_with_text_but_bounded() {
-        let at = |s: f32| Tokens { text_scale: s, ..Tokens::default() };
+        let at = |s: f32| Tokens {
+            text_scale: s,
+            ..Tokens::default()
+        };
         assert_eq!(at(1.0).icon_font(20.0).size, 20.0);
         assert!((at(1.2).icon_font(20.0).size - 24.0).abs() < 1e-4);
         assert_eq!(at(2.0).icon_font(20.0).size, 30.0, "capped at 150 %");
-        assert!((at(0.85).icon_font(20.0).size - 18.0).abs() < 1e-4, "floor 90 %");
+        assert!(
+            (at(0.85).icon_font(20.0).size - 18.0).abs() < 1e-4,
+            "floor 90 %"
+        );
         assert_eq!(at(2.0).icon_font_fixed(24.0).size, 24.0);
     }
 

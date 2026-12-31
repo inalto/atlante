@@ -6,7 +6,9 @@
 //! ```
 
 use crate::settings::{FavoriteRef, NameLang};
-use crate::state::{AppState, ContextMenu, HistoryEntry, MovementView, Screen, SheetDetent, VisOverride};
+use crate::state::{
+    AppState, ContextMenu, HistoryEntry, MovementView, Screen, SheetDetent, VisOverride,
+};
 use crate::theme::ThemePref;
 use atlante_core::{Aabb, Role, Side, StructureId, System};
 use atlante_render::{Scene, ViewPreset, Visibility};
@@ -117,7 +119,8 @@ pub const REVEAL_TURN_CONTEXT: f32 = 2.2;
 const HISTORY_LIMIT: usize = 50;
 /// Toast for Isola / Nascondi / Sfuma / Inquadra on a structure that has no
 /// mesh in the Z-Anatomy models.
-pub const NO_MODEL_TOAST: &str = "Senza modello 3D: questa struttura non si può mostrare nella vista";
+pub const NO_MODEL_TOAST: &str =
+    "Senza modello 3D: questa struttura non si può mostrare nella vista";
 
 fn scale_about_center(a: &Aabb, k: f32) -> Aabb {
     if a.is_empty() {
@@ -429,7 +432,8 @@ impl AppState {
             .iter()
             .copied()
             .filter(|&t| {
-                self.vis.effective(t) == Visibility::Hidden && self.bounds.structures.contains_key(&t)
+                self.vis.effective(t) == Visibility::Hidden
+                    && self.bounds.structures.contains_key(&t)
             })
             .collect();
         if hidden.is_empty() {
@@ -514,7 +518,8 @@ impl AppState {
             if !o2.gave_up && o2.samples * 2 >= occ.samples {
                 // A turned view shows more around it: the bones it lies on.
                 let wide = scale_about_center(&self.bounds.union(&targets), REVEAL_TURN_CONTEXT);
-                self.camera.focus_on_from(&wide, &vp, &insets, alt.yaw, alt.pitch);
+                self.camera
+                    .focus_on_from(&wide, &vp, &insets, alt.yaw, alt.pitch);
                 if self.settings.reduce_motion {
                     self.camera.finish_animation();
                 }
@@ -769,9 +774,10 @@ mod tests {
         a.bounds.loaded = true;
         for s in &a.content.clone().structures {
             let c = Vec3::new(s.id.0 as f32 * 0.1, 1.0, 0.0);
-            a.bounds
-                .structures
-                .insert(s.id, Aabb::new(c - Vec3::splat(0.05), c + Vec3::splat(0.05)));
+            a.bounds.structures.insert(
+                s.id,
+                Aabb::new(c - Vec3::splat(0.05), c + Vec3::splat(0.05)),
+            );
         }
         a.bounds.scene = a.bounds.union(a.vis.ids());
         a
@@ -785,7 +791,11 @@ mod tests {
         assert_eq!(a.selection, vec![StructureId(1)]);
         assert!(a.scene_rev > rev);
         a.apply(Action::Isolate);
-        assert_eq!(a.vis.effective(StructureId(2)), V::Visible, "heads of the group");
+        assert_eq!(
+            a.vis.effective(StructureId(2)),
+            V::Visible,
+            "heads of the group"
+        );
         assert_eq!(a.vis.effective(StructureId(0)), V::Hidden);
         a.apply(Action::Undo);
         assert_eq!(a.vis.effective(StructureId(0)), V::Visible);
@@ -812,26 +822,51 @@ mod tests {
         for s in &a.content.clone().structures {
             if s.mesh.is_some() {
                 let p = Vec3::new(s.id.0 as f32 * 0.1, 1.0, 0.0);
-                a.bounds
-                    .structures
-                    .insert(s.id, Aabb::new(p - Vec3::splat(0.05), p + Vec3::splat(0.05)));
+                a.bounds.structures.insert(
+                    s.id,
+                    Aabb::new(p - Vec3::splat(0.05), p + Vec3::splat(0.05)),
+                );
             }
         }
         assert!(!a.has_model(StructureId(5)));
-        assert!(a.has_model(StructureId(1)), "a group with meshed heads has a model");
-        assert_eq!(a.find_structure("brachialis"), Some(StructureId(5)), "still found by key");
+        assert!(
+            a.has_model(StructureId(1)),
+            "a group with meshed heads has a model"
+        );
+        assert_eq!(
+            a.find_structure("brachialis"),
+            Some(StructureId(5)),
+            "still found by key"
+        );
         a.apply(Action::OpenStructure(StructureId(5)));
         assert_eq!(a.selection, vec![StructureId(5)]);
         assert!(!a.camera.is_animating(), "nothing to frame");
-        for act in [Action::Isolate, Action::GhostOthers, Action::Hide, Action::Focus] {
+        for act in [
+            Action::Isolate,
+            Action::GhostOthers,
+            Action::Hide,
+            Action::Focus,
+        ] {
             a.ui.toast = None;
             a.apply(act.clone());
-            assert_eq!(a.ui.toast.as_ref().map(|t| t.text.as_str()), Some(NO_MODEL_TOAST), "{act:?}");
+            assert_eq!(
+                a.ui.toast.as_ref().map(|t| t.text.as_str()),
+                Some(NO_MODEL_TOAST),
+                "{act:?}"
+            );
             assert!(!a.vis.can_undo(), "{act:?} changed the visibility");
             assert!(!a.camera.is_animating(), "{act:?}");
         }
-        assert_eq!(a.vis.effective(StructureId(0)), V::Visible, "nothing hidden around it");
-        assert_eq!(a.selection, vec![StructureId(5)], "Nascondi keeps the selection");
+        assert_eq!(
+            a.vis.effective(StructureId(0)),
+            V::Visible,
+            "nothing hidden around it"
+        );
+        assert_eq!(
+            a.selection,
+            vec![StructureId(5)],
+            "Nascondi keeps the selection"
+        );
     }
 
     #[test]
@@ -909,7 +944,10 @@ mod tests {
         assert!(a.persist_dirty);
         a.apply(Action::ToggleFavorite(StructureId(1)));
         assert!(a.is_favorite(StructureId(1)));
-        assert!(!a.is_favorite(StructureId(8)), "other side is a different favourite");
+        assert!(
+            !a.is_favorite(StructureId(8)),
+            "other side is a different favourite"
+        );
         a.apply(Action::ToggleFavorite(StructureId(1)));
         assert!(a.favorites.is_empty());
     }

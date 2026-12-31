@@ -711,7 +711,12 @@ mod tests {
         let v = Vec3::new;
         assert!(pigment(v(0.004, 0.785, 0.01)) > 0.95);
         assert!(pigment(v(0.0, 0.790, -0.055)) > 0.95);
-        for p in [v(0.0176, 0.79, 0.0), v(0.02, 0.84, 0.05), v(0.0, 0.84, 0.066), v(0.0, 0.74, -0.03)] {
+        for p in [
+            v(0.0176, 0.79, 0.0),
+            v(0.02, 0.84, 0.05),
+            v(0.0, 0.84, 0.066),
+            v(0.0, 0.74, -0.03),
+        ] {
             assert_eq!(pigment(p), 0.0, "{p}");
         }
         // Vagina at mid length: front, lumen, side, back.

@@ -180,9 +180,10 @@ fn female_tissue(o: &crate::raw::RawObject, t: Tissue) -> Tissue {
         return t;
     }
     match (t, o.base.to_lowercase().as_str()) {
-        (Tissue::Mucosa, "anterior wall of vagina" | "posterior wall of vagina" | "vaginal fornix") => {
-            Tissue::Vagina
-        }
+        (
+            Tissue::Mucosa,
+            "anterior wall of vagina" | "posterior wall of vagina" | "vaginal fornix",
+        ) => Tissue::Vagina,
         // As in the male body.
         (Tissue::Mucosa, "parietal peritoneum") => Tissue::Serosa,
         (

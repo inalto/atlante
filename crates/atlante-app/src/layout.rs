@@ -97,11 +97,7 @@ pub fn detent_height(d: SheetDetent, body: f32) -> f32 {
 pub fn snap_detent(height: f32, velocity: f32, body: f32) -> SheetDetent {
     let hs = sheet_heights(body);
     let nearest = (0..3)
-        .min_by(|&a, &b| {
-            (hs[a] - height)
-                .abs()
-                .total_cmp(&(hs[b] - height).abs())
-        })
+        .min_by(|&a, &b| (hs[a] - height).abs().total_cmp(&(hs[b] - height).abs()))
         .unwrap_or(0);
     const FLING: f32 = 600.0;
     let idx = if velocity.abs() > FLING {
@@ -201,10 +197,8 @@ pub fn compute(inp: &LayoutInput) -> ShellLayout {
             let body = (bar_top - safe.top()).max(0.0);
             out.sheet_body = body;
             let h = inp.sheet_height.clamp(0.0, body);
-            let sheet = Rect::from_min_max(
-                pos2(safe.left(), bar_top - h),
-                pos2(safe.right(), bar_top),
-            );
+            let sheet =
+                Rect::from_min_max(pos2(safe.left(), bar_top - h), pos2(safe.right(), bar_top));
             out.sheet = Some(sheet);
             // The 3D view extends under the status bar and the sheet.
             out.viewport = Rect::from_min_max(screen.min, pos2(screen.right(), bar_top));
@@ -263,7 +257,8 @@ pub fn compute(inp: &LayoutInput) -> ShellLayout {
                 out.right_pane = Some(rp);
                 right = rp.left();
             }
-            out.viewport = Rect::from_min_max(pos2(left, screen.top()), pos2(right, screen.bottom()));
+            out.viewport =
+                Rect::from_min_max(pos2(left, screen.top()), pos2(right, screen.bottom()));
             out.free = Rect::from_min_max(
                 pos2(left, safe.top() + dim::TOOLBAR + m),
                 pos2(right, safe.bottom() - 56.0),
@@ -341,7 +336,10 @@ mod tests {
     #[test]
     fn size_classes() {
         assert_eq!(SizeClass::from_size(390.0, 844.0), SizeClass::Compact);
-        assert_eq!(SizeClass::from_size(844.0, 390.0), SizeClass::PhoneLandscape);
+        assert_eq!(
+            SizeClass::from_size(844.0, 390.0),
+            SizeClass::PhoneLandscape
+        );
         assert_eq!(SizeClass::from_size(599.0, 900.0), SizeClass::Compact);
         assert_eq!(SizeClass::from_size(600.0, 900.0), SizeClass::Medium);
         assert_eq!(SizeClass::from_size(820.0, 1180.0), SizeClass::Medium);
@@ -425,7 +423,11 @@ mod tests {
         i.safe = Rect::from_min_max(pos2(0.0, 47.0), pos2(390.0, 810.0));
         let l = compute(&i);
         assert_eq!(l.bottom_bar.unwrap().top(), 810.0 - dim::BOTTOM_BAR);
-        assert_eq!(l.bottom_bar.unwrap().bottom(), 844.0, "bar background fills the home indicator");
+        assert_eq!(
+            l.bottom_bar.unwrap().bottom(),
+            844.0,
+            "bar background fills the home indicator"
+        );
         assert!(l.free.top() >= 47.0);
     }
 

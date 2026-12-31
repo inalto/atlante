@@ -32,9 +32,9 @@
 //!
 //! Example: `select:biceps brachii;isolate;attachments:on;sheet:full`.
 
+use crate::settings::NameLang;
 use crate::state::{BrowseTab, MoreTab, Screen, SheetDetent, StudyTab};
 use crate::theme::ThemePref;
-use crate::settings::NameLang;
 use atlante_core::System;
 use atlante_render::ViewPreset;
 
@@ -61,7 +61,10 @@ pub enum Cmd {
     Layer(u8),
     System(System, bool),
     Fasciae(bool),
-    Movement { joint: String, movement: String },
+    Movement {
+        joint: String,
+        movement: String,
+    },
     MovementOff,
     Sheet(SheetDetent),
     Panel(bool),
@@ -113,7 +116,10 @@ fn parse_one(cmd: &str) -> Result<Cmd, String> {
         Some((n, a)) => (n.trim().to_lowercase(), Some(a.trim())),
         None => (cmd.trim().to_lowercase(), None),
     };
-    let need = |what: &str| arg.filter(|a| !a.is_empty()).ok_or(format!("«{name}» richiede {what}"));
+    let need = |what: &str| {
+        arg.filter(|a| !a.is_empty())
+            .ok_or(format!("«{name}» richiede {what}"))
+    };
     Ok(match name.as_str() {
         "select" => Cmd::Select(need("una chiave")?.to_owned()),
         "add" => Cmd::Add(need("una chiave")?.to_owned()),
@@ -173,7 +179,9 @@ fn parse_one(cmd: &str) -> Result<Cmd, String> {
             if a.eq_ignore_ascii_case("off") {
                 Cmd::MovementOff
             } else {
-                let (j, m) = a.split_once('/').ok_or("movement:<articolazione>/<movimento>")?;
+                let (j, m) = a
+                    .split_once('/')
+                    .ok_or("movement:<articolazione>/<movimento>")?;
                 Cmd::Movement {
                     joint: j.trim().to_owned(),
                     movement: m.trim().to_owned(),
@@ -236,7 +244,8 @@ fn parse_one(cmd: &str) -> Result<Cmd, String> {
         ),
         "back" => Cmd::Back,
         "update" => Cmd::Update(
-            crate::update::Version::parse(need("una versione")?).ok_or("update: versione non valida")?,
+            crate::update::Version::parse(need("una versione")?)
+                .ok_or("update: versione non valida")?,
         ),
         o => return Err(format!("comando sconosciuto «{o}»")),
     })
@@ -291,14 +300,21 @@ mod tests {
         assert_eq!(v[5], Cmd::View(ViewPreset::Top));
         assert_eq!(v[6], Cmd::Lang(NameLang::La));
         assert_eq!(parse("").unwrap(), vec![]);
-        assert_eq!(parse("select:biceps brachii|r").unwrap(), vec![Cmd::Select("biceps brachii|r".into())]);
+        assert_eq!(
+            parse("select:biceps brachii|r").unwrap(),
+            vec![Cmd::Select("biceps brachii|r".into())]
+        );
     }
 
     #[test]
     fn rejects_bad_input() {
         assert_eq!(
             parse("add:iris;zoom:2.5;orbit:-30, 10").unwrap(),
-            vec![Cmd::Add("iris".into()), Cmd::Zoom(2.5), Cmd::Orbit(-30.0, 10.0)]
+            vec![
+                Cmd::Add("iris".into()),
+                Cmd::Zoom(2.5),
+                Cmd::Orbit(-30.0, 10.0)
+            ]
         );
         for bad in ["explode", "zoom:0", "zoom:x", "orbit:3"] {
             assert!(parse(bad).is_err(), "{bad}");

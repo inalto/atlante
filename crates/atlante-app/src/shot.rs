@@ -115,7 +115,9 @@ impl Runner {
                             .app
                             .shell
                             .last_layout
-                            .map_or(egui::pos2(vp.width / 2.0, vp.height / 2.0), |l| l.free.center());
+                            .map_or(egui::pos2(vp.width / 2.0, vp.height / 2.0), |l| {
+                                l.free.center()
+                            });
                         let k = st.view.pixels_per_point;
                         st.camera.zoom_at(1.0 / x, free.x * k, free.y * k, &vp);
                     }
@@ -197,7 +199,10 @@ impl Runner {
                     .shell
                     .last_layout
                     .map_or(egui::pos2(100.0, 100.0), |l| l.free.center());
-                Action::OpenContextMenu { target: id, pos: free }
+                Action::OpenContextMenu {
+                    target: id,
+                    pos: free,
+                }
             }
             Cmd::Theme(t) => Action::SetTheme(*t),
             Cmd::TextScale(x) => Action::SetTextScale(*x),
@@ -224,7 +229,8 @@ impl Runner {
     fn read_back(&self) -> Result<Vec<u8>, String> {
         let (w, h) = self.args.size;
         let row = w * 4;
-        let padded = row.div_ceil(wgpu::COPY_BYTES_PER_ROW_ALIGNMENT) * wgpu::COPY_BYTES_PER_ROW_ALIGNMENT;
+        let padded =
+            row.div_ceil(wgpu::COPY_BYTES_PER_ROW_ALIGNMENT) * wgpu::COPY_BYTES_PER_ROW_ALIGNMENT;
         let device = &self.gpu.device;
         let buf = device.create_buffer(&wgpu::BufferDescriptor {
             label: Some("atlante shot readback"),
@@ -357,7 +363,11 @@ pub fn run(args: ShotArgs) -> Result<(), String> {
         }
         let rgba = r.read_back()?;
         write_png(&args.out, w, h, &rgba)?;
-        println!("scritto {} (schermata di caricamento, {} frame)", args.out.display(), r.frame);
+        println!(
+            "scritto {} (schermata di caricamento, {} frame)",
+            args.out.display(),
+            r.frame
+        );
         return Ok(());
     }
     while r.app.is_loading() {
@@ -424,12 +434,18 @@ pub fn parse_args(args: &[String]) -> Result<Option<ShotArgs>, String> {
     };
     let mut it = args.iter();
     while let Some(a) = it.next() {
-        let mut val = |name: &str| it.next().cloned().ok_or(format!("{name} richiede un valore"));
+        let mut val = |name: &str| {
+            it.next()
+                .cloned()
+                .ok_or(format!("{name} richiede un valore"))
+        };
         match a.as_str() {
             "--shot" => s.out = PathBuf::from(val("--shot")?),
             "--size" => {
                 let v = val("--size")?;
-                let (w, h) = v.split_once(['x', 'X']).ok_or("--size LxA (es. 780x1688)")?;
+                let (w, h) = v
+                    .split_once(['x', 'X'])
+                    .ok_or("--size LxA (es. 780x1688)")?;
                 s.size = (
                     w.trim().parse().map_err(|e| format!("--size: {e}"))?,
                     h.trim().parse().map_err(|e| format!("--size: {e}"))?,
@@ -456,7 +472,8 @@ pub fn parse_args(args: &[String]) -> Result<Option<ShotArgs>, String> {
             }
             "--screen" => {
                 let v = val("--screen")?;
-                s.screen = Some(Screen::from_name(&v).ok_or(format!("--screen: «{v}» sconosciuta"))?);
+                s.screen =
+                    Some(Screen::from_name(&v).ok_or(format!("--screen: «{v}» sconosciuta"))?);
             }
             "--select" => s.select = Some(val("--select")?),
             "--script" => s.script = script::parse(&val("--script")?)?,
@@ -491,8 +508,20 @@ mod tests {
     #[test]
     fn parses_shot_args() {
         let a = parse_args(&v(&[
-            "--shot", "out.png", "--size", "780x1688", "--scale", "2", "--theme", "light",
-            "--screen", "browse", "--select", "biceps brachii", "--script", "isolate;sheet:full",
+            "--shot",
+            "out.png",
+            "--size",
+            "780x1688",
+            "--scale",
+            "2",
+            "--theme",
+            "light",
+            "--screen",
+            "browse",
+            "--select",
+            "biceps brachii",
+            "--script",
+            "isolate;sheet:full",
         ]))
         .unwrap()
         .unwrap();
@@ -510,9 +539,11 @@ mod tests {
 
     #[test]
     fn raw_input_is_fixed_step() {
-        let a = parse_args(&v(&["--shot", "a.png", "--size", "780x1688", "--scale", "2"]))
-            .unwrap()
-            .unwrap();
+        let a = parse_args(&v(&[
+            "--shot", "a.png", "--size", "780x1688", "--scale", "2",
+        ]))
+        .unwrap()
+        .unwrap();
         let r = raw_input(&a, 60, true);
         assert_eq!(r.time, Some(1.0));
         assert_eq!(r.screen_rect.unwrap().size(), egui::vec2(390.0, 844.0));

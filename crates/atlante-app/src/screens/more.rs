@@ -46,7 +46,11 @@ const GPL: &str = include_str!("../../../../LICENSE");
 const LICENCES: [(&str, &str, &str); 3] = [
     ("Inter", "SIL Open Font License 1.1", OFL_INTER),
     ("Source Serif 4", "SIL Open Font License 1.1", OFL_SERIF),
-    ("Atlante", "GNU General Public License, versione 3 (in inglese)", GPL),
+    (
+        "Atlante",
+        "GNU General Public License, versione 3 (in inglese)",
+        GPL,
+    ),
 ];
 const LICENCE_FONTS: std::ops::Range<usize> = 0..2;
 const LICENCE_APP: std::ops::Range<usize> = 2..3;
@@ -68,9 +72,9 @@ fn reflow(text: &str) -> String {
     };
     for raw in text.lines() {
         let l = raw.trim();
-        let numbered = l
-            .split_once(')')
-            .is_some_and(|(n, _)| !n.is_empty() && n.len() <= 2 && n.chars().all(|c| c.is_ascii_digit()));
+        let numbered = l.split_once(')').is_some_and(|(n, _)| {
+            !n.is_empty() && n.len() <= 2 && n.chars().all(|c| c.is_ascii_digit())
+        });
         // Section titles ("PREAMBLE", "PERMISSION AND CONDITIONS") stand alone.
         let heading = l.len() <= 40
             && l.chars().any(|c| c.is_alphabetic())
@@ -122,7 +126,9 @@ fn lod_caption(reload: Option<f32>) -> String {
 
 /// Whether the pack's credits already name the Phosphor icons.
 fn has_phosphor_credit(credits: &[atlante_core::Credit]) -> bool {
-    credits.iter().any(|c| c.name.to_lowercase().contains("phosphor"))
+    credits
+        .iter()
+        .any(|c| c.name.to_lowercase().contains("phosphor"))
 }
 
 /// One-of-N choice as a segmented control (the same component as the tabs
@@ -303,11 +309,16 @@ const PUBLISHER_LOGO: [&[u8]; 2] = [
 ];
 
 fn decode_png(bytes: &[u8]) -> Option<egui::ColorImage> {
-    let mut r = png::Decoder::new(std::io::Cursor::new(bytes)).read_info().ok()?;
+    let mut r = png::Decoder::new(std::io::Cursor::new(bytes))
+        .read_info()
+        .ok()?;
     let mut buf = vec![0; r.output_buffer_size()?];
     let i = r.next_frame(&mut buf).ok()?;
     (i.color_type == png::ColorType::Rgba).then(|| {
-        egui::ColorImage::from_rgba_unmultiplied([i.width as usize, i.height as usize], &buf[..i.buffer_size()])
+        egui::ColorImage::from_rgba_unmultiplied(
+            [i.width as usize, i.height as usize],
+            &buf[..i.buffer_size()],
+        )
     })
 }
 
@@ -315,19 +326,35 @@ fn decode_png(bytes: &[u8]) -> Option<egui::ColorImage> {
 fn publisher(ui: &mut Ui, tk: &Tokens, st: &mut MoreState) {
     let dark = tk.pal.dark;
     if st.logo.as_ref().is_none_or(|(d, _)| *d != dark) {
-        st.logo = decode_png(PUBLISHER_LOGO[dark as usize])
-            .map(|i| (dark, ui.ctx().load_texture("martini-multimedia", i, egui::TextureOptions::LINEAR)));
+        st.logo = decode_png(PUBLISHER_LOGO[dark as usize]).map(|i| {
+            (
+                dark,
+                ui.ctx()
+                    .load_texture("martini-multimedia", i, egui::TextureOptions::LINEAR),
+            )
+        });
     }
     if let Some((_, t)) = &st.logo {
         let size = t.resolution_vec2();
         let w = (ui.available_width()).min(size.x / 3.0);
-        ui.add(egui::Image::new((t.id(), egui::vec2(w, w * size.y / size.x))).alt_text("Martini Multimedia"));
+        ui.add(
+            egui::Image::new((t.id(), egui::vec2(w, w * size.y / size.x)))
+                .alt_text("Martini Multimedia"),
+        );
         ui.add_space(space::S);
     }
     widgets::body_text(ui, "Martini Multimedia s.a.s.");
     ui.add_space(space::S);
     let label = "martini-multimedia.net";
-    if widgets::action_button(ui, icon::ARROW_SQUARE_OUT, label, widgets::ButtonKind::Ghost, None).clicked() {
+    if widgets::action_button(
+        ui,
+        icon::ARROW_SQUARE_OUT,
+        label,
+        widgets::ButtonKind::Ghost,
+        None,
+    )
+    .clicked()
+    {
         ui.ctx().open_url(egui::OpenUrl::new_tab(PUBLISHER_URL));
     }
 }
@@ -351,9 +378,12 @@ fn text_scale(ui: &mut Ui, app: &mut AppState, st: &mut MoreState) {
             // The unfilled part of the rail must stand out on card surfaces.
             ui.visuals_mut().widgets.inactive.bg_fill = tk.pal.border;
             ui.add(
-                Slider::new(&mut value, Settings::MIN_TEXT_SCALE..=Settings::MAX_TEXT_SCALE)
-                    .step_by(0.05)
-                    .custom_formatter(|v, _| format!("{:.0} %", v * 100.0)),
+                Slider::new(
+                    &mut value,
+                    Settings::MIN_TEXT_SCALE..=Settings::MAX_TEXT_SCALE,
+                )
+                .step_by(0.05)
+                .custom_formatter(|v, _| format!("{:.0} %", v * 100.0)),
             )
         })
         .inner;
@@ -392,12 +422,20 @@ fn preview(ui: &mut Ui, tk: &Tokens, scale: f32) {
             );
             let body = FontId::new(TextSize::Body.points() * scale, FontFamily::Proportional);
             ui.add(
-                Label::new(RichText::new("Bicipite brachiale").font(medium).color(tk.pal.text))
-                    .wrap(),
+                Label::new(
+                    RichText::new("Bicipite brachiale")
+                        .font(medium)
+                        .color(tk.pal.text),
+                )
+                .wrap(),
             );
             ui.add(
-                Label::new(RichText::new("Biceps brachii").font(latin).color(tk.pal.text2))
-                    .wrap(),
+                Label::new(
+                    RichText::new("Biceps brachii")
+                        .font(latin)
+                        .color(tk.pal.text2),
+                )
+                .wrap(),
             );
             ui.add_space(space::XS);
             ui.add(
@@ -631,7 +669,11 @@ fn licence_section(ui: &mut Ui, st: &mut MoreState, entries: std::ops::Range<usi
     // Screenshot hook (like ATLANTE_SFOGLIA), on the first frame:
     // ATLANTE_CREDITI=licenze opens the first font licence, =gpl the app's.
     let first = entries.start;
-    let hook = if entries == LICENCE_APP { "gpl" } else { "licenze" };
+    let hook = if entries == LICENCE_APP {
+        "gpl"
+    } else {
+        "licenze"
+    };
     let mut scroll_here = false;
     if !st.shot_hook_done && std::env::var("ATLANTE_CREDITI").is_ok_and(|v| v.contains(hook)) {
         st.shot_hook_done = true;
@@ -654,7 +696,11 @@ fn licence_section(ui: &mut Ui, st: &mut MoreState, entries: std::ops::Range<usi
                 title: &title,
                 subtitle: Some(licence),
                 subtitle_latin: false,
-                trailing: Some(if open { icon::CARET_UP } else { icon::CARET_DOWN }),
+                trailing: Some(if open {
+                    icon::CARET_UP
+                } else {
+                    icon::CARET_DOWN
+                }),
                 selected: open,
             },
         );
@@ -668,7 +714,9 @@ fn licence_section(ui: &mut Ui, st: &mut MoreState, entries: std::ops::Range<usi
                     Label::new(
                         RichText::new(&texts[i])
                             .font(tk.font(TextSize::Caption, Weight::Regular))
-                            .line_height(Some(TextSize::Caption.line_height() * tk.text_scale * 1.1))
+                            .line_height(Some(
+                                TextSize::Caption.line_height() * tk.text_scale * 1.1,
+                            ))
                             .color(tk.pal.text),
                     )
                     .wrap(),
@@ -714,9 +762,14 @@ fn link_row(ui: &mut Ui, url: &str) {
         ui.available_width(),
     );
     let h = (galley.size().y + space::S).max(widgets::target(ui));
-    let (rect, resp) = ui.allocate_exact_size(egui::vec2(ui.available_width(), h), egui::Sense::click());
+    let (rect, resp) =
+        ui.allocate_exact_size(egui::vec2(ui.available_width(), h), egui::Sense::click());
     let top = rect.center().y - galley.size().y / 2.0;
-    let color = if resp.hovered() { tk.pal.text } else { tk.pal.accent };
+    let color = if resp.hovered() {
+        tk.pal.text
+    } else {
+        tk.pal.accent
+    };
     // Underline of each line, so the link is not only a colour.
     let p = ui.painter();
     for row in &galley.rows {
@@ -728,7 +781,10 @@ fn link_row(ui: &mut Ui, url: &str) {
         );
     }
     p.galley_with_override_text_color(egui::pos2(rect.left(), top), galley, color);
-    if resp.on_hover_cursor(egui::CursorIcon::PointingHand).clicked() {
+    if resp
+        .on_hover_cursor(egui::CursorIcon::PointingHand)
+        .clicked()
+    {
         ui.ctx().open_url(egui::OpenUrl::new_tab(url));
     }
 }
@@ -779,11 +835,20 @@ mod tests {
         // Paragraph lines are joined: far fewer lines than the source.
         assert!(r.lines().count() < OFL_INTER.lines().count());
         // Numbered clauses stay on their own line.
-        assert!(r.lines().any(|l| l == "PREAMBLE"), "titles stay on their own line");
-        assert!(r.lines().any(|l| l.starts_with("1) Neither the Font Software")));
+        assert!(
+            r.lines().any(|l| l == "PREAMBLE"),
+            "titles stay on their own line"
+        );
+        assert!(r
+            .lines()
+            .any(|l| l.starts_with("1) Neither the Font Software")));
         assert!(r.lines().any(|l| l.starts_with("5) The Font Software")));
         // No words lost.
-        let words = |t: &str| t.split_whitespace().filter(|w| !w.chars().all(|c| c == '-')).count();
+        let words = |t: &str| {
+            t.split_whitespace()
+                .filter(|w| !w.chars().all(|c| c == '-'))
+                .count()
+        };
         assert_eq!(words(&r), words(OFL_INTER));
         assert_eq!(words(&reflow(GPL)), words(GPL));
     }

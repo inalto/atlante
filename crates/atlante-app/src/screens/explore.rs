@@ -30,13 +30,17 @@ pub fn ui(ui: &mut Ui, app: &mut AppState) {
 }
 
 fn empty(ui: &mut Ui, app: &mut AppState) {
-    let compact_peek = host(ui.ctx()).kind == HostKind::Sheet
-        && app.ui.sheet == crate::state::SheetDetent::Peek;
+    let compact_peek =
+        host(ui.ctx()).kind == HostKind::Sheet && app.ui.sheet == crate::state::SheetDetent::Peek;
     let tk = theme::tokens(ui.ctx());
     if compact_peek {
         // One line fits in the peek height.
         ui.horizontal(|ui| {
-            ui.label(RichText::new(icon::HAND_TAP).font(tk.icon_font(20.0)).color(tk.pal.accent));
+            ui.label(
+                RichText::new(icon::HAND_TAP)
+                    .font(tk.icon_font(20.0))
+                    .color(tk.pal.accent),
+            );
             ui.add(
                 egui::Label::new(
                     RichText::new("Tocca una struttura per vedere la scheda.")
@@ -74,8 +78,14 @@ fn empty(ui: &mut Ui, app: &mut AppState) {
             tk.icon_font(22.0),
             tk.pal.accent,
         );
-        ui.painter()
-            .galley(egui::pos2(r.left() + lead + space::S, r.center().y - title.size().y / 2.0), title, tk.pal.text);
+        ui.painter().galley(
+            egui::pos2(
+                r.left() + lead + space::S,
+                r.center().y - title.size().y / 2.0,
+            ),
+            title,
+            tk.pal.text,
+        );
         widgets::body_text(ui, BODY);
     } else {
         widgets::empty_state(ui, icon::HAND_TAP, TITLE, BODY);
@@ -87,7 +97,11 @@ fn empty(ui: &mut Ui, app: &mut AppState) {
         for s in System::ALL {
             let on = app.vis.system_on(s);
             if widgets::toggle_chip(ui, s.name_it(), tk.system_color(s), on)
-                .on_hover_text(if on { "Nascondi questo sistema" } else { "Mostra questo sistema" })
+                .on_hover_text(if on {
+                    "Nascondi questo sistema"
+                } else {
+                    "Mostra questo sistema"
+                })
                 .clicked()
             {
                 toggled = Some((s, !on));
@@ -130,9 +144,18 @@ fn header(ui: &mut Ui, app: &mut AppState, s: &Structure, tk: &Tokens) {
             (icon::STAR, "Aggiungi ai preferiti")
         };
         let (rect, resp) = ui.allocate_exact_size(vec2(star_w, star_w), egui::Sense::click());
-        let bg = if resp.hovered() { tk.pal.bg2 } else { egui::Color32::TRANSPARENT };
-        ui.painter().rect_filled(rect, egui::CornerRadius::same(theme::radius::CONTROL), bg);
-        let font = if fav { tk.icon_fill_font(24.0) } else { tk.icon_font(24.0) };
+        let bg = if resp.hovered() {
+            tk.pal.bg2
+        } else {
+            egui::Color32::TRANSPARENT
+        };
+        ui.painter()
+            .rect_filled(rect, egui::CornerRadius::same(theme::radius::CONTROL), bg);
+        let font = if fav {
+            tk.icon_fill_font(24.0)
+        } else {
+            tk.icon_font(24.0)
+        };
         ui.painter().text(
             rect.center(),
             egui::Align2::CENTER_CENTER,
@@ -201,7 +224,12 @@ fn actions_grid(ui: &mut Ui, app: &mut AppState) {
     let widest = items
         .iter()
         .flat_map(|(_, l, _)| l.split(' '))
-        .map(|word| ui.painter().layout_no_wrap(word.to_owned(), font.clone(), tk.pal.text).size().x)
+        .map(|word| {
+            ui.painter()
+                .layout_no_wrap(word.to_owned(), font.clone(), tk.pal.text)
+                .size()
+                .x
+        })
         .fold(0.0_f32, f32::max);
     let need = widest + 20.0 + space::S + space::M * 2.0;
     let col_w = |n: usize| (avail - gap * (n as f32 - 1.0)) / n as f32;
@@ -234,7 +262,11 @@ fn bullet_list(ui: &mut Ui, items: &[String], tk: &Tokens) {
     for it in items {
         ui.horizontal_top(|ui| {
             ui.spacing_mut().item_spacing.x = space::S;
-            ui.label(RichText::new("•").font(tk.font(TextSize::Body, Weight::Regular)).color(tk.pal.text3));
+            ui.label(
+                RichText::new("•")
+                    .font(tk.font(TextSize::Body, Weight::Regular))
+                    .color(tk.pal.text3),
+            );
             widgets::body_text(ui, it);
         });
     }
@@ -345,9 +377,15 @@ fn detail(ui: &mut Ui, app: &mut AppState, id: StructureId) {
                                     .trim_end_matches(" (lato sinistro)")
                                     .trim_end_matches(" (lato destro)")
                                     .to_owned();
-                                if widgets::chip(ui, &n, Some(tk.system_color(a.system)), None, false)
-                                    .on_hover_text("Apri la scheda")
-                                    .clicked()
+                                if widgets::chip(
+                                    ui,
+                                    &n,
+                                    Some(tk.system_color(a.system)),
+                                    None,
+                                    false,
+                                )
+                                .on_hover_text("Apri la scheda")
+                                .clicked()
                                 {
                                     open = Some(a.id);
                                 }
@@ -366,7 +404,10 @@ fn detail(ui: &mut Ui, app: &mut AppState, id: StructureId) {
                 field(ui, "Note", n);
             }
             ui.add_space(space::S);
-            widgets::caption(ui, "Scheda: contenuti originali Atlante, licenza CC BY-SA 4.0.");
+            widgets::caption(
+                ui,
+                "Scheda: contenuti originali Atlante, licenza CC BY-SA 4.0.",
+            );
         });
     } else if app.selection_has_attachments() {
         ui.add_space(space::M);
@@ -445,7 +486,14 @@ fn detail(ui: &mut Ui, app: &mut AppState, id: StructureId) {
     };
     if let Some(d) = desc {
         ui.add_space(space::M);
-        widgets::section_header(ui, if english { "Descrizione (in inglese)" } else { "Descrizione" });
+        widgets::section_header(
+            ui,
+            if english {
+                "Descrizione (in inglese)"
+            } else {
+                "Descrizione"
+            },
+        );
         widgets::body_text(ui, d);
         if let Some(src) = s.desc_source.as_deref().filter(|x| !x.trim().is_empty()) {
             ui.add_space(space::XS);
@@ -477,7 +525,11 @@ fn attachments_toggle(ui: &mut Ui, app: &mut AppState, tk: &Tokens) {
             let o = atlante_render::scene::ORIGIN_COLOR;
             let i = atlante_render::scene::INSERTION_COLOR;
             let c = |v: [f32; 3]| {
-                egui::Color32::from_rgb((v[0] * 255.0) as u8, (v[1] * 255.0) as u8, (v[2] * 255.0) as u8)
+                egui::Color32::from_rgb(
+                    (v[0] * 255.0) as u8,
+                    (v[1] * 255.0) as u8,
+                    (v[2] * 255.0) as u8,
+                )
             };
             widgets::dot(ui, c(o), "Origine");
             ui.add_space(space::M);
@@ -561,7 +613,9 @@ fn movement_card(ui: &mut Ui, app: &mut AppState) {
             widgets::caption(ui, &mv.note_it);
         }
         ui.add_space(space::S);
-        if widgets::action_button(ui, icon::X, "Chiudi il movimento", ButtonKind::Ghost, None).clicked() {
+        if widgets::action_button(ui, icon::X, "Chiudi il movimento", ButtonKind::Ghost, None)
+            .clicked()
+        {
             app.apply(Action::ClearMovement);
         }
         if let Some(id) = open {

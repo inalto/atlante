@@ -21,7 +21,9 @@
 use super::{host, Host, HostKind};
 use crate::actions::Action;
 use crate::settings::NameLang;
-use crate::state::{default_system_on, is_veiling, AppState, BrowseTab, Screen, SheetDetent, VisOverride};
+use crate::state::{
+    default_system_on, is_veiling, AppState, BrowseTab, Screen, SheetDetent, VisOverride,
+};
 use crate::theme::{self, radius, space, TextSize, Weight};
 use crate::widgets::{self, ButtonKind};
 use atlante_core::search::normalize;
@@ -188,13 +190,23 @@ impl BrowseState {
             }
             "regioni" => {
                 app.ui.browse_tab = BrowseTab::Regioni;
-                self.region = REGIONS.iter().position(|r| r.eq_ignore_ascii_case(rest.trim()));
+                self.region = REGIONS
+                    .iter()
+                    .position(|r| r.eq_ignore_ascii_case(rest.trim()));
             }
             "movimenti" => {
                 app.ui.browse_tab = BrowseTab::Movimenti;
                 let mut p = rest.splitn(2, '/');
-                self.joint = p.next().map(str::trim).filter(|s| !s.is_empty()).map(String::from);
-                self.movement = p.next().map(str::trim).filter(|s| !s.is_empty()).map(String::from);
+                self.joint = p
+                    .next()
+                    .map(str::trim)
+                    .filter(|s| !s.is_empty())
+                    .map(String::from);
+                self.movement = p
+                    .next()
+                    .map(str::trim)
+                    .filter(|s| !s.is_empty())
+                    .map(String::from);
             }
             _ => {}
         }
@@ -284,7 +296,12 @@ impl Index {
                 let mut ids: Vec<StructureId> = c
                     .structures
                     .iter()
-                    .filter(|s| s.system == sys && s.region.as_deref().is_some_and(|x| x.eq_ignore_ascii_case(r)))
+                    .filter(|s| {
+                        s.system == sys
+                            && s.region
+                                .as_deref()
+                                .is_some_and(|x| x.eq_ignore_ascii_case(r))
+                    })
                     .map(|s| s.id)
                     .collect();
                 if ids.is_empty() {
@@ -349,7 +366,10 @@ pub fn ui(ui: &mut Ui, app: &mut AppState) {
 
     widgets::screen_title(ui, "Sfoglia");
     let tabs = [BrowseTab::Sistemi, BrowseTab::Regioni, BrowseTab::Movimenti];
-    let mut i = tabs.iter().position(|t| *t == app.ui.browse_tab).unwrap_or(0);
+    let mut i = tabs
+        .iter()
+        .position(|t| *t == app.ui.browse_tab)
+        .unwrap_or(0);
     if widgets::segmented(ui, &mut i, &["Sistemi", "Regioni", "Movimenti"]) {
         app.ui.browse_tab = tabs[i];
     }
@@ -465,10 +485,21 @@ fn focus_ring(ui: &Ui, rect: Rect, r: u8) {
 }
 
 /// Square icon button painted inside `rect` (the hit area).
-fn icon_btn(ui: &mut Ui, rect: Rect, id: Id, glyph: &str, tip: &str, color: Color32, active: bool) -> Response {
+fn icon_btn(
+    ui: &mut Ui,
+    rect: Rect,
+    id: Id,
+    glyph: &str,
+    tip: &str,
+    color: Color32,
+    active: bool,
+) -> Response {
     let tk = theme::tokens(ui.ctx());
     let resp = ui.interact(rect, id, Sense::click());
-    let vis = Rect::from_center_size(rect.center(), Vec2::splat(rect.width().min(rect.height()).min(40.0)));
+    let vis = Rect::from_center_size(
+        rect.center(),
+        Vec2::splat(rect.width().min(rect.height()).min(40.0)),
+    );
     let bg = if active {
         tk.pal.accent_soft()
     } else if resp.is_pointer_button_down_on() || resp.hovered() {
@@ -478,11 +509,18 @@ fn icon_btn(ui: &mut Ui, rect: Rect, id: Id, glyph: &str, tip: &str, color: Colo
     };
     let p = ui.painter();
     p.rect_filled(vis, CornerRadius::same(radius::CONTROL), bg);
-    p.text(vis.center(), Align2::CENTER_CENTER, glyph, tk.icon_font(20.0), color);
+    p.text(
+        vis.center(),
+        Align2::CENTER_CENTER,
+        glyph,
+        tk.icon_font(20.0),
+        color,
+    );
     if resp.has_focus() {
         focus_ring(ui, vis, radius::CONTROL);
     }
-    resp.on_hover_text(tip).on_hover_cursor(egui::CursorIcon::PointingHand)
+    resp.on_hover_text(tip)
+        .on_hover_cursor(egui::CursorIcon::PointingHand)
 }
 
 /// Leading mark of a row.
@@ -544,7 +582,12 @@ fn row(ui: &mut Ui, s: RowSpec<'_>) -> (Response, Rect, f32) {
         Lead::Dot(_) => 20.0,
         Lead::Icon(..) | Lead::FillIcon(..) => 28.0,
     };
-    let x_lead = s.indent + if s.left_reserve > 0.0 { s.left_reserve } else { space::M };
+    let x_lead = s.indent
+        + if s.left_reserve > 0.0 {
+            s.left_reserve
+        } else {
+            space::M
+        };
     let trail_w = if s.trailing.is_some() { 28.0 } else { 0.0 };
     let text_w = (w - x_lead - lead_w - trail_w - s.right_reserve - space::S).max(48.0);
     let p = ui.painter().clone();
@@ -570,7 +613,11 @@ fn row(ui: &mut Ui, s: RowSpec<'_>) -> (Response, Rect, f32) {
     let text_h = title.size().y + sub.as_ref().map_or(0.0, |g| g.size().y + 2.0);
     let h = (text_h + space::S * 2.0).max(tgt);
     let (rect, _) = ui.allocate_exact_size(vec2(w, h), Sense::hover());
-    let sense = if s.interactive { Sense::click() } else { Sense::hover() };
+    let sense = if s.interactive {
+        Sense::click()
+    } else {
+        Sense::hover()
+    };
     let resp = ui.interact(rect, s.id, sense);
     let bg = if s.selected {
         tk.pal.selection_soft()
@@ -584,7 +631,10 @@ fn row(ui: &mut Ui, s: RowSpec<'_>) -> (Response, Rect, f32) {
     p.rect_filled(rect, CornerRadius::same(radius::CONTROL), bg);
     if s.selected {
         p.rect_filled(
-            Rect::from_min_size(rect.left_top() + vec2(0.0, 8.0), vec2(3.0, rect.height() - 16.0)),
+            Rect::from_min_size(
+                rect.left_top() + vec2(0.0, 8.0),
+                vec2(3.0, rect.height() - 16.0),
+            ),
             CornerRadius::same(2),
             tk.pal.selection,
         );
@@ -592,7 +642,10 @@ fn row(ui: &mut Ui, s: RowSpec<'_>) -> (Response, Rect, f32) {
     let x = rect.left() + x_lead;
     let y0 = rect.center().y - text_h / 2.0;
     // Lead marks align with the first text line.
-    let first_h = title.rows.first().map_or(title.size().y, |r| r.rect().height());
+    let first_h = title
+        .rows
+        .first()
+        .map_or(title.size().y, |r| r.rect().height());
     let lead_y = y0 + first_h / 2.0;
     match s.lead {
         Lead::None => {}
@@ -614,7 +667,10 @@ fn row(ui: &mut Ui, s: RowSpec<'_>) -> (Response, Rect, f32) {
     }
     if let Some(tr) = s.trailing {
         p.text(
-            pos2(rect.right() - s.right_reserve - space::M - 6.0, rect.center().y),
+            pos2(
+                rect.right() - s.right_reserve - space::M - 6.0,
+                rect.center().y,
+            ),
             Align2::CENTER_CENTER,
             tr,
             tk.icon_font(16.0),
@@ -744,7 +800,8 @@ fn nav_header(ui: &mut Ui, crumbs: &[(String, Page)], intents: &mut Vec<Intent>)
                     .rect_filled(rect, CornerRadius::same(radius::CHIP), tk.pal.bg2);
             }
             let gs = g.size();
-            ui.painter().galley(rect.center() - gs / 2.0, g, tk.pal.accent);
+            ui.painter()
+                .galley(rect.center() - gs / 2.0, g, tk.pal.accent);
             if resp.has_focus() {
                 focus_ring(ui, rect, radius::CHIP);
             }
@@ -853,8 +910,11 @@ fn systems_tab(ui: &mut Ui, app: &AppState, st: &mut BrowseState, intents: &mut 
         rows.push(SysRow::System(s));
         if st.open_systems.contains(&s) {
             // Depth-first walk over the opened nodes.
-            let mut stack: Vec<(StructureId, u8)> =
-                idx.roots[sys_i(s)].iter().rev().map(|&id| (id, 0)).collect();
+            let mut stack: Vec<(StructureId, u8)> = idx.roots[sys_i(s)]
+                .iter()
+                .rev()
+                .map(|&id| (id, 0))
+                .collect();
             while let Some((id, d)) = stack.pop() {
                 rows.push(SysRow::Node(id, d));
                 if st.open_nodes.contains(&id) && rows.len() < 20_000 {
@@ -911,7 +971,11 @@ fn layers_card(ui: &mut Ui, app: &AppState, intents: &mut Vec<Intent>) {
     widgets::card(ui, |ui| {
         ui.horizontal(|ui| {
             ui.spacing_mut().item_spacing.x = space::S;
-            ui.label(RichText::new(icon::STACK).font(tk.icon_font(20.0)).color(tk.pal.accent));
+            ui.label(
+                RichText::new(icon::STACK)
+                    .font(tk.icon_font(20.0))
+                    .color(tk.pal.accent),
+            );
             ui.add(
                 egui::Label::new(
                     RichText::new("Strati")
@@ -936,20 +1000,41 @@ fn layers_card(ui: &mut Ui, app: &AppState, intents: &mut Vec<Intent>) {
         ui.add_space(space::XS);
         let w = ui.available_width();
         let end_font = tk.font(TextSize::Caption, Weight::Medium);
-        let label_w = |t: &str| ui.painter().layout_no_wrap(t.to_owned(), end_font.clone(), tk.pal.text2).size().x;
+        let label_w = |t: &str| {
+            ui.painter()
+                .layout_no_wrap(t.to_owned(), end_font.clone(), tk.pal.text2)
+                .size()
+                .x
+        };
         let two_lines = label_w("superficiale") + label_w("profondo") + space::M > w;
         let (rect, _) = ui.allocate_exact_size(vec2(w, tgt), Sense::hover());
         let minus = Rect::from_min_size(rect.min, Vec2::splat(tgt));
         let plus = Rect::from_min_size(pos2(rect.right() - tgt, rect.top()), Vec2::splat(tgt));
         let on = |b: bool| if b { tk.pal.text } else { tk.pal.text3 };
-        if icon_btn(ui, minus, Id::unique("browse-layer-minus"), icon::MINUS, "Rimetti uno strato", on(peel > 0), false)
-            .clicked()
+        if icon_btn(
+            ui,
+            minus,
+            Id::unique("browse-layer-minus"),
+            icon::MINUS,
+            "Rimetti uno strato",
+            on(peel > 0),
+            false,
+        )
+        .clicked()
             && peel > 0
         {
             intents.push(Intent::Layer(peel - 1));
         }
-        if icon_btn(ui, plus, Id::unique("browse-layer-plus"), icon::PLUS, "Togli uno strato", on(peel < max), false)
-            .clicked()
+        if icon_btn(
+            ui,
+            plus,
+            Id::unique("browse-layer-plus"),
+            icon::PLUS,
+            "Togli uno strato",
+            on(peel < max),
+            false,
+        )
+        .clicked()
             && peel < max
         {
             intents.push(Intent::Layer(peel + 1));
@@ -972,8 +1057,16 @@ fn layers_card(ui: &mut Ui, app: &AppState, intents: &mut Vec<Intent>) {
             );
             for i in 0..=max {
                 let x = bar.left() + bar.width() * i as f32 / max as f32;
-                let c = if i <= peel { tk.pal.accent } else { tk.pal.border };
-                p.circle_filled(pos2(x, bar.center().y), if i == peel { 7.0 } else { 3.5 }, c);
+                let c = if i <= peel {
+                    tk.pal.accent
+                } else {
+                    tk.pal.border
+                };
+                p.circle_filled(
+                    pos2(x, bar.center().y),
+                    if i == peel { 7.0 } else { 3.5 },
+                    c,
+                );
             }
             if resp.has_focus() {
                 focus_ring(ui, track, radius::CONTROL);
@@ -996,14 +1089,18 @@ fn layers_card(ui: &mut Ui, app: &AppState, intents: &mut Vec<Intent>) {
             let b = p.layout_no_wrap("profondo".to_owned(), font, tk.pal.text2);
             let ly = rect.bottom() + 2.0;
             // At large text sizes the second label drops below the first.
-            let by = if two_lines {
-                ly + a.size().y
-            } else {
-                ly
-            };
+            let by = if two_lines { ly + a.size().y } else { ly };
             let (aw, bw) = (a.size().x, b.size().x);
-            p.galley(pos2(rect.left().max(bar.left() - aw / 2.0), ly), a, tk.pal.text2);
-            p.galley(pos2(rect.right().min(bar.right() + bw / 2.0) - bw, by), b, tk.pal.text2);
+            p.galley(
+                pos2(rect.left().max(bar.left() - aw / 2.0), ly),
+                a,
+                tk.pal.text2,
+            );
+            p.galley(
+                pos2(rect.right().min(bar.right() + bw / 2.0) - bw, by),
+                b,
+                tk.pal.text2,
+            );
             let resp = resp
                 .on_hover_text("Profondità degli strati: tocca per scegliere")
                 .on_hover_cursor(egui::CursorIcon::PointingHand);
@@ -1048,10 +1145,18 @@ fn system_row(ui: &mut Ui, app: &AppState, st: &BrowseState, s: System, intents:
     // pane, large text), the controls move to a second line.
     let p = ui.painter().clone();
     let name_w = p
-        .layout_no_wrap(s.name_it().to_owned(), tk.font(TextSize::Body, Weight::SemiBold), tk.pal.text)
+        .layout_no_wrap(
+            s.name_it().to_owned(),
+            tk.font(TextSize::Body, Weight::SemiBold),
+            tk.pal.text,
+        )
         .size()
         .x;
-    let count_g = p.layout_no_wrap(count.clone(), tk.font(TextSize::Caption, Weight::Regular), tk.pal.text2);
+    let count_g = p.layout_no_wrap(
+        count.clone(),
+        tk.font(TextSize::Caption, Weight::Regular),
+        tk.pal.text2,
+    );
     let w = ui.available_width();
     let stacked = name_w.max(count_g.size().x) > w - 32.0 - 20.0 - reserve - space::S;
     let mut spec = RowSpec::new(Id::unique(("browse-sys", s)), s.name_it());
@@ -1070,18 +1175,29 @@ fn system_row(ui: &mut Ui, app: &AppState, st: &BrowseState, s: System, intents:
     ui.painter().text(
         pos2(rect.left() + 18.0, line_y),
         Align2::CENTER_CENTER,
-        if open { icon::CARET_DOWN } else { icon::CARET_RIGHT },
+        if open {
+            icon::CARET_DOWN
+        } else {
+            icon::CARET_RIGHT
+        },
         tk.icon_font(16.0),
         tk.pal.text2,
     );
     if resp
-        .on_hover_text(if open { "Chiudi l'elenco" } else { "Apri l'elenco" })
+        .on_hover_text(if open {
+            "Chiudi l'elenco"
+        } else {
+            "Apri l'elenco"
+        })
         .clicked()
     {
         intents.push(Intent::ToggleSystemOpen(s));
     }
     // Eye.
-    let eye = Rect::from_min_size(pos2(ctrl.right() - tgt, ctrl.center().y - tgt / 2.0), Vec2::splat(tgt));
+    let eye = Rect::from_min_size(
+        pos2(ctrl.right() - tgt, ctrl.center().y - tgt / 2.0),
+        Vec2::splat(tgt),
+    );
     let (g, tip, c) = if on {
         (icon::EYE, "Nascondi il sistema nel 3D", tk.pal.text)
     } else {
@@ -1150,7 +1266,11 @@ fn node_row(
     let kids = idx
         .children(s.id)
         .iter()
-        .filter(|&&k| app.content.structure(k).is_some_and(|c| c.system == s.system))
+        .filter(|&&k| {
+            app.content
+                .structure(k)
+                .is_some_and(|c| c.system == s.system)
+        })
         .count();
     let targets = idx.mesh_targets(&app.content, s.id);
     let visible = targets
@@ -1167,7 +1287,11 @@ fn node_row(
     let open = st.open_nodes.contains(&s.id);
     let mut spec = RowSpec::new(Id::unique(("browse-node", s.id)), &primary);
     spec.lead = Lead::Dot(tk.system_color(s.system));
-    spec.title_color = Some(if visible || targets.is_empty() { tk.pal.text } else { tk.pal.text3 });
+    spec.title_color = Some(if visible || targets.is_empty() {
+        tk.pal.text
+    } else {
+        tk.pal.text3
+    });
     spec.sub = sub.as_deref();
     spec.selected = app.selection.contains(&s.id);
     spec.right_reserve = tgt;
@@ -1181,7 +1305,10 @@ fn node_row(
     }
     if let (Some(d), true) = (depth, kids > 0) {
         let x0 = rect.left() + 8.0 + 14.0 * d.min(5) as f32;
-        let hit = Rect::from_min_max(pos2(x0 - 4.0, rect.top()), pos2(x0 + (tgt - 4.0).max(28.0), rect.bottom()));
+        let hit = Rect::from_min_max(
+            pos2(x0 - 4.0, rect.top()),
+            pos2(x0 + (tgt - 4.0).max(28.0), rect.bottom()),
+        );
         let er = ui.interact(hit, Id::unique(("browse-exp", s.id)), Sense::click());
         if er.hovered() {
             ui.painter().rect_filled(
@@ -1193,7 +1320,11 @@ fn node_row(
         ui.painter().text(
             pos2(x0 + 12.0, line_y),
             Align2::CENTER_CENTER,
-            if open { icon::CARET_DOWN } else { icon::CARET_RIGHT },
+            if open {
+                icon::CARET_DOWN
+            } else {
+                icon::CARET_RIGHT
+            },
             tk.icon_font(14.0),
             tk.pal.text2,
         );
@@ -1201,7 +1332,11 @@ fn node_row(
             focus_ring(ui, hit, radius::CHIP);
         }
         if er
-            .on_hover_text(if open { "Chiudi le parti" } else { "Mostra le parti" })
+            .on_hover_text(if open {
+                "Chiudi le parti"
+            } else {
+                "Mostra le parti"
+            })
             .on_hover_cursor(egui::CursorIcon::PointingHand)
             .clicked()
         {
@@ -1209,7 +1344,10 @@ fn node_row(
         }
     }
     if !targets.is_empty() {
-        let eye = Rect::from_min_size(pos2(rect.right() - tgt, rect.center().y - tgt / 2.0), Vec2::splat(tgt));
+        let eye = Rect::from_min_size(
+            pos2(rect.right() - tgt, rect.center().y - tgt / 2.0),
+            Vec2::splat(tgt),
+        );
         let (g, tip, c) = if visible {
             (icon::EYE, "Nascondi nel 3D", tk.pal.text2)
         } else {
@@ -1233,7 +1371,10 @@ fn regions_root(ui: &mut Ui, st: &BrowseState, intents: &mut Vec<Intent>) {
         .auto_shrink([false, false])
         .show(ui, |ui| {
             ui.set_width(ui.available_width());
-            widgets::caption(ui, "Le strutture di ogni parte del corpo, raggruppate per sistema.");
+            widgets::caption(
+                ui,
+                "Le strutture di ogni parte del corpo, raggruppate per sistema.",
+            );
             ui.add_space(space::M);
             let w = ui.available_width();
             let cols = if w >= 520.0 {
@@ -1269,13 +1410,19 @@ fn regions_root(ui: &mut Ui, st: &BrowseState, intents: &mut Vec<Intent>) {
                     .collect();
                 let h = galleys
                     .iter()
-                    .map(|(n, c)| pad * 2.0 + 32.0 + space::S + n.size().y + 2.0 + c.size().y + space::S + 8.0)
+                    .map(|(n, c)| {
+                        pad * 2.0 + 32.0 + space::S + n.size().y + 2.0 + c.size().y + space::S + 8.0
+                    })
                     .fold(target(ui), f32::max);
                 ui.horizontal(|ui| {
                     ui.spacing_mut().item_spacing.x = gap;
                     for (&i, (name, cap)) in chunk.iter().zip(galleys) {
                         let (rect, _) = ui.allocate_exact_size(vec2(cw, h), Sense::hover());
-                        let resp = ui.interact(rect, Id::unique(("browse-region-card", i)), Sense::click());
+                        let resp = ui.interact(
+                            rect,
+                            Id::unique(("browse-region-card", i)),
+                            Sense::click(),
+                        );
                         let p = ui.painter();
                         let bg = if resp.is_pointer_button_down_on() || resp.hovered() {
                             tk.pal.bg3
@@ -1291,7 +1438,13 @@ fn regions_root(ui: &mut Ui, st: &BrowseState, intents: &mut Vec<Intent>) {
                         );
                         let ic = pos2(rect.left() + pad + 16.0, rect.top() + pad + 16.0);
                         p.circle_filled(ic, 16.0, tk.pal.accent_soft());
-                        p.text(ic, Align2::CENTER_CENTER, icon::MAP_PIN, tk.icon_font(18.0), tk.pal.accent);
+                        p.text(
+                            ic,
+                            Align2::CENTER_CENTER,
+                            icon::MAP_PIN,
+                            tk.icon_font(18.0),
+                            tk.pal.accent,
+                        );
                         let mut y = rect.top() + pad + 32.0 + space::S;
                         let nh = name.size().y;
                         p.galley(pos2(rect.left() + pad, y), name, tk.pal.text);
@@ -1323,7 +1476,13 @@ fn regions_root(ui: &mut Ui, st: &BrowseState, intents: &mut Vec<Intent>) {
         });
 }
 
-fn region_page(ui: &mut Ui, app: &AppState, st: &mut BrowseState, r: usize, intents: &mut Vec<Intent>) {
+fn region_page(
+    ui: &mut Ui,
+    app: &AppState,
+    st: &mut BrowseState,
+    r: usize,
+    intents: &mut Vec<Intent>,
+) {
     let Some(idx) = st.index.as_ref() else {
         return;
     };
@@ -1406,7 +1565,8 @@ fn system_header(ui: &mut Ui, s: System, n: usize) {
     ui.horizontal(|ui| {
         ui.spacing_mut().item_spacing.x = space::S;
         let (r, _) = ui.allocate_exact_size(vec2(12.0, 18.0), Sense::hover());
-        ui.painter().circle_filled(r.center(), 5.0, tk.system_color(s));
+        ui.painter()
+            .circle_filled(r.center(), 5.0, tk.system_color(s));
         ui.label(
             RichText::new(s.name_it())
                 .font(tk.font(TextSize::Body, Weight::SemiBold))
@@ -1463,7 +1623,11 @@ fn active_banner(ui: &mut Ui, app: &AppState, intents: &mut Vec<Intent>, offer_o
     widgets::card(ui, |ui| {
         ui.horizontal(|ui| {
             ui.spacing_mut().item_spacing.x = space::XS;
-            ui.label(RichText::new(icon::PLAY).font(tk.icon_fill_font(14.0)).color(tk.pal.accent));
+            ui.label(
+                RichText::new(icon::PLAY)
+                    .font(tk.icon_fill_font(14.0))
+                    .color(tk.pal.accent),
+            );
             ui.label(
                 RichText::new("Movimento mostrato nel 3D")
                     .font(tk.font(TextSize::Caption, Weight::SemiBold))
@@ -1527,7 +1691,10 @@ fn joints_list(ui: &mut Ui, app: &AppState, intents: &mut Vec<Intent>) {
         };
         let active = app.movement.as_ref().is_some_and(|m| m.joint == j.id);
         let mut spec = RowSpec::new(Id::unique(("browse-joint", &j.id)), &j.name_it);
-        spec.lead = Lead::Icon(icon::ANGLE, if active { tk.pal.accent } else { tk.pal.text2 });
+        spec.lead = Lead::Icon(
+            icon::ANGLE,
+            if active { tk.pal.accent } else { tk.pal.text2 },
+        );
         spec.sub = Some(&sub);
         spec.trailing = Some(icon::CARET_RIGHT);
         let (r, _, _) = row(ui, spec);
@@ -1618,14 +1785,24 @@ fn joint_page(ui: &mut Ui, app: &AppState, j: &atlante_core::Joint, intents: &mu
         let active = app.movement.as_ref().is_some_and(|v| v.movement == m.id);
         let mut spec = RowSpec::new(Id::unique(("browse-mv", &m.id)), &m.name_it);
         spec.lead = Lead::Icon(
-            if active { icon::PLAY } else { icon::ARROW_ARC_RIGHT },
+            if active {
+                icon::PLAY
+            } else {
+                icon::ARROW_ARC_RIGHT
+            },
             if active { tk.pal.accent } else { tk.pal.text2 },
         );
         spec.sub = (!sub.is_empty()).then_some(sub.as_str());
         spec.trailing = Some(icon::CARET_RIGHT);
         spec.selected = active;
         let (r, _, _) = row(ui, spec);
-        if r.on_hover_text(if active { "Nel 3D ora" } else { "Apri il movimento" }).clicked() {
+        if r.on_hover_text(if active {
+            "Nel 3D ora"
+        } else {
+            "Apri il movimento"
+        })
+        .clicked()
+        {
             intents.push(Intent::OpenMovement(j.id.clone(), m.id.clone()));
         }
     }
@@ -1701,7 +1878,11 @@ fn movement_page(
     if active {
         ui.horizontal(|ui| {
             ui.spacing_mut().item_spacing.x = space::XS;
-            ui.label(RichText::new(icon::CHECK_CIRCLE).font(tk.icon_font(16.0)).color(tk.pal.success));
+            ui.label(
+                RichText::new(icon::CHECK_CIRCLE)
+                    .font(tk.icon_font(16.0))
+                    .color(tk.pal.success),
+            );
             ui.add(
                 egui::Label::new(
                     RichText::new("Mostrato nel 3D: muscoli colorati per ruolo, ossa sfumate.")
@@ -1713,7 +1894,10 @@ fn movement_page(
         });
         role_legend(ui);
     } else {
-        widgets::caption(ui, "Colora i muscoli per ruolo sulle ossa sfumate e li inquadra.");
+        widgets::caption(
+            ui,
+            "Colora i muscoli per ruolo sulle ossa sfumate e li inquadra.",
+        );
     }
 
     // Roles.
@@ -1729,7 +1913,11 @@ fn movement_page(
         let c = tk.role_color(role);
         ui.horizontal(|ui| {
             ui.spacing_mut().item_spacing.x = space::S;
-            ui.label(RichText::new(theme::role_icon(role)).font(tk.icon_fill_font(18.0)).color(c));
+            ui.label(
+                RichText::new(theme::role_icon(role))
+                    .font(tk.icon_fill_font(18.0))
+                    .color(c),
+            );
             ui.label(
                 RichText::new(role_title(role))
                     .font(tk.font(TextSize::BodyLarge, Weight::SemiBold))
@@ -1759,7 +1947,8 @@ fn movement_page(
             match resolve(&content, key, side) {
                 Some(s) => {
                     let (n, second) = plain_names(app, s);
-                    let mut spec = RowSpec::new(Id::unique(("browse-role", role_title(role), key)), &n);
+                    let mut spec =
+                        RowSpec::new(Id::unique(("browse-role", role_title(role), key)), &n);
                     spec.lead = Lead::FillIcon(theme::role_icon(role), c);
                     spec.sub = (!second.is_empty()).then_some(second.as_str());
                     spec.sub_latin = latin_second(app);
@@ -1772,7 +1961,8 @@ fn movement_page(
                 }
                 None => {
                     let t = capitalize(key);
-                    let mut spec = RowSpec::new(Id::unique(("browse-role-x", role_title(role), key)), &t);
+                    let mut spec =
+                        RowSpec::new(Id::unique(("browse-role-x", role_title(role), key)), &t);
                     spec.lead = Lead::FillIcon(theme::role_icon(role), c);
                     spec.title_color = Some(tk.pal.text2);
                     spec.title_weight = Weight::Regular;
@@ -1843,7 +2033,11 @@ fn set_visible(app: &mut AppState, ids: &[StructureId], on: bool) {
     }
     app.movement = None;
     app.vis.push_undo();
-    let o = if on { VisOverride::Visible } else { VisOverride::Hidden };
+    let o = if on {
+        VisOverride::Visible
+    } else {
+        VisOverride::Hidden
+    };
     for &id in ids {
         app.vis.set_override(id, o);
     }
@@ -1856,7 +2050,11 @@ fn solo_system(app: &mut AppState, s: System) {
     app.movement = None;
     app.vis.push_undo();
     for x in System::ALL {
-        let on = if solo { x == s || default_system_on(x) } else { x == s };
+        let on = if solo {
+            x == s || default_system_on(x)
+        } else {
+            x == s
+        };
         if app.vis.system_on(x) != on {
             app.vis.set_system(x, on);
         }
@@ -1871,7 +2069,12 @@ fn region_targets(app: &AppState, r: usize) -> Vec<StructureId> {
         .content
         .structures
         .iter()
-        .filter(|s| s.mesh.is_some() && s.region.as_deref().is_some_and(|x| x.eq_ignore_ascii_case(REGIONS[r])))
+        .filter(|s| {
+            s.mesh.is_some()
+                && s.region
+                    .as_deref()
+                    .is_some_and(|x| x.eq_ignore_ascii_case(REGIONS[r]))
+        })
         .collect();
     let on: Vec<StructureId> = in_region
         .iter()
@@ -1889,7 +2092,9 @@ fn region_targets(app: &AppState, r: usize) -> Vec<StructureId> {
 fn show_region(app: &mut AppState, r: usize, compact: bool) {
     let t = region_targets(app, r);
     if t.is_empty() {
-        app.apply(Action::Toast("Nessuna struttura da mostrare in questa regione".into()));
+        app.apply(Action::Toast(
+            "Nessuna struttura da mostrare in questa regione".into(),
+        ));
         return;
     }
     app.movement = None;
@@ -1913,7 +2118,10 @@ mod tests {
         let idx = Index::build(&a);
         // Biceps group (1) has its two heads as children, sorted by name.
         // «Capo breve» sorts before «Capo lungo».
-        assert_eq!(idx.children(StructureId(1)), &[StructureId(3), StructureId(2)]);
+        assert_eq!(
+            idx.children(StructureId(1)),
+            &[StructureId(3), StructureId(2)]
+        );
         assert_eq!(idx.sys_count[sys_i(System::Muscoli)], 7);
         let au = REGIONS.iter().position(|r| *r == "Arto superiore").unwrap();
         assert_eq!(idx.region_count[au], 9);
@@ -1942,7 +2150,11 @@ mod tests {
         // Test content: every structure is in «Arto superiore»; nerves are off.
         show_region(&mut a, 6, false);
         assert_eq!(a.vis.effective(StructureId(0)), Visibility::Visible);
-        assert_eq!(a.vis.effective(StructureId(7)), Visibility::Hidden, "system off stays off");
+        assert_eq!(
+            a.vis.effective(StructureId(7)),
+            Visibility::Hidden,
+            "system off stays off"
+        );
         a.apply(Action::Undo);
         let mut st = BrowseState::default();
         a.apply(Action::Navigate(Screen::Browse));
@@ -1958,7 +2170,15 @@ mod tests {
         );
         assert!(a.movement.is_some());
         assert_eq!(a.screen, Screen::Browse, "the left pane stays open");
-        apply_intents(&mut a, &mut st, vec![Intent::ExitMovement, Intent::Go(Page::Joint("elbow".into()))], wide);
+        apply_intents(
+            &mut a,
+            &mut st,
+            vec![
+                Intent::ExitMovement,
+                Intent::Go(Page::Joint("elbow".into())),
+            ],
+            wide,
+        );
         assert!(a.movement.is_none());
         assert_eq!(st.joint.as_deref(), Some("elbow"));
         // Select + focus from a list keeps the user in Sfoglia.

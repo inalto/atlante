@@ -103,13 +103,14 @@ impl Platform {
             .create_surface(window.clone())
             .map_err(|e| format!("superficie wgpu: {e}"))?;
         if self.adapter.is_none() {
-            let adapter = pollster::block_on(instance.request_adapter(&wgpu::RequestAdapterOptions {
-                power_preference: wgpu::PowerPreference::HighPerformance,
-                force_fallback_adapter: false,
-                compatible_surface: Some(&surface),
-                apply_limit_buckets: false,
-            }))
-            .map_err(|e| format!("nessun adattatore grafico: {e}"))?;
+            let adapter =
+                pollster::block_on(instance.request_adapter(&wgpu::RequestAdapterOptions {
+                    power_preference: wgpu::PowerPreference::HighPerformance,
+                    force_fallback_adapter: false,
+                    compatible_surface: Some(&surface),
+                    apply_limit_buckets: false,
+                }))
+                .map_err(|e| format!("nessun adattatore grafico: {e}"))?;
             let info = adapter.get_info();
             log::info!("adattatore: {} ({:?})", info.name, info.backend);
             self.adapter = Some(adapter);
@@ -123,12 +124,13 @@ impl Platform {
         if self.gpu.is_none() {
             let limits =
                 wgpu::Limits::downlevel_webgl2_defaults().using_resolution(adapter.limits());
-            let (device, queue) = pollster::block_on(adapter.request_device(&wgpu::DeviceDescriptor {
-                label: Some("atlante"),
-                required_limits: limits,
-                ..Default::default()
-            }))
-            .map_err(|e| format!("dispositivo grafico: {e}"))?;
+            let (device, queue) =
+                pollster::block_on(adapter.request_device(&wgpu::DeviceDescriptor {
+                    label: Some("atlante"),
+                    required_limits: limits,
+                    ..Default::default()
+                }))
+                .map_err(|e| format!("dispositivo grafico: {e}"))?;
             self.gpu = Some(Gpu::new(device, queue, format, self.msaa));
         }
         let size = window.inner_size();
@@ -145,7 +147,11 @@ impl Platform {
             height: size.height.max(1),
             desired_maximum_frame_latency: 2,
             present_mode,
-            alpha_mode: caps.alpha_modes.first().copied().unwrap_or(wgpu::CompositeAlphaMode::Auto),
+            alpha_mode: caps
+                .alpha_modes
+                .first()
+                .copied()
+                .unwrap_or(wgpu::CompositeAlphaMode::Auto),
             view_formats: vec![],
         };
         let gpu = self.gpu.as_ref().expect("gpu set above");
@@ -177,7 +183,8 @@ impl Platform {
     }
 
     fn redraw(&mut self, event_loop: &ActiveEventLoop) {
-        let (Some(window), Some(egui_state)) = (self.window.clone(), self.egui_state.as_mut()) else {
+        let (Some(window), Some(egui_state)) = (self.window.clone(), self.egui_state.as_mut())
+        else {
             return;
         };
         let now = Instant::now();

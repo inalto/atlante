@@ -35,7 +35,9 @@ pub mod synthetic;
 
 pub use camera::{Insets, OrbitCamera, ViewPreset, Viewport};
 pub use material::is_face_part;
-pub use renderer::{request_headless_device, Background, OutlineColors, RenderError, SceneRenderer};
+pub use renderer::{
+    request_headless_device, Background, OutlineColors, RenderError, SceneRenderer,
+};
 pub use scene::{ObjectKind, ObjectState, Occlusion, Scene, SceneBuilder, Visibility};
 
 /// Re-exported so dependants use the same wgpu version.

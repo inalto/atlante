@@ -420,16 +420,21 @@ impl Content {
     pub fn for_body(&self, body: Body) -> Content {
         let mut c = self.clone();
         c.structures.retain(|s| s.body.is_none_or(|b| b == body));
-        let ids: std::collections::HashSet<StructureId> = c.structures.iter().map(|s| s.id).collect();
+        let ids: std::collections::HashSet<StructureId> =
+            c.structures.iter().map(|s| s.id).collect();
         for s in &mut c.structures {
             s.parent = s.parent.filter(|p| ids.contains(p));
         }
         let keys = |c: &Content| -> std::collections::HashSet<String> {
-            c.structures.iter().map(|s| s.key.to_ascii_lowercase()).collect()
+            c.structures
+                .iter()
+                .map(|s| s.key.to_ascii_lowercase())
+                .collect()
         };
         let here = keys(&c);
         // Only keys this body lacks and the other one has.
-        let gone: std::collections::HashSet<String> = keys(self).difference(&here).cloned().collect();
+        let gone: std::collections::HashSet<String> =
+            keys(self).difference(&here).cloned().collect();
         let keep = |k: &String| !gone.contains(&k.to_ascii_lowercase());
         c.muscles.retain(|m| keep(&m.key));
         for m in &mut c.muscles {
@@ -670,7 +675,10 @@ impl Content {
                 }
                 let of = self.structure(p).and_then(|p| p.body);
                 if of.is_some() && of != s.body {
-                    problems.push(format!("{} '{}': parent {} is of one body only", s.id, s.key, p));
+                    problems.push(format!(
+                        "{} '{}': parent {} is of one body only",
+                        s.id, s.key, p
+                    ));
                 }
             }
             if let Some(n) = mesh_count {
@@ -1132,8 +1140,15 @@ pub(crate) mod tests {
         assert_eq!(m, c);
         assert!(f.structures.len() < n);
         assert!(f.structures.iter().all(|s| s.key != key));
-        assert!(f.muscles.iter().all(|m| m.key != key && !m.antagonists.contains(&key)));
-        assert!(f.joints.iter().flat_map(|j| &j.movements).all(|m| m.role_of(&key).is_none()));
+        assert!(f
+            .muscles
+            .iter()
+            .all(|m| m.key != key && !m.antagonists.contains(&key)));
+        assert!(f
+            .joints
+            .iter()
+            .flat_map(|j| &j.movements)
+            .all(|m| m.role_of(&key).is_none()));
         assert_eq!(f.validate(None), Vec::<String>::new());
         for s in &c.structures {
             assert_eq!(f.structure(s.id).is_some(), s.body.is_none());

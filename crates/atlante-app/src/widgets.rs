@@ -24,8 +24,8 @@ use crate::state::AppState;
 use crate::theme::{self, radius, space, TextSize, Tokens, Weight};
 use atlante_core::{Role, Structure, System};
 use egui::{
-    pos2, vec2, Align2, Color32, CornerRadius, Rect, Response, RichText, Sense, Stroke,
-    StrokeKind, Ui, Vec2,
+    pos2, vec2, Align2, Color32, CornerRadius, Rect, Response, RichText, Sense, Stroke, StrokeKind,
+    Ui, Vec2,
 };
 
 fn t(ui: &Ui) -> Tokens {
@@ -77,9 +77,9 @@ pub fn nav_item(ui: &mut Ui, rect: Rect, icon: &str, label: &str, selected: bool
     let id = ui.scope_id().with(("nav", label));
     let resp = ui.interact(rect, id, Sense::click());
     let p = ui.painter();
-    let sel = ui
-        .ctx()
-        .animate_bool_with_time(id.with("sel"), selected, tk.anim(theme::motion::FADE));
+    let sel =
+        ui.ctx()
+            .animate_bool_with_time(id.with("sel"), selected, tk.anim(theme::motion::FADE));
     let icon_size = 24.0;
     let pill = Rect::from_center_size(
         pos2(rect.center().x, rect.top() + 6.0 + 16.0),
@@ -94,7 +94,11 @@ pub fn nav_item(ui: &mut Ui, rect: Rect, icon: &str, label: &str, selected: bool
     } else if resp.hovered() {
         p.rect_filled(pill, CornerRadius::same(radius::PILL), tk.pal.bg3);
     }
-    let fg = if selected { tk.pal.accent } else { tk.pal.text2 };
+    let fg = if selected {
+        tk.pal.accent
+    } else {
+        tk.pal.text2
+    };
     p.text(
         pill.center(),
         Align2::CENTER_CENTER,
@@ -104,7 +108,11 @@ pub fn nav_item(ui: &mut Ui, rect: Rect, icon: &str, label: &str, selected: bool
     );
     let mut label_font = tk.font(
         TextSize::Caption,
-        if selected { Weight::SemiBold } else { Weight::Medium },
+        if selected {
+            Weight::SemiBold
+        } else {
+            Weight::Medium
+        },
     );
     // Navigation labels grow with the text scale only up to 130 % (the bar
     // has a fixed height) and shrink to fit their slot rather than collide
@@ -112,7 +120,10 @@ pub fn nav_item(ui: &mut Ui, rect: Rect, icon: &str, label: &str, selected: bool
     let base = label_font.size / tk.text_scale.max(0.01);
     label_font.size = label_font.size.min(base * 1.3);
     let fg = if selected { tk.pal.text } else { tk.pal.text2 };
-    let natural = p.layout_no_wrap(label.to_owned(), label_font.clone(), fg).size().x;
+    let natural = p
+        .layout_no_wrap(label.to_owned(), label_font.clone(), fg)
+        .size()
+        .x;
     let room = rect.width() - 4.0;
     if natural > room {
         label_font.size = (label_font.size * room / natural).max(9.0);
@@ -181,7 +192,14 @@ pub fn icon_button_at(
     resp.on_hover_text(tooltip)
 }
 
-fn paint_icon_button(ui: &Ui, rect: Rect, resp: &Response, icon: &str, kind: ButtonKind, active: bool) {
+fn paint_icon_button(
+    ui: &Ui,
+    rect: Rect,
+    resp: &Response,
+    icon: &str,
+    kind: ButtonKind,
+    active: bool,
+) {
     let tk = t(ui);
     let (mut bg, fg) = button_colors(&tk, kind, active);
     let r = if kind == ButtonKind::Float {
@@ -193,7 +211,11 @@ fn paint_icon_button(ui: &Ui, rect: Rect, resp: &Response, icon: &str, kind: But
         paint_shadow(ui, rect, r, 1);
     }
     if resp.is_pointer_button_down_on() {
-        bg = if bg == Color32::TRANSPARENT { tk.pal.bg3 } else { bg.gamma_multiply(0.85) };
+        bg = if bg == Color32::TRANSPARENT {
+            tk.pal.bg3
+        } else {
+            bg.gamma_multiply(0.85)
+        };
     } else if resp.hovered() && !active && kind != ButtonKind::Filled {
         bg = tk.pal.bg3;
     }
@@ -239,17 +261,23 @@ pub fn action_button(
     let (_, fg) = button_colors(&tk, kind, false);
     let pad = vec2(space::M, space::S);
     let isc = tk.icon_scale();
-    let icon_w = if icon.is_empty() { 0.0 } else { 20.0 * isc + space::S };
+    let icon_w = if icon.is_empty() {
+        0.0
+    } else {
+        20.0 * isc + space::S
+    };
     let max_text = width.map_or(f32::INFINITY, |w| (w - pad.x * 2.0 - icon_w).max(24.0));
-    let galley = ui
-        .painter()
-        .layout(label.to_owned(), font, fg, max_text);
+    let galley = ui.painter().layout(label.to_owned(), font, fg, max_text);
     let w = width.unwrap_or(galley.size().x + icon_w + pad.x * 2.0);
     let h = (galley.size().y + pad.y * 2.0).max(target(ui));
     let (rect, resp) = ui.allocate_exact_size(vec2(w, h), Sense::click());
     let (mut bg, fg) = button_colors(&tk, kind, false);
     if resp.is_pointer_button_down_on() {
-        bg = if bg == Color32::TRANSPARENT { tk.pal.bg3 } else { bg.gamma_multiply(0.85) };
+        bg = if bg == Color32::TRANSPARENT {
+            tk.pal.bg3
+        } else {
+            bg.gamma_multiply(0.85)
+        };
     } else if resp.hovered() && kind != ButtonKind::Filled {
         bg = tk.pal.bg3;
     }
@@ -269,7 +297,14 @@ pub fn action_button(
     let content_w = icon_w + galley.size().x;
     let x0 = rect.center().x - content_w / 2.0;
     if !icon.is_empty() {
-        paint_icon(p, x0 + 10.0 * isc, rect.center().y, icon, tk.icon_font(20.0), fg);
+        paint_icon(
+            p,
+            x0 + 10.0 * isc,
+            rect.center().y,
+            icon,
+            tk.icon_font(20.0),
+            fg,
+        );
     }
     p.galley(
         pos2(x0 + icon_w, rect.center().y - galley.size().y / 2.0),
@@ -310,7 +345,13 @@ pub fn paint_icon(
     color: Color32,
 ) {
     let off = font.size * ICON_OPTICAL_OFFSET;
-    p.text(pos2(cx, cy + off), Align2::CENTER_CENTER, glyph, font, color);
+    p.text(
+        pos2(cx, cy + off),
+        Align2::CENTER_CENTER,
+        glyph,
+        font,
+        color,
+    );
 }
 
 /// Vertical correction of an icon next to text, as a fraction of the icon
@@ -344,8 +385,16 @@ fn chip_impl(
 ) -> Response {
     let tk = t(ui);
     let font = tk.font(TextSize::Caption, Weight::Medium);
-    let fg = if selected { tk.pal.on_accent } else { tk.pal.text };
-    let lead = if dot.is_some() || icon.is_some() { chip_lead(&tk) } else { 0.0 };
+    let fg = if selected {
+        tk.pal.on_accent
+    } else {
+        tk.pal.text
+    };
+    let lead = if dot.is_some() || icon.is_some() {
+        chip_lead(&tk)
+    } else {
+        0.0
+    };
     // One line normally; a label longer than the whole row (large text
     // scales, narrow panes) wraps inside the chip instead of being clipped.
     let row_w = ui.max_rect().width().min(ui.clip_rect().width());
@@ -383,7 +432,14 @@ fn chip_impl(
         p.circle_filled(pos2(x + r, rect.center().y), r, c);
         x += lead;
     } else if let Some(i) = icon {
-        paint_icon(p, x + lead / 2.0 - 1.0, rect.center().y, i, tk.icon_font(16.0), fg);
+        paint_icon(
+            p,
+            x + lead / 2.0 - 1.0,
+            rect.center().y,
+            i,
+            tk.icon_font(16.0),
+            fg,
+        );
         x += lead;
     }
     p.galley(pos2(x, rect.center().y - galley.size().y / 2.0), galley, fg);
@@ -397,10 +453,17 @@ fn chip_impl(
 /// theme tests). Returns the click response; the caller flips the value.
 pub fn toggle_chip(ui: &mut Ui, label: &str, dot: Color32, on: bool) -> Response {
     let tk = t(ui);
-    let font = tk.font(TextSize::Caption, if on { Weight::SemiBold } else { Weight::Medium });
+    let font = tk.font(
+        TextSize::Caption,
+        if on { Weight::SemiBold } else { Weight::Medium },
+    );
     let fg = if on { tk.pal.text } else { tk.pal.text2 };
     let lead = chip_lead(&tk);
-    let check_w = if on { 16.0 * tk.icon_scale() + space::XS } else { 0.0 };
+    let check_w = if on {
+        16.0 * tk.icon_scale() + space::XS
+    } else {
+        0.0
+    };
     let row_w = ui.max_rect().width().min(ui.clip_rect().width());
     let max_text = (row_w - lead - check_w - space::M * 2.0).max(40.0);
     let galley = ui.painter().layout(label.to_owned(), font, fg, max_text);
@@ -411,7 +474,11 @@ pub fn toggle_chip(ui: &mut Ui, label: &str, dot: Color32, on: bool) -> Response
     let surface = tk.pal.bg1;
     let bg = if on {
         // Opaque soft accent over the card surface.
-        lerp_color(tk.pal.bg2, tk.pal.accent, if tk.pal.dark { 0.20 } else { 0.14 })
+        lerp_color(
+            tk.pal.bg2,
+            tk.pal.accent,
+            if tk.pal.dark { 0.20 } else { 0.14 },
+        )
     } else if resp.hovered() {
         tk.pal.bg3
     } else {
@@ -474,13 +541,19 @@ pub fn role_chip(ui: &mut Ui, role: Role, label: &str) -> Response {
     let lead = chip_lead(&tk);
     let row_w = ui.max_rect().width().min(ui.clip_rect().width());
     let max_text = (row_w - lead - space::M * 2.0).max(40.0);
-    let galley = ui.painter().layout(label.to_owned(), font, tk.pal.text, max_text);
+    let galley = ui
+        .painter()
+        .layout(label.to_owned(), font, tk.pal.text, max_text);
     let w = galley.size().x + lead + space::M * 2.0;
     let h = chip_height(galley.size().y);
     let (outer, resp) = ui.allocate_exact_size(vec2(w, chip_hit_height(ui, h)), Sense::click());
     let rect = Rect::from_center_size(outer.center(), vec2(w, h));
     let p = ui.painter();
-    let bg = if resp.hovered() { tk.pal.bg3 } else { tk.pal.bg2 };
+    let bg = if resp.hovered() {
+        tk.pal.bg3
+    } else {
+        tk.pal.bg2
+    };
     p.rect_filled(rect, CornerRadius::same(radius::CHIP), bg);
     p.rect_stroke(
         rect,
@@ -497,7 +570,10 @@ pub fn role_chip(ui: &mut Ui, role: Role, label: &str) -> Response {
         c,
     );
     p.galley(
-        pos2(rect.left() + space::M + lead, rect.center().y - galley.size().y / 2.0),
+        pos2(
+            rect.left() + space::M + lead,
+            rect.center().y - galley.size().y / 2.0,
+        ),
         galley,
         tk.pal.text,
     );
@@ -572,8 +648,19 @@ pub fn icon_caption(ui: &mut Ui, glyph: &str, color: Color32, text: &str, filled
     );
     let h = galley.size().y.max(18.0 * tk.icon_scale());
     let (rect, _) = ui.allocate_exact_size(vec2(lead + galley.size().x, h), Sense::hover());
-    let icon_font = if filled { tk.icon_fill_font(14.0) } else { tk.icon_font(14.0) };
-    paint_icon(ui.painter(), rect.left() + lead / 2.0 - 1.0, rect.center().y, glyph, icon_font, color);
+    let icon_font = if filled {
+        tk.icon_fill_font(14.0)
+    } else {
+        tk.icon_font(14.0)
+    };
+    paint_icon(
+        ui.painter(),
+        rect.left() + lead / 2.0 - 1.0,
+        rect.center().y,
+        glyph,
+        icon_font,
+        color,
+    );
     ui.painter().galley(
         pos2(rect.left() + lead, rect.center().y - galley.size().y / 2.0),
         galley,
@@ -667,8 +754,16 @@ pub fn list_row(ui: &mut Ui, spec: RowSpec<'_>) -> Response {
     let tk = t(ui);
     let w = ui.available_width();
     let isc = tk.icon_scale();
-    let lead = if spec.dot.is_some() || spec.icon.is_some() { 28.0 * isc.max(1.0) } else { 0.0 };
-    let trail = if spec.trailing.is_some() { 24.0 * isc.max(1.0) } else { 0.0 };
+    let lead = if spec.dot.is_some() || spec.icon.is_some() {
+        28.0 * isc.max(1.0)
+    } else {
+        0.0
+    };
+    let trail = if spec.trailing.is_some() {
+        24.0 * isc.max(1.0)
+    } else {
+        0.0
+    };
     let text_w = (w - space::M * 2.0 - lead - trail).max(40.0);
     let p = ui.painter().clone();
     let title = p.layout(
@@ -704,7 +799,10 @@ pub fn list_row(ui: &mut Ui, spec: RowSpec<'_>) -> Response {
     p.rect_filled(rect, CornerRadius::same(radius::CONTROL), bg);
     if spec.selected {
         p.rect_filled(
-            Rect::from_min_size(rect.left_top() + vec2(0.0, 8.0), vec2(3.0, rect.height() - 16.0)),
+            Rect::from_min_size(
+                rect.left_top() + vec2(0.0, 8.0),
+                vec2(3.0, rect.height() - 16.0),
+            ),
             CornerRadius::same(2),
             tk.pal.selection,
         );
@@ -755,7 +853,12 @@ pub fn segmented(ui: &mut Ui, selected: &mut usize, labels: &[&str]) -> bool {
     let font_on = tk.font(TextSize::Body, Weight::SemiBold);
     let natural: Vec<f32> = labels
         .iter()
-        .map(|l| p.layout_no_wrap((*l).to_owned(), font_on.clone(), tk.pal.text).size().x + 16.0)
+        .map(|l| {
+            p.layout_no_wrap((*l).to_owned(), font_on.clone(), tk.pal.text)
+                .size()
+                .x
+                + 16.0
+        })
         .collect();
     let inner_w = w - 4.0;
     let even = inner_w / n as f32;
@@ -779,7 +882,12 @@ pub fn segmented(ui: &mut Ui, selected: &mut usize, labels: &[&str]) -> bool {
         labels
             .iter()
             .map(|l| {
-                let g = p.layout((*l).to_owned(), font_on.clone(), tk.pal.text, w - 4.0 - 16.0);
+                let g = p.layout(
+                    (*l).to_owned(),
+                    font_on.clone(),
+                    tk.pal.text,
+                    w - 4.0 - 16.0,
+                );
                 (g.size().y + 12.0).max(seg_h)
             })
             .collect()
@@ -823,7 +931,10 @@ pub fn segmented(ui: &mut Ui, selected: &mut usize, labels: &[&str]) -> bool {
         }
         let g = p.layout(
             (*label).to_owned(),
-            tk.font(TextSize::Body, if on { Weight::SemiBold } else { Weight::Medium }),
+            tk.font(
+                TextSize::Body,
+                if on { Weight::SemiBold } else { Weight::Medium },
+            ),
             if on { tk.pal.text } else { tk.pal.text2 },
             r.width() - 8.0,
         );
@@ -877,11 +988,9 @@ pub fn switch_row(ui: &mut Ui, label: &str, description: Option<&str>, value: &m
         *value = !*value;
         changed = true;
     }
-    let on = ui.ctx().animate_bool_with_time(
-        resp.id.with("sw"),
-        *value,
-        tk.anim(theme::motion::FADE),
-    );
+    let on =
+        ui.ctx()
+            .animate_bool_with_time(resp.id.with("sw"), *value, tk.anim(theme::motion::FADE));
     let sr = Rect::from_center_size(
         pos2(rect.right() - space::M - switch.x / 2.0, rect.center().y),
         switch,
@@ -900,7 +1009,11 @@ pub fn switch_row(ui: &mut Ui, label: &str, description: Option<&str>, value: &m
     p.circle_filled(
         pos2(knob_x, sr.center().y),
         9.0,
-        if on > 0.5 { tk.pal.on_accent } else { tk.pal.text2 },
+        if on > 0.5 {
+            tk.pal.on_accent
+        } else {
+            tk.pal.text2
+        },
     );
     changed
 }
@@ -909,7 +1022,12 @@ pub fn switch_row(ui: &mut Ui, label: &str, description: Option<&str>, value: &m
 pub fn lerp_color(a: Color32, b: Color32, t: f32) -> Color32 {
     let t = t.clamp(0.0, 1.0);
     let l = |x: u8, y: u8| (x as f32 + (y as f32 - x as f32) * t).round() as u8;
-    Color32::from_rgba_unmultiplied(l(a.r(), b.r()), l(a.g(), b.g()), l(a.b(), b.b()), l(a.a(), b.a()))
+    Color32::from_rgba_unmultiplied(
+        l(a.r(), b.r()),
+        l(a.g(), b.g()),
+        l(a.b(), b.b()),
+        l(a.a(), b.a()),
+    )
 }
 
 // ------------------------------------------------------------ sheet / panel
@@ -933,7 +1051,12 @@ pub fn sheet_frame(ui: &Ui, rect: Rect) {
     let p = ui.painter();
     p.add(shadow.as_shape(rect, cr));
     p.rect_filled(rect, cr, tk.pal.bg1);
-    p.rect_stroke(rect, cr, Stroke::new(1.0, tk.pal.divider), StrokeKind::Inside);
+    p.rect_stroke(
+        rect,
+        cr,
+        Stroke::new(1.0, tk.pal.divider),
+        StrokeKind::Inside,
+    );
 }
 
 /// The grab handle at the top of a sheet (draggable and tappable). Returns
@@ -947,8 +1070,7 @@ pub fn sheet_handle(ui: &mut Ui, rect: Rect, id: egui::Id, hint: &str) -> Respon
     } else {
         tk.pal.border
     };
-    ui.painter()
-        .rect_filled(bar, CornerRadius::same(2), c);
+    ui.painter().rect_filled(bar, CornerRadius::same(2), c);
     resp.on_hover_cursor(egui::CursorIcon::ResizeVertical)
         .on_hover_text(hint)
 }
@@ -963,12 +1085,21 @@ pub fn side_panel<R>(
     add: impl FnOnce(&mut Ui) -> R,
 ) -> R {
     let tk = t(ui);
-    ui.painter().rect_filled(rect, CornerRadius::ZERO, tk.pal.bg1);
-    let x = if divider_left { rect.left() } else { rect.right() };
+    ui.painter()
+        .rect_filled(rect, CornerRadius::ZERO, tk.pal.bg1);
+    let x = if divider_left {
+        rect.left()
+    } else {
+        rect.right()
+    };
     ui.painter()
         .vline(x, rect.y_range(), Stroke::new(1.0, tk.pal.divider));
     // Block clicks / drags from reaching the 3D view underneath.
-    let _ = ui.interact(rect, ui.scope_id().with((id, "block")), Sense::click_and_drag());
+    let _ = ui.interact(
+        rect,
+        ui.scope_id().with((id, "block")),
+        Sense::click_and_drag(),
+    );
     let mut child = ui.new_child(
         egui::UiBuilder::new()
             .id_salt(id)
@@ -1001,9 +1132,15 @@ pub fn toast(ctx: &egui::Context, area: Rect, text: &str, opacity: f32) {
         egui::Id::unique("atlante-toast"),
     ));
     let (bg, fg) = if tk.pal.dark {
-        (crate::theme::Palette::LIGHT.bg1, crate::theme::Palette::LIGHT.text)
+        (
+            crate::theme::Palette::LIGHT.bg1,
+            crate::theme::Palette::LIGHT.text,
+        )
     } else {
-        (crate::theme::Palette::DARK.bg2, crate::theme::Palette::DARK.text)
+        (
+            crate::theme::Palette::DARK.bg2,
+            crate::theme::Palette::DARK.text,
+        )
     };
     let g = painter.layout(
         text.to_owned(),
@@ -1012,10 +1149,7 @@ pub fn toast(ctx: &egui::Context, area: Rect, text: &str, opacity: f32) {
         (area.width() - 64.0).clamp(120.0, 420.0),
     );
     let size = g.size() + vec2(space::L * 2.0, space::M * 2.0);
-    let rect = Rect::from_center_size(
-        pos2(area.center().x, area.bottom() - size.y / 2.0),
-        size,
-    );
+    let rect = Rect::from_center_size(pos2(area.center().x, area.bottom() - size.y / 2.0), size);
     let shadow = egui::epaint::Shadow {
         offset: [0, 4],
         blur: 16,
@@ -1104,7 +1238,10 @@ mod tests {
     #[test]
     fn meta_separator_never_starts_a_wrapped_line() {
         let text = meta_join(&["Muscoli", "Arto superiore", "Destra e sinistra"]);
-        assert_eq!(text, "Muscoli\u{a0}· Arto superiore\u{a0}· Destra e sinistra");
+        assert_eq!(
+            text,
+            "Muscoli\u{a0}· Arto superiore\u{a0}· Destra e sinistra"
+        );
         // Wrapped narrowly, no line begins with the dot.
         let ctx = egui::Context::default();
         theme::install_fonts(&ctx);
@@ -1138,7 +1275,10 @@ mod tests {
     }
 
     /// Runs `add` in a headless frame hosted like a phone bottom sheet.
-    fn in_sheet(scale: f32, add: impl FnOnce(&mut Ui) -> Vec<(&'static str, Rect)>) -> Vec<(&'static str, Rect)> {
+    fn in_sheet(
+        scale: f32,
+        add: impl FnOnce(&mut Ui) -> Vec<(&'static str, Rect)>,
+    ) -> Vec<(&'static str, Rect)> {
         let ctx = egui::Context::default();
         theme::install_fonts(&ctx);
         theme::apply(
@@ -1184,12 +1324,30 @@ mod tests {
                     ui.cursor().top() - top - spacing
                 };
                 let mut v = vec![
-                    ("chip", chip(ui, "Lato sinistro", None, Some("a"), false).rect),
-                    ("toggle on", toggle_chip(ui, "Muscoli", Color32::RED, true).rect),
-                    ("toggle off", toggle_chip(ui, "Nervi", Color32::RED, false).rect),
-                    ("role chip", role_chip(ui, Role::Agonist, "Bicipite brachiale").rect),
-                    ("icon button", icon_button(ui, "a", "x", ButtonKind::Tonal, false).rect),
-                    ("action button", action_button(ui, "a", "Isola", ButtonKind::Tonal, None).rect),
+                    (
+                        "chip",
+                        chip(ui, "Lato sinistro", None, Some("a"), false).rect,
+                    ),
+                    (
+                        "toggle on",
+                        toggle_chip(ui, "Muscoli", Color32::RED, true).rect,
+                    ),
+                    (
+                        "toggle off",
+                        toggle_chip(ui, "Nervi", Color32::RED, false).rect,
+                    ),
+                    (
+                        "role chip",
+                        role_chip(ui, Role::Agonist, "Bicipite brachiale").rect,
+                    ),
+                    (
+                        "icon button",
+                        icon_button(ui, "a", "x", ButtonKind::Tonal, false).rect,
+                    ),
+                    (
+                        "action button",
+                        action_button(ui, "a", "Isola", ButtonKind::Tonal, None).rect,
+                    ),
                     (
                         "list row",
                         list_row(
@@ -1211,15 +1369,25 @@ mod tests {
                 let h = used(ui, &|ui| {
                     switch_row(ui, "Opzione", None, &mut false);
                 });
-                v.push(("switch row", Rect::from_min_size(pos2(0.0, 0.0), vec2(300.0, h))));
+                v.push((
+                    "switch row",
+                    Rect::from_min_size(pos2(0.0, 0.0), vec2(300.0, h)),
+                ));
                 let h = used(ui, &|ui| {
                     segmented(ui, &mut 0, &["Sistemi", "Regioni"]);
                 });
-                v.push(("segmented", Rect::from_min_size(pos2(0.0, 0.0), vec2(300.0, h))));
+                v.push((
+                    "segmented",
+                    Rect::from_min_size(pos2(0.0, 0.0), vec2(300.0, h)),
+                ));
                 v
             });
             for (name, r) in got {
-                assert!(r.height() >= 44.0 - 0.01, "{name} at {scale}: height {}", r.height());
+                assert!(
+                    r.height() >= 44.0 - 0.01,
+                    "{name} at {scale}: height {}",
+                    r.height()
+                );
             }
         }
     }

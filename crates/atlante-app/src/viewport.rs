@@ -254,9 +254,7 @@ pub fn keyboard(ctx: &Context, app: &mut AppState) {
     let vp = app.view.viewport;
     ctx.input_mut(|i| {
         let m = i.modifiers;
-        let k = |i: &mut egui::InputState, key: Key| {
-            i.key_pressed(key) && !m.command && !m.alt
-        };
+        let k = |i: &mut egui::InputState, key: Key| i.key_pressed(key) && !m.command && !m.alt;
         if i.consume_key(egui::Modifiers::COMMAND, Key::Z) {
             acts.push(Action::Undo);
         }
@@ -264,7 +262,11 @@ pub fn keyboard(ctx: &Context, app: &mut AppState) {
             acts.push(Action::Isolate);
         }
         if k(i, Key::H) {
-            acts.push(if m.shift { Action::ShowAll } else { Action::Hide });
+            acts.push(if m.shift {
+                Action::ShowAll
+            } else {
+                Action::Hide
+            });
         }
         if k(i, Key::G) {
             acts.push(Action::GhostOthers);
@@ -286,19 +288,33 @@ pub fn keyboard(ctx: &Context, app: &mut AppState) {
         }
         if i.key_pressed(Key::Num1) || i.key_pressed(Key::Num3) || i.key_pressed(Key::Num7) {
             let p = if i.key_pressed(Key::Num1) {
-                if m.command { ViewPreset::Back } else { ViewPreset::Front }
+                if m.command {
+                    ViewPreset::Back
+                } else {
+                    ViewPreset::Front
+                }
             } else if i.key_pressed(Key::Num3) {
-                if m.command { ViewPreset::Right } else { ViewPreset::Left }
+                if m.command {
+                    ViewPreset::Right
+                } else {
+                    ViewPreset::Left
+                }
             } else {
                 ViewPreset::Top
             };
             acts.push(Action::ViewPreset(p));
         }
         if i.key_pressed(Key::Plus) || i.key_pressed(Key::Equals) {
-            app.camera.zoom_at(0.85, vp.x + vp.width / 2.0, vp.y + vp.height / 2.0, &vp);
+            app.camera
+                .zoom_at(0.85, vp.x + vp.width / 2.0, vp.y + vp.height / 2.0, &vp);
         }
         if i.key_pressed(Key::Minus) {
-            app.camera.zoom_at(1.0 / 0.85, vp.x + vp.width / 2.0, vp.y + vp.height / 2.0, &vp);
+            app.camera.zoom_at(
+                1.0 / 0.85,
+                vp.x + vp.width / 2.0,
+                vp.y + vp.height / 2.0,
+                &vp,
+            );
         }
         if i.key_pressed(Key::Escape) {
             acts.push(if app.ui.context_menu.is_some() || app.ui.layers_open {
@@ -390,10 +406,20 @@ pub fn controls(ui: &mut Ui, app: &mut AppState, layout: &ShellLayout) {
             _ => layout.viewport.bottom(),
         };
         let area = Rect::from_min_max(
-            pos2(layout.free.left(), layout.viewport.top().max(ui.ctx().content_rect().top())),
+            pos2(
+                layout.free.left(),
+                layout.viewport.top().max(ui.ctx().content_rect().top()),
+            ),
             pos2(layout.free.right(), layout.viewport.bottom()),
         );
-        let rects = fab_column(area, bottom, ctls.len(), size, space::S, layout.controls_left);
+        let rects = fab_column(
+            area,
+            bottom,
+            ctls.len(),
+            size,
+            space::S,
+            layout.controls_left,
+        );
         // Lowest (most reachable) first; the tail is dropped when space is short.
         let priority = [2usize, 0, 1, 3, 4, 5];
         for (c, r) in priority.iter().map(|&i| &ctls[i]).zip(rects) {
@@ -408,12 +434,20 @@ pub fn controls(ui: &mut Ui, app: &mut AppState, layout: &ShellLayout) {
                 layers_anchor = Some(r);
             }
         }
-        if has_sel && layout.class == SizeClass::Compact && app.ui.sheet != crate::state::SheetDetent::Full {
+        if has_sel
+            && layout.class == SizeClass::Compact
+            && app.ui.sheet != crate::state::SheetDetent::Full
+        {
             selection_chip(ui, app, layout);
         }
     } else {
         // Toolbar centred at the top of the viewport.
-        let n = ctls.len() + if layout.class == SizeClass::Medium { 1 } else { 0 };
+        let n = ctls.len()
+            + if layout.class == SizeClass::Medium {
+                1
+            } else {
+                0
+            };
         let b = 40.0;
         let w = n as f32 * b + (n as f32 - 1.0) * 4.0 + 2.0 * 6.0 + 2.0 * space::S;
         let top = ui.ctx().content_rect().top() + space::M;
@@ -464,8 +498,15 @@ pub fn controls(ui: &mut Ui, app: &mut AppState, layout: &ShellLayout) {
             } else {
                 "Apri il pannello"
             };
-            if widgets::icon_button_at(ui, r, icon::SIDEBAR_SIMPLE, label, ButtonKind::Ghost, app.ui.panel_open)
-                .clicked()
+            if widgets::icon_button_at(
+                ui,
+                r,
+                icon::SIDEBAR_SIMPLE,
+                label,
+                ButtonKind::Ghost,
+                app.ui.panel_open,
+            )
+            .clicked()
             {
                 app.apply(Action::TogglePanel);
             }
@@ -494,7 +535,10 @@ fn presets_row(ui: &mut Ui, app: &mut AppState, layout: &ShellLayout) {
     let tk = theme::tokens(ui.ctx());
     let h = 40.0;
     let y = ui.ctx().content_rect().bottom() - space::M - h;
-    let area = Rect::from_min_size(pos2(layout.viewport.left() + space::M, y), vec2(layout.viewport.width() - 2.0 * space::M, h));
+    let area = Rect::from_min_size(
+        pos2(layout.viewport.left() + space::M, y),
+        vec2(layout.viewport.width() - 2.0 * space::M, h),
+    );
     let mut child = ui.new_child(
         egui::UiBuilder::new()
             .max_rect(area)
@@ -541,25 +585,47 @@ fn selection_chip(ui: &mut Ui, app: &mut AppState, layout: &ShellLayout) {
     let elided = g.elided;
     let size = vec2(g.size().x + 40.0, (g.size().y + 16.0).max(40.0));
     let pos = if layout.controls_left {
-        pos2(layout.free.right() - space::M - size.x, ui.ctx().content_rect().top() + space::S)
+        pos2(
+            layout.free.right() - space::M - size.x,
+            ui.ctx().content_rect().top() + space::S,
+        )
     } else {
-        pos2(layout.free.left() + space::M, ui.ctx().content_rect().top() + space::S)
+        pos2(
+            layout.free.left() + space::M,
+            ui.ctx().content_rect().top() + space::S,
+        )
     };
     let rect = Rect::from_min_size(pos, size);
     let resp = ui.interact(rect, ui.scope_id().with("selchip"), Sense::click());
     widgets::paint_shadow(ui, rect, radius::PILL, 1);
     let p = ui.painter();
-    p.rect_filled(rect, egui::CornerRadius::same(radius::PILL), tk.pal.float_bg);
+    p.rect_filled(
+        rect,
+        egui::CornerRadius::same(radius::PILL),
+        tk.pal.float_bg,
+    );
     p.rect_stroke(
         rect,
         egui::CornerRadius::same(radius::PILL),
         egui::Stroke::new(1.0, tk.pal.selection.gamma_multiply(0.7)),
         egui::StrokeKind::Inside,
     );
-    p.circle_filled(pos2(rect.left() + 18.0, rect.center().y), 5.0, tk.system_color(s.system));
+    p.circle_filled(
+        pos2(rect.left() + 18.0, rect.center().y),
+        5.0,
+        tk.system_color(s.system),
+    );
     let gh = g.size().y;
-    p.galley(pos2(rect.left() + 30.0, rect.center().y - gh / 2.0), g, tk.pal.text);
-    let resp = if elided { resp.on_hover_text(text) } else { resp };
+    p.galley(
+        pos2(rect.left() + 30.0, rect.center().y - gh / 2.0),
+        g,
+        tk.pal.text,
+    );
+    let resp = if elided {
+        resp.on_hover_text(text)
+    } else {
+        resp
+    };
     if resp.clicked() {
         app.apply(Action::SetSheet(crate::state::SheetDetent::Half));
     }
@@ -593,7 +659,9 @@ fn movement_legend(ui: &mut Ui, app: &mut AppState, layout: &ShellLayout) {
     let w = (layout.free.width() - 2.0 * space::M).min(360.0);
     let h = 76.0;
     let (x, y) = if layout.class.uses_fabs() {
-        let top = ui.ctx().content_rect().top() + space::S + if app.selection.is_empty() { 0.0 } else { 48.0 };
+        let top = ui.ctx().content_rect().top()
+            + space::S
+            + if app.selection.is_empty() { 0.0 } else { 48.0 };
         let x = if layout.controls_left {
             layout.free.right() - space::M - w
         } else {
@@ -619,7 +687,11 @@ fn movement_legend(ui: &mut Ui, app: &mut AppState, layout: &ShellLayout) {
     job.wrap = egui::text::TextWrapping::truncate_at_width(w - space::L - 48.0);
     let galley = ui.ctx().fonts_mut(|f| f.layout_job(job));
     let elided = galley.elided;
-    p.galley(rect.left_top() + vec2(space::L, space::M), galley, tk.pal.text);
+    p.galley(
+        rect.left_top() + vec2(space::L, space::M),
+        galley,
+        tk.pal.text,
+    );
     if elided {
         let _ = ui
             .interact(rect, ui.scope_id().with("mv-legend-tip"), Sense::hover())
@@ -636,7 +708,13 @@ fn movement_legend(ui: &mut Ui, app: &mut AppState, layout: &ShellLayout) {
             Role::Antagonist => mv.antagonists.len(),
         };
         let c = tk.role_color(role);
-        p.text(pos2(cx + 7.0, cy), Align2::CENTER_CENTER, theme::role_icon(role), tk.icon_fill_font(15.0), c);
+        p.text(
+            pos2(cx + 7.0, cy),
+            Align2::CENTER_CENTER,
+            theme::role_icon(role),
+            tk.icon_fill_font(15.0),
+            c,
+        );
         let label = match role {
             Role::Agonist => "Agonisti",
             Role::Synergist => "Sinergisti",
@@ -651,8 +729,20 @@ fn movement_legend(ui: &mut Ui, app: &mut AppState, layout: &ShellLayout) {
         );
         cx = r.right() + space::M;
     }
-    let close = Rect::from_min_size(pos2(rect.right() - 44.0, rect.top() + 4.0), vec2(40.0, 40.0));
-    if widgets::icon_button_at(ui, close, icon::X, "Chiudi il movimento", ButtonKind::Ghost, false).clicked() {
+    let close = Rect::from_min_size(
+        pos2(rect.right() - 44.0, rect.top() + 4.0),
+        vec2(40.0, 40.0),
+    );
+    if widgets::icon_button_at(
+        ui,
+        close,
+        icon::X,
+        "Chiudi il movimento",
+        ButtonKind::Ghost,
+        false,
+    )
+    .clicked()
+    {
         app.apply(Action::ClearMovement);
     }
 }
@@ -746,7 +836,15 @@ fn layers_content(ui: &mut Ui, app: &mut AppState) {
     ui.horizontal(|ui| {
         ui.spacing_mut().item_spacing.x = space::S;
         ui.add_enabled_ui(peel < max, |ui| {
-            if widgets::icon_button(ui, icon::MINUS, "Togli uno strato", ButtonKind::Tonal, false).clicked() {
+            if widgets::icon_button(
+                ui,
+                icon::MINUS,
+                "Togli uno strato",
+                ButtonKind::Tonal,
+                false,
+            )
+            .clicked()
+            {
                 app.apply(Action::PeelLayer);
             }
         });
@@ -764,7 +862,15 @@ fn layers_content(ui: &mut Ui, app: &mut AppState) {
             ),
         );
         ui.add_enabled_ui(peel > 0, |ui| {
-            if widgets::icon_button(ui, icon::PLUS, "Rimetti uno strato", ButtonKind::Tonal, false).clicked() {
+            if widgets::icon_button(
+                ui,
+                icon::PLUS,
+                "Rimetti uno strato",
+                ButtonKind::Tonal,
+                false,
+            )
+            .clicked()
+            {
                 app.apply(Action::RestoreLayer);
             }
         });
@@ -820,8 +926,14 @@ pub fn context_menu(ctx: &Context, app: &mut AppState) {
     let w = 240.0;
     let h_est = 6.0 * 44.0 + 48.0;
     let pos = pos2(
-        menu.pos.x.min(screen.right() - w - space::S).max(screen.left() + space::S),
-        menu.pos.y.min(screen.bottom() - h_est - space::S).max(screen.top() + space::S),
+        menu.pos
+            .x
+            .min(screen.right() - w - space::S)
+            .max(screen.left() + space::S),
+        menu.pos
+            .y
+            .min(screen.bottom() - h_est - space::S)
+            .max(screen.top() + space::S),
     );
     let items: [(&str, &str, Action); 5] = [
         (icon::SELECTION_FOREGROUND, "Isola", Action::Isolate),
@@ -830,7 +942,11 @@ pub fn context_menu(ctx: &Context, app: &mut AppState) {
         (icon::FRAME_CORNERS, "Inquadra", Action::Focus),
         (
             icon::STAR,
-            if fav { "Rimuovi dai preferiti" } else { "Aggiungi ai preferiti" },
+            if fav {
+                "Rimuovi dai preferiti"
+            } else {
+                "Aggiungi ai preferiti"
+            },
             Action::ToggleFavorite(menu.target),
         ),
     ];
@@ -921,14 +1037,35 @@ mod tests {
     fn movement_legend_is_not_repeated_next_to_the_card() {
         let docked = movement_card_docked;
         // Desktop: the detail pane always hosts Esplora.
-        assert!(docked(&lay(SizeClass::Expanded, true, false), Screen::Browse));
-        assert!(!docked(&lay(SizeClass::Expanded, false, false), Screen::Explore));
+        assert!(docked(
+            &lay(SizeClass::Expanded, true, false),
+            Screen::Browse
+        ));
+        assert!(!docked(
+            &lay(SizeClass::Expanded, false, false),
+            Screen::Explore
+        ));
         // Tablet: only while the side panel shows Esplora.
-        assert!(docked(&lay(SizeClass::Medium, true, false), Screen::Explore));
-        assert!(!docked(&lay(SizeClass::Medium, true, false), Screen::Browse));
-        assert!(!docked(&lay(SizeClass::Medium, false, false), Screen::Explore));
-        assert!(docked(&lay(SizeClass::PhoneLandscape, false, true), Screen::Explore));
+        assert!(docked(
+            &lay(SizeClass::Medium, true, false),
+            Screen::Explore
+        ));
+        assert!(!docked(
+            &lay(SizeClass::Medium, true, false),
+            Screen::Browse
+        ));
+        assert!(!docked(
+            &lay(SizeClass::Medium, false, false),
+            Screen::Explore
+        ));
+        assert!(docked(
+            &lay(SizeClass::PhoneLandscape, false, true),
+            Screen::Explore
+        ));
         // Phone portrait: the sheet may be at peek height.
-        assert!(!docked(&lay(SizeClass::Compact, false, false), Screen::Explore));
+        assert!(!docked(
+            &lay(SizeClass::Compact, false, false),
+            Screen::Explore
+        ));
     }
 }

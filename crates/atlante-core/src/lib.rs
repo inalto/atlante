@@ -12,12 +12,12 @@ pub mod tissue;
 
 pub use geometry::{Aabb, Ray};
 pub use model::{
-    normalize_key, Attachment, AttachmentKind, Body, Content, Credit, GlossaryEntry, Joint, Movement,
-    MovementRef, MuscleCard, Role, Side, Structure, StructureId, System,
+    normalize_key, Attachment, AttachmentKind, Body, Content, Credit, GlossaryEntry, Joint,
+    Movement, MovementRef, MuscleCard, Role, Side, Structure, StructureId, System,
 };
 pub use pack::{LodEntry, MeshData, MeshEntry, Pack, PackError, PackWriter};
-pub use tissue::{SurfaceVertex, Tissue};
 pub use search::{SearchHit, SearchIndex, SearchTarget};
+pub use tissue::{SurfaceVertex, Tissue};
 
 /// Re-exported so dependants use the same glam version.
 pub use glam;

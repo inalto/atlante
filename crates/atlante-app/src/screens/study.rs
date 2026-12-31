@@ -97,7 +97,8 @@ pub mod logic {
     }
 
     impl QuizKind {
-        pub const ALL: [QuizKind; 3] = [QuizKind::Highlight, QuizKind::Action, QuizKind::Antagonist];
+        pub const ALL: [QuizKind; 3] =
+            [QuizKind::Highlight, QuizKind::Action, QuizKind::Antagonist];
 
         pub fn prompt(self) -> &'static str {
             match self {
@@ -145,21 +146,64 @@ pub mod logic {
     /// number of movements are noisy for small muscles), so Base is this
     /// short curated list; [`classify`] uses the data for the other tiers.
     pub const BASE_KEYS: &[&str] = &[
-        "biceps brachii", "triceps brachii", "deltoid", "brachialis", "brachioradialis",
-        "pronator teres", "flexor carpi radialis", "flexor carpi ulnaris", "palmaris longus",
-        "extensor digitorum", "supraspinatus", "infraspinatus", "teres minor", "teres major",
-        "subscapularis", "pectoralis major", "pectoralis minor", "trapezius", "latissimus dorsi",
-        "rhomboid major", "serratus anterior", "erector spinae", "rectus abdominis",
-        "external abdominal oblique", "internal abdominal oblique", "transversus abdominis",
-        "diaphragm", "psoas major", "gluteus maximus", "gluteus medius", "tensor fasciae latae",
-        "rectus femoris", "vastus lateralis", "vastus medialis", "vastus intermedius",
-        "biceps femoris", "semitendinosus", "semimembranosus", "sartorius", "gracilis",
-        "adductor longus", "gastrocnemius", "soleus", "tibialis anterior", "fibularis longus",
-        "sternocleidomastoid", "masseter", "temporalis",
+        "biceps brachii",
+        "triceps brachii",
+        "deltoid",
+        "brachialis",
+        "brachioradialis",
+        "pronator teres",
+        "flexor carpi radialis",
+        "flexor carpi ulnaris",
+        "palmaris longus",
+        "extensor digitorum",
+        "supraspinatus",
+        "infraspinatus",
+        "teres minor",
+        "teres major",
+        "subscapularis",
+        "pectoralis major",
+        "pectoralis minor",
+        "trapezius",
+        "latissimus dorsi",
+        "rhomboid major",
+        "serratus anterior",
+        "erector spinae",
+        "rectus abdominis",
+        "external abdominal oblique",
+        "internal abdominal oblique",
+        "transversus abdominis",
+        "diaphragm",
+        "psoas major",
+        "gluteus maximus",
+        "gluteus medius",
+        "tensor fasciae latae",
+        "rectus femoris",
+        "vastus lateralis",
+        "vastus medialis",
+        "vastus intermedius",
+        "biceps femoris",
+        "semitendinosus",
+        "semimembranosus",
+        "sartorius",
+        "gracilis",
+        "adductor longus",
+        "gastrocnemius",
+        "soleus",
+        "tibialis anterior",
+        "fibularis longus",
+        "sternocleidomastoid",
+        "masseter",
+        "temporalis",
     ];
 
     /// Regions whose muscles reach Intermedio (limbs and trunk).
-    const LIMB_TRUNK: &[&str] = &["Arto superiore", "Arto inferiore", "Torace", "Dorso", "Addome"];
+    const LIMB_TRUNK: &[&str] = &[
+        "Arto superiore",
+        "Arto inferiore",
+        "Torace",
+        "Dorso",
+        "Addome",
+    ];
 
     /// The lowest level at which a muscle appears. Base: the curated list
     /// (it must still be a limb/trunk/head muscle with a real model).
@@ -406,7 +450,12 @@ pub mod logic {
             .unwrap_or(s.len());
         s[..cut]
             .split(' ')
-            .filter(|w| !matches!(*w, "sinistro" | "destro" | "sinistra" | "destra" | "left" | "right"))
+            .filter(|w| {
+                !matches!(
+                    *w,
+                    "sinistro" | "destro" | "sinistra" | "destra" | "left" | "right"
+                )
+            })
             .collect::<Vec<_>>()
             .join(" ")
     }
@@ -434,7 +483,11 @@ pub mod logic {
     }
 
     /// Plausibility tiers for a muscle: same card group, same region, all.
-    fn tiers_for(pool: &[Muscle], mi: usize, label: impl Fn(&Muscle) -> Option<Label>) -> Vec<Vec<Label>> {
+    fn tiers_for(
+        pool: &[Muscle],
+        mi: usize,
+        label: impl Fn(&Muscle) -> Option<Label>,
+    ) -> Vec<Vec<Label>> {
         let m = &pool[mi];
         let pick = |f: &dyn Fn(&Muscle) -> bool| -> Vec<Label> {
             pool.iter()
@@ -546,7 +599,16 @@ pub mod logic {
         len: usize,
         rng: &mut Rng,
     ) -> Vec<Question> {
-        generate_at(c, pool, kind, region, Level::Avanzato, len, &HashSet::new(), rng)
+        generate_at(
+            c,
+            pool,
+            kind,
+            region,
+            Level::Avanzato,
+            len,
+            &HashSet::new(),
+            rng,
+        )
     }
 
     /// Identity of an antagonist question.
@@ -690,7 +752,9 @@ pub mod logic {
                         joint_keys.iter().map(|&i| lab(i)).collect::<Vec<_>>(),
                         pool.iter()
                             .enumerate()
-                            .filter(|(_, m)| ok(m) && !ant.region.is_empty() && m.region == ant.region)
+                            .filter(|(_, m)| {
+                                ok(m) && !ant.region.is_empty() && m.region == ant.region
+                            })
                             .map(|(i, _)| lab(i))
                             .collect(),
                         pool.iter()
@@ -788,30 +852,86 @@ pub mod logic {
             let lo = "Arto inferiore";
             let structures = vec![
                 st(0, "biceps brachii muscle", "Bicipite", Side::Left, true, up),
-                st(1, "biceps brachii muscle", "Bicipite", Side::Right, true, up),
+                st(
+                    1,
+                    "biceps brachii muscle",
+                    "Bicipite",
+                    Side::Right,
+                    true,
+                    up,
+                ),
                 st(2, "triceps brachii", "Tricipite", Side::Left, true, up),
                 st(3, "brachialis", "Brachiale", Side::Left, true, up),
                 st(4, "deltoid", "Deltoide", Side::Left, true, up),
                 st(5, "brachioradialis", "Brachioradiale", Side::Left, true, up),
                 st(6, "no mesh muscle", "Senza mesh", Side::Left, false, up),
                 st(7, "no card muscle", "Senza scheda", Side::Left, true, up),
-                st(8, "coracobrachialis", "Coracobrachiale", Side::Left, true, up),
-                st(9, "pronator teres", "Pronatore rotondo", Side::Left, true, up),
+                st(
+                    8,
+                    "coracobrachialis",
+                    "Coracobrachiale",
+                    Side::Left,
+                    true,
+                    up,
+                ),
+                st(
+                    9,
+                    "pronator teres",
+                    "Pronatore rotondo",
+                    Side::Left,
+                    true,
+                    up,
+                ),
                 st(10, "quadriceps", "Quadricipite", Side::Left, true, lo),
                 st(11, "hamstrings", "Ischiocrurali", Side::Left, true, lo),
             ];
             let g = "Loggia del braccio";
             let muscles = vec![
-                card("biceps brachii muscle", "Bicipite brachiale", g, &["Flette il gomito", "Supina l'avambraccio"]),
-                card("triceps brachii", "Tricipite brachiale", g, &["Estende il gomito"]),
+                card(
+                    "biceps brachii muscle",
+                    "Bicipite brachiale",
+                    g,
+                    &["Flette il gomito", "Supina l'avambraccio"],
+                ),
+                card(
+                    "triceps brachii",
+                    "Tricipite brachiale",
+                    g,
+                    &["Estende il gomito"],
+                ),
                 card("brachialis", "Brachiale", g, &["Flette il gomito"]),
                 card("deltoid", "Deltoide", "Spalla", &["Abduce il braccio"]),
-                card("brachioradialis", "Brachioradiale", "Avambraccio", &["Flette il gomito a avambraccio in semipronazione"]),
+                card(
+                    "brachioradialis",
+                    "Brachioradiale",
+                    "Avambraccio",
+                    &["Flette il gomito a avambraccio in semipronazione"],
+                ),
                 card("no mesh muscle", "Senza mesh", g, &["Niente"]),
-                card("coracobrachialis", "Coracobrachiale", g, &["Adduce il braccio"]),
-                card("pronator teres", "Pronatore rotondo", "Avambraccio", &["Pronazione dell'avambraccio"]),
-                card("quadriceps", "Quadricipite femorale", "Coscia", &["Estende il ginocchio"]),
-                card("hamstrings", "Ischiocrurali", "Coscia", &["Flette il ginocchio"]),
+                card(
+                    "coracobrachialis",
+                    "Coracobrachiale",
+                    g,
+                    &["Adduce il braccio"],
+                ),
+                card(
+                    "pronator teres",
+                    "Pronatore rotondo",
+                    "Avambraccio",
+                    &["Pronazione dell'avambraccio"],
+                ),
+                card(
+                    "quadriceps",
+                    "Quadricipite femorale",
+                    "Coscia",
+                    &["Estende il ginocchio"],
+                ),
+                card(
+                    "hamstrings",
+                    "Ischiocrurali",
+                    "Coscia",
+                    &["Flette il ginocchio"],
+                ),
             ];
             let mv = |id: &str, name: &str, ag: &[&str], sy: &[&str], an: &[&str]| Movement {
                 id: id.into(),
@@ -826,16 +946,40 @@ pub mod logic {
                     id: "elbow".into(),
                     name_it: "Gomito".into(),
                     movements: vec![
-                        mv("elbow_flexion", "Flessione", &["biceps brachii"], &["brachialis"], &["triceps brachii"]),
-                        mv("elbow_extension", "Estensione", &["triceps brachii"], &[], &["biceps brachii", "brachialis"]),
-                        mv("forearm_pronation", "Pronazione", &["pronator teres"], &[], &[]),
+                        mv(
+                            "elbow_flexion",
+                            "Flessione",
+                            &["biceps brachii"],
+                            &["brachialis"],
+                            &["triceps brachii"],
+                        ),
+                        mv(
+                            "elbow_extension",
+                            "Estensione",
+                            &["triceps brachii"],
+                            &[],
+                            &["biceps brachii", "brachialis"],
+                        ),
+                        mv(
+                            "forearm_pronation",
+                            "Pronazione",
+                            &["pronator teres"],
+                            &[],
+                            &[],
+                        ),
                     ],
                     ..Default::default()
                 },
                 Joint {
                     id: "knee".into(),
                     name_it: "Ginocchio".into(),
-                    movements: vec![mv("knee_ext", "Estensione", &["quadriceps"], &[], &["hamstrings"])],
+                    movements: vec![mv(
+                        "knee_ext",
+                        "Estensione",
+                        &["quadriceps"],
+                        &[],
+                        &["hamstrings"],
+                    )],
                     ..Default::default()
                 },
             ];
@@ -871,14 +1015,23 @@ pub mod logic {
             let c = content();
             let p = muscle_pool(&c);
             let keys: Vec<&str> = p.iter().map(|m| m.key.as_str()).collect();
-            assert!(keys.contains(&"biceps brachii"), "suffix stripped: {keys:?}");
+            assert!(
+                keys.contains(&"biceps brachii"),
+                "suffix stripped: {keys:?}"
+            );
             assert_eq!(keys.iter().filter(|k| **k == "biceps brachii").count(), 1);
             assert!(!keys.contains(&"no mesh muscle"));
             assert!(!keys.contains(&"no card muscle"));
             assert_eq!(p.len(), 9);
             assert_eq!(p[0].id, StructureId(0), "left side kept");
             let r = regions(&p, Level::Avanzato);
-            assert_eq!(r, vec![("Arto inferiore".to_string(), 2), ("Arto superiore".to_string(), 7)]);
+            assert_eq!(
+                r,
+                vec![
+                    ("Arto inferiore".to_string(), 2),
+                    ("Arto superiore".to_string(), 7)
+                ]
+            );
         }
 
         #[test]
@@ -886,7 +1039,10 @@ pub mod logic {
             let mut rng = Rng::new(3);
             let correct = Label::new("Alfa", "");
             let tier = |xs: &[&str]| xs.iter().map(|s| Label::new(*s, "")).collect::<Vec<_>>();
-            let tiers = vec![tier(&["Beta", "beta ", "Alfa", "Gamma"]), tier(&["Delta", "Gamma", "Eps"])];
+            let tiers = vec![
+                tier(&["Beta", "beta ", "Alfa", "Gamma"]),
+                tier(&["Delta", "Gamma", "Eps"]),
+            ];
             for seed in 0..50 {
                 let mut r = Rng::new(seed);
                 let (opts, ci) = choose_options(&mut r, &correct, &tiers, &["eps".to_string()], 4);
@@ -912,7 +1068,12 @@ pub mod logic {
             let tiers = tiers_for(&p, mi, |o| Some(o.label.clone()));
             // Same group "Loggia del braccio": bicipite, brachiale, coracobrachiale.
             assert_eq!(tiers[0].len(), 3);
-            assert!(tiers[0].iter().all(|l| ["Bicipite brachiale", "Brachiale", "Coracobrachiale"].contains(&l.it.as_str())));
+            assert!(tiers[0].iter().all(|l| [
+                "Bicipite brachiale",
+                "Brachiale",
+                "Coracobrachiale"
+            ]
+            .contains(&l.it.as_str())));
             assert_eq!(tiers[2].len(), p.len() - 1);
         }
 
@@ -920,7 +1081,14 @@ pub mod logic {
         fn highlight_questions() {
             let c = content();
             let p = muscle_pool(&c);
-            let qs = generate(&c, &p, QuizKind::Highlight, None, 5, &mut Rng::new(seed_for(1)));
+            let qs = generate(
+                &c,
+                &p,
+                QuizKind::Highlight,
+                None,
+                5,
+                &mut Rng::new(seed_for(1)),
+            );
             assert_eq!(qs.len(), 5);
             let mut targets: Vec<_> = qs.iter().map(|q| q.target.unwrap()).collect();
             targets.sort();
@@ -932,9 +1100,19 @@ pub mod logic {
                 assert_eq!(q.answer(), &m.label);
             }
             // Region filter.
-            let lo = generate(&c, &p, QuizKind::Highlight, Some("Arto inferiore"), 10, &mut Rng::new(1));
+            let lo = generate(
+                &c,
+                &p,
+                QuizKind::Highlight,
+                Some("Arto inferiore"),
+                10,
+                &mut Rng::new(1),
+            );
             assert_eq!(lo.len(), 2, "capped to the pool");
-            assert!(lo.iter().all(|q| q.options.len() == OPTIONS), "distractors come from other regions");
+            assert!(
+                lo.iter().all(|q| q.options.len() == OPTIONS),
+                "distractors come from other regions"
+            );
         }
 
         #[test]
@@ -950,7 +1128,12 @@ pub mod logic {
                     assert_eq!(q.answer().it, m.actions[0]);
                     for (i, o) in q.options.iter().enumerate() {
                         if i != q.correct {
-                            assert!(!m.actions.iter().any(|a| norm(a) == norm(&o.it)), "{} offered for {}", o.it, subject.it);
+                            assert!(
+                                !m.actions.iter().any(|a| norm(a) == norm(&o.it)),
+                                "{} offered for {}",
+                                o.it,
+                                subject.it
+                            );
                         }
                     }
                     let mut n: Vec<String> = q.options.iter().map(|o| norm(&o.it)).collect();
@@ -970,7 +1153,10 @@ pub mod logic {
             // flexion: triceps; extension: biceps, brachialis; knee: hamstrings.
             assert_eq!(items.len(), 4);
             assert_eq!(antagonist_items(&c, &p, Some("Arto inferiore")).len(), 1);
-            assert_eq!(available(&c, &p, QuizKind::Antagonist, None, Level::Avanzato), 4);
+            assert_eq!(
+                available(&c, &p, QuizKind::Antagonist, None, Level::Avanzato),
+                4
+            );
             for seed in 0..30 {
                 let qs = generate(&c, &p, QuizKind::Antagonist, None, 10, &mut Rng::new(seed));
                 assert_eq!(qs.len(), 4);
@@ -987,7 +1173,10 @@ pub mod logic {
                     // Antagonists of the movement are the only valid answers.
                     let valid = [
                         ("Gomito — Flessione", vec!["Tricipite brachiale"]),
-                        ("Gomito — Estensione", vec!["Bicipite brachiale", "Brachiale"]),
+                        (
+                            "Gomito — Estensione",
+                            vec!["Bicipite brachiale", "Brachiale"],
+                        ),
                         ("Ginocchio — Estensione", vec!["Ischiocrurali"]),
                     ];
                     let v = valid.iter().find(|(m, _)| *m == q.movement).unwrap();
@@ -995,7 +1184,12 @@ pub mod logic {
                     // Wrong options are never other antagonists of that movement.
                     for (i, o) in q.options.iter().enumerate() {
                         if i != q.correct {
-                            assert!(!v.1.contains(&o.it.as_str()), "{} offered in {}", o.it, q.movement);
+                            assert!(
+                                !v.1.contains(&o.it.as_str()),
+                                "{} offered in {}",
+                                o.it,
+                                q.movement
+                            );
                         }
                     }
                 }
@@ -1034,21 +1228,41 @@ pub mod logic {
         }
 
         fn real_content() -> Option<Content> {
-            let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../assets/atlante.pack");
+            let path =
+                std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../assets/atlante.pack");
             atlante_core::Pack::read_file(&path).ok()?.content().ok()
         }
 
         fn level_of(p: &[Muscle], key: &str) -> Level {
-            p.iter().find(|m| m.key == key).unwrap_or_else(|| panic!("{key} not in pool")).level
+            p.iter()
+                .find(|m| m.key == key)
+                .unwrap_or_else(|| panic!("{key} not in pool"))
+                .level
         }
 
         #[test]
         fn classify_rules() {
-            assert_eq!(classify("biceps brachii", "Arto superiore", 0, 8), Level::Base);
-            assert_eq!(classify("anconeus", "Arto superiore", 0, 2), Level::Intermedio);
-            assert_eq!(classify("popliteus", "Arto inferiore", 1, 3), Level::Intermedio);
-            assert_eq!(classify("innermost intercostal", "Torace", 1, 0), Level::Avanzato, "no movement, not superficial");
-            assert_eq!(classify("zygomaticus major", "Testa", 0, 0), Level::Avanzato);
+            assert_eq!(
+                classify("biceps brachii", "Arto superiore", 0, 8),
+                Level::Base
+            );
+            assert_eq!(
+                classify("anconeus", "Arto superiore", 0, 2),
+                Level::Intermedio
+            );
+            assert_eq!(
+                classify("popliteus", "Arto inferiore", 1, 3),
+                Level::Intermedio
+            );
+            assert_eq!(
+                classify("innermost intercostal", "Torace", 1, 0),
+                Level::Avanzato,
+                "no movement, not superficial"
+            );
+            assert_eq!(
+                classify("zygomaticus major", "Testa", 0, 0),
+                Level::Avanzato
+            );
             assert_eq!(classify("cricothyroid", "Collo", 2, 0), Level::Avanzato);
             assert!(Level::Base < Level::Intermedio && Level::Intermedio < Level::Avanzato);
             assert_eq!(Level::default(), Level::Base);
@@ -1062,8 +1276,13 @@ pub mod logic {
                 assert_eq!(level_of(&p, k), Level::Base, "{k}");
             }
             for k in [
-                "intertransversarii", "interspinales", "cricothyroid", "thyro-arytenoid",
-                "posterior crico-arytenoid", "lateral crico-arytenoid", "transverse arytenoid",
+                "intertransversarii",
+                "interspinales",
+                "cricothyroid",
+                "thyro-arytenoid",
+                "posterior crico-arytenoid",
+                "lateral crico-arytenoid",
+                "transverse arytenoid",
                 "oblique arytenoid",
             ] {
                 if p.iter().any(|m| m.key == k) {
@@ -1071,24 +1290,46 @@ pub mod logic {
                 }
             }
             let n = |l: Level| p.iter().filter(|m| m.level <= l).count();
-            eprintln!("Base {} / Intermedio {} / Avanzato {}", n(Level::Base), n(Level::Intermedio), n(Level::Avanzato));
-            assert!((25..=60).contains(&n(Level::Base)), "Base size {}", n(Level::Base));
+            eprintln!(
+                "Base {} / Intermedio {} / Avanzato {}",
+                n(Level::Base),
+                n(Level::Intermedio),
+                n(Level::Avanzato)
+            );
+            assert!(
+                (25..=60).contains(&n(Level::Base)),
+                "Base size {}",
+                n(Level::Base)
+            );
             assert!(n(Level::Intermedio) > n(Level::Base) + 30);
             assert!(n(Level::Avanzato) > n(Level::Intermedio) + 30);
             // Every curated Base key exists in the pack with a card and a model.
             for k in BASE_KEYS {
-                assert!(p.iter().any(|m| m.key == *k), "BASE_KEYS: {k} missing from the pool");
+                assert!(
+                    p.iter().any(|m| m.key == *k),
+                    "BASE_KEYS: {k} missing from the pool"
+                );
             }
             // And it is a real muscle of the data, not an orphan of the list.
             for m in p.iter().filter(|m| m.level == Level::Base) {
-                assert!(m.layer == 0 || m.movements >= 1, "{} has no data support", m.key);
+                assert!(
+                    m.layer == 0 || m.movements >= 1,
+                    "{} has no data support",
+                    m.key
+                );
             }
         }
 
         #[test]
         fn base_name_and_related() {
-            assert_eq!(base_name("Bicipite brachiale (capo lungo) sinistro"), "bicipite brachiale");
-            assert_eq!(base_name("Tricipite brachiale capo laterale"), "tricipite brachiale");
+            assert_eq!(
+                base_name("Bicipite brachiale (capo lungo) sinistro"),
+                "bicipite brachiale"
+            );
+            assert_eq!(
+                base_name("Tricipite brachiale capo laterale"),
+                "tricipite brachiale"
+            );
             assert_eq!(base_name("Deltoide destro"), "deltoide");
             let mk = |key: &str, it: &str| Muscle {
                 key: key.into(),
@@ -1102,11 +1343,29 @@ pub mod logic {
                 level: Level::Base,
             };
             let a = mk("biceps brachii", "Bicipite brachiale");
-            assert!(related(&a, &mk("biceps brachii", "Bicipite brachiale destro")), "other side");
-            assert!(related(&a, &mk("biceps brachii long head", "Bicipite brachiale (capo lungo)")), "a head");
-            assert!(related(&a, &mk("biceps brachii short head", "Altro nome")), "a head by key");
+            assert!(
+                related(&a, &mk("biceps brachii", "Bicipite brachiale destro")),
+                "other side"
+            );
+            assert!(
+                related(
+                    &a,
+                    &mk(
+                        "biceps brachii long head",
+                        "Bicipite brachiale (capo lungo)"
+                    )
+                ),
+                "a head"
+            );
+            assert!(
+                related(&a, &mk("biceps brachii short head", "Altro nome")),
+                "a head by key"
+            );
             assert!(!related(&a, &mk("biceps femoris", "Bicipite femorale")));
-            assert!(!related(&mk("extensor digitorum", "Estensore delle dita"), &mk("extensor digitorum longus", "Estensore lungo delle dita")));
+            assert!(!related(
+                &mk("extensor digitorum", "Estensore delle dita"),
+                &mk("extensor digitorum longus", "Estensore lungo delle dita")
+            ));
         }
 
         #[test]
@@ -1117,7 +1376,16 @@ pub mod logic {
                 let sub = at_level(&p, level);
                 for kind in QuizKind::ALL {
                     for seed in 0..6 {
-                        let qs = generate_at(&c, &p, kind, None, level, 20, &HashSet::new(), &mut Rng::new(seed));
+                        let qs = generate_at(
+                            &c,
+                            &p,
+                            kind,
+                            None,
+                            level,
+                            20,
+                            &HashSet::new(),
+                            &mut Rng::new(seed),
+                        );
                         assert!(qs.len() >= 8, "{level:?} {kind:?}: {}", qs.len());
                         let mut uids: Vec<&String> = qs.iter().map(|q| &q.uid).collect();
                         uids.sort();
@@ -1127,17 +1395,28 @@ pub mod logic {
                             assert!(q.options.len() >= 3);
                             let ans_m = match kind {
                                 QuizKind::Highlight => sub.iter().find(|m| m.label == *q.answer()),
-                                QuizKind::Action => sub.iter().find(|m| Some(&m.label) == q.subject.as_ref()),
+                                QuizKind::Action => {
+                                    sub.iter().find(|m| Some(&m.label) == q.subject.as_ref())
+                                }
                                 QuizKind::Antagonist => sub.iter().find(|m| m.label == *q.answer()),
                             };
-                            let ans_m = ans_m.unwrap_or_else(|| panic!("{level:?} {kind:?}: answer outside the level"));
+                            let ans_m = ans_m.unwrap_or_else(|| {
+                                panic!("{level:?} {kind:?}: answer outside the level")
+                            });
                             if kind == QuizKind::Action {
                                 continue;
                             }
                             for (i, o) in q.options.iter().enumerate() {
-                                let om = sub.iter().find(|m| m.label == *o).unwrap_or_else(|| panic!("{level:?}: option {} outside level", o.it));
+                                let om = sub.iter().find(|m| m.label == *o).unwrap_or_else(|| {
+                                    panic!("{level:?}: option {} outside level", o.it)
+                                });
                                 if i != q.correct {
-                                    assert!(!related(ans_m, om), "{} offered for {}", o.it, ans_m.label.it);
+                                    assert!(
+                                        !related(ans_m, om),
+                                        "{} offered for {}",
+                                        o.it,
+                                        ans_m.label.it
+                                    );
                                 }
                             }
                         }
@@ -1151,11 +1430,29 @@ pub mod logic {
             let Some(c) = real_content() else { return };
             let p = muscle_pool(&c);
             for kind in QuizKind::ALL {
-                let qs = generate_at(&c, &p, kind, None, Level::Base, 20, &HashSet::new(), &mut Rng::new(seed_for(3)));
+                let qs = generate_at(
+                    &c,
+                    &p,
+                    kind,
+                    None,
+                    Level::Base,
+                    20,
+                    &HashSet::new(),
+                    &mut Rng::new(seed_for(3)),
+                );
                 eprintln!("Base {kind:?}: {}", qs.len());
                 assert!(qs.len() >= 10, "{kind:?}: only {}", qs.len());
             }
-            let qs = generate_at(&c, &p, QuizKind::Highlight, None, Level::Base, 200, &HashSet::new(), &mut Rng::new(1));
+            let qs = generate_at(
+                &c,
+                &p,
+                QuizKind::Highlight,
+                None,
+                Level::Base,
+                200,
+                &HashSet::new(),
+                &mut Rng::new(1),
+            );
             for q in &qs {
                 let m = p.iter().find(|m| Some(m.id) == q.target).unwrap();
                 assert!(BASE_KEYS.contains(&m.key.as_str()), "{}", m.key);
@@ -1171,9 +1468,22 @@ pub mod logic {
                 let mut seen: HashSet<String> = HashSet::new();
                 let mut asked = 0;
                 for seed in 0..40 {
-                    let qs = generate_at(&c, &p, kind, None, Level::Base, 10, &seen, &mut Rng::new(seed));
+                    let qs = generate_at(
+                        &c,
+                        &p,
+                        kind,
+                        None,
+                        Level::Base,
+                        10,
+                        &seen,
+                        &mut Rng::new(seed),
+                    );
                     for q in &qs {
-                        assert!(seen.insert(q.uid.clone()), "{kind:?}: {} asked twice", q.uid);
+                        assert!(
+                            seen.insert(q.uid.clone()),
+                            "{kind:?}: {} asked twice",
+                            q.uid
+                        );
                     }
                     asked += qs.len();
                     if qs.is_empty() {
@@ -1187,7 +1497,8 @@ pub mod logic {
 
         #[test]
         fn real_pack_generates_every_kind() {
-            let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../assets/atlante.pack");
+            let path =
+                std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../assets/atlante.pack");
             let Ok(pack) = atlante_core::Pack::read_file(&path) else {
                 return; // pack not available in this checkout
             };
@@ -1321,7 +1632,10 @@ fn level_setting(l: Level) -> u8 {
 fn header(ui: &mut Ui, app: &mut AppState) {
     widgets::screen_title(ui, "Studio");
     let tabs = [StudyTab::Preferiti, StudyTab::Quiz];
-    let mut i = tabs.iter().position(|t| *t == app.ui.study_tab).unwrap_or(0);
+    let mut i = tabs
+        .iter()
+        .position(|t| *t == app.ui.study_tab)
+        .unwrap_or(0);
     if widgets::segmented(ui, &mut i, &["Preferiti", "Quiz"]) {
         app.ui.study_tab = tabs[i];
     }
@@ -1515,10 +1829,7 @@ fn undo_bar(ui: &mut Ui, app: &mut AppState, st: &mut Study, tk: &Tokens) {
 
 fn quiz(ui: &mut Ui, app: &mut AppState, st: &mut Study) {
     let tk = theme::tokens(ui.ctx());
-    let key = st
-        .run
-        .as_ref()
-        .map(|r| (r.seed, r.index, r.phase));
+    let key = st.run.as_ref().map(|r| (r.seed, r.index, r.phase));
     egui::ScrollArea::vertical()
         .id_salt(("study-quiz", key))
         .auto_shrink([false, false])
@@ -1577,7 +1888,11 @@ fn start_card(ui: &mut Ui, app: &mut AppState, st: &mut Study, tk: &Tokens) {
             RowSpec {
                 dot: None,
                 icon: Some(kind_icon(k)),
-                icon_color: Some(if st.kind == k { tk.pal.accent } else { tk.pal.text2 }),
+                icon_color: Some(if st.kind == k {
+                    tk.pal.accent
+                } else {
+                    tk.pal.text2
+                }),
                 title: k.prompt(),
                 subtitle: Some(kind_hint(k)),
                 subtitle_latin: false,
@@ -1626,16 +1941,19 @@ fn start_card(ui: &mut Ui, app: &mut AppState, st: &mut Study, tk: &Tokens) {
             &format!("Con questo filtro ci sono solo {avail} domande: le userò tutte."),
         );
     } else {
-        widgets::caption(
-            ui,
-            &format!("{n} domande scelte tra {avail} disponibili."),
-        );
+        widgets::caption(ui, &format!("{n} domande scelte tra {avail} disponibili."));
     }
     ui.add_space(space::M);
     ui.add_enabled_ui(avail > 0, |ui| {
         let w = ui.available_width();
-        if widgets::action_button(ui, icon::PLAY, "Inizia il quiz", ButtonKind::Filled, Some(w))
-            .clicked()
+        if widgets::action_button(
+            ui,
+            icon::PLAY,
+            "Inizia il quiz",
+            ButtonKind::Filled,
+            Some(w),
+        )
+        .clicked()
         {
             st.counter += 1;
             let seed = logic::seed_for(st.counter);
@@ -1693,7 +2011,13 @@ fn begin_run(app: &mut AppState, st: &mut Study, seed: u64) {
 }
 
 /// Shows the first question of `questions`.
-fn start_run(app: &mut AppState, st: &mut Study, seed: u64, kind: QuizKind, questions: Vec<logic::Question>) {
+fn start_run(
+    app: &mut AppState,
+    st: &mut Study,
+    seed: u64,
+    kind: QuizKind,
+    questions: Vec<logic::Question>,
+) {
     let n = questions.len();
     st.run = Some(Run {
         kind,
@@ -1804,7 +2128,11 @@ fn option_row(
     } else {
         tk.font(TextSize::Body, Weight::Medium)
     };
-    let fg = if state == OptState::Dim { tk.pal.text2 } else { tk.pal.text };
+    let fg = if state == OptState::Dim {
+        tk.pal.text2
+    } else {
+        tk.pal.text
+    };
     let galley = ui.painter().layout(
         text.to_owned(),
         font,
@@ -1814,7 +2142,11 @@ fn option_row(
     let h = (galley.size().y + pad * 2.0).max(widgets::target(ui).max(44.0));
     let (rect, resp) = ui.allocate_exact_size(
         vec2(w, h),
-        if interactive { Sense::click() } else { Sense::hover() },
+        if interactive {
+            Sense::click()
+        } else {
+            Sense::hover()
+        },
     );
     let (bg, stroke) = match state {
         OptState::Selected => (tk.pal.accent_soft(), Stroke::new(2.0, tk.pal.accent)),
@@ -1828,7 +2160,11 @@ fn option_row(
         ),
         OptState::Dim => (tk.pal.bg1, Stroke::new(1.0, tk.pal.divider)),
         OptState::Idle => (
-            if resp.hovered() && interactive { tk.pal.bg3 } else { tk.pal.bg2 },
+            if resp.hovered() && interactive {
+                tk.pal.bg3
+            } else {
+                tk.pal.bg2
+            },
             Stroke::new(1.0, tk.pal.divider),
         ),
     };
@@ -1839,10 +2175,22 @@ fn option_row(
     let c = pos2(rect.left() + pad + 11.0, rect.center().y);
     match state {
         OptState::Correct => {
-            p.text(c, Align2::CENTER_CENTER, icon::CHECK_CIRCLE, tk.icon_fill_font(22.0), tk.pal.success);
+            p.text(
+                c,
+                Align2::CENTER_CENTER,
+                icon::CHECK_CIRCLE,
+                tk.icon_fill_font(22.0),
+                tk.pal.success,
+            );
         }
         OptState::Wrong => {
-            p.text(c, Align2::CENTER_CENTER, icon::X_CIRCLE, tk.icon_fill_font(22.0), tk.pal.danger);
+            p.text(
+                c,
+                Align2::CENTER_CENTER,
+                icon::X_CIRCLE,
+                tk.icon_fill_font(22.0),
+                tk.pal.danger,
+            );
         }
         OptState::Selected => {
             p.circle_stroke(c, 9.0, Stroke::new(2.0, tk.pal.accent));
@@ -1944,8 +2292,13 @@ fn feedback_card(ui: &mut Ui, tk: &Tokens, q: &logic::Question, ok: bool, latin:
             ui.horizontal_top(|ui| {
                 ui.spacing_mut().item_spacing.x = space::S;
                 let (r, _) = ui.allocate_exact_size(vec2(24.0, 24.0), Sense::hover());
-                ui.painter()
-                    .text(r.center(), Align2::CENTER_CENTER, ic, tk.icon_fill_font(22.0), col);
+                ui.painter().text(
+                    r.center(),
+                    Align2::CENTER_CENTER,
+                    ic,
+                    tk.icon_fill_font(22.0),
+                    col,
+                );
                 ui.vertical(|ui| {
                     let head = if ok {
                         "Corretto".to_owned()
@@ -2009,7 +2362,9 @@ fn question(ui: &mut Ui, app: &mut AppState, st: &mut Study, tk: &Tokens) {
                 .color(tk.pal.text2),
         );
         ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-            if widgets::icon_button(ui, icon::X, "Esci dal quiz", ButtonKind::Ghost, false).clicked() {
+            if widgets::icon_button(ui, icon::X, "Esci dal quiz", ButtonKind::Ghost, false)
+                .clicked()
+            {
                 exit = true;
             }
         });
@@ -2099,8 +2454,14 @@ fn question(ui: &mut Ui, app: &mut AppState, st: &mut Study, tk: &Tokens) {
         feedback_card(ui, tk, &q, ok, latin);
         ui.add_space(space::M);
         let w = ui.available_width();
-        let label = if idx + 1 == total { "Vedi il risultato" } else { "Avanti" };
-        if widgets::action_button(ui, icon::ARROW_RIGHT, label, ButtonKind::Filled, Some(w)).clicked() {
+        let label = if idx + 1 == total {
+            "Vedi il risultato"
+        } else {
+            "Avanti"
+        };
+        if widgets::action_button(ui, icon::ARROW_RIGHT, label, ButtonKind::Filled, Some(w))
+            .clicked()
+        {
             next = true;
         }
         ui.add_space(space::M);
@@ -2113,7 +2474,9 @@ fn question(ui: &mut Ui, app: &mut AppState, st: &mut Study, tk: &Tokens) {
         ui.add_space(space::XS);
         ui.add_enabled_ui(run.selected.is_some(), |ui| {
             let w = ui.available_width();
-            if widgets::action_button(ui, icon::CHECK, "Verifica", ButtonKind::Filled, Some(w)).clicked() {
+            if widgets::action_button(ui, icon::CHECK, "Verifica", ButtonKind::Filled, Some(w))
+                .clicked()
+            {
                 verify = true;
             }
         });
@@ -2186,11 +2549,15 @@ fn results(ui: &mut Ui, app: &mut AppState, st: &mut Study, tk: &Tokens) {
         progress_bar(ui, tk, correct as f32 / total.max(1) as f32);
         ui.add_space(space::M);
         let w = ui.available_width();
-        if widgets::action_button(ui, icon::REPEAT, "Riprova", ButtonKind::Filled, Some(w)).clicked() {
+        if widgets::action_button(ui, icon::REPEAT, "Riprova", ButtonKind::Filled, Some(w))
+            .clicked()
+        {
             retry = true;
         }
         ui.add_space(space::S);
-        if widgets::action_button(ui, icon::SPARKLE, "Nuovo quiz", ButtonKind::Ghost, Some(w)).clicked() {
+        if widgets::action_button(ui, icon::SPARKLE, "Nuovo quiz", ButtonKind::Ghost, Some(w))
+            .clicked()
+        {
             fresh = true;
         }
     });
@@ -2209,13 +2576,12 @@ fn results(ui: &mut Ui, app: &mut AppState, st: &mut Study, tk: &Tokens) {
             let (title, sub) = match q.kind {
                 QuizKind::Highlight => (answer.to_owned(), given),
                 QuizKind::Action => (
-                    q.subject.as_ref().map_or(String::new(), |s| s.text(latin).to_owned()),
+                    q.subject
+                        .as_ref()
+                        .map_or(String::new(), |s| s.text(latin).to_owned()),
                     Some(format!("Azione: {answer}")),
                 ),
-                QuizKind::Antagonist => (
-                    format!("{} — antagonista: {answer}", q.movement),
-                    given,
-                ),
+                QuizKind::Antagonist => (format!("{} — antagonista: {answer}", q.movement), given),
             };
             let sub = match (q.kind, sub) {
                 (QuizKind::Action, s) => s,
@@ -2321,7 +2687,11 @@ fn run_demo_step(st: &mut Study, app: &mut AppState) {
         }
         "new" | "exit" => st.run = None,
         "tab" => {
-            app.ui.study_tab = if arg == "quiz" { StudyTab::Quiz } else { StudyTab::Preferiti };
+            app.ui.study_tab = if arg == "quiz" {
+                StudyTab::Quiz
+            } else {
+                StudyTab::Preferiti
+            };
         }
         "fav" => {
             if let Some(id) = app.find_structure(arg) {
@@ -2415,7 +2785,13 @@ mod quiz_scene_tests {
     #[test]
     fn leaving_a_highlight_quiz_midway_restores_too() {
         let mut a = crate::state::tests::state();
-        let t = a.content.structures.iter().find(|s| s.mesh.is_some()).unwrap().id;
+        let t = a
+            .content
+            .structures
+            .iter()
+            .find(|s| s.mesh.is_some())
+            .unwrap()
+            .id;
         let depth = a.vis.undo_depth();
         let mut st = Study::default();
         start_run(&mut a, &mut st, 1, QuizKind::Highlight, Vec::new());

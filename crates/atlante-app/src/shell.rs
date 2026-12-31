@@ -145,7 +145,11 @@ pub fn ui(
         SizeClass::PhoneLandscape => {
             if let Some(r) = lay.side_sheet {
                 widgets::float_surface(ui, r, radius::CARD);
-                let _ = ui.interact(r, ui.scope_id().with("side-sheet-block"), Sense::click_and_drag());
+                let _ = ui.interact(
+                    r,
+                    ui.scope_id().with("side-sheet-block"),
+                    Sense::click_and_drag(),
+                );
                 let inner = r.shrink2(vec2(space::L, space::M));
                 host_screen(ui, app, inner, HostKind::SideSheet, app.screen);
             }
@@ -244,7 +248,11 @@ fn compact_sheet(ui: &mut Ui, app: &mut AppState, shell: &mut ShellState, lay: &
     let tk = theme::tokens(ui.ctx());
     widgets::sheet_frame(ui, sheet);
     // Body blocks the 3D view; drags on it do nothing (content scrolls).
-    let _ = ui.interact(sheet, ui.scope_id().with("sheet-body"), Sense::click_and_drag());
+    let _ = ui.interact(
+        sheet,
+        ui.scope_id().with("sheet-body"),
+        Sense::click_and_drag(),
+    );
     let handle = Rect::from_min_size(sheet.min, vec2(sheet.width(), 28.0));
     let resp = widgets::sheet_handle(
         ui,
@@ -280,8 +288,11 @@ fn compact_sheet(ui: &mut Ui, app: &mut AppState, shell: &mut ShellState, lay: &
         host_screen(ui, app, inner, HostKind::Sheet, app.screen);
     }
     // Hairline above the bar for separation.
-    ui.painter()
-        .hline(sheet.x_range(), sheet.bottom(), Stroke::new(1.0, tk.pal.divider));
+    ui.painter().hline(
+        sheet.x_range(),
+        sheet.bottom(),
+        Stroke::new(1.0, tk.pal.divider),
+    );
 }
 
 /// Hint pill at the bottom right of the 3D view of the expanded layout,
@@ -304,7 +315,10 @@ fn gesture_hint(ui: &mut Ui, viewport: Rect) {
         tk.pal.text2,
         (room - lead - space::L * 2.0).min(900.0),
     );
-    let size = vec2(g.size().x + lead + space::L * 2.0, (g.size().y + space::S * 2.0).max(36.0));
+    let size = vec2(
+        g.size().x + lead + space::L * 2.0,
+        (g.size().y + space::S * 2.0).max(36.0),
+    );
     let rect = Rect::from_min_size(
         pos2(
             viewport.right() - space::M - size.x,
@@ -316,7 +330,12 @@ fn gesture_hint(ui: &mut Ui, viewport: Rect) {
     widgets::paint_shadow(ui, rect, 18, 0);
     let p = ui.painter();
     p.rect_filled(rect, r, tk.pal.float_bg);
-    p.rect_stroke(rect, r, Stroke::new(1.0, tk.pal.divider), egui::StrokeKind::Inside);
+    p.rect_stroke(
+        rect,
+        r,
+        Stroke::new(1.0, tk.pal.divider),
+        egui::StrokeKind::Inside,
+    );
     widgets::paint_icon(
         p,
         rect.left() + space::L + lead / 2.0 - 4.0,
@@ -326,7 +345,10 @@ fn gesture_hint(ui: &mut Ui, viewport: Rect) {
         tk.pal.accent,
     );
     p.galley(
-        pos2(rect.left() + space::L + lead, rect.center().y - g.size().y / 2.0),
+        pos2(
+            rect.left() + space::L + lead,
+            rect.center().y - g.size().y / 2.0,
+        ),
         g,
         tk.pal.text2,
     );
@@ -336,7 +358,11 @@ fn bottom_bar(ui: &mut Ui, app: &mut AppState, bar: Rect, safe: Rect) {
     let tk = theme::tokens(ui.ctx());
     ui.painter()
         .rect_filled(bar, CornerRadius::ZERO, tk.pal.bg1);
-    let _ = ui.interact(bar, ui.scope_id().with("bar-block"), Sense::click_and_drag());
+    let _ = ui.interact(
+        bar,
+        ui.scope_id().with("bar-block"),
+        Sense::click_and_drag(),
+    );
     let row = Rect::from_min_max(
         pos2(safe.left(), bar.top()),
         pos2(safe.right(), bar.top() + dim::BOTTOM_BAR),
@@ -344,7 +370,10 @@ fn bottom_bar(ui: &mut Ui, app: &mut AppState, bar: Rect, safe: Rect) {
     let n = Screen::ALL.len() as f32;
     let w = row.width() / n;
     for (i, s) in Screen::ALL.iter().enumerate() {
-        let r = Rect::from_min_size(pos2(row.left() + i as f32 * w, row.top()), vec2(w, row.height()));
+        let r = Rect::from_min_size(
+            pos2(row.left() + i as f32 * w, row.top()),
+            vec2(w, row.height()),
+        );
         if widgets::nav_item(ui, r, s.icon(), s.label_it(), app.screen == *s).clicked() {
             app.apply(Action::Navigate(*s));
         }
@@ -355,9 +384,16 @@ fn nav_rail(ui: &mut Ui, app: &mut AppState, rail: Rect, safe: Rect, class: Size
     let tk = theme::tokens(ui.ctx());
     ui.painter()
         .rect_filled(rail, CornerRadius::ZERO, tk.pal.bg1);
-    ui.painter()
-        .vline(rail.right(), rail.y_range(), Stroke::new(1.0, tk.pal.divider));
-    let _ = ui.interact(rail, ui.scope_id().with("rail-block"), Sense::click_and_drag());
+    ui.painter().vline(
+        rail.right(),
+        rail.y_range(),
+        Stroke::new(1.0, tk.pal.divider),
+    );
+    let _ = ui.interact(
+        rail,
+        ui.scope_id().with("rail-block"),
+        Sense::click_and_drag(),
+    );
     let compact = class == SizeClass::PhoneLandscape;
     let item_h = if compact { 60.0 } else { 72.0 };
     let mut y = safe.top() + if compact { space::S } else { space::L };
@@ -419,7 +455,10 @@ fn loading_screen(ui: &mut Ui, l: Loading) {
     // Progress bar.
     let bar = Rect::from_center_size(pos2(c.x, c.y + 40.0), vec2(w, 6.0));
     p.rect_filled(bar, CornerRadius::same(3), tk.pal.bg3);
-    let fill = Rect::from_min_size(bar.min, vec2(bar.width() * l.progress.clamp(0.0, 1.0), bar.height()));
+    let fill = Rect::from_min_size(
+        bar.min,
+        vec2(bar.width() * l.progress.clamp(0.0, 1.0), bar.height()),
+    );
     p.rect_filled(fill, CornerRadius::same(3), tk.pal.accent);
     p.text(
         pos2(c.x, bar.bottom() + space::M),

@@ -673,8 +673,22 @@ pub(crate) fn is_clear(key: &str) -> bool {
 
 /// Grey matter inside the brain and the cord: no vessels of the surface.
 const DEEP_GREY: &[&str] = &[
-    "nucle", "nigra", "horn", "substance", "putamen", "pallid", "claustrum", "thalam", "amygdal",
-    "hippocampus", "colliculus", "geniculate", "reticular", "septal", "tuber cinereum", "terminalis",
+    "nucle",
+    "nigra",
+    "horn",
+    "substance",
+    "putamen",
+    "pallid",
+    "claustrum",
+    "thalam",
+    "amygdal",
+    "hippocampus",
+    "colliculus",
+    "geniculate",
+    "reticular",
+    "septal",
+    "tuber cinereum",
+    "terminalis",
 ];
 
 /// Lobules with the narrow parallel folds (folia) of the cerebellum.
@@ -722,9 +736,10 @@ pub(crate) fn look(tissue: Tissue, system: System, key: &str) -> u8 {
         (Tissue::Brain, System::Nervi) if CEREBELLUM.iter().any(|w| k.contains(w)) => 39,
         // Names of organs are also found in those of their vessels, nerves,
         // muscles and bones; the heart has its own ventricles.
-        (Tissue::Vessel | Tissue::Nerve | Tissue::Muscle | Tissue::Bone | Tissue::Myocardium, _) => {
-            row(tissue)
-        }
+        (
+            Tissue::Vessel | Tissue::Nerve | Tissue::Muscle | Tissue::Bone | Tissue::Myocardium,
+            _,
+        ) => row(tissue),
         // Synovial bursae: a thin sac, not a gut.
         (Tissue::Serosa, System::Legamenti) => Tissue::Mucosa as u8,
         (_, System::Ossa | System::Muscoli | System::Legamenti) => row(tissue),
@@ -956,7 +971,10 @@ pub fn natural_color(tissue: Tissue, system: System, key: &str) -> [f32; 3] {
         // carbon we breathe; the others are tan, with a hint of the green
         // of the atlases.
         (_, System::Linfatico) if k.contains("node") => Some(
-            if ["bronch", "pulmonary", "paratracheal thoracic"].iter().any(|w| k.contains(w)) {
+            if ["bronch", "pulmonary", "paratracheal thoracic"]
+                .iter()
+                .any(|w| k.contains(w))
+            {
                 0x6E6560
             } else {
                 0xB0987A
@@ -1041,7 +1059,9 @@ pub fn natural_color(tissue: Tissue, system: System, key: &str) -> [f32; 3] {
 fn decode(bytes: &[u8], w: u32, h: u32) -> Vec<u8> {
     let fallback = || [128u8, 128, 160, 255].repeat((w * h) as usize);
     let run = || -> Option<Vec<u8>> {
-        let mut r = png::Decoder::new(std::io::Cursor::new(bytes)).read_info().ok()?;
+        let mut r = png::Decoder::new(std::io::Cursor::new(bytes))
+            .read_info()
+            .ok()?;
         let mut buf = vec![0; r.output_buffer_size()?];
         let i = r.next_frame(&mut buf).ok()?;
         if (i.width, i.height, i.bit_depth) != (w, h, png::BitDepth::Eight) {
@@ -1095,9 +1115,7 @@ fn half(src: &[u8], n: usize) -> Vec<u8> {
     for y in 0..m {
         for x in 0..m {
             for c in 0..4 {
-                let at = |dx: usize, dy: usize| {
-                    src[((y * 2 + dy) * n + x * 2 + dx) * 4 + c] as u32
-                };
+                let at = |dx: usize, dy: usize| src[((y * 2 + dy) * n + x * 2 + dx) * 4 + c] as u32;
                 out.push(((at(0, 0) + at(1, 0) + at(0, 1) + at(1, 1) + 2) / 4) as u8);
             }
         }
@@ -1111,13 +1129,7 @@ pub(crate) struct Textures {
     pub reflection: wgpu::TextureView,
 }
 
-fn texture(
-    device: &wgpu::Device,
-    label: &str,
-    size: u32,
-    layers: u32,
-    mips: u32,
-) -> wgpu::Texture {
+fn texture(device: &wgpu::Device, label: &str, size: u32, layers: u32, mips: u32) -> wgpu::Texture {
     device.create_texture(&wgpu::TextureDescriptor {
         label: Some(label),
         size: wgpu::Extent3d {
@@ -1285,14 +1297,34 @@ mod tests {
         // Words inside other words, and organs that share a word.
         for (t, s, key, want) in [
             (Tissue::Capsule, Organi, "right lobe of liver", 0x823D30),
-            (Tissue::Lung, Organi, "superior lobe of right lung", 0xC9988E),
-            (Tissue::Cartilage, Organi, "right main bronchus of left lung", 0xE2CDC3),
-            (Tissue::Capsule, Organi, "superior parathyroid gland", 0xC08A4E),
+            (
+                Tissue::Lung,
+                Organi,
+                "superior lobe of right lung",
+                0xC9988E,
+            ),
+            (
+                Tissue::Cartilage,
+                Organi,
+                "right main bronchus of left lung",
+                0xE2CDC3,
+            ),
+            (
+                Tissue::Capsule,
+                Organi,
+                "superior parathyroid gland",
+                0xC08A4E,
+            ),
             (Tissue::Capsule, Organi, "thyroid gland", 0x8E483C),
             (Tissue::Capsule, Linfatico, "spleen", 0x6E3340),
             (Tissue::Gland, Linfatico, "left lobe of thymus", 0xE0B98A),
             (Tissue::Organ, Linfatico, "splenic nodes", 0xB0987A),
-            (Tissue::Organ, Linfatico, "superior tracheobronchial nodes", 0x6E6560),
+            (
+                Tissue::Organ,
+                Linfatico,
+                "superior tracheobronchial nodes",
+                0x6E6560,
+            ),
             (Tissue::Capsule, Organi, "testis", 0xE4DCD3),
             (Tissue::Serosa, Organi, "gallbladder", 0x8E9D8B),
             (Tissue::Serosa, Organi, "urinary bladder", 0xD3A595),
@@ -1301,9 +1333,19 @@ mod tests {
             (Tissue::Vessel, Organi, "bile duct", 0x9DAE86),
             (Tissue::Vessel, Organi, "pancreatic duct", 0xDCC5A2),
             (Tissue::Marrow, Organi, "renal medulla", 0x8E3F34),
-            (Tissue::Marrow, Organi, "medulla of suprarenal gland", 0x7C4A40),
+            (
+                Tissue::Marrow,
+                Organi,
+                "medulla of suprarenal gland",
+                0x7C4A40,
+            ),
             (Tissue::Mucosa, Organi, "choroid", 0x4A2A1C),
-            (Tissue::Serosa, Legamenti, "subcutaneous olecranon bursa", 0xC6D3D3),
+            (
+                Tissue::Serosa,
+                Legamenti,
+                "subcutaneous olecranon bursa",
+                0xC6D3D3,
+            ),
             (Tissue::Skin, Regioni, "areola", 0xA8745A),
             (Tissue::Fat, Regioni, "subcutaneous tissue of leg", 0xEDC25F),
             (Tissue::Fat, Organi, "orbital fat body", 0xEDC25F),
@@ -1314,13 +1356,23 @@ mod tests {
             (Tissue::Mucosa, Organi, "endometrium", 0xB04D4E),
             (Tissue::Vagina, Organi, "posterior wall of vagina", 0xCB736F),
             (Tissue::Tendon, Organi, "round ligament of uterus", 0xDBAC9C),
-            (Tissue::Vessel, Organi, "corpus cavernosum of clitoris", 0x8A3A44),
+            (
+                Tissue::Vessel,
+                Organi,
+                "corpus cavernosum of clitoris",
+                0x8A3A44,
+            ),
             (Tissue::Capsule, Organi, "ovary", 0xE3D0C4),
             (Tissue::GenitalSkin, Regioni, "labium majus", 0xDDAE92),
             (Tissue::Skin, Regioni, "labium minus", 0xB57669),
             (Tissue::Skin, Regioni, "prepuce of penis", 0xC48C76),
             (Tissue::Vessel, Organi, "bulb of vestibule", 0x7B3645),
-            (Tissue::Capsule, Organi, "right corpus cavernosum of penis", 0xDCC4BA),
+            (
+                Tissue::Capsule,
+                Organi,
+                "right corpus cavernosum of penis",
+                0xDCC4BA,
+            ),
             (Tissue::Myocardium, Organi, "left ventricle", 0x8E3A2F),
         ] {
             assert_eq!(c(t, s, key), hex(want), "{key}");
@@ -1354,30 +1406,82 @@ mod tests {
         assert_eq!(l(Tissue::Brain, System::Nervi, "dentate nucleus"), 16);
         assert_eq!(l(Tissue::Brain, System::Nervi, "precentral gyrus"), 8);
         assert_eq!(l(Tissue::Brain, System::Nervi, "tonsil of cerebellum"), 39);
-        assert_eq!(l(Tissue::Brain, System::Nervi, "superior parietal lobule"), 8);
+        assert_eq!(
+            l(Tissue::Brain, System::Nervi, "superior parietal lobule"),
+            8
+        );
         assert_eq!(l(Tissue::Tongue, System::Organi, "upper lip"), 38);
         assert_eq!(l(Tissue::Vessel, System::Organi, "bile duct"), 10);
-        assert!(is_face_part("cornea") && is_face_part("upper lip") && !is_face_part("suspensory ligament of eyeball"));
+        assert!(
+            is_face_part("cornea")
+                && is_face_part("upper lip")
+                && !is_face_part("suspensory ligament of eyeball")
+        );
         // Female genital organs: ligaments and vessels keep their tissue.
         for (t, s, key, want) in [
-            (Tissue::Vagina, System::Organi, "anterior wall of vagina", 40),
+            (
+                Tissue::Vagina,
+                System::Organi,
+                "anterior wall of vagina",
+                40,
+            ),
             (Tissue::GenitalSkin, System::Regioni, "labium majus", 41),
             (Tissue::Mucosa, System::Organi, "endometrium", 42),
             (Tissue::Mucosa, System::Organi, "ovarian fimbria", 43),
             (Tissue::Serosa, System::Organi, "fundus of uterus", 44),
-            (Tissue::Serosa, System::Organi, "isthmus of uterine tube", 44),
-            (Tissue::Serosa, System::Organi, "supravaginal part of cervix", 44),
+            (
+                Tissue::Serosa,
+                System::Organi,
+                "isthmus of uterine tube",
+                44,
+            ),
+            (
+                Tissue::Serosa,
+                System::Organi,
+                "supravaginal part of cervix",
+                44,
+            ),
             (Tissue::Mucosa, System::Organi, "vaginal part of cervix", 47),
             (Tissue::Capsule, System::Organi, "ovary", 45),
             (Tissue::Skin, System::Regioni, "labium minus", 46),
             (Tissue::Vessel, System::Organi, "bulb of vestibule", 48),
-            (Tissue::Vessel, System::Organi, "corpus cavernosum of clitoris", 48),
-            (Tissue::Capsule, System::Organi, "left corpus cavernosum of penis", 31),
-            (Tissue::Tendon, System::Organi, "round ligament of uterus", 1),
-            (Tissue::Tendon, System::Organi, "suspensory ligament of ovary", 1),
-            (Tissue::Vessel, System::Arterie, "artery of bulb of vestibule", 4),
+            (
+                Tissue::Vessel,
+                System::Organi,
+                "corpus cavernosum of clitoris",
+                48,
+            ),
+            (
+                Tissue::Capsule,
+                System::Organi,
+                "left corpus cavernosum of penis",
+                31,
+            ),
+            (
+                Tissue::Tendon,
+                System::Organi,
+                "round ligament of uterus",
+                1,
+            ),
+            (
+                Tissue::Tendon,
+                System::Organi,
+                "suspensory ligament of ovary",
+                1,
+            ),
+            (
+                Tissue::Vessel,
+                System::Arterie,
+                "artery of bulb of vestibule",
+                4,
+            ),
             (Tissue::Vessel, System::Vene, "uterine veins", 20),
-            (Tissue::Serosa, System::Organi, "tunica vaginalis testis", 31),
+            (
+                Tissue::Serosa,
+                System::Organi,
+                "tunica vaginalis testis",
+                31,
+            ),
             (Tissue::Mucosa, System::Organi, "vestibular fold", 10),
         ] {
             assert_eq!(l(t, s, key), want, "{key}");

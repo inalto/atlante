@@ -462,7 +462,14 @@ impl OrbitCamera {
 
     /// Like [`OrbitCamera::focus_on`], from the direction `(yaw, pitch)`
     /// (shortest way round).
-    pub fn focus_on_from(&mut self, aabb: &Aabb, vp: &Viewport, insets: &Insets, yaw: f32, pitch: f32) {
+    pub fn focus_on_from(
+        &mut self,
+        aabb: &Aabb,
+        vp: &Viewport,
+        insets: &Insets,
+        yaw: f32,
+        pitch: f32,
+    ) {
         let to = self.framing_pose(aabb, vp, insets, yaw, pitch);
         self.animate_to(to);
     }

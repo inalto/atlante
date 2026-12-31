@@ -190,7 +190,10 @@ impl Storage {
         };
         match std::fs::read_to_string(&path) {
             Ok(s) => Persisted::from_json(&s).unwrap_or_else(|| {
-                log::warn!("preferenze non valide in {}: uso i valori predefiniti", path.display());
+                log::warn!(
+                    "preferenze non valide in {}: uso i valori predefiniti",
+                    path.display()
+                );
                 Persisted::default()
             }),
             Err(e) if e.kind() == std::io::ErrorKind::NotFound => Persisted::default(),
@@ -258,10 +261,18 @@ mod tests {
 
     #[test]
     fn partial_and_bad_input() {
-        let p = Persisted::from_json(r#"{"settings":{"text_scale":9.0,"lod":4,"quiz_level":7}}"#).unwrap();
+        let p = Persisted::from_json(r#"{"settings":{"text_scale":9.0,"lod":4,"quiz_level":7}}"#)
+            .unwrap();
         assert_eq!(p.settings.text_scale, Settings::MAX_TEXT_SCALE);
         assert_eq!(p.settings.quiz_level, 2);
-        assert_eq!(Persisted::from_json(r#"{"settings":{}}"#).unwrap().settings.quiz_level, 0, "Base by default");
+        assert_eq!(
+            Persisted::from_json(r#"{"settings":{}}"#)
+                .unwrap()
+                .settings
+                .quiz_level,
+            0,
+            "Base by default"
+        );
         assert_eq!(p.settings.lod, Some(1));
         assert_eq!(p.settings.theme, ThemePref::System);
         assert!(p.favorites.is_empty());

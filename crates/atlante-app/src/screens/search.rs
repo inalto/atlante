@@ -132,10 +132,15 @@ fn capitalize(s: &str) -> String {
     }
 }
 
-fn structure_row(app: &AppState, id: StructureId, field: Option<(MatchField, &str)>) -> Option<Row> {
+fn structure_row(
+    app: &AppState,
+    id: StructureId,
+    field: Option<(MatchField, &str)>,
+) -> Option<Row> {
     let c = &app.content;
     let s = c.structure(id)?;
-    let latin_first = app.settings.name_lang == crate::settings::NameLang::La && !s.name_la.is_empty();
+    let latin_first =
+        app.settings.name_lang == crate::settings::NameLang::La && !s.name_la.is_empty();
     let (title, sub, sub_latin) = if latin_first {
         (s.name_la.clone(), s.name_it.clone(), false)
     } else if s.name_la.is_empty() || s.name_la.eq_ignore_ascii_case(&s.name_it) {
@@ -185,7 +190,11 @@ fn movement_row(app: &AppState, joint: usize, movement: usize, indent: bool) -> 
         kind: Kind::Movement { joint, movement },
         system: None,
         title: m.name_it.clone(),
-        sub: if indent { String::new() } else { j.name_it.clone() },
+        sub: if indent {
+            String::new()
+        } else {
+            j.name_it.clone()
+        },
         sub_latin: false,
         meta: widgets::meta_join(&meta),
         indent,
@@ -217,9 +226,18 @@ fn joint_row(app: &AppState, joint: usize) -> Option<Row> {
 
 fn build_groups(app: &AppState, st: &SearchState, query: &str) -> Vec<Group> {
     let q = query.trim();
-    let mut structures = Group { title: "Strutture", ..Group::default() };
-    let mut movements = Group { title: "Movimenti", ..Group::default() };
-    let mut joints = Group { title: "Articolazioni", ..Group::default() };
+    let mut structures = Group {
+        title: "Strutture",
+        ..Group::default()
+    };
+    let mut movements = Group {
+        title: "Movimenti",
+        ..Group::default()
+    };
+    let mut joints = Group {
+        title: "Articolazioni",
+        ..Group::default()
+    };
 
     if q.is_empty() {
         // Filter only: every structure of the system, alphabetical.
@@ -240,7 +258,10 @@ fn build_groups(app: &AppState, st: &SearchState, query: &str) -> Vec<Group> {
                 structures.rows.extend(structure_row(app, id, None));
             }
         }
-        return [structures].into_iter().filter(|g| !g.rows.is_empty()).collect();
+        return [structures]
+            .into_iter()
+            .filter(|g| !g.rows.is_empty())
+            .collect();
     }
 
     let hits = app.search.search(q, 600);
@@ -269,7 +290,9 @@ fn build_groups(app: &AppState, st: &SearchState, query: &str) -> Vec<Group> {
             SearchTarget::Movement { joint, movement } if st.filter.is_none() => {
                 n_m += 1;
                 if movements.rows.len() < MAX_MOVEMENTS {
-                    movements.rows.extend(movement_row(app, joint, movement, false));
+                    movements
+                        .rows
+                        .extend(movement_row(app, joint, movement, false));
                 }
             }
             SearchTarget::Joint(j) if st.filter.is_none() => {
@@ -371,7 +394,10 @@ fn result_row(ui: &mut egui::Ui, tk: &Tokens, row: &Row, highlighted: bool) -> e
     p.rect_filled(rect, CornerRadius::same(radius::CONTROL), bg);
     if highlighted {
         p.rect_filled(
-            Rect::from_min_size(rect.left_top() + vec2(0.0, 8.0), vec2(3.0, rect.height() - 16.0)),
+            Rect::from_min_size(
+                rect.left_top() + vec2(0.0, 8.0),
+                vec2(3.0, rect.height() - 16.0),
+            ),
             CornerRadius::same(2),
             tk.pal.selection,
         );
@@ -391,10 +417,22 @@ fn result_row(ui: &mut egui::Ui, tk: &Tokens, row: &Row, highlighted: bool) -> e
             p.circle_filled(pos2(x + 6.0, cy), 6.0, tk.system_color(s));
         }
         (None, Kind::Joint(_)) => {
-            p.text(pos2(x + 8.0, cy), Align2::CENTER_CENTER, icon::BONE, tk.icon_font(18.0), tk.pal.text2);
+            p.text(
+                pos2(x + 8.0, cy),
+                Align2::CENTER_CENTER,
+                icon::BONE,
+                tk.icon_font(18.0),
+                tk.pal.text2,
+            );
         }
         (None, _) => {
-            p.text(pos2(x + 8.0, cy), Align2::CENTER_CENTER, icon::BARBELL, tk.icon_font(18.0), tk.pal.text2);
+            p.text(
+                pos2(x + 8.0, cy),
+                Align2::CENTER_CENTER,
+                icon::BARBELL,
+                tk.icon_font(18.0),
+                tk.pal.text2,
+            );
         }
     }
     let tx = x + lead;
@@ -484,7 +522,13 @@ fn group_header(ui: &mut egui::Ui, tk: &Tokens, title: &str, count: usize) {
 }
 
 /// The search field. Returns whether it has keyboard focus.
-fn search_field(ui: &mut egui::Ui, tk: &Tokens, app: &mut AppState, id: Id, autofocus: bool) -> bool {
+fn search_field(
+    ui: &mut egui::Ui,
+    tk: &Tokens,
+    app: &mut AppState,
+    id: Id,
+    autofocus: bool,
+) -> bool {
     let focused = ui.memory(|m| m.has_focus(id));
     let stroke = if focused {
         Stroke::new(2.0, tk.pal.accent)
@@ -507,14 +551,22 @@ fn search_field(ui: &mut egui::Ui, tk: &Tokens, app: &mut AppState, id: Id, auto
                     .font(tk.icon_font(20.0))
                     .color(tk.pal.text2),
             );
-            let clear_w = if app.ui.search_query.is_empty() { 0.0 } else { widgets::target(ui) };
+            let clear_w = if app.ui.search_query.is_empty() {
+                0.0
+            } else {
+                widgets::target(ui)
+            };
             let edit_w = (ui.available_width() - clear_w - space::S).max(60.0);
             let resp = ui.add(
                 egui::TextEdit::singleline(&mut app.ui.search_query)
                     .id(id)
                     .hint_text("Cerca muscoli, ossa, movimenti…")
                     .font(tk.font(
-                        if host(ui.ctx()).width < 340.0 { TextSize::Body } else { TextSize::BodyLarge },
+                        if host(ui.ctx()).width < 340.0 {
+                            TextSize::Body
+                        } else {
+                            TextSize::BodyLarge
+                        },
                         Weight::Regular,
                     ))
                     .text_color(tk.pal.text)
@@ -528,7 +580,8 @@ fn search_field(ui: &mut egui::Ui, tk: &Tokens, app: &mut AppState, id: Id, auto
                 resp.request_focus();
             }
             if !app.ui.search_query.is_empty()
-                && widgets::icon_button(ui, icon::X, "Cancella ricerca", ButtonKind::Ghost, false).clicked()
+                && widgets::icon_button(ui, icon::X, "Cancella ricerca", ButtonKind::Ghost, false)
+                    .clicked()
             {
                 app.ui.search_query.clear();
                 resp.request_focus();
@@ -564,7 +617,10 @@ fn run(ui: &mut egui::Ui, app: &mut AppState, st: &mut SearchState) {
         latin_first: app.settings.name_lang == crate::settings::NameLang::La,
     };
     if st.key.as_ref() != Some(&key) {
-        let query_changed = st.key.as_ref().is_none_or(|k| k.query != key.query || k.filter != key.filter);
+        let query_changed = st
+            .key
+            .as_ref()
+            .is_none_or(|k| k.query != key.query || k.filter != key.filter);
         st.groups = build_groups(app, st, &key.query);
         st.key = Some(key);
         if query_changed {
@@ -678,7 +734,10 @@ fn run(ui: &mut egui::Ui, app: &mut AppState, st: &mut SearchState) {
                         ui.add_space(space::XS);
                         widgets::caption(
                             ui,
-                            &format!("Altri {} risultati: scrivi di più per restringere la ricerca.", g.more),
+                            &format!(
+                                "Altri {} risultati: scrivi di più per restringere la ricerca.",
+                                g.more
+                            ),
                         );
                     }
                 }
@@ -704,9 +763,7 @@ fn other_body_hint(ui: &mut egui::Ui, app: &mut AppState, st: &mut SearchState, 
     }
     if st.other.as_ref().is_none_or(|(q, _)| q != query) {
         let hits = app.other_search().search(query, 600);
-        let only_there = |h: &&atlante_core::SearchHit| {
-            matches!(h.target, SearchTarget::Structure(id) if app.content.structure(id).is_none())
-        };
+        let only_there = |h: &&atlante_core::SearchHit| matches!(h.target, SearchTarget::Structure(id) if app.content.structure(id).is_none());
         st.other = Some((query.to_owned(), hits.iter().filter(only_there).count()));
     }
     let n = st.other.as_ref().map_or(0, |o| o.1);
@@ -732,7 +789,12 @@ fn other_body_hint(ui: &mut egui::Ui, app: &mut AppState, st: &mut SearchState, 
 fn no_results(ui: &mut egui::Ui, st: &mut SearchState, query: &str) {
     if query.is_empty() {
         // Filter alone always lists something; keep a defensive state.
-        widgets::empty_state(ui, icon::MAGNIFYING_GLASS_MINUS, "Nessuna struttura", "Prova con un altro sistema.");
+        widgets::empty_state(
+            ui,
+            icon::MAGNIFYING_GLASS_MINUS,
+            "Nessuna struttura",
+            "Prova con un altro sistema.",
+        );
         return;
     }
     widgets::empty_state(
@@ -743,7 +805,9 @@ fn no_results(ui: &mut egui::Ui, st: &mut SearchState, query: &str) {
     );
     if st.filter.is_some() {
         ui.vertical_centered(|ui| {
-            if widgets::action_button(ui, icon::X, "Togli il filtro", ButtonKind::Tonal, None).clicked() {
+            if widgets::action_button(ui, icon::X, "Togli il filtro", ButtonKind::Tonal, None)
+                .clicked()
+            {
                 st.filter = None;
             }
         });
@@ -766,7 +830,9 @@ fn empty_query_view(
                     .color(tk.pal.text3),
             );
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                if widgets::action_button(ui, icon::TRASH, "Cancella", ButtonKind::Ghost, None).clicked() {
+                if widgets::action_button(ui, icon::TRASH, "Cancella", ButtonKind::Ghost, None)
+                    .clicked()
+                {
                     st.recent.clear();
                 }
             });
@@ -805,11 +871,11 @@ fn open_row(app: &mut AppState, st: &mut SearchState, row: &Row, kind: HostKind)
             }
         }
         Kind::Movement { joint, movement } => {
-            let ids = app
-                .content
-                .joints
-                .get(joint)
-                .and_then(|j| j.movements.get(movement).map(|m| (j.id.clone(), m.id.clone())));
+            let ids = app.content.joints.get(joint).and_then(|j| {
+                j.movements
+                    .get(movement)
+                    .map(|m| (j.id.clone(), m.id.clone()))
+            });
             if let Some((joint, movement)) = ids {
                 let q = app.ui.search_query.clone();
                 st.remember(&q);
@@ -820,7 +886,11 @@ fn open_row(app: &mut AppState, st: &mut SearchState, row: &Row, kind: HostKind)
             }
         }
         Kind::Joint(j) => {
-            st.expanded_joint = if st.expanded_joint == Some(j) { None } else { Some(j) };
+            st.expanded_joint = if st.expanded_joint == Some(j) {
+                None
+            } else {
+                Some(j)
+            };
         }
     }
 }

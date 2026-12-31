@@ -15,6 +15,8 @@
 
 pub mod actions;
 pub mod app;
+#[cfg(test)]
+mod behaviour_tests;
 pub mod layout;
 pub mod platform;
 pub mod screens;
@@ -27,8 +29,6 @@ pub mod theme;
 pub mod update;
 pub mod viewport;
 pub mod widgets;
-#[cfg(test)]
-mod behaviour_tests;
 
 use std::path::PathBuf;
 
@@ -205,7 +205,8 @@ fn run_windowed(d: DesktopArgs) -> Result<(), String> {
             ..Default::default()
         },
     )?;
-    let event_loop = winit::event_loop::EventLoop::new().map_err(|e| format!("ciclo eventi: {e}"))?;
+    let event_loop =
+        winit::event_loop::EventLoop::new().map_err(|e| format!("ciclo eventi: {e}"))?;
     platform::run_event_loop(event_loop, platform::Platform::new(app, d.msaa))
 }
 

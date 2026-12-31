@@ -36,7 +36,11 @@ impl Version {
     /// `0.3.0` or `v0.3.0`; anything else (pre-releases too) is no version.
     pub fn parse(s: &str) -> Option<Self> {
         let s = s.trim();
-        let mut it = s.strip_prefix('v').unwrap_or(s).split('.').map(|p| p.parse().ok());
+        let mut it = s
+            .strip_prefix('v')
+            .unwrap_or(s)
+            .split('.')
+            .map(|p| p.parse().ok());
         let v = Self(it.next()??, it.next()??, it.next()??);
         it.next().is_none().then_some(v)
     }
@@ -204,8 +208,16 @@ fn fetch(_url: &str) -> Result<Release, Failure> {
 // ---------------------------------------------------------------------- UI
 
 fn download_button(ui: &mut egui::Ui, url: &str, width: Option<f32>) {
-    let b = widgets::action_button(ui, icon::DOWNLOAD_SIMPLE, "Scarica", ButtonKind::Filled, width);
-    if b.on_hover_text("Apre la pagina della release nel browser").clicked() {
+    let b = widgets::action_button(
+        ui,
+        icon::DOWNLOAD_SIMPLE,
+        "Scarica",
+        ButtonKind::Filled,
+        width,
+    );
+    if b.on_hover_text("Apre la pagina della release nel browser")
+        .clicked()
+    {
         ui.ctx().open_url(egui::OpenUrl::new_tab(url));
     }
 }
@@ -240,15 +252,28 @@ pub fn overlay(ctx: &egui::Context, app: &mut AppState, lay: &ShellLayout) {
                 );
                 widgets::caption(
                     ui,
-                    &format!("Stai usando la versione {}. Il download si apre nel browser.", Version::current()),
+                    &format!(
+                        "Stai usando la versione {}. Il download si apre nel browser.",
+                        Version::current()
+                    ),
                 );
                 ui.add_space(space::S);
                 widgets::wrap_row(ui, |ui| {
                     download_button(ui, &r.url, None);
-                    if widgets::action_button(ui, "", "Più tardi", ButtonKind::Ghost, None).clicked() {
+                    if widgets::action_button(ui, "", "Più tardi", ButtonKind::Ghost, None)
+                        .clicked()
+                    {
                         app.updates.later = true;
                     }
-                    if widgets::action_button(ui, "", "Salta questa versione", ButtonKind::Ghost, None).clicked() {
+                    if widgets::action_button(
+                        ui,
+                        "",
+                        "Salta questa versione",
+                        ButtonKind::Ghost,
+                        None,
+                    )
+                    .clicked()
+                    {
                         app.apply(Action::SkipVersion(r.version));
                     }
                 });
@@ -263,9 +288,13 @@ pub fn status_text(s: &Status) -> String {
         Status::Checking => "Controllo in corso…".into(),
         Status::UpToDate => "Hai la versione più recente.".into(),
         Status::Available(r) => format!("È disponibile la versione {}.", r.version),
-        Status::Failed(Failure::Network) => "Controllo non riuscito: verifica la connessione e riprova.".into(),
+        Status::Failed(Failure::Network) => {
+            "Controllo non riuscito: verifica la connessione e riprova.".into()
+        }
         Status::Failed(Failure::NoRelease) => "Non risultano versioni pubblicate.".into(),
-        Status::Failed(Failure::Answer) => "Controllo non riuscito: risposta non riconosciuta.".into(),
+        Status::Failed(Failure::Answer) => {
+            "Controllo non riuscito: risposta non riconosciuta.".into()
+        }
     }
 }
 
@@ -322,10 +351,23 @@ mod tests {
     #[test]
     fn only_releases_of_this_project_are_accepted() {
         let page = format!("{PAGES}tag/v9.0.0");
-        assert_eq!(parse_release(&json("v9.0.0", &page, false)).unwrap().version, Version(9, 0, 0));
+        assert_eq!(
+            parse_release(&json("v9.0.0", &page, false))
+                .unwrap()
+                .version,
+            Version(9, 0, 0)
+        );
         for bad in [
-            json("v9.0.0", "https://github.com.example.org/inalto/atlante/releases/x", false),
-            json("v9.0.0", "https://github.com/altri/atlante/releases/tag/v9.0.0", false),
+            json(
+                "v9.0.0",
+                "https://github.com.example.org/inalto/atlante/releases/x",
+                false,
+            ),
+            json(
+                "v9.0.0",
+                "https://github.com/altri/atlante/releases/tag/v9.0.0",
+                false,
+            ),
             json("v9.0.0", &page, true),
             json("nightly", &page, false),
             "<html>".into(),
@@ -338,7 +380,10 @@ mod tests {
     fn check(status: &str, body: String) -> (Status, String) {
         let srv = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
         let url = format!("http://{}/latest", srv.local_addr().unwrap());
-        let head = format!("HTTP/1.1 {status}\r\nContent-Length: {}\r\nConnection: close\r\n\r\n", body.len());
+        let head = format!(
+            "HTTP/1.1 {status}\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
+            body.len()
+        );
         let t = std::thread::spawn(move || {
             let (mut s, _) = srv.accept().unwrap();
             let (mut got, mut b) = (Vec::new(), [0u8; 1024]);
@@ -365,13 +410,34 @@ mod tests {
         let page = |v: &str| format!("{PAGES}tag/v{v}");
         let now = env!("CARGO_PKG_VERSION");
         let (s, request) = check("200 OK", json("v99.1.0", &page("99.1.0"), false));
-        assert!(matches!(&s, Status::Available(r) if r.version == Version(99, 1, 0)), "{s:?}");
-        assert!(request.to_lowercase().contains("user-agent: atlante\r\n"), "{request}");
-        assert_eq!(check("200 OK", json(now, &page(now), false)).0, Status::UpToDate);
-        assert_eq!(check("200 OK", json("v0.0.1", &page("0.0.1"), false)).0, Status::UpToDate);
-        assert_eq!(check("404 Not Found", "{}".into()).0, Status::Failed(Failure::NoRelease));
-        assert_eq!(check("500 Oops", String::new()).0, Status::Failed(Failure::Network));
-        assert_eq!(check("200 OK", "ciao".into()).0, Status::Failed(Failure::Answer));
+        assert!(
+            matches!(&s, Status::Available(r) if r.version == Version(99, 1, 0)),
+            "{s:?}"
+        );
+        assert!(
+            request.to_lowercase().contains("user-agent: atlante\r\n"),
+            "{request}"
+        );
+        assert_eq!(
+            check("200 OK", json(now, &page(now), false)).0,
+            Status::UpToDate
+        );
+        assert_eq!(
+            check("200 OK", json("v0.0.1", &page("0.0.1"), false)).0,
+            Status::UpToDate
+        );
+        assert_eq!(
+            check("404 Not Found", "{}".into()).0,
+            Status::Failed(Failure::NoRelease)
+        );
+        assert_eq!(
+            check("500 Oops", String::new()).0,
+            Status::Failed(Failure::Network)
+        );
+        assert_eq!(
+            check("200 OK", "ciao".into()).0,
+            Status::Failed(Failure::Answer)
+        );
     }
 
     #[test]
@@ -380,7 +446,10 @@ mod tests {
         assert_eq!(u.offer(None), None);
         u.pretend(Version(9, 0, 0));
         assert!(u.offer(None).is_some());
-        assert!(u.offer(Some(Version(8, 0, 0))).is_some(), "an older skipped version does not count");
+        assert!(
+            u.offer(Some(Version(8, 0, 0))).is_some(),
+            "an older skipped version does not count"
+        );
         assert!(u.offer(Some(Version(9, 0, 0))).is_none());
         u.later = true;
         assert!(u.offer(None).is_none());
