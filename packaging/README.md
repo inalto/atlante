@@ -1,5 +1,16 @@
 # Pacchetti di piattaforma (desktop)
 
+## Windows
+
+`tools\build-desktop.ps1` compila e prepara in `dist-open/` la cartella, lo zip e, se c'è
+[Inno Setup 6](https://jrsoftware.org/isdl.php), `atlante-<versione>-windows-x86_64-setup.exe`, ciascuno con la somma SHA-256.
+
+L'installer (`packaging/windows/atlante.iss`) installa in `%LOCALAPPDATA%\Programs\Atlante` senza diritti di amministratore e
+aggiunge Atlante al menu Start e all'elenco delle app. Una versione nuova si installa sopra la vecchia e le preferenze restano.
+Se Atlante è aperto chiede di chiuderlo. Opzioni utili: `/VERYSILENT` e `/ALLUSERS` (per tutti gli utenti, da amministratore).
+
+L'installer e l'eseguibile non sono firmati: Windows può mostrare un avviso di SmartScreen.
+
 ## Linux
 
 Pacchetti di sviluppo necessari per compilare (Debian/Ubuntu; i nomi di altre distribuzioni sono analoghi):

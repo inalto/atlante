@@ -82,6 +82,12 @@ impl Platform {
                     .with_title("Atlante")
                     .with_min_inner_size(winit::dpi::LogicalSize::new(360.0, 400.0))
                     .with_inner_size(winit::dpi::LogicalSize::new(1280.0, 800.0));
+                #[cfg(windows)]
+                let attrs = {
+                    use winit::platform::windows::IconExtWindows;
+                    // The icon of the executable (build.rs).
+                    attrs.with_window_icon(winit::window::Icon::from_resource(1, None).ok())
+                };
                 let w = Arc::new(
                     event_loop
                         .create_window(attrs)
@@ -297,7 +303,7 @@ impl ApplicationHandler for Platform {
     fn resumed(&mut self, event_loop: &ActiveEventLoop) {
         if let Err(e) = self.create_surface(event_loop) {
             log::error!("{e}");
-            eprintln!("Atlante: {e}");
+            crate::desktop::fatal(&e);
             event_loop.exit();
             return;
         }

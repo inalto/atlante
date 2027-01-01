@@ -1,6 +1,10 @@
 ﻿<#
 .SYNOPSIS
-  Compila Atlante per Windows (release) e prepara dist-open/windows-<arch>/ con eseguibile, pack e licenze.
+  Compila Atlante per Windows (release) e prepara in dist-open/:
+  windows-<arch>/                              eseguibile, pack e licenze
+  atlante-<versione>-windows-<arch>.zip        la stessa cartella, da estrarre
+  atlante-<versione>-windows-<arch>-setup.exe  installer (solo x86_64, serve Inno Setup 6)
+  e una somma .sha256 per ciascun pacchetto.
 #>
 param([string]$Target = '')
 
@@ -29,3 +33,36 @@ if (Test-Path 'LICENSE') { Copy-Item 'LICENSE' $out }
 
 Write-Host "Pronto: $out" -ForegroundColor Green
 Get-ChildItem $out -Recurse -File | ForEach-Object { '{0,10:N1} MB  {1}' -f ($_.Length / 1MB), $_.FullName.Substring((Resolve-Path $out).Path.Length + 1) }
+
+$versione = (Select-String -Path 'crates/atlante-app/Cargo.toml' -Pattern '^version = "(.+)"').Matches[0].Groups[1].Value
+$nome = "atlante-$versione-windows-$arch"
+$dist = (Resolve-Path 'dist-open').Path
+function Write-Sum($file) {
+    $somma = (Get-FileHash (Join-Path $dist $file) -Algorithm SHA256).Hash.ToLower()
+    [IO.File]::WriteAllText((Join-Path $dist "$file.sha256"), "$somma  $file`n")
+    Write-Host "Pronto: dist-open/$file" -ForegroundColor Green
+}
+
+# ZipFile di .NET Framework scrive i nomi con '\': le voci si creano una per una.
+Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
+$zip = Join-Path $dist "$nome.zip"
+if (Test-Path $zip) { Remove-Item $zip }
+$z = [IO.Compression.ZipFile]::Open($zip, 'Create')
+try {
+    $base = (Resolve-Path $out).Path
+    Get-ChildItem $out -Recurse -File | ForEach-Object {
+        $voce = "$nome/" + $_.FullName.Substring($base.Length + 1).Replace('\', '/')
+        [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($z, $_.FullName, $voce, 'Optimal')
+    }
+} finally { $z.Dispose() }
+Write-Sum "$nome.zip"
+
+$iscc = @("$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe", "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe", "$env:ProgramFiles\Inno Setup 6\ISCC.exe") |
+    Where-Object { Test-Path $_ } | Select-Object -First 1
+if ($arch -ne 'x86_64') { Write-Host 'Installer saltato: previsto solo per x86_64.' }
+elseif (-not $iscc) { Write-Host 'Installer saltato: Inno Setup 6 non trovato (https://jrsoftware.org/isdl.php).' -ForegroundColor Yellow }
+else {
+    & $iscc /Qp "/DVersione=$versione" "/DOrigine=$((Resolve-Path $out).Path)" "/DUscita=$dist" 'packaging/windows/atlante.iss'
+    if ($LASTEXITCODE -ne 0) { Write-Host 'Errore: creazione dell''installer non riuscita.' -ForegroundColor Red; exit 1 }
+    Write-Sum "$nome-setup.exe"
+}

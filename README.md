@@ -6,7 +6,7 @@ si può ruotare e ingrandire il corpo, selezionare le strutture, isolarle o sfum
 gli strati uno alla volta e vedere i movimenti articolari con i ruoli di agonisti, sinergisti e antagonisti.
 L'interfaccia è in italiano e si adatta a telefono, tablet e desktop.
 
-Stato: **versione 0.4.0, in sviluppo**. Le novità principali sono le descrizioni per tutte le strutture, i nomi in inglese, le zone della prostata e le ossa dell'anca del corpo femminile (provvisorio, vedi Limiti noti). Tutte le schermate (Esplora, Cerca, Sfoglia, Studio con preferiti e quiz,
+Stato: **versione 0.4.1, in sviluppo**. Aggiunge un installer per Windows alla 0.4.0, le cui novità principali sono le descrizioni per tutte le strutture, i nomi in inglese, le zone della prostata e le ossa dell'anca del corpo femminile (provvisorio, vedi Limiti noti). Tutte le schermate (Esplora, Cerca, Sfoglia, Studio con preferiti e quiz,
 Altro con impostazioni, glossario e crediti) funzionano su desktop; le piattaforme mobili non sono ancora
 state compilate (vedi la tabella di verifica).
 
@@ -143,8 +143,11 @@ Requisiti comuni: Rust stabile recente (egui 0.38 richiede Rust 1.95 o successiv
 ### Windows
 ```
 cargo run --release -p atlante-app
-tools\build-desktop.ps1          # produce dist-open\windows-x86_64\ (exe + pack + licenze)
+tools\build-desktop.ps1          # produce in dist-open\ la cartella, lo zip e l'installer
 ```
+L'installer richiede Inno Setup 6: vedi `packaging/README.md`. L'app non apre una console; lanciata da un terminale vi
+scrive i messaggi, ma PowerShell e cmd non aspettano la fine: per `--shot` in uno script usare `Start-Process -Wait`.
+
 ### Linux
 Pacchetti di sistema e file `.desktop`: vedi `packaging/README.md`.
 ```
@@ -232,6 +235,11 @@ descrizioni (*Italiano*, *English*, *IT + EN*). Menu, pulsanti e schede dei musc
   `replace` sostituisce quelli esistenti. Con `body` vale per un solo corpo.
 
 ## Stato della verifica
+
+**1 gennaio 2027, versione 0.4.1** (Windows 11 x86_64): stessi dati della 0.4.0; 220 test superati, 0 falliti; `clippy`
+senza avvisi. Installer provato in modalità silenziosa: installazione, aggiornamento da una versione precedente, rifiuto con
+Atlante aperto, disinstallazione senza residui. Avviso di aggiornamento provato con la finestra aperta: la 0.3.0 pubblicata
+propone la 0.4.0. **Non provati** su un altro PC e con l'installazione per tutti gli utenti (`/ALLUSERS`).
 
 **1 gennaio 2027, versione 0.4.0** (Windows 11 x86_64): pack con 4463 strutture (263 solo femminili, 160 solo maschili),
 4305 con modello 3D, 52,0 MB; 0 problemi di validazione, 233 schede di muscolo su 233 con il modello; 220 test superati, 0

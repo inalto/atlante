@@ -17,6 +17,7 @@ pub mod actions;
 pub mod app;
 #[cfg(test)]
 mod behaviour_tests;
+pub mod desktop;
 pub mod layout;
 pub mod platform;
 pub mod screens;
@@ -180,6 +181,7 @@ pub fn parse_desktop_args(args: &[String]) -> Result<DesktopArgs, String> {
 /// Desktop entry point: windowed app, or the screenshot mode with `--shot`.
 /// Exits the process with status 1 on failure.
 pub fn run() {
+    desktop::attach();
     init_logging();
     let args: Vec<String> = std::env::args().skip(1).collect();
     let result = match shot::parse_args(&args) {
@@ -188,12 +190,13 @@ pub fn run() {
         Err(e) => Err(e),
     };
     if let Err(e) = result {
-        eprintln!("Atlante: {e}");
+        desktop::fatal(&e);
         std::process::exit(1);
     }
 }
 
 fn run_windowed(d: DesktopArgs) -> Result<(), String> {
+    desktop::mark_running();
     let (pack, source) = app::open_pack(d.pack.as_deref())?;
     if let app::PackSource::File(p) = &source {
         log::info!("pack: {}", p.display());
