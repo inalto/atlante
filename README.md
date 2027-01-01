@@ -6,7 +6,7 @@ si può ruotare e ingrandire il corpo, selezionare le strutture, isolarle o sfum
 gli strati uno alla volta e vedere i movimenti articolari con i ruoli di agonisti, sinergisti e antagonisti.
 L'interfaccia è in italiano e si adatta a telefono, tablet e desktop.
 
-Stato: **versione 0.3.0, in sviluppo**. La novità principale è il corpo femminile (provvisorio, vedi Limiti noti). Tutte le schermate (Esplora, Cerca, Sfoglia, Studio con preferiti e quiz,
+Stato: **versione 0.4.0, in sviluppo**. Le novità principali sono le descrizioni per tutte le strutture, i nomi in inglese, le zone della prostata e le ossa dell'anca del corpo femminile (provvisorio, vedi Limiti noti). Tutte le schermate (Esplora, Cerca, Sfoglia, Studio con preferiti e quiz,
 Altro con impostazioni, glossario e crediti) funzionano su desktop; le piattaforme mobili non sono ancora
 state compilate (vedi la tabella di verifica).
 
@@ -18,9 +18,15 @@ state compilate (vedi la tabella di verifica).
 | Modello 3D dei reni (file FJ3145, FJ3147), identificativi FMA | BodyParts3D 4.0 | CC BY 4.0 (verificata sulla pagina ufficiale, aggiornata il 27/02/2025). Il `License.txt` di Z-Anatomy cita per BodyParts3D la licenza precedente, CC BY-SA 2.1 JP: i crediti riportano entrambe le attribuzioni |
 | Superfici della corteccia cerebrale (giri e solchi, tramite Z-Anatomy) | "Brain for Blender" di Anderson M. Winkler (brainder.org) | CC BY-SA 3.0 (verificata sulla pagina della fonte; provenienza controllata con `tools/check_brainder.py`) |
 | Lobi della ghiandola mammaria, dotti e seni galattofori | Human Reference Atlas (HuBMAP), K. Browne e H. Schlehlein | CC BY 4.0 (geometria adattata) |
+| Zone della prostata (periferica, di transizione, centrale), stroma fibromuscolare della prostata e proporzioni dell'utricolo prostatico | Human Reference Atlas (HuBMAP), K. Browne e H. Schlehlein (segmentazioni prostata VH, DOI `10.48539/HBM545.CTNV.442`) | CC BY 4.0 (geometria riallineata e partizionata su griglia condivisa senza sovrapposizioni nell'involucro della prostata dell'atlante; nel pack sotto CC BY-SA 4.0 con attribuzione per scheda) |
+| Posizione dei 4 rilievi schematici dei meati ureterici (maschili e femminili, sinistro e destro) | Human Reference Atlas (HuBMAP), da trigono e orifizi delle vesciche VH maschile e femminile (DOI `10.48539/HBM722.RMHQ.397`, `10.48539/HBM595.LMKX.573`); forma del rilievo schematica | CC BY 4.0 (allineamento posizionale) e CC BY-SA 4.0 (forma schematica; attribuzione completa nella scheda) |
+| Sfinteri uretrali interni (maschile e femminile) | Modelli originali costruiti sul collo vescicale dell'atlante (`tools/parts_zz_verified.py`) | CC BY-SA 4.0 (schematici, non da scansione) |
+| Ossa dell'anca femminili dedicate (sx/dx) e relativo midollo osseo rosso | Deformazione morbida delle mesh `Hip bone` di Z-Anatomy e del midollo schematico originale dell'anca dell'atlante (`tools/parts_female_pelvis.py`) | CC BY-SA 4.0 (schematici, non da scansione) |
 | Fatti sui muscoli (origine, inserzione, innervazione, azione) | Wikidata | CC0 |
 | Brevi testi introduttivi | Wikipedia (it) | CC BY-SA 4.0 |
 | Brevi descrizioni in inglese (definizioni incluse in Z-Anatomy) | Wikipedia (en) | CC BY-SA 3.0 |
+| 100 descrizioni in italiano (`data/curated/descriptions_it_wiki.json`), con titolo e indirizzo della voce nella riga «Fonte» | Wikipedia (it) | CC BY-SA 4.0 |
+| 509 note originali in italiano, 407 anche in inglese (`data/curated/descriptions_bilingual.json`) | Scritte per Atlante; quelle verificate su studi specifici ne citano il PMID | CC BY-SA 4.0 |
 | Schede muscolo, cinesiologia (con capsule e legamenti di ogni articolazione), descrizioni di legamenti, capsule e parti di muscolo, glossario | scritti per Atlante (`data/curated/`) | CC BY-SA 4.0 |
 | 48 modelli 3D originali: legamenti cranio-cervicali, cartilagini articolari di anca, spalla, ginocchio e caviglia, tre legamenti di ginocchio e caviglia, pulegge A1–A5, placche palmari, espansioni degli estensori, aponeurosi bicipitale (schematici, non da scansione) | costruiti per Atlante sulle ossa e sui tendini di Z-Anatomy (`tools/model_original.py`, `tools/model_hand.py`) | CC BY-SA 4.0 |
 | Circa 1000 parti aggiunte o rifatte (apparato digerente, urogenitale maschile, testa e organi di senso, encefalo e midollo, nervi, muscoli e legamenti minori, vasi e linfatici, torace, cute e midollo osseo) | in gran parte costruite per Atlante sulle strutture di Z-Anatomy; circa 80 usano direttamente la geometria di BodyParts3D 4.0 (`tools/parts_*.py`; la fonte è scritta nella scheda di ciascuna) | CC BY-SA 4.0 (BodyParts3D: CC BY 4.0) |
@@ -50,7 +56,7 @@ crates/
   atlante-render   renderer wgpu: scena, camera, picking, contorni, ghost
   atlante-app      winit + egui: interfaccia adattiva; libreria (android_main, atlante_ios_main) + binario `atlante`
   atlas-*          codice precedente, NON parte di Atlante (non compilarlo, non usarlo)
-tools/             make_textures.py (texture dei tessuti), blender_export.py, import_bp3d.py, model_original.py, model_hand.py, parts_common.py e parts_<area>.py (parti aggiunte), check_raw.py, check_brainder.py, fetch_wikidata.py, script di build (build-*.ps1/.sh)
+tools/             make_textures.py (texture dei tessuti), blender_export.py, import_bp3d.py, model_original.py, model_hand.py, parts_common.py, parts_<area>.py (parti aggiunte), parts_zz_verified.py con i moduli parts_zz_common.py, parts_voxpart.py, parts_relax.py, zz_boundary.py (passo di completamento verificato) e parts_female_pelvis.py (ossa dell'anca e midollo femminili dedicati), check_raw.py, check_brainder.py, fetch_wikidata.py, script di build (build-*.ps1/.sh)
 data/curated/      JSON scritti a mano (muscoli, cinesiologia, descrizioni, glossario, crediti); corrections/ = correzioni all'export
 data/wikidata/     export normalizzati (CC0 / estratti Wikipedia)
 build-data/        sorgenti scaricate, export grezzo, screenshot (grande, non versionato)
@@ -93,6 +99,26 @@ Il pack incluso (`assets/atlante.pack`) è già pronto; questi passi servono sol
    con i modelli dello Human Reference Atlas in `build-data/sources/hra/female`) sta in `build-data/consegna_mammella/`;
    `blender -b --factory-startup --python tools/import_mammella.py` lo converte in `build-data/raw_femminile_mammella/`,
    aggiunge il lato destro e apre il tessuto sottocutaneo del torace. Specifica in `docs/prompt-mammella-femminile.md`.
+   **Passo di completamento anatomico verificato** (1 gennaio 2027): richiede i GLB del Visible Human dello Human Reference Atlas
+   `build-data/sources/hra/do/3d-vh-m-prostate.glb` (DOI `10.48539/HBM545.CTNV.442`), `3d-vh-m-urinary-bladder.glb`
+   (`10.48539/HBM722.RMHQ.397`), `3d-vh-f-urinary-bladder.glb` (`10.48539/HBM595.LMKX.573`) e
+   `build-data/sources/hra/library/VH_Male__v1.2__VH_M_Urethra.glb` (per l'allineamento dell'uretra prostatica), dalla libreria 3D
+   <https://humanatlas.io/3d-reference-library>. Un unico comando:
+   ```
+   blender -b --factory-startup --disable-autoexec --python-exit-code 1 --python tools/parts_zz_verified.py
+   ```
+   Scrive `build-data/raw_zz_verified/`, che il packer legge per ultima fra le cartelle `raw_*`. Scarta i pezzi aperti, quelli che
+   escono dall'organo e quelli che attraversano i vicini; i motivi sono in `build-data/zz_verified_report.json`. Le correzioni
+   di sola classificazione (20 legamenti e 9 cartilagini della laringe) sono in `data/curated/corrections/zz_completeness.json`.
+   **Bacino osseo femminile dedicato** (1 gennaio 2027): non usa GLB esterni né l'HRA; legge le mesh baseline `Hip bone.l/.r`
+   di Z-Anatomy e il midollo schematico dell'anca dell'atlante (più `content_after.json`, se presente, per classificare il
+   sistema dei vicini nella soglia di verifica). Comando:
+   ```
+   blender -b --factory-startup --disable-autoexec --python-exit-code 1 --python tools/parts_female_pelvis.py
+   ```
+   Scrive `build-data/raw_zz_fem_pelvis/` (4 oggetti `body` femminile: `Hip bone` sx/dx e `Red bone marrow of hip bone` sx/dx).
+   Le regole in `data/curated/corrections/zz_female_pelvis.json` assegnano `body` maschile alle 4 ossa/midolli dell'anca
+   preesistenti senza rimuoverle. Sacro, coccige, femori, acetaboli condivisi e muscoli restano con `body` nullo.
 4. **Dati Wikidata** (facoltativo, già in `data/wikidata/`): `python tools/fetch_wikidata.py` (solo libreria standard).
 5. **Costruzione del pack**:
    ```
@@ -167,8 +193,10 @@ Parametri: `--size LxA` (64..8192), `--scale` (0,5..4), `--theme dark|light`,
 Comandi dello script (`nome[:argomento]`): `select`, `open`, `hover`, `focus`, `reset`, `view:front|back|left|right|top`,
 `isolate`, `hide`, `ghost`, `showall`, `undo`, `attachments:on|off`, `peel`, `unpeel`, `layer:<n>`, `system:<nome>:on|off`,
 `movement:<articolazione>/<movimento>`, `movement:off`, `sheet:peek|half|full`, `panel:open|closed`, `layers:open|closed`,
-`screen:<nome>`, `search:<testo>`, `tab:<nome>`, `fav`, `menu`, `back`, `wait:<frame>`, `theme`, `textscale`, `lang`,
-`lefthanded`, `reducemotion`, `add:<chiave>`, `zoom:<x>`, `orbit:<destra>,<su>`. In caso di errore il processo termina con codice diverso da zero.
+`screen:<nome>`, `search:<testo>`, `tab:<nome>`, `fav`, `menu`, `back`, `wait:<frame>`, `theme`, `textscale`,
+`lang:it|la|en`, `desclang:it|en|both` (`it+en` come sinonimo di `both`), `body:m|f`,
+`lefthanded`, `reducemotion`, `add:<chiave>`, `zoom:<x>`, `orbit:<destra>,<su>`. Per `select`, `open` e `hover` si può
+aggiungere il lato alla chiave (`hip bone|l` o `|r`). In caso di errore il processo termina con codice diverso da zero.
 `--loading` cattura la schermata di caricamento a circa il 40 %. Ganci per i test visivi (variabili d'ambiente,
 inattive se assenti): `ATLANTE_SFOGLIA` apre una pagina di Sfoglia (es. `movimenti:elbow/elbow_flexion`),
 `ATLANTE_STUDIO_DEMO` esegue passi del quiz (es. `level:i;start:a;pick:1;verify`), `ATLANTE_CREDITI=licenze` apre
@@ -192,7 +220,31 @@ Le texture in `assets/textures/` sono disegnate da zero da uno script e incorpor
 python tools/make_textures.py [--only bone]
 ```
 
+### Lingua dei nomi e delle descrizioni
+
+In `Altro › Impostazioni` si scelgono separatamente la lingua dei nomi (*Italiano*, *Latino*, *English*) e quella delle
+descrizioni (*Italiano*, *English*, *IT + EN*). Menu, pulsanti e schede dei muscoli restano in italiano.
+
+* I nomi scelti valgono per scheda, Cerca, Sfoglia, Preferiti, movimenti e quiz. Chi non ha il nome latino mostra l'italiano.
+* Se una descrizione manca nella lingua scelta compare nell'altra, e il titolo lo dice. Ogni testo ha la propria riga «Fonte».
+* Il packer parte dalle definizioni inglesi di Z-Anatomy e applica, nell'ordine, `descriptions.json` (111 note),
+  `descriptions_it_wiki.json` (100) e `descriptions_bilingual.json` (509). Una nota riempie solo le lingue senza testo; con
+  `replace` sostituisce quelli esistenti. Con `body` vale per un solo corpo.
+
 ## Stato della verifica
+
+**1 gennaio 2027, versione 0.4.0** (Windows 11 x86_64): pack con 4463 strutture (263 solo femminili, 160 solo maschili),
+4305 con modello 3D, 52,0 MB; 0 problemi di validazione, 233 schede di muscolo su 233 con il modello; 220 test superati, 0
+falliti; `clippy` senza avvisi.
+
+* **Parti nuove**: zone della prostata, stroma fibromuscolare e utricolo, sfinteri uretrali interni, meati ureterici, ossa
+  dell'anca femminili con il loro midollo. Le mesh sono state controllate con misure e riguardate nell'app.
+* **Anca femminile**: è quella maschile deformata. Le ali iliache sono più larghe di circa 5 mm per lato; l'acetabolo e la
+  sinfisi restano quasi fermi.
+* **Descrizioni**: nessuna struttura ne è priva (prima erano 658). I 608 testi aggiunti sono stati riletti uno per uno
+  con un controllo automatico indipendente, che ne ha fatti correggere 365. Fra gli errori trovati, le falangi descritte come la
+  falange militare greca: uno era già nella 0.3.0, insieme al palmo della mano descritto come una palma.
+* **Nessun anatomista** ha rivisto parti e testi nuovi. **Non provato** su telefono, su WebGL e con la finestra aperta.
 
 **31 dicembre 2026, versione 0.3.0** (corpo femminile): pack con 4452 strutture (260 solo femminili, 148 solo
 maschili; 51,8 MB), 0 problemi di validazione, 233 schede di muscolo su 233 con il modello; 216 test superati, 0 falliti;
@@ -257,7 +309,8 @@ Limiti noti:
   CC-BY-SA 2.1 Japan». `credits.json` riporta entrambe le attribuzioni (dettagli in `LICENSE-DATA.md`).
 * **Nervi cranici**: inclusi per decisione del proprietario; la licenza CC BY 4.0 del modello di origine (Università di Dundee) è dichiarata da Z-Anatomy ma non verificata alla fonte (vedi `LICENSE-DATA.md`).
 * **Il corpo femminile è provvisorio.** Si sceglie fra corpo maschile e femminile; il femminile ha organi interni, perineo, vasi e
-  mammella propri e usa per il resto le strutture del maschile (scheletro, muscoli, proporzioni). Difetti aperti:
+  mammella propri, e ora anche ossa dell'anca e loro midollo osseo rosso dedicati; usa per il resto le strutture del maschile
+  (resto dello scheletro — compresi sacro, coccige e femori —, muscoli, proporzioni). Difetti aperti:
   * perineo: sotto il grande labbro la fascia lata femminile rientra e l'adduttore lungo affiora per circa 1,5 cm² per
     lato, fino a 5 mm; restano contatti fino a circa 3 mm fra parti vicine;
   * mammella: alcuni vasi e nervi passano dentro il grande pettorale, i lobi modellati sono 10 invece di 15-20, il confine
@@ -265,8 +318,16 @@ Limiti noti:
 * **Molte parti aggiunte sono schematiche**: posizione, forma e misure seguono l'anatomia tipica descritta dalle fonti, non
   una scansione; la scheda di ogni parte lo dice. Restano piccole compenetrazioni fra parti morbide vicine (per lo
   più sotto i 3 mm, fino a circa 1 cm fra mesentere, anse e loro vasi). Le varianti anatomiche non sono rappresentate.
-* Circa 1660 strutture su 4452 hanno solo la descrizione inglese di Wikipedia (l'app lo scrive) e circa 660 non ne hanno
-  alcuna (soprattutto legamenti, arterie e regioni della cute). I testi nuovi sono originali; i fatti principali sono stati confrontati con fonti in rete, non riga per riga.
+* **Anche le parti aggiunte nella 0.4.0 sono schematiche.** Le zone della prostata seguono segmentazioni del Visible Human
+  adattate alla prostata dell'atlante. Le ossa dell'anca femminili mostrano solo in parte le differenze reali: apertura
+  superiore e arcata pubica sono quasi quelle maschili. Muscoli, legamenti e zone di inserzione restano quelli comuni, quindi
+  alcuni muscoli toccano di più l'ala iliaca; selezionando il medio gluteo di lato, l'osso si sfuma da solo.
+* **Lingua delle descrizioni**: 1619 strutture hanno il testo in italiano e in inglese, 1586 solo in italiano, 1258 solo in
+  inglese. A 164 strutture manca il nome latino.
+  Alcuni giri e solchi della corteccia cerebrale, lobuli cerebellari e radici o canali nervosi e liquorali precedentemente senza
+  descrizione appartengono al sistema `Nervi` perché nel ramo di gerarchia dell'atlante ereditano il sistema di
+  *Cervello*/*Cervelletto*/*Tronco encefalico*: le loro descrizioni ne descrivono correttamente la natura anatomica
+  (solco/giro/lobulo/canale liquorale, non nervo periferico), ma la loro classificazione di sistema non è stata cambiata.
 * Borse, guaine e retinacoli sono nel sistema Legamenti (il modello non ha sistemi dedicati): in Cerca e
   nelle schede una borsa, per esempio la «Borsa bicipitoradiale», compare quindi come «Legamenti».
 * «Cuore», «Encefalo» (con «Cervello», «Cervelletto», «Tronco encefalico») sono voci di gruppo senza mesh propria
