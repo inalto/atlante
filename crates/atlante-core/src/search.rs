@@ -107,6 +107,20 @@ pub const SYNONYMS: &[(&str, &str)] = &[
     ("testis", "Didimo"),
     ("perineal body", "Centro tendineo del perineo"),
     (
+        "fibromuscular tissue of prostate",
+        "Stroma fibromuscolare anteriore",
+    ),
+    (
+        "fibromuscular tissue of prostate",
+        "Anterior fibromuscular stroma",
+    ),
+    (
+        "transitional zone of prostate",
+        "Transition zone of prostate",
+    ),
+    ("ureteric orifice", "Orifizio ureterale"),
+    ("ureteric orifice", "Orifizi ureterali"),
+    (
         "male external urethral sphincter",
         "Sfintere striato dell'uretra",
     ),

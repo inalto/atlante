@@ -816,7 +816,7 @@ pub fn body_choice(ui: &mut Ui, app: &mut AppState) {
     ui.add_space(space::S);
     widgets::caption(
         ui,
-        "Scheletro e muscoli sono gli stessi nei due corpi: il bacino è quello maschile.",
+        "Scheletro e muscoli sono in gran parte gli stessi nei due corpi. Cambiano gli organi genitali, le mammelle e le ossa dell'anca.",
     );
 }
 

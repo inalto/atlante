@@ -1,0 +1,602 @@
+[
+ {
+  "key": "acromial part of deltoid",
+  "desc_it": "Il deltoide è un muscolo della spalla, a forma di mezza coppa allungata che ricopre tutta la corrispondente articolazione; ha uno spessore medio di circa 2 cm. È il muscolo più voluminoso di questo distretto corporeo e conferisce la sua tipica rotondità alla spalla.",
+  "replace": false,
+  "source": "Wikipedia (it), «Muscolo deltoide», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Muscolo_deltoide"
+ },
+ {
+  "key": "anterior belly of digastric",
+  "desc_it": "Il muscolo digastrico è un muscolo del collo del gruppo dei muscoli sopraioidei; è formato da due ventri (uno anteriore e uno latero-posteriore) uniti da un tendine intermedio che ha una forma arrotondata. Il digastrico, prendendo punto fisso sul cranio, innalza l'osso ioide con il ventre posteriore; abbassa inoltre la mandibola con il ventre anteriore, prendendo punto fisso sull'osso ioide.",
+  "replace": false,
+  "source": "Wikipedia (it), «Muscolo digastrico», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Muscolo_digastrico"
+ },
+ {
+  "key": "anterior cerebral artery",
+  "desc_it": "L'arteria cerebrale anteriore (ACA) è un'arteria pari dell'encefalo che irrora la gran parte della faccia mediale del lobo frontale e della porzione superiore della faccia mediale del lobo parietale. L'origine di questa arteria è al livello del processo clinoideo anteriore dello sfenoide, derivando dalla carotide interna ed entra a fare parte del circolo arterioso di Willis.",
+  "replace": false,
+  "source": "Wikipedia (it), «Arteria cerebrale anteriore», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Arteria_cerebrale_anteriore"
+ },
+ {
+  "key": "anterior inferior cerebellar artery",
+  "desc_it": "L'arteria cerebellare anteriore inferiore (AICA), è uno dei tre principali vasi che riforniscono di sangue arterioso il cervelletto. Insieme alla arteria cerebellare posteriore inferiore (PICA) ed alla arteria cerebellare superiore (SCA) oltre ad irrorare il cervelletto garantisce anche un regolare flusso ematico ai distretti del tronco encefalico.",
+  "replace": false,
+  "source": "Wikipedia (it), «Arteria cerebellare anteriore inferiore», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Arteria_cerebellare_anteriore_inferiore"
+ },
+ {
+  "key": "anterior tibial artery",
+  "desc_it": "L’arteria tibiale anteriore origina sotto l'arcata tendinea del muscolo soleo, dove termina l'arteria poplitea, e termina al di dietro del retinacolo tarsale dove stacca il suo ramo terminale, l'arteria dorsale del piede.",
+  "replace": false,
+  "source": "Wikipedia (it), «Arteria tibiale anteriore», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Arteria_tibiale_anteriore"
+ },
+ {
+  "key": "aortic arch",
+  "desc_it": "L'arco aortico (o arco dell'aorta) è il secondo tratto dell'aorta, preceduto dall'aorta ascendente e seguito dall'aorta discendente. Il diametro assiale dell'aorta può cambiare da individuo a individuo e anche nel corso del tempo, ma solitamente è compreso fra i 2 e i 3 centimetri; l'arco aortico ha una lunghezza di poco inferiore rispetto a quella del tratto ascendente dell'arteria (circa 5 cm).",
+  "replace": false,
+  "source": "Wikipedia (it), «Arco aortico», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Arco_aortico"
+ },
+ {
+  "key": "ascending aorta",
+  "desc_it": "L'aorta ascendente è il primo tratto dell'aorta; fa seguito all'orifizio arterioso del ventricolo sinistro e si continua con l'arco dell'aorta.",
+  "replace": false,
+  "source": "Wikipedia (it), «Aorta ascendente», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Aorta_ascendente"
+ },
+ {
+  "key": "axillary artery",
+  "desc_it": "L'arteria ascellare, pari e simmetrica, è la principale arteria del cavo ascellare; fornisce sangue a questo, alla parte superiore del torace, alla spalla ed alla scapola. Costituisce il prosieguo dell'arteria succlavia, a partire dal punto medio della clavicola.",
+  "replace": false,
+  "source": "Wikipedia (it), «Arteria ascellare», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Arteria_ascellare"
+ },
+ {
+  "key": "clavicle",
+  "desc_it": "La clavicola è un osso pari della spalla, con forma a \"S\" e due estremità articolari distinte. La sua funzione è collegare la scapola (e, attraverso essa, tutto l'arto superiore) allo scheletro assile, trasferendo così parte del peso al torace. La classificazione della clavicola è incerta, poiché è apparentemente un osso lungo, ma presenta ossificazione e struttura interna tipiche delle ossa piatte.",
+  "replace": false,
+  "source": "Wikipedia (it), «Clavicola», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Clavicola"
+ },
+ {
+  "key": "clavicular part of deltoid",
+  "desc_it": "Il deltoide è un muscolo della spalla, a forma di mezza coppa allungata che ricopre tutta la corrispondente articolazione; ha uno spessore medio di circa 2 cm. È il muscolo più voluminoso di questo distretto corporeo e conferisce la sua tipica rotondità alla spalla.",
+  "replace": false,
+  "source": "Wikipedia (it), «Muscolo deltoide», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Muscolo_deltoide"
+ },
+ {
+  "key": "coccyx",
+  "desc_it": "Il coccige è un osso impari e simmetrico, ultimo verso il basso della colonna vertebrale. Deriva il suo nome dal greco κόκκυξ (kòkkyx), propriamente \"cuculo\", per via della somiglianza con il becco di tale uccello. Il primo a utilizzare il termine con tale significato fu il medico Galeno nel II secolo d.C.",
+  "replace": false,
+  "source": "Wikipedia (it), «Coccige», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Coccige"
+ },
+ {
+  "key": "collateral sulcus",
+  "desc_it": "Il solco collaterale è quel solco della superficie telencefalica che determina, all'interno dell'encefalo (per la precisione all'interno del corno inferiore del ventricolo laterale dell'encefalo), l'eminenza collaterale che è situata lateralmente all'ippocampo propriamente detto (Corno d'Ammone).",
+  "replace": false,
+  "source": "Wikipedia (it), «Solco collaterale», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Solco_collaterale"
+ },
+ {
+  "key": "cubital fossa",
+  "desc_it": "La fossa cubitale, detta anche fossa del gomito, è una depressione di forma triangolare situata sulla faccia anteriore del gomito, con l'apice rivolto distalmente. Rappresenta la regione di passaggio tra il braccio e l'avambraccio: vi transitano le principali strutture neurovascolari dirette all'avambraccio e, nel suo tetto, decorrono le vene superficiali più usate per i prelievi di sangue venoso.",
+  "replace": false,
+  "source": "Wikipedia (it), «Fossa cubitale», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Fossa_cubitale"
+ },
+ {
+  "key": "cuboid bone",
+  "desc_it": "L'osso cuboide o semplicemente cuboide è un osso breve del tarso, detto così perché di forma pressoché cubica. Esso si pone nella fila distale del tarso lateralmente al navicolare e al terzo osso cuneiforme, anteriormente al calcagno e posteriormente alle ultime due ossa metatarsali. Esso costituisce la chiave di volta dell'arcata longitudinale laterale della pianta del piede.",
+  "replace": false,
+  "source": "Wikipedia (it), «Osso cuboide», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Osso_cuboide"
+ },
+ {
+  "key": "deep head of flexor pollicis brevis",
+  "desc_it": "Il muscolo flessore breve del pollice è un muscolo della mano che flette il pollice. La parte superficiale origina dal tubercolo dell'osso trapezio, la parte profonda origina dall'osso capitato e dall'osso trapezoide, entrambe si inseriscono sulla parte laterale della falange prossimale del pollice. Contraendosi, flette il pollice.",
+  "replace": false,
+  "source": "Wikipedia (it), «Muscolo flessore breve del pollice», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Muscolo_flessore_breve_del_pollice"
+ },
+ {
+  "key": "ethmoid bone",
+  "desc_it": "L'osso etmoide (dal greco ἠϑμός, ethmòs, «colo, setaccio») è un osso impari e mediano, solitamente classificato come facente parte del neurocranio, posto al confine con lo splancnocranio. La lamina cribrosa va a costituire una piccola porzione rostrale della base cranica e separa la cavità nasale dalla scatola cranica.",
+  "replace": false,
+  "source": "Wikipedia (it), «Osso etmoide», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Osso_etmoide"
+ },
+ {
+  "key": "external carotid artery",
+  "desc_it": "L'arteria carotide esterna è una grande arteria della testa e del collo che origina dalla carotide comune; questa si biforca a livello della giunzione tra C3 e C4 dando origine alla carotide interna e alla carotide esterna.",
+  "replace": false,
+  "source": "Wikipedia (it), «Arteria carotide esterna», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Arteria_carotide_esterna"
+ },
+ {
+  "key": "eyebrow",
+  "desc_it": "Il sopracciglio (dal latino supercilium; ha doppio plurale, m. e f.: sopraccigli e sopracciglia) è un rilievo cutaneo ricoperto da piccoli peli irti al di sopra dell'occhio che segue la forma dell'arcata sopraccigliare e separa quindi la palpebra superiore dalla fronte. Nel complesso presenta una parte ingrossata mediale, la testa, seguita da un corpo e dall'estremità laterale affusolata, la coda.",
+  "replace": false,
+  "source": "Wikipedia (it), «Sopracciglio», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Sopracciglio"
+ },
+ {
+  "key": "fascia lata",
+  "desc_it": "La fascia lata o fascia profonda della coscia, è un'estesa struttura connettivale che separa lo strato ipodermale (fascia superficiale) dalle logge muscolari della coscia, garantendone stabilità e protezione. Contiene tutte le strutture della coscia, fatta eccezione per il tegumento e le reti venose (dominate dalla vena grande safena) e linfatiche (convergenti verso i linfonodi inguinali) superficiali della regione stessa.",
+  "replace": false,
+  "source": "Wikipedia (it), «Fascia lata», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Fascia_lata"
+ },
+ {
+  "key": "femur",
+  "desc_it": "Il femore è un osso dell'arto inferiore, situato nella coscia, che costituisce anche parte dell'anca e del ginocchio. È l'osso più lungo, voluminoso e resistente dello scheletro. La parola femore deriva dal latino femur (coscia). Nel latino medico, il suo genitivo è sempre femoris, ma nel latino classico è spesso feminis, che potrebbe essere confuso con forme della parola femina.",
+  "replace": false,
+  "source": "Wikipedia (it), «Femore», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Femore"
+ },
+ {
+  "key": "frontal bone",
+  "desc_it": "L'osso frontale (o osso coronale) è un osso piatto del neurocranio, impari e mediano, a forma di conchiglia. Contribuisce a formare la scatola cranica, sia nella porzione della volta (con la squama) sia nella porzione della base (con la porzione orbitale), anteriormente.",
+  "replace": false,
+  "source": "Wikipedia (it), «Osso frontale», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Osso_frontale"
+ },
+ {
+  "key": "habenula",
+  "desc_it": "Nella neuroanatomia, il termine abenula (diminutivo del latino habena che significa redine) indicava originariamente il gambo della ghiandola pineale (habenula pineale; peduncolo del corpo pineale), ma gradualmente si riferì a un gruppo vicino di cellule nervose con cui si credeva che la ghiandola pineale potesse essere associata, il nucleo abenulare.",
+  "replace": false,
+  "source": "Wikipedia (it), «Abenula», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Abenula"
+ },
+ {
+  "key": "hip bone",
+  "desc_it": "L'osso coxale (dal latino coxa, «coscia»), noto anche come osso dell'anca, è un osso pari e simmetrico che costituisce lo scheletro del bacino insieme al sacro e al coccige. L'osso deriva dalla sinostosi, completa all'età di 25 anni, di tre abbozzi distinti: l'ilio o ileo, l'ischio e il pube.",
+  "replace": false,
+  "source": "Wikipedia (it), «Osso coxale», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Osso_coxale"
+ },
+ {
+  "key": "humerus",
+  "desc_it": "L'òmero è un osso lungo, degli arti superiori, pari e simmetrico, e costituisce lo scheletro del braccio.",
+  "replace": false,
+  "source": "Wikipedia (it), «Omero (anatomia)», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Omero_(anatomia)"
+ },
+ {
+  "key": "inferior mesenteric vein",
+  "desc_it": "La vena mesenterica inferiore è una vena che drena il sangue dall'intestino crasso. Termina dietro il pancreas, dove confluisce usualmente nella vena splenica. Nella terminologia ufficiale, viene considerato un ramo collaterale della vena lienale.",
+  "replace": false,
+  "source": "Wikipedia (it), «Vena mesenterica inferiore», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Vena_mesenterica_inferiore"
+ },
+ {
+  "key": "inferior nasal concha bone",
+  "desc_it": "Il cornetto nasale inferiore (detto conca nasale inferiore) è un osso pari e simmetrico dello splancnocranio, che si articola alla parete laterale della cavità nasale, in particolare con l'etmoide e con la lamina perpendicolare dell'osso palatino. Consiste di una lamina di osso spugnoso, arricciata su sé stessa.",
+  "replace": false,
+  "source": "Wikipedia (it), «Cornetto nasale inferiore», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Cornetto_nasale_inferiore"
+ },
+ {
+  "key": "inferior pancreaticoduodenal artery",
+  "desc_it": "L'arteria pancreaticoduodenale inferiore nasce come primo ramo collaterale di destra (in posizione cranio-caudale) dell'arteria mesenterica superiore. Prosegue verso destra e in alto per anastomizzarsi con l'omonima arteria proveniente dal distretto superiore, ovvero l'arteria pancreaticoduodenale superiore, la quale è un ramo terminale dell'arteria gastroduodenale.",
+  "replace": false,
+  "source": "Wikipedia (it), «Arteria pancreaticoduodenale inferiore», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Arteria_pancreaticoduodenale_inferiore"
+ },
+ {
+  "key": "intermediate cuneiform bone",
+  "desc_it": "Le ossa cuneiformi sono tre ossa del piede, così chiamate per la loro forma, simile a quella di un cuneo. Sono collocate anteriormente all'osso navicolare e posteriormente alle prime tre ossa metatarsali.",
+  "replace": false,
+  "source": "Wikipedia (it), «Osso cuneiforme», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Osso_cuneiforme"
+ },
+ {
+  "key": "internal pudendal artery",
+  "desc_it": "L'arteria pudenda interna è un ramo collaterale dell'arteria iliaca interna, che vascolarizza i genitali esterni. Ha diametro maggiore nel maschio.",
+  "replace": false,
+  "source": "Wikipedia (it), «Arteria pudenda interna», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Arteria_pudenda_interna"
+ },
+ {
+  "key": "lacrimal bone",
+  "desc_it": "L'osso lacrimale è il più piccolo osso dello splancnocranio, pari e simmetrico. È molto sottile e presenta forma quadrangolare. Contribuisce alla formazione della parete mediale dell'orbita oculare, essendo posto dietro al processo frontale dell'osso mascellare, davanti alla lamina orbitaria dell'etmoide, sotto all'osso frontale e sopra al corpo dell'osso mascellare.",
+  "replace": false,
+  "source": "Wikipedia (it), «Osso lacrimale», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Osso_lacrimale"
+ },
+ {
+  "key": "lacrimal canaliculus",
+  "desc_it": "I dotti lacrimali, anche chiamati canali lacrimali sono dotti presenti nelle palpebre che collegano i punti lacrimale superiore ed inferiore al sacco lacrimale. Il dotto superiore, il più stretto e corto dei due, presenta inizialmente decorso ascendente, in seguito piega ad angolo acuto e confluisce in direzione discendente mediale verso il sacco lacrimale.",
+  "replace": false,
+  "source": "Wikipedia (it), «Dotti lacrimali», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Dotti_lacrimali"
+ },
+ {
+  "key": "lateral cuneiform bone",
+  "desc_it": "Le ossa cuneiformi sono tre ossa del piede, così chiamate per la loro forma, simile a quella di un cuneo. Sono collocate anteriormente all'osso navicolare e posteriormente alle prime tre ossa metatarsali.",
+  "replace": false,
+  "source": "Wikipedia (it), «Osso cuneiforme», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Osso_cuneiforme"
+ },
+ {
+  "key": "left main bronchus",
+  "desc_it": "Il bronco è ciascuna delle due ramificazioni terminali della trachea. A livello della 4ª-5ª vertebra toracica la trachea termina dividendosi nel bronco sinistro e nel bronco destro. I due bronchi, di uguale struttura, si dirigono verso l'ilo polmonare dove si dividono ulteriormente per formare un'arborizzazione all'interno dei polmoni: l'albero bronchiale.",
+  "replace": false,
+  "source": "Wikipedia (it), «Bronco», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Bronco"
+ },
+ {
+  "key": "left renal artery",
+  "desc_it": "Le arterie renali sono le arterie che irrorano i reni; normalmente originano dai margini laterali dell'aorta addominale in corrispondenza del disco intervertebrale tra L1 e L2, immediatamente sotto l'arteria mesenterica superiore. Ciascuna è in rapporto con i pilastri del diaframma e con i nervi originati dal tronco lombare del simpatico e dal plesso celiaco.",
+  "replace": false,
+  "source": "Wikipedia (it), «Arterie renali», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Arterie_renali"
+ },
+ {
+  "key": "left subclavian vein",
+  "desc_it": "La vena succlavia è un vaso sanguigno pari della regione della spalla, localizzato supero-antero-lateralmente all'apertura superiore della cavità toracica. Ognuna delle due vene succlavie ha un decorso ad arco, provenendo dall'arto superiore e seguendo, nel suo tratto terminale, la cupola pleurale. Origina come continuazione della vena ascellare e termina unendosi con la vena giugulare interna a formare la vena anonima.",
+  "replace": false,
+  "source": "Wikipedia (it), «Vena succlavia», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Vena_succlavia"
+ },
+ {
+  "key": "long head of biceps femoris",
+  "desc_it": "Il muscolo bicipite femorale è un muscolo posteriore e laterale della coscia che, con la porzione del capo lungo insieme ai muscoli semimembranoso e semitendinoso forma il gruppo dei muscoli ischiocrurali. Il suo nome deriva dal fatto che è composto da due capi o ventri, il capo lungo e il capo breve. Assieme ai muscoli semimembranoso, semitendinoso e gastrocnemio delimita i margini della cavità poplitea.",
+  "replace": false,
+  "source": "Wikipedia (it), «Muscolo bicipite femorale», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Muscolo_bicipite_femorale"
+ },
+ {
+  "key": "lumbar veins",
+  "desc_it": "Le vene lombari sono vasi venosi pari e simmetrici, generalmente in numero di quattro per lato, localizzate nella parete dell'addome. Sono il corrispettivo metamerico lombare delle vene intercostali posteriori.",
+  "replace": false,
+  "source": "Wikipedia (it), «Vene lombari», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Vene_lombari"
+ },
+ {
+  "key": "malleus",
+  "desc_it": "Il martelletto è un piccolo osso (circa 0,8 cm) pari e simmetrico contenuto all'interno dell'orecchio medio, il maggiore della catena degli ossicini dell'udito. Trasmette le vibrazioni prodotte dalle onde sonore dalla superficie interna della membrana timpanica all'incudine, con cui si articola. Presenta una testa, un collo, un manico e i processi anteriore e laterale.",
+  "replace": false,
+  "source": "Wikipedia (it), «Martello (anatomia)», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Martello_(anatomia)"
+ },
+ {
+  "key": "medial cuneiform bone",
+  "desc_it": "Le ossa cuneiformi sono tre ossa del piede, così chiamate per la loro forma, simile a quella di un cuneo. Sono collocate anteriormente all'osso navicolare e posteriormente alle prime tre ossa metatarsali.",
+  "replace": false,
+  "source": "Wikipedia (it), «Osso cuneiforme», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Osso_cuneiforme"
+ },
+ {
+  "key": "medulla oblongata",
+  "desc_it": "Il bulbo spinale o bulbo, definito anche midollo allungato, mielencefalo o oblongata, è la porzione inferiore del tronco encefalico (il quale è inoltre composto dal ponte e dal mesencefalo). Deriva dalla metà caudale del romboencefalo, denominata mielencefalo.",
+  "replace": false,
+  "source": "Wikipedia (it), «Bulbo (encefalo)», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Bulbo_(encefalo)"
+ },
+ {
+  "key": "midbrain",
+  "desc_it": "Il mesencefalo (detto anche \"cervello medio\") è una struttura facente parte del tronco encefalico (di cui rappresenta la parte più alta).",
+  "replace": false,
+  "source": "Wikipedia (it), «Mesencefalo», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Mesencefalo"
+ },
+ {
+  "key": "nasal bone",
+  "desc_it": "L'osso nasale è una sottile lamina quadrilatera ossea, pari e simmetrica, posta nella parte antero-superiore dello splancnocranio. Essa varia in dimensione e forma da individuo ad individuo, chiudendo in alto e in avanti le cavità nasali. Fa parte, insieme alle cartilagini alari maggiori, minori e accessorie, dell'impalcatura del naso esterno.",
+  "replace": false,
+  "source": "Wikipedia (it), «Osso nasale», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Osso_nasale"
+ },
+ {
+  "key": "navicular bone",
+  "desc_it": "L'osso navicolare è il primo della fila distale delle ossa del tarso. Appartiene alla regione anatomica del piede. Viene anche chiamato osso scafoide del tarso, ma questa denominazione è sconsigliabile, e spesso considerata errata, per evitare di confonderlo con il corrispondente osso scafoide carpale, che può essere chiamato, in modo ugualmente ambiguo, navicolare del carpo.",
+  "replace": false,
+  "source": "Wikipedia (it), «Osso navicolare», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Osso_navicolare"
+ },
+ {
+  "key": "occipital bone",
+  "desc_it": "L'osso occipitale è un osso irregolare del neurocranio, impari e mediano, a forma di conchiglia. È situato nella parte inferiore e posteriore della scatola cranica, contribuendo alla formazione della base cranica per gran parte, e per minima parte alla volta.",
+  "replace": false,
+  "source": "Wikipedia (it), «Osso occipitale», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Osso_occipitale"
+ },
+ {
+  "key": "ophthalmic artery",
+  "desc_it": "L'arteria oftalmica è la prima diramazione intradurale dell'arteria carotide interna, responsabile dell'irrorazione sanguigna del globo oculare e dei suoi annessi.",
+  "replace": false,
+  "source": "Wikipedia (it), «Arteria oftalmica», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Arteria_oftalmica"
+ },
+ {
+  "key": "palatine bone",
+  "desc_it": "L'osso palatino è un osso pari e simmetrico dello splancnocranio, presente in molte specie del regno animale. Nell'uomo è situato nella parte posteriore della cavità nasale, tra la mascella e il processo pterigoideo dello sfenoide. Contribuisce a costituire le pareti di tre cavità: il pavimento e la parete laterale della cavità nasale, il tetto della cavità orale e il pavimento dell'orbita oculare.",
+  "replace": false,
+  "source": "Wikipedia (it), «Osso palatino», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Osso_palatino"
+ },
+ {
+  "key": "parietal bone",
+  "desc_it": "L'osso parietale è un osso del neurocranio, pari e simmetrico. È posto lateralmente e contribuisce a formare la volta cranica. Si articola con il parietale contro laterale lungo il piano sagittale mediano, formando la sutura sagittale.",
+  "replace": false,
+  "source": "Wikipedia (it), «Osso parietale», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Osso_parietale"
+ },
+ {
+  "key": "pisiform bone",
+  "desc_it": "L'osso pisiforme, detto così perché nella forma e nelle dimensioni ricorda un pisello, è un osso breve del carpo ed un osso sesamoide incluso nel tendine del muscolo flessore ulnare del carpo. Esso si pone nella fila prossimale del carpo anteriormente all'osso piramidale, col quale instaura un'articolazione artrodia compresa tra le articolazioni carpali della mano.",
+  "replace": false,
+  "source": "Wikipedia (it), «Osso pisiforme», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Osso_pisiforme"
+ },
+ {
+  "key": "plantar aponeurosis",
+  "desc_it": "La fascia plantare è il cordone fibroso che decorre in avanti dalla zona mediale del calcagno fino alla radice delle dita del piede. La fascia plantare, composta da tre parti esterna, interna e media, ha un ruolo essenziale nella trasmissione delle forze del tricipite surale alle dita e la sua visco-elasticità permette di restituire per dimensione elastica una grande quantità di energia ad ogni falcata o ad ogni salto.",
+  "replace": false,
+  "source": "Wikipedia (it), «Fascia plantare», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Fascia_plantare"
+ },
+ {
+  "key": "popliteal artery",
+  "desc_it": "L'arteria poplitea è,dietro all'articolazione del ginocchio, il continuo dell'arteria femorale. Se il ginocchio è flesso ha decorso sinuoso, invece se il ginocchio viene teso risulta retta.",
+  "replace": false,
+  "source": "Wikipedia (it), «Arteria poplitea», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Arteria_poplitea"
+ },
+ {
+  "key": "postcentral gyrus",
+  "desc_it": "In neurofisiologia l'area somestesica primaria (conosciuta anche come circonvoluzione postcentrale o corteccia somatosensoriale o area sensitiva primaria o area S1) è un'area della corteccia telencefalica localizzata nel lobo parietale nel cervello e deputata alla ricezione di stimoli sensitivi del tatto. Come per le altre aree sensorie, c'è una mappa somatotopica chiamata \"homunculus sensitivo\".",
+  "replace": false,
+  "source": "Wikipedia (it), «Area somestesica primaria», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Area_somestesica_primaria"
+ },
+ {
+  "key": "posterior inferior cerebellar artery",
+  "desc_it": "L'arteria cerebellare inferiore posteriore (PICA), il più grande ramo dell'arteria vertebrale, è uno dei tre principali vasi che riforniscono di sangue arterioso il cervelletto. L'occlusione dell'arteria cerebellare inferiore posteriore o uno dei suoi rami, o dell'arteria vertebrale porta alla sindrome midollare laterale nota anche con il nome di sindrome di Wallenberg.",
+  "replace": false,
+  "source": "Wikipedia (it), «Arteria cerebellare infero posteriore», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Arteria_cerebellare_infero_posteriore"
+ },
+ {
+  "key": "inferior frontal sulcus",
+  "desc_it": "Il solco frontale inferiore anche denominato scissura frontale inferiore è un solco posto tra la circonvoluzione frontale inferiore e la circonvoluzione frontale media. Questa scissura prende origine dal solco precentrale, segue un decorso orizzontale, e si dirige in posizione inferiore verso il polo frontale.",
+  "replace": false,
+  "source": "Wikipedia (it), «Solco frontale inferiore», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Solco_frontale_inferiore"
+ },
+ {
+  "key": "posterior belly of digastric",
+  "desc_it": "Il muscolo digastrico è un muscolo del collo del gruppo dei muscoli sopraioidei; è formato da due ventri (uno anteriore e uno latero-posteriore) uniti da un tendine intermedio che ha una forma arrotondata. Il digastrico, prendendo punto fisso sul cranio, innalza l'osso ioide con il ventre posteriore; abbassa inoltre la mandibola con il ventre anteriore, prendendo punto fisso sull'osso ioide.",
+  "replace": false,
+  "source": "Wikipedia (it), «Muscolo digastrico», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Muscolo_digastrico"
+ },
+ {
+  "key": "precentral sulcus (inferior part)*",
+  "desc_it": "Il solco precentrale (o solco prerolandico o solco rolandico anteriore), una scissura che si evidenzia sulla superficie del cervello umano, giace parallelo e frontalmente al solco centrale. Il solco precentrale divide la circonvoluzione frontale inferiore, media e superiore dalla circonvoluzione precentrale.",
+  "replace": false,
+  "source": "Wikipedia (it), «Solco precentrale», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Solco_precentrale"
+ },
+ {
+  "key": "precentral sulcus (superior part)*",
+  "desc_it": "Il solco precentrale (o solco prerolandico o solco rolandico anteriore), una scissura che si evidenzia sulla superficie del cervello umano, giace parallelo e frontalmente al solco centrale. Il solco precentrale divide la circonvoluzione frontale inferiore, media e superiore dalla circonvoluzione precentrale.",
+  "replace": false,
+  "source": "Wikipedia (it), «Solco precentrale», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Solco_precentrale"
+ },
+ {
+  "key": "right main bronchus",
+  "desc_it": "Il bronco è ciascuna delle due ramificazioni terminali della trachea. A livello della 4ª-5ª vertebra toracica la trachea termina dividendosi nel bronco sinistro e nel bronco destro. I due bronchi, di uguale struttura, si dirigono verso l'ilo polmonare dove si dividono ulteriormente per formare un'arborizzazione all'interno dei polmoni: l'albero bronchiale.",
+  "replace": false,
+  "source": "Wikipedia (it), «Bronco», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Bronco"
+ },
+ {
+  "key": "right renal artery",
+  "desc_it": "Le arterie renali sono le arterie che irrorano i reni; normalmente originano dai margini laterali dell'aorta addominale in corrispondenza del disco intervertebrale tra L1 e L2, immediatamente sotto l'arteria mesenterica superiore. Ciascuna è in rapporto con i pilastri del diaframma e con i nervi originati dal tronco lombare del simpatico e dal plesso celiaco.",
+  "replace": false,
+  "source": "Wikipedia (it), «Arterie renali», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Arterie_renali"
+ },
+ {
+  "key": "right subclavian vein",
+  "desc_it": "La vena succlavia è un vaso sanguigno pari della regione della spalla, localizzato supero-antero-lateralmente all'apertura superiore della cavità toracica. Ognuna delle due vene succlavie ha un decorso ad arco, provenendo dall'arto superiore e seguendo, nel suo tratto terminale, la cupola pleurale. Origina come continuazione della vena ascellare e termina unendosi con la vena giugulare interna a formare la vena anonima.",
+  "replace": false,
+  "source": "Wikipedia (it), «Vena succlavia», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Vena_succlavia"
+ },
+ {
+  "key": "scapular spinal part of deltoid",
+  "desc_it": "Il deltoide è un muscolo della spalla, a forma di mezza coppa allungata che ricopre tutta la corrispondente articolazione; ha uno spessore medio di circa 2 cm. È il muscolo più voluminoso di questo distretto corporeo e conferisce la sua tipica rotondità alla spalla.",
+  "replace": false,
+  "source": "Wikipedia (it), «Muscolo deltoide», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Muscolo_deltoide"
+ },
+ {
+  "key": "small saphenous vein",
+  "desc_it": "La vena piccola safena è tra le maggiori vene superficiali della gamba, di cui occupa la posizione posteriore. Origina posteriormente al malleolo laterale come continuazione della vena marginale laterale, che deriva dall'arco venoso dorsale del piede. Sale posteriormente lungo la gamba sulla linea centrale, accompagnata dal nervo surale. Prossimalmente decorre nel solco tra i capi dei gastrocnemi.",
+  "replace": false,
+  "source": "Wikipedia (it), «Vena piccola safena», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Vena_piccola_safena"
+ },
+ {
+  "key": "stapes",
+  "desc_it": "La staffa è un piccolo osso (circa 0,3 cm) pari e simmetrico contenuto all'interno dell'orecchio medio. Trasmette le vibrazioni prodotte dalle onde sonore e trasportate dalla catena degli ossicini dell'udito all'orecchio interno, articolandosi da un lato con l'incudine ed inserendosi dall'altro nella finestra ovale.",
+  "replace": false,
+  "source": "Wikipedia (it), «Staffa (anatomia)», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Staffa_(anatomia)"
+ },
+ {
+  "key": "superficial external pudendal artery",
+  "desc_it": "L'arteria pudenda esterna è un ramo dell'arteria femorale. In numerosi trattati la pudenda esterna superficiale si distingue in un tronco superiore e un tronco inferiore. I due tronchi possono nascere separatamente dalla femorale o sotto forma di un tratto unico che, poi, biforcandosi dà vita alle due arterie separate. Le pudende esterne si diramano dalla faccia mediale della femorale quasi al centro del triangolo di Scarpa.",
+  "replace": false,
+  "source": "Wikipedia (it), «Arteria pudenda esterna superficiale», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Arteria_pudenda_esterna_superficiale"
+ },
+ {
+  "key": "superficial head of flexor pollicis brevis",
+  "desc_it": "Il muscolo flessore breve del pollice è un muscolo della mano che flette il pollice. La parte superficiale origina dal tubercolo dell'osso trapezio, la parte profonda origina dall'osso capitato e dall'osso trapezoide, entrambe si inseriscono sulla parte laterale della falange prossimale del pollice. Contraendosi, flette il pollice.",
+  "replace": false,
+  "source": "Wikipedia (it), «Muscolo flessore breve del pollice», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Muscolo_flessore_breve_del_pollice"
+ },
+ {
+  "key": "superior cerebellar artery",
+  "desc_it": "L'arteria cerebellare superiore (SCA) insieme alla arteria cerebellare posteriore inferiore (PICA) ed alla arteria cerebellare inferiore anteriore (AICA) è uno dei tre principali vasi che riforniscono di sangue arterioso il cervelletto.",
+  "replace": false,
+  "source": "Wikipedia (it), «Arteria cerebellare superiore», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Arteria_cerebellare_superiore"
+ },
+ {
+  "key": "superior frontal sulcus",
+  "desc_it": "Il solco frontale superiore anche denominato scissura frontale superiore è un solco posto tra la circonvoluzione frontale superiore e la circonvoluzione frontale media. Questa scissura prende origine dal solco precentrale, segue un decorso orizzontale, diretto verso il polo frontale.",
+  "replace": false,
+  "source": "Wikipedia (it), «Solco frontale superiore», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Solco_frontale_superiore"
+ },
+ {
+  "key": "talus",
+  "desc_it": "L'astragalo, chiamato anche \"talo\" è un osso breve (o \"corto\") del piede situato nel tarso che si articola superiormente con la tibia e il perone, inferiormente col calcagno e anteriormente con il navicolare. Trasmette il peso del corpo sul piede.",
+  "replace": false,
+  "source": "Wikipedia (it), «Astragalo (anatomia)», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Astragalo_(anatomia)"
+ },
+ {
+  "key": "tentorium cerebelli",
+  "desc_it": "Il tentorio del cervelletto, in latino tentorium cerebelli, è una struttura anatomica costituita da un lembo di dura madre che separa il cervelletto dai lobi occipitali del cervello. Il nome deriva dalla sua somiglianza con una tenda militare.",
+  "replace": false,
+  "source": "Wikipedia (it), «Tentorio», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Tentorio"
+ },
+ {
+  "key": "thoracic aorta",
+  "desc_it": "L'aorta toracica rappresenta la porzione prossimale dell'aorta discendente. Attraversa il torace decorrendo lungo il mediastino posteriore; fa seguito all'arco aortico a livello del margine sinistro inferiore della 4ª vertebra toracica e si continua nell'aorta addominale a livello della 12ª vertebra toracica (orifizio aortico del diaframma).",
+  "replace": false,
+  "source": "Wikipedia (it), «Aorta toracica», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Aorta_toracica"
+ },
+ {
+  "key": "tibia",
+  "desc_it": "La tibia è un osso dei vertebrati. Si trova, assieme all'osso peroneale, nell'arto inferiore, al di sotto dell'articolazione del ginocchio, nel segmento anatomico che nell'uomo è conosciuto come gamba. Nell'uomo è più spessa e lunga del perone e si trova medialmente rispetto ad esso.",
+  "replace": false,
+  "source": "Wikipedia (it), «Tibia (anatomia)», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Tibia_(anatomia)"
+ },
+ {
+  "key": "trachea",
+  "desc_it": "La trachea è un organo dell’apparato respiratorio, la cui funzione primaria è trasferire l’aria dall’esterno ai polmoni, ripulendola e umidificandola. Morfologicamente è un condotto impari e mediano; fa parte delle vie aeree inferiori insieme alla laringe che la precede e ai bronchi che la seguono.",
+  "replace": false,
+  "source": "Wikipedia (it), «Trachea», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Trachea"
+ },
+ {
+  "key": "transversalis fascia",
+  "desc_it": "La fascia transversalis, o fascia trasversale, è una struttura anatomica costituente il rivestimento interno del muscolo trasverso dell'addome, e che contribuisce a formare la parete addominale nella sua parte inferiore.",
+  "replace": false,
+  "source": "Wikipedia (it), «Fascia transversalis», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Fascia_transversalis"
+ },
+ {
+  "key": "transverse occipital sulcus",
+  "desc_it": "Il solco occipitale trasverso è una struttura del lobo occipitale. Questo solco è adiacente ai margini posteriori del ramo occipitale del solco intraparietale, e si estende per la parte superiore del lobo, a poca distanza, dietro la fessura parietoccipitale.",
+  "replace": false,
+  "source": "Wikipedia (it), «Solco occipitale trasverso», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Solco_occipitale_trasverso"
+ },
+ {
+  "key": "tympanic membrane",
+  "desc_it": "In anatomia, il timpano (detto anche membrana timpanica) è una membrana semitrasparente facente parte dell'orecchio medio situata al termine del condotto uditivo esterno separandolo dalla cassa del timpano. La sua funzione consiste nel trasmettere le vibrazioni generate dalle onde sonore alla catena degli ossicini, costituita in senso latero-mediale (dall'esterno verso l'interno) da martello, incudine e staffa.",
+  "replace": false,
+  "source": "Wikipedia (it), «Timpano (anatomia)», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Timpano_(anatomia)"
+ },
+ {
+  "key": "ulnar artery",
+  "desc_it": "L'arteria ulnare è il ramo terminale mediale dell'arteria brachiale, posta a sua volta in continuità con ascellare e succlavia. Queste arterie continuano tutte l'una a pieno canale nell'altra coprendo un tratto che comprende parte del torace, spalla e arto superiore.",
+  "replace": false,
+  "source": "Wikipedia (it), «Arteria ulnare», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Arteria_ulnare"
+ },
+ {
+  "key": "umbilical region",
+  "desc_it": "Il mesogastrio è il più centrale dei quadranti e regioni addominali, racchiuso ai lati dai due fianchi, destro e sinistro. È sovente indicato anche come \"regione ombelicale\". Viene delimitato lateralmente dalle due linee emiclaveari, che passano cioè dalla metà della clavicola perpendicolarmente al suolo.",
+  "replace": false,
+  "source": "Wikipedia (it), «Mesogastrio», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Mesogastrio"
+ },
+ {
+  "key": "vertebra c3",
+  "desc_it": "È detta vertebra cervicale ciascuna delle sette vertebre che costituiscono il rachide cervicale, l'asse di sostegno del collo e della testa. Queste vertebre presentano alcune caratteristiche peculiari rispetto alle altre vertebre della colonna vertebrale, tra cui il fatto di essere tra le più piccole dell'intero sistema della colonna.",
+  "replace": false,
+  "source": "Wikipedia (it), «Vertebra cervicale», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Vertebra_cervicale"
+ },
+ {
+  "key": "vertebra c4",
+  "desc_it": "È detta vertebra cervicale ciascuna delle sette vertebre che costituiscono il rachide cervicale, l'asse di sostegno del collo e della testa. Queste vertebre presentano alcune caratteristiche peculiari rispetto alle altre vertebre della colonna vertebrale, tra cui il fatto di essere tra le più piccole dell'intero sistema della colonna.",
+  "replace": false,
+  "source": "Wikipedia (it), «Vertebra cervicale», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Vertebra_cervicale"
+ },
+ {
+  "key": "vertebra c5",
+  "desc_it": "È detta vertebra cervicale ciascuna delle sette vertebre che costituiscono il rachide cervicale, l'asse di sostegno del collo e della testa. Queste vertebre presentano alcune caratteristiche peculiari rispetto alle altre vertebre della colonna vertebrale, tra cui il fatto di essere tra le più piccole dell'intero sistema della colonna.",
+  "replace": false,
+  "source": "Wikipedia (it), «Vertebra cervicale», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Vertebra_cervicale"
+ },
+ {
+  "key": "vertebra c6",
+  "desc_it": "È detta vertebra cervicale ciascuna delle sette vertebre che costituiscono il rachide cervicale, l'asse di sostegno del collo e della testa. Queste vertebre presentano alcune caratteristiche peculiari rispetto alle altre vertebre della colonna vertebrale, tra cui il fatto di essere tra le più piccole dell'intero sistema della colonna.",
+  "replace": false,
+  "source": "Wikipedia (it), «Vertebra cervicale», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Vertebra_cervicale"
+ },
+ {
+  "key": "vertebra c7",
+  "desc_it": "È detta vertebra cervicale ciascuna delle sette vertebre che costituiscono il rachide cervicale, l'asse di sostegno del collo e della testa. Queste vertebre presentano alcune caratteristiche peculiari rispetto alle altre vertebre della colonna vertebrale, tra cui il fatto di essere tra le più piccole dell'intero sistema della colonna.",
+  "replace": false,
+  "source": "Wikipedia (it), «Vertebra cervicale», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Vertebra_cervicale"
+ },
+ {
+  "key": "vertebra l1",
+  "desc_it": "È detta vertebra lombare ciascuna delle 5 vertebre che costituiscono il rachide lombare. Le vertebre lombari compongono la terza parte della colonna vertebrale e costituiscono l'asse di sostegno dell'addome.",
+  "replace": false,
+  "source": "Wikipedia (it), «Vertebra lombare», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Vertebra_lombare"
+ },
+ {
+  "key": "vertebra l2",
+  "desc_it": "È detta vertebra lombare ciascuna delle 5 vertebre che costituiscono il rachide lombare. Le vertebre lombari compongono la terza parte della colonna vertebrale e costituiscono l'asse di sostegno dell'addome.",
+  "replace": false,
+  "source": "Wikipedia (it), «Vertebra lombare», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Vertebra_lombare"
+ },
+ {
+  "key": "vertebra l3",
+  "desc_it": "È detta vertebra lombare ciascuna delle 5 vertebre che costituiscono il rachide lombare. Le vertebre lombari compongono la terza parte della colonna vertebrale e costituiscono l'asse di sostegno dell'addome.",
+  "replace": false,
+  "source": "Wikipedia (it), «Vertebra lombare», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Vertebra_lombare"
+ },
+ {
+  "key": "vertebra l4",
+  "desc_it": "È detta vertebra lombare ciascuna delle 5 vertebre che costituiscono il rachide lombare. Le vertebre lombari compongono la terza parte della colonna vertebrale e costituiscono l'asse di sostegno dell'addome.",
+  "replace": false,
+  "source": "Wikipedia (it), «Vertebra lombare», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Vertebra_lombare"
+ },
+ {
+  "key": "vertebra l5",
+  "desc_it": "È detta vertebra lombare ciascuna delle 5 vertebre che costituiscono il rachide lombare. Le vertebre lombari compongono la terza parte della colonna vertebrale e costituiscono l'asse di sostegno dell'addome.",
+  "replace": false,
+  "source": "Wikipedia (it), «Vertebra lombare», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Vertebra_lombare"
+ },
+ {
+  "key": "vertebra t1",
+  "desc_it": "È detta vertebra toracica ciascuna delle 12 vertebre che costituiscono il rachide toracico. Sono dette toraciche perché poste lungo la colonna vertebrale all'altezza del torace.",
+  "replace": false,
+  "source": "Wikipedia (it), «Vertebra toracica», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Vertebra_toracica"
+ },
+ {
+  "key": "vertebra t10",
+  "desc_it": "È detta vertebra toracica ciascuna delle 12 vertebre che costituiscono il rachide toracico. Sono dette toraciche perché poste lungo la colonna vertebrale all'altezza del torace.",
+  "replace": false,
+  "source": "Wikipedia (it), «Vertebra toracica», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Vertebra_toracica"
+ },
+ {
+  "key": "vertebra t11",
+  "desc_it": "È detta vertebra toracica ciascuna delle 12 vertebre che costituiscono il rachide toracico. Sono dette toraciche perché poste lungo la colonna vertebrale all'altezza del torace.",
+  "replace": false,
+  "source": "Wikipedia (it), «Vertebra toracica», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Vertebra_toracica"
+ },
+ {
+  "key": "vertebra t12",
+  "desc_it": "È detta vertebra toracica ciascuna delle 12 vertebre che costituiscono il rachide toracico. Sono dette toraciche perché poste lungo la colonna vertebrale all'altezza del torace.",
+  "replace": false,
+  "source": "Wikipedia (it), «Vertebra toracica», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Vertebra_toracica"
+ },
+ {
+  "key": "vertebra t2",
+  "desc_it": "È detta vertebra toracica ciascuna delle 12 vertebre che costituiscono il rachide toracico. Sono dette toraciche perché poste lungo la colonna vertebrale all'altezza del torace.",
+  "replace": false,
+  "source": "Wikipedia (it), «Vertebra toracica», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Vertebra_toracica"
+ },
+ {
+  "key": "vertebra t3",
+  "desc_it": "È detta vertebra toracica ciascuna delle 12 vertebre che costituiscono il rachide toracico. Sono dette toraciche perché poste lungo la colonna vertebrale all'altezza del torace.",
+  "replace": false,
+  "source": "Wikipedia (it), «Vertebra toracica», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Vertebra_toracica"
+ },
+ {
+  "key": "vertebra t4",
+  "desc_it": "È detta vertebra toracica ciascuna delle 12 vertebre che costituiscono il rachide toracico. Sono dette toraciche perché poste lungo la colonna vertebrale all'altezza del torace.",
+  "replace": false,
+  "source": "Wikipedia (it), «Vertebra toracica», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Vertebra_toracica"
+ },
+ {
+  "key": "vertebra t5",
+  "desc_it": "È detta vertebra toracica ciascuna delle 12 vertebre che costituiscono il rachide toracico. Sono dette toraciche perché poste lungo la colonna vertebrale all'altezza del torace.",
+  "replace": false,
+  "source": "Wikipedia (it), «Vertebra toracica», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Vertebra_toracica"
+ },
+ {
+  "key": "vertebra t6",
+  "desc_it": "È detta vertebra toracica ciascuna delle 12 vertebre che costituiscono il rachide toracico. Sono dette toraciche perché poste lungo la colonna vertebrale all'altezza del torace.",
+  "replace": false,
+  "source": "Wikipedia (it), «Vertebra toracica», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Vertebra_toracica"
+ },
+ {
+  "key": "vertebra t7",
+  "desc_it": "È detta vertebra toracica ciascuna delle 12 vertebre che costituiscono il rachide toracico. Sono dette toraciche perché poste lungo la colonna vertebrale all'altezza del torace.",
+  "replace": false,
+  "source": "Wikipedia (it), «Vertebra toracica», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Vertebra_toracica"
+ },
+ {
+  "key": "vertebra t8",
+  "desc_it": "È detta vertebra toracica ciascuna delle 12 vertebre che costituiscono il rachide toracico. Sono dette toraciche perché poste lungo la colonna vertebrale all'altezza del torace.",
+  "replace": false,
+  "source": "Wikipedia (it), «Vertebra toracica», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Vertebra_toracica"
+ },
+ {
+  "key": "vertebra t9",
+  "desc_it": "È detta vertebra toracica ciascuna delle 12 vertebre che costituiscono il rachide toracico. Sono dette toraciche perché poste lungo la colonna vertebrale all'altezza del torace.",
+  "replace": false,
+  "source": "Wikipedia (it), «Vertebra toracica», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Vertebra_toracica"
+ },
+ {
+  "key": "vertebral artery",
+  "desc_it": "Le arterie vertebrali originano entrambe dall'arteria succlavia omolaterale. Si dirigono verso l'alto, indietro e lateralmente, all'altezza della sesta vertebra cervicale si inseriscono nei forami trasversari, decorrono così verticalmente fino all'atlante, qui si portano dietro la massa laterale della vertebra e si inseriscono nel forame occipitale anastomizzandosi poi con l'arteria controlaterale a livello del solco bulbopontino.",
+  "replace": false,
+  "source": "Wikipedia (it), «Arteria vertebrale», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Arteria_vertebrale"
+ },
+ {
+  "key": "vomer",
+  "desc_it": "Il vomere è un osso impari e mediano dello splancnocranio. Si articola con lo sfenoide, l'etmoide, le ossa palatine e mascellari di entrambi i lati, costituendo la parte postero-inferiore del setto nasale osseo.",
+  "replace": false,
+  "source": "Wikipedia (it), «Vomere (anatomia)», CC BY-SA 4.0, https://it.wikipedia.org/wiki/Vomere_(anatomia)"
+ }
+]

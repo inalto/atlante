@@ -12,6 +12,7 @@
 
 use crate::actions::Action;
 use crate::screens::{host, HostKind};
+use crate::settings::NameLang;
 use crate::state::{AppState, Screen};
 use crate::theme::{self, radius, space, TextSize, Tokens, Weight};
 use crate::widgets::{self, ButtonKind};
@@ -77,7 +78,7 @@ struct CacheKey {
     query: String,
     filter: Option<System>,
     expanded: Option<usize>,
-    latin_first: bool,
+    name_lang: NameLang,
 }
 
 #[derive(Default)]
@@ -139,15 +140,8 @@ fn structure_row(
 ) -> Option<Row> {
     let c = &app.content;
     let s = c.structure(id)?;
-    let latin_first =
-        app.settings.name_lang == crate::settings::NameLang::La && !s.name_la.is_empty();
-    let (title, sub, sub_latin) = if latin_first {
-        (s.name_la.clone(), s.name_it.clone(), false)
-    } else if s.name_la.is_empty() || s.name_la.eq_ignore_ascii_case(&s.name_it) {
-        (s.name_it.clone(), String::new(), true)
-    } else {
-        (s.name_it.clone(), s.name_la.clone(), true)
-    };
+    let (title, sub) = app.plain_names(s);
+    let sub_latin = app.settings.name_lang != NameLang::La;
     let mut parts: Vec<String> = vec![s.system.name_it().to_owned()];
     if let Some(r) = s.region.as_deref().filter(|r| !r.is_empty()) {
         parts.push(capitalize(r));
@@ -161,7 +155,12 @@ fn structure_row(
         parts.push(capitalize(s.side.label_it()));
     }
     if let Some((f, label)) = field {
-        if matches!(f, MatchField::NameEn | MatchField::Group) && !label.is_empty() {
+        let explains = match f {
+            MatchField::NameEn | MatchField::Group => true,
+            MatchField::NameIt => app.settings.name_lang == NameLang::En,
+            _ => false,
+        };
+        if explains && !label.is_empty() {
             parts.push(format!("«{label}»"));
         }
     }
@@ -249,7 +248,7 @@ fn build_groups(app: &AppState, st: &SearchState, query: &str) -> Vec<Group> {
                 .iter()
                 .filter(|s| s.system == sys)
                 .filter(|s| seen.insert(s.key.to_ascii_lowercase()))
-                .map(|s| (normalize(&s.name_it), s.id))
+                .map(|s| (normalize(&app.plain_names(s).0), s.id))
                 .collect();
             list.sort();
             let total = list.len();
@@ -280,8 +279,8 @@ fn build_groups(app: &AppState, st: &SearchState, query: &str) -> Vec<Group> {
                     // The English / group label only explains a hit the visible
                     // names do not already explain.
                     let shown = app.content.structure(id).is_some_and(|s| {
-                        atlante_core::search::normalize(&s.name_it).contains(&qn)
-                            || atlante_core::search::normalize(&s.name_la).contains(&qn)
+                        let (a, b) = app.plain_names(s);
+                        normalize(&a).contains(&qn) || normalize(&b).contains(&qn)
                     });
                     let field = (!shown).then_some((h.field, h.label.as_str()));
                     structures.rows.extend(structure_row(app, id, field));
@@ -614,7 +613,7 @@ fn run(ui: &mut egui::Ui, app: &mut AppState, st: &mut SearchState) {
         query: app.ui.search_query.trim().to_owned(),
         filter: st.filter,
         expanded: st.expanded_joint,
-        latin_first: app.settings.name_lang == crate::settings::NameLang::La,
+        name_lang: app.settings.name_lang,
     };
     if st.key.as_ref() != Some(&key) {
         let query_changed = st

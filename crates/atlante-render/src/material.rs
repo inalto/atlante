@@ -829,6 +829,8 @@ const ORGANS: &[(&str, u32)] = &[
     ("lacrimal gland", 0xDDB08F),
     ("lacrim", 0xD9A08F),
     // Endocrine glands.
+    // The cartilage of the larynx, not the gland.
+    ("thyroid cartilage", 0xE0E4E3),
     ("parathyroid", 0xC08A4E),
     ("thyroid", 0x8E483C),
     ("medulla of suprarenal", 0x7C4A40),
@@ -1316,6 +1318,7 @@ mod tests {
                 0xC08A4E,
             ),
             (Tissue::Capsule, Organi, "thyroid gland", 0x8E483C),
+            (Tissue::Cartilage, Organi, "thyroid cartilage", 0xE0E4E3),
             (Tissue::Capsule, Linfatico, "spleen", 0x6E3340),
             (Tissue::Gland, Linfatico, "left lobe of thymus", 0xE0B98A),
             (Tissue::Organ, Linfatico, "splenic nodes", 0xB0987A),

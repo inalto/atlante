@@ -5,7 +5,7 @@
 //! app.queue(Action::Navigate(Screen::Explore));  // after this frame's UI
 //! ```
 
-use crate::settings::{FavoriteRef, NameLang};
+use crate::settings::{DescLang, FavoriteRef, NameLang};
 use crate::state::{
     AppState, ContextMenu, HistoryEntry, MovementView, Screen, SheetDetent, VisOverride,
 };
@@ -91,6 +91,7 @@ pub enum Action {
     SetReduceMotion(bool),
     SetLeftHanded(bool),
     SetNameLang(NameLang),
+    SetDescLang(DescLang),
     /// Male or female body.
     SetBody(atlante_core::Body),
     /// `None` = automatic. Applied live: the app rebuilds the scene in the
@@ -338,8 +339,15 @@ impl AppState {
                     key: s.key.clone(),
                     side: s.side,
                 };
-                if let Some(p) = self.favorites.iter().position(|f| *f == r) {
-                    self.favorites.remove(p);
+                if self.is_favorite(id) {
+                    let gone = |f: &FavoriteRef| self.favorite_id(f) == Some(id);
+                    let keep = self
+                        .favorites
+                        .iter()
+                        .filter(|f| !gone(f))
+                        .cloned()
+                        .collect();
+                    self.favorites = keep;
                     self.toast("Rimosso dai preferiti");
                 } else {
                     self.favorites.push(r);
@@ -379,6 +387,7 @@ impl AppState {
             A::SetReduceMotion(b) => self.set_setting(|s| s.reduce_motion = b),
             A::SetLeftHanded(b) => self.set_setting(|s| s.left_handed = b),
             A::SetNameLang(l) => self.set_setting(|s| s.name_lang = l),
+            A::SetDescLang(l) => self.set_setting(|s| s.desc_lang = l),
             A::SetBody(b) => self.set_body(b),
             A::SetLod(l) => self.set_setting(|s| s.lod = l),
             A::SetRealistic(r) => {

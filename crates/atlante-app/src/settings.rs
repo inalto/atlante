@@ -21,6 +21,8 @@ pub enum NameLang {
     It,
     /// Latin (TA2) first, Italian as subtitle.
     La,
+    /// English first, Latin (TA2) as subtitle.
+    En,
 }
 
 impl NameLang {
@@ -28,6 +30,30 @@ impl NameLang {
         match self {
             NameLang::It => "Italiano",
             NameLang::La => "Latino",
+            NameLang::En => "English",
+        }
+    }
+}
+
+/// Language(s) of the structure description (Impostazioni → Descrizioni, or card switch).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum DescLang {
+    /// Italian description (falls back to English when Italian is absent).
+    #[default]
+    It,
+    /// English description (falls back to Italian when English is absent).
+    En,
+    /// Both Italian and English shown together (whichever exist).
+    Both,
+}
+
+impl DescLang {
+    pub fn label_it(self) -> &'static str {
+        match self {
+            DescLang::It => "Italiano",
+            DescLang::En => "English",
+            DescLang::Both => "IT + EN",
         }
     }
 }
@@ -43,6 +69,8 @@ pub struct Settings {
     /// Mirrors the floating controls to the left edge.
     pub left_handed: bool,
     pub name_lang: NameLang,
+    /// Preferred description language(s) for the structure card.
+    pub desc_lang: DescLang,
     /// Which of the two bodies is shown.
     pub body: Body,
     /// Level of detail override (0 = full, 1 = light); `None` = automatic
@@ -69,6 +97,7 @@ impl Default for Settings {
             reduce_motion: false,
             left_handed: false,
             name_lang: NameLang::It,
+            desc_lang: DescLang::It,
             body: Body::Male,
             lod: None,
             realistic: None,
@@ -242,6 +271,7 @@ mod tests {
                 reduce_motion: true,
                 left_handed: true,
                 name_lang: NameLang::La,
+                desc_lang: DescLang::Both,
                 body: Body::Female,
                 lod: Some(1),
                 realistic: Some(false),
@@ -276,6 +306,10 @@ mod tests {
         assert_eq!(p.settings.lod, Some(1));
         assert_eq!(p.settings.theme, ThemePref::System);
         assert!(p.favorites.is_empty());
+        // Settings saved by 0.3, before the description language.
+        let old = Persisted::from_json(r#"{"settings":{"name_lang":"la"}}"#).unwrap();
+        assert_eq!(old.settings.name_lang, NameLang::La);
+        assert_eq!(old.settings.desc_lang, DescLang::It);
         assert!(Persisted::from_json("not json").is_none());
     }
 

@@ -9,9 +9,10 @@
 //! its own caption; the card's `notes_it` does not repeat it ([`NOTE`] is
 //! removed if present, see [`without_note`]).
 //!
-//! Today only the three muscles of the female perineum are left: the body of
-//! the atlas is male. The other muscles Z-Anatomy lacks are modelled by
-//! `tools/parts_*.py`.
+//! At present every curated muscle key already has geometry (Z-Anatomy,
+//! BodyParts3D or the `tools/parts_*.py` models, including the female
+//! perineal muscles); [`REGION`] is kept as a fallback in case a raw export
+//! stops providing one of them.
 
 /// The explanation the app shows for mesh-less cards (formerly appended to
 /// `notes_it`; now only stripped from it).

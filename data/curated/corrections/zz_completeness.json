@@ -1,0 +1,232 @@
+[
+ {
+  "object": "Round ligament of uterus (female).l",
+  "why": "Legamenti periferici: filtrati col sistema Legamenti come gli altri legamenti (prima Organi)",
+  "set": {
+   "system": "Legamenti"
+  }
+ },
+ {
+  "object": "Round ligament of uterus (female).r",
+  "why": "Legamenti periferici: filtrati col sistema Legamenti come gli altri legamenti (prima Organi)",
+  "set": {
+   "system": "Legamenti"
+  }
+ },
+ {
+  "object": "Proper ovarian ligament (female).l",
+  "why": "Legamenti periferici: filtrati col sistema Legamenti come gli altri legamenti (prima Organi)",
+  "set": {
+   "system": "Legamenti"
+  }
+ },
+ {
+  "object": "Proper ovarian ligament (female).r",
+  "why": "Legamenti periferici: filtrati col sistema Legamenti come gli altri legamenti (prima Organi)",
+  "set": {
+   "system": "Legamenti"
+  }
+ },
+ {
+  "object": "Suspensory ligament of ovary (female).l",
+  "why": "Legamenti periferici: filtrati col sistema Legamenti come gli altri legamenti (prima Organi)",
+  "set": {
+   "system": "Legamenti"
+  }
+ },
+ {
+  "object": "Suspensory ligament of ovary (female).r",
+  "why": "Legamenti periferici: filtrati col sistema Legamenti come gli altri legamenti (prima Organi)",
+  "set": {
+   "system": "Legamenti"
+  }
+ },
+ {
+  "object": "Uterosacral ligament (female).l",
+  "why": "Legamenti periferici: filtrati col sistema Legamenti come gli altri legamenti (prima Organi)",
+  "set": {
+   "system": "Legamenti"
+  }
+ },
+ {
+  "object": "Uterosacral ligament (female).r",
+  "why": "Legamenti periferici: filtrati col sistema Legamenti come gli altri legamenti (prima Organi)",
+  "set": {
+   "system": "Legamenti"
+  }
+ },
+ {
+  "object": "Cardinal ligament (female).l",
+  "why": "Legamenti periferici: filtrati col sistema Legamenti come gli altri legamenti (prima Organi)",
+  "set": {
+   "system": "Legamenti"
+  }
+ },
+ {
+  "object": "Cardinal ligament (female).r",
+  "why": "Legamenti periferici: filtrati col sistema Legamenti come gli altri legamenti (prima Organi)",
+  "set": {
+   "system": "Legamenti"
+  }
+ },
+ {
+  "object": "Mesometrium (female).l",
+  "why": "Legamenti periferici: filtrati col sistema Legamenti come gli altri legamenti (prima Organi)",
+  "set": {
+   "system": "Legamenti"
+  }
+ },
+ {
+  "object": "Mesometrium (female).r",
+  "why": "Legamenti periferici: filtrati col sistema Legamenti come gli altri legamenti (prima Organi)",
+  "set": {
+   "system": "Legamenti"
+  }
+ },
+ {
+  "object": "Mesosalpinx (female).l",
+  "why": "Legamenti periferici: filtrati col sistema Legamenti come gli altri legamenti (prima Organi)",
+  "set": {
+   "system": "Legamenti"
+  }
+ },
+ {
+  "object": "Mesosalpinx (female).r",
+  "why": "Legamenti periferici: filtrati col sistema Legamenti come gli altri legamenti (prima Organi)",
+  "set": {
+   "system": "Legamenti"
+  }
+ },
+ {
+  "object": "Mesovarium (female).l",
+  "why": "Legamenti periferici: filtrati col sistema Legamenti come gli altri legamenti (prima Organi)",
+  "set": {
+   "system": "Legamenti"
+  }
+ },
+ {
+  "object": "Mesovarium (female).r",
+  "why": "Legamenti periferici: filtrati col sistema Legamenti come gli altri legamenti (prima Organi)",
+  "set": {
+   "system": "Legamenti"
+  }
+ },
+ {
+  "object": "Suspensory ligaments of breast (female).l",
+  "why": "Legamenti periferici: filtrati col sistema Legamenti come gli altri legamenti (prima Organi)",
+  "set": {
+   "system": "Legamenti"
+  }
+ },
+ {
+  "object": "Suspensory ligaments of breast (female).r",
+  "why": "Legamenti periferici: filtrati col sistema Legamenti come gli altri legamenti (prima Organi)",
+  "set": {
+   "system": "Legamenti"
+  }
+ },
+ {
+  "object": "Median umbilical ligament",
+  "why": "Legamenti periferici: filtrati col sistema Legamenti come gli altri legamenti (prima Organi)",
+  "set": {
+   "system": "Legamenti"
+  }
+ },
+ {
+  "object": "Median umbilical ligament (female)",
+  "why": "Legamenti periferici: filtrati col sistema Legamenti come gli altri legamenti (prima Organi)",
+  "set": {
+   "system": "Legamenti"
+  }
+ },
+ {
+  "object": "Thyroid cartilage",
+  "why": "Cartilagini della laringe raccolte sotto il gruppo Laringe nel sistema Organi (prima sparse fra Ossa)",
+  "group": "Larynx",
+  "set": {
+   "system": "Organi",
+   "tissue": "Cartilage",
+   "region": "Collo"
+  }
+ },
+ {
+  "object": "Cricoid cartilage",
+  "why": "Cartilagini della laringe raccolte sotto il gruppo Laringe nel sistema Organi (prima sparse fra Ossa)",
+  "group": "Larynx",
+  "set": {
+   "system": "Organi",
+   "tissue": "Cartilage",
+   "region": "Collo"
+  }
+ },
+ {
+  "object": "Arytenoid cartilage.l",
+  "why": "Cartilagini della laringe raccolte sotto il gruppo Laringe nel sistema Organi (prima sparse fra Ossa)",
+  "group": "Larynx",
+  "set": {
+   "system": "Organi",
+   "tissue": "Cartilage",
+   "region": "Collo"
+  }
+ },
+ {
+  "object": "Arytenoid cartilage.r",
+  "why": "Cartilagini della laringe raccolte sotto il gruppo Laringe nel sistema Organi (prima sparse fra Ossa)",
+  "group": "Larynx",
+  "set": {
+   "system": "Organi",
+   "tissue": "Cartilage",
+   "region": "Collo"
+  }
+ },
+ {
+  "object": "Corniculate cartilage.l",
+  "why": "Cartilagini della laringe raccolte sotto il gruppo Laringe nel sistema Organi (prima sparse fra Ossa)",
+  "group": "Larynx",
+  "set": {
+   "system": "Organi",
+   "tissue": "Cartilage",
+   "region": "Collo"
+  }
+ },
+ {
+  "object": "Corniculate cartilage.r",
+  "why": "Cartilagini della laringe raccolte sotto il gruppo Laringe nel sistema Organi (prima sparse fra Ossa)",
+  "group": "Larynx",
+  "set": {
+   "system": "Organi",
+   "tissue": "Cartilage",
+   "region": "Collo"
+  }
+ },
+ {
+  "object": "Cuneiform cartilage.l",
+  "why": "Cartilagini della laringe raccolte sotto il gruppo Laringe nel sistema Organi (prima sparse fra Ossa)",
+  "group": "Larynx",
+  "set": {
+   "system": "Organi",
+   "tissue": "Cartilage",
+   "region": "Collo"
+  }
+ },
+ {
+  "object": "Cuneiform cartilage.r",
+  "why": "Cartilagini della laringe raccolte sotto il gruppo Laringe nel sistema Organi (prima sparse fra Ossa)",
+  "group": "Larynx",
+  "set": {
+   "system": "Organi",
+   "tissue": "Cartilage",
+   "region": "Collo"
+  }
+ },
+ {
+  "object": "Epiglottis",
+  "why": "Cartilagini della laringe raccolte sotto il gruppo Laringe nel sistema Organi (prima sparse fra Ossa)",
+  "group": "Larynx",
+  "set": {
+   "system": "Organi",
+   "tissue": "Cartilage",
+   "region": "Collo"
+  }
+ }
+]

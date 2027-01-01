@@ -443,6 +443,7 @@ mod tests {
             desc_it: None,
             desc_en: None,
             desc_source: None,
+            desc_source_en: None,
             body: None,
         }
     }

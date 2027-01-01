@@ -7,7 +7,7 @@
 //! Impostazioni, since the shell's `MoreTab` has only three segments.
 
 use crate::actions::Action;
-use crate::settings::{NameLang, Settings};
+use crate::settings::{DescLang, NameLang, Settings};
 use crate::state::{AppState, MoreTab};
 use crate::theme::{self, radius, space, TextSize, ThemePref, Tokens, Weight};
 use crate::widgets;
@@ -108,7 +108,8 @@ fn reflow(text: &str) -> String {
 }
 
 const ORDER_THEMES: [ThemePref; 3] = [ThemePref::Light, ThemePref::Dark, ThemePref::System];
-const ORDER_NAMES: [NameLang; 2] = [NameLang::It, NameLang::La];
+const ORDER_NAMES: [NameLang; 3] = [NameLang::It, NameLang::La, NameLang::En];
+const ORDER_DESCS: [DescLang; 3] = [DescLang::It, DescLang::En, DescLang::Both];
 
 /// Caption under "Qualità 3D": the change applies live; while the scene is
 /// being rebuilt it says how far along it is.
@@ -225,7 +226,22 @@ fn settings_tab(ui: &mut Ui, app: &mut AppState, st: &mut MoreState) {
                 ui.add_space(space::S);
                 widgets::caption(
                     ui,
-                    "Il nome scelto compare per primo; l'altro, in corsivo, sotto.",
+                    "Il nome scelto compare per primo. Sotto c'è quello latino o, se hai scelto il latino, quello italiano. Menu e pulsanti restano in italiano.",
+                );
+            });
+
+            widgets::section_header(ui, "Descrizioni");
+            widgets::card(ui, |ui| {
+                field_label(ui, "Lingua delle descrizioni");
+                ui.add_space(space::S);
+                let options = ORDER_DESCS.map(|l| (l, l.label_it()));
+                if let Some(d) = choice(ui, app.settings.desc_lang, &options) {
+                    app.apply(Action::SetDescLang(d));
+                }
+                ui.add_space(space::S);
+                widgets::caption(
+                    ui,
+                    "Se un testo manca nella lingua scelta, compare nell'altra. Nelle schede che li hanno entrambi puoi cambiare anche da lì.",
                 );
             });
 

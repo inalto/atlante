@@ -1,0 +1,30 @@
+[
+ {
+  "object": "Hip bone.l",
+  "why": "Nell'anca femminile vengono usate le ossa dell'anca femminili dedicate; l'osso dell'anca condiviso resta nel solo corpo maschile",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Hip bone.r",
+  "why": "Nell'anca femminile vengono usate le ossa dell'anca femminili dedicate; l'osso dell'anca condiviso resta nel solo corpo maschile",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Red bone marrow of hip bone.l",
+  "why": "Il midollo osseo del corpo femminile è ricavato dall'interno delle ossa dell'anca femminili",
+  "set": {
+   "body": "male"
+  }
+ },
+ {
+  "object": "Red bone marrow of hip bone.r",
+  "why": "Il midollo osseo del corpo femminile è ricavato dall'interno delle ossa dell'anca femminili",
+  "set": {
+   "body": "male"
+  }
+ }
+]

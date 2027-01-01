@@ -207,6 +207,7 @@ impl Runner {
             Cmd::Theme(t) => Action::SetTheme(*t),
             Cmd::TextScale(x) => Action::SetTextScale(*x),
             Cmd::Lang(l) => Action::SetNameLang(*l),
+            Cmd::DescLang(d) => Action::SetDescLang(*d),
             Cmd::Body(b) => Action::SetBody(*b),
             Cmd::LeftHanded(b) => Action::SetLeftHanded(*b),
             Cmd::ReduceMotion(b) => Action::SetReduceMotion(*b),

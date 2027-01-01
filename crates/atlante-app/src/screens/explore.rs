@@ -3,6 +3,7 @@
 
 use super::{host, HostKind};
 use crate::actions::Action;
+use crate::settings::DescLang;
 use crate::state::AppState;
 use crate::theme::{self, space, TextSize, Tokens, Weight};
 use crate::widgets::{self, ButtonKind, RowSpec};
@@ -131,7 +132,10 @@ fn header(ui: &mut Ui, app: &mut AppState, s: &Structure, tk: &Tokens) {
                 .wrap(),
             );
             if !secondary.is_empty() {
-                if app.settings.name_lang == crate::settings::NameLang::It {
+                if matches!(
+                    app.settings.name_lang,
+                    crate::settings::NameLang::It | crate::settings::NameLang::En
+                ) {
                     widgets::latin_label(ui, &secondary, TextSize::BodyLarge);
                 } else {
                     widgets::body_text(ui, &secondary);
@@ -478,26 +482,43 @@ fn detail(ui: &mut Ui, app: &mut AppState, id: StructureId) {
         }
     }
 
-    // Description.
-    let (desc, english) = match (&s.desc_it, &s.desc_en) {
-        (Some(d), _) if !d.trim().is_empty() => (Some(d.as_str()), false),
-        (_, Some(d)) if !d.trim().is_empty() => (Some(d.as_str()), true),
-        _ => (None, false),
-    };
-    if let Some(d) = desc {
+    // Description: Italian, English or both, plus an inline switch when both exist.
+    let it = s
+        .desc_it
+        .as_deref()
+        .map(str::trim)
+        .filter(|d| !d.is_empty());
+    let en = s
+        .desc_en
+        .as_deref()
+        .map(str::trim)
+        .filter(|d| !d.is_empty());
+    if it.is_some() || en.is_some() {
         ui.add_space(space::M);
-        widgets::section_header(
-            ui,
-            if english {
-                "Descrizione (in inglese)"
-            } else {
-                "Descrizione"
-            },
-        );
-        widgets::body_text(ui, d);
-        if let Some(src) = s.desc_source.as_deref().filter(|x| !x.trim().is_empty()) {
-            ui.add_space(space::XS);
-            widgets::caption(ui, &format!("Fonte: {src}"));
+        if it.is_some() && en.is_some() {
+            let mut idx = match app.settings.desc_lang {
+                DescLang::It => 0,
+                DescLang::En => 1,
+                DescLang::Both => 2,
+            };
+            if widgets::segmented(ui, &mut idx, &["IT", "EN", "IT + EN"]) {
+                let l = match idx {
+                    0 => DescLang::It,
+                    1 => DescLang::En,
+                    _ => DescLang::Both,
+                };
+                app.apply(Action::SetDescLang(l));
+            }
+            ui.add_space(space::S);
+        }
+        for part in description_parts(app.settings.desc_lang, s) {
+            widgets::section_header(ui, part.title);
+            widgets::body_text(ui, part.text);
+            if let Some(src) = part.source {
+                ui.add_space(space::XS);
+                widgets::caption(ui, &format!("Fonte: {src}"));
+            }
+            ui.add_space(space::S);
         }
     }
 }
@@ -587,21 +608,20 @@ fn movement_card(ui: &mut Ui, app: &mut AppState) {
             ui.add_space(space::XS);
             widgets::icon_caption(ui, theme::role_icon(role), tk.role_color(role), title, true);
             // Group heads under their muscle: show distinct top names.
-            let mut names: Vec<(String, StructureId)> = Vec::new();
+            let mut names: Vec<(String, &str, StructureId)> = Vec::new();
             for id in ids {
                 let top = content
                     .self_and_ancestors(id)
                     .find(|a| content.muscle_card(&a.key).is_some())
                     .or_else(|| content.structure(id));
                 if let Some(t) = top {
-                    let n = t.name_it.clone();
-                    if !names.iter().any(|(x, _)| *x == n) {
-                        names.push((n, t.id));
+                    if !names.iter().any(|(_, key, _)| *key == t.key) {
+                        names.push((app.plain_names(t).0, &t.key, t.id));
                     }
                 }
             }
             widgets::wrap_row(ui, |ui| {
-                for (n, id) in &names {
+                for (n, _, id) in &names {
                     if widgets::role_chip(ui, role, n).clicked() {
                         open = Some(*id);
                     }
@@ -624,9 +644,74 @@ fn movement_card(ui: &mut Ui, app: &mut AppState) {
     });
 }
 
+/// One text of the description, with the source of that text.
+#[derive(Debug, PartialEq)]
+struct DescPart<'a> {
+    title: &'static str,
+    text: &'a str,
+    source: Option<&'a str>,
+}
+
+/// What the description section shows in `lang`: the text in that language,
+/// or the other one, saying so.
+fn description_parts(lang: DescLang, s: &Structure) -> Vec<DescPart<'_>> {
+    fn full(x: &Option<String>) -> Option<&str> {
+        x.as_deref().map(str::trim).filter(|d| !d.is_empty())
+    }
+    let (it, en) = (full(&s.desc_it), full(&s.desc_en));
+    let part = |title, text, source| DescPart {
+        title,
+        text,
+        source,
+    };
+    let it_part = |title, text| part(title, text, full(&s.desc_source));
+    let en_part = |title, text| part(title, text, full(&s.desc_source_en));
+    match (lang, it, en) {
+        (_, None, None) => vec![],
+        (DescLang::Both, Some(i), Some(e)) => vec![
+            it_part("Descrizione in italiano", i),
+            en_part("Descrizione in inglese", e),
+        ],
+        (DescLang::En, _, Some(e)) => vec![en_part("Descrizione in inglese", e)],
+        (DescLang::En, Some(i), None) => vec![it_part("Descrizione (solo in italiano)", i)],
+        (_, Some(i), _) => vec![it_part("Descrizione", i)],
+        (_, None, Some(e)) => vec![en_part("Descrizione (solo in inglese)", e)],
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn each_description_shows_its_own_source() {
+        let mut s = crate::state::tests::content().structures[0].clone();
+        let show = |l, s: &Structure| -> Vec<(String, Option<String>)> {
+            description_parts(l, s)
+                .iter()
+                .map(|p| (p.text.to_owned(), p.source.map(str::to_owned)))
+                .collect()
+        };
+        let (it, en) = (
+            ("testo".to_owned(), Some("fonte".to_owned())),
+            ("text".to_owned(), Some("source".to_owned())),
+        );
+        s.desc_it = None;
+        s.desc_en = None;
+        assert!(show(DescLang::Both, &s).is_empty());
+        (s.desc_it, s.desc_source) = (Some(it.0.clone()), it.1.clone());
+        for l in [DescLang::It, DescLang::En, DescLang::Both] {
+            assert_eq!(show(l, &s), vec![it.clone()]);
+        }
+        (s.desc_en, s.desc_source_en) = (Some(en.0.clone()), en.1.clone());
+        assert_eq!(show(DescLang::It, &s), vec![it.clone()]);
+        assert_eq!(show(DescLang::En, &s), vec![en.clone()]);
+        assert_eq!(show(DescLang::Both, &s), vec![it, en.clone()]);
+        s.desc_it = Some("  ".into());
+        for l in [DescLang::It, DescLang::En, DescLang::Both] {
+            assert_eq!(show(l, &s), vec![en.clone()]);
+        }
+    }
     use std::sync::Arc;
 
     #[test]

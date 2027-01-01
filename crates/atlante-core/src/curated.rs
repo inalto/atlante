@@ -4,11 +4,16 @@
 //! * `muscles_<area>.json` — array of [`MuscleCard`]
 //! * `kinesiology.json` — [`KinesiologyFile`] `{ joints, glossary }`
 //! * `credits.json` — array of [`Credit`]
-//! * `descriptions.json` — array of [`StructureNote`] (original Italian
-//!   descriptions of structures without a muscle card: ligaments, capsules,
-//!   single parts of a split muscle, organ groups)
+//! * `descriptions.json` — array of [`StructureNote`] (Italian descriptions
+//!   of structures without a muscle card; entries may also carry `desc_en`)
+//! * `descriptions_it_wiki.json` (optional) — Italian texts from Wikipedia
+//! * `descriptions_bilingual.json` (optional) — original texts in Italian and
+//!   mostly in English too
+//!
+//! The notes apply in this order. One without `replace` only fills a language
+//! that has no text yet, so the first file wins.
 
-use crate::model::{Content, Credit, GlossaryEntry, Joint, MuscleCard};
+use crate::model::{Body, Content, Credit, GlossaryEntry, Joint, MuscleCard};
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
 use std::path::{Path, PathBuf};
@@ -44,12 +49,23 @@ pub struct KinesiologyFile {
     pub glossary: Vec<GlossaryEntry>,
 }
 
-/// One entry of `descriptions.json`: an original Italian description for
-/// every structure with `key` (both sides, groups included).
+/// One curated description entry for a structure key (both sides by
+/// default; groups included). Legacy entries give only `desc_it`; bilingual
+/// research entries give `desc_it` + `desc_en`, optional `source`, and
+/// `replace = true` to improve an existing text.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 pub struct StructureNote {
     pub key: String,
+    #[serde(default)]
     pub desc_it: String,
+    #[serde(default)]
+    pub desc_en: Option<String>,
+    #[serde(default)]
+    pub replace: bool,
+    #[serde(default)]
+    pub source: Option<String>,
+    #[serde(default)]
+    pub body: Option<Body>,
 }
 
 /// Everything found in a curated directory.
@@ -157,11 +173,17 @@ pub fn load_dir(dir: impl AsRef<Path>) -> Result<CuratedData, CuratedError> {
         Vec::new()
     };
     let desc_path = dir.join("descriptions.json");
-    let descriptions = if desc_path.exists() {
+    let mut descriptions = if desc_path.exists() {
         load_descriptions(&desc_path)?
     } else {
         Vec::new()
     };
+    for extra_name in ["descriptions_it_wiki.json", "descriptions_bilingual.json"] {
+        let extra_path = dir.join(extra_name);
+        if extra_path.exists() {
+            descriptions.extend(load_descriptions(&extra_path)?);
+        }
+    }
     Ok(CuratedData {
         muscles,
         kinesiology,

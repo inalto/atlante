@@ -14,7 +14,7 @@
 //! one group per side and chains groups through [`group_parent_key`].
 
 pub use atlante_core::normalize_key;
-use atlante_core::System;
+use atlante_core::{Side, System};
 use std::collections::HashSet;
 
 /// Words that, followed by `of`, make "<qualifier> <word> of <whole>" a part.
@@ -36,6 +36,9 @@ pub const COMPOSITE: &[(&str, &str)] = &[
     ("pubococcygeus", "levator ani"),
     ("iliococcygeus", "levator ani"),
     ("pubo-analis", "levator ani"),
+    ("pubovaginalis", "levator ani"),
+    ("puboperinealis", "levator ani"),
+    ("puboprostaticus", "levator ani"),
     ("multifidus colli", "multifidus"),
     ("multifidus thoracis", "multifidus"),
     ("multifidus lumborum", "multifidus"),
@@ -67,13 +70,37 @@ pub const COMPOSITE: &[(&str, &str)] = &[
     ("pericardium", "heart"),
 ];
 
-/// Groups of the whole body: one group over the parts of every side.
+/// One group over the parts of every side: whole-body coverings plus
+/// unpaired organs whose parts are exported on both the left and the right
+/// side (clitoral crura/corpora, labia, paired laryngeal cartilages).
 pub const ONE_GROUP: &[&str] = &[
     "skin",
     "subcutaneous tissue",
     "red bone marrow",
     "yellow bone marrow",
+    "clitoris",
+    "vulva",
+    "larynx",
 ];
+
+/// Groups that belong to no body region (coverings of the whole body).
+/// Unpaired organs in [`ONE_GROUP`] do keep the region of their parts.
+pub const REGIONLESS_WHOLE_BODY: &[&str] = &[
+    "skin",
+    "subcutaneous tissue",
+    "red bone marrow",
+    "yellow bone marrow",
+];
+
+/// Side of a mesh-less group collecting `key`: whole-body / unpaired groups
+/// gather left and right parts under one side-less entry.
+pub fn group_side(key: &str, child_side: Side) -> Side {
+    if ONE_GROUP.contains(&key) {
+        Side::None
+    } else {
+        child_side
+    }
+}
 
 /// Spelling variants in Z-Anatomy object names that denote one structure
 /// (normalised key -> canonical normalised key). Without this the left and
@@ -400,5 +427,25 @@ mod tests {
         assert!(!is_contractile("iliotibial tract"));
         assert!(!is_contractile("linea alba"));
         assert!(!is_contractile("tendinous arch of levator ani"));
+    }
+
+    #[test]
+    fn unpaired_organ_groups_unify_sides_but_keep_regions() {
+        assert_eq!(group_side("clitoris", Side::Left), Side::None);
+        assert_eq!(group_side("vulva", Side::Right), Side::None);
+        assert_eq!(group_side("larynx", Side::Left), Side::None);
+        assert_eq!(group_side("labium minus", Side::Left), Side::Left);
+        for k in ["clitoris", "vulva", "larynx"] {
+            assert!(ONE_GROUP.contains(&k));
+            assert!(!REGIONLESS_WHOLE_BODY.contains(&k));
+        }
+        assert_eq!(
+            composite_parent("pubovaginalis").as_deref(),
+            Some("levator ani")
+        );
+        assert_eq!(
+            composite_parent("puboprostaticus").as_deref(),
+            Some("levator ani")
+        );
     }
 }

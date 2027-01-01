@@ -21,7 +21,7 @@
     "name": "Human Reference Atlas (HuBMAP)",
     "license": "CC BY 4.0",
     "url": "https://humanatlas.io/3d-reference-library",
-    "attribution": "Lobi della ghiandola mammaria, dotti e seni galattofori del corpo femminile: modello della ghiandola mammaria femminile sinistra di K. Browne e H. Schlehlein, Human Reference Atlas (HuBMAP), licenza CC BY 4.0, https://doi.org/10.48539/HBM533.BNJL.834. La geometria è stata adattata dalla posizione supina a quella eretta e al torace dell'atlante, semplificata e specchiata per il lato destro."
+    "attribution": "Lobi della ghiandola mammaria, dotti e seni galattofori del corpo femminile: modello della ghiandola mammaria femminile sinistra di K. Browne e H. Schlehlein, Human Reference Atlas (HuBMAP), licenza CC BY 4.0, https://doi.org/10.48539/HBM533.BNJL.834. La geometria è stata adattata dalla posizione supina a quella eretta e al torace dell'atlante, semplificata e specchiata per il lato destro. Zone della prostata (periferica, di transizione, centrale) e stroma fibromuscolare della prostata, più proporzioni dell'utricolo prostatico: segmentazioni della prostata del Visible Human nel Human Reference Atlas (K. Browne e H. Schlehlein, CC BY 4.0), https://doi.org/10.48539/HBM545.CTNV.442, riallineate e partizionate su griglia condivisa nell'involucro della prostata dell'atlante senza sovrapposizioni. Posizione dei quattro rilievi schematici dei meati ureterici (maschili e femminili): allineamento del trigono e degli orifizi ureterali segmentati delle vesciche maschile e femminile del Visible Human nel Human Reference Atlas (CC BY 4.0), https://doi.org/10.48539/HBM722.RMHQ.397 e https://doi.org/10.48539/HBM595.LMKX.573, sui trigoni della vescica dell'atlante. Ogni parte con attribuzione HRA riporta il riferimento anche nella propria scheda."
   },
   {
     "name": "Wikidata",
@@ -70,5 +70,17 @@
     "license": "CC BY-SA 4.0",
     "url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "attribution": "Schede muscolo, cinesiologia e glossario scritti per il progetto Atlante. Inoltre 48 modelli 3D originali (legamenti cranio-cervicali, cartilagini articolari di anca, spalla, ginocchio e caviglia, legamenti anterolaterale, patellofemorale mediale e tibioastragalico anteriore, pulegge A1–A5, placche palmari ed espansioni degli estensori delle dita, aponeurosi bicipitale), ricostruiti sulle ossa e sui tendini di Z-Anatomy (tools/model_original.py, tools/model_hand.py): sono schematici e non derivano da una scansione. Sono originali o adattate dalle strutture di Z-Anatomy anche le altre parti aggiunte per area e quelle del corpo femminile, salvo dove la scheda indica un'altra fonte (tools/parts_*.py). Licenza CC BY-SA 4.0."
+  },
+  {
+    "name": "Wikipedia (it), descrizioni curate",
+    "license": "CC BY-SA 4.0",
+    "url": "https://it.wikipedia.org",
+    "attribution": "100 descrizioni in italiano tratte da Wikipedia in italiano, adattate; titolo e indirizzo della voce sono nella scheda, alla riga «Fonte»."
+  },
+  {
+    "name": "Descrizioni bilingui EN+IT (curate Atlante)",
+    "license": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "Descrizioni anatomiche originali in inglese e in italiano scritte per il progetto Atlante (data/curated/descriptions_bilingual.json) secondo Terminologia Anatomica (TA2), la gerarchia e i modelli 3D dell'atlante. Le schede che citano fonti bibliografiche indicano i PMID PubMed degli studi anatomici consultati per verificare i fatti (nessun abstract copiato testualmente). Licenza CC BY-SA 4.0."
   }
 ]

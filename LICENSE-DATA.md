@@ -51,6 +51,31 @@ Altre modifiche alla geometria:
   dotti e seni galattofori, che derivano dal modello della ghiandola mammaria dello Human Reference Atlas (CC BY 4.0,
   <https://doi.org/10.48539/HBM533.BNJL.834>), adattato alla posizione eretta e al torace dell'atlante, semplificato e
   specchiato a destra. Sono schematiche e non sono state riviste da un anatomista.
+* **Parti della prostata e riferimenti dei meati ureterici da Human Reference Atlas** (`tools/parts_zz_verified.py`): 9 oggetti
+  con attribuzione HRA (5 parti maschili sotto la prostata — zona periferica, di transizione, centrale e stroma fibromuscolare,
+  più la sacca dell'utricolo — e 4 rilievi schematici dei meati ureterici: sinistro e destro maschili, sinistro e destro femminili).
+  Le zone della prostata usano come priore spaziale le segmentazioni della prostata del Visible Human nel Human Reference Atlas
+  (K. Browne e H. Schlehlein, CC BY 4.0, <https://doi.org/10.48539/HBM545.CTNV.442>) e l'utricolo ne ricava le proporzioni; la
+  distribuzione in zone non sovrapposte è calcolata per partizione su griglia condivisa a etichette disgiunte
+  (`tools/parts_voxpart.py`) dentro l'involucro esterno della prostata dell'atlante, escludendo uretra e dotti. I 4 meati ureterici
+  sono rilievi mucosi schematici la cui posizione allinea i trigoni e gli orifizi segmentati delle vesciche maschile e femminile
+  del Visible Human (<https://doi.org/10.48539/HBM722.RMHQ.397> e <https://doi.org/10.48539/HBM595.LMKX.573>) ai trigoni della
+  vescica dell'atlante. I DOI sono scritti in ogni singola scheda e in `credits.json`; le parti CC BY 4.0 restano attribuite per
+  scheda e sono distribuite insieme al resto del pack sotto CC BY-SA 4.0 (la CC BY 4.0 lo consente).
+* **Sfinteri uretrali interni** (`tools/parts_zz_verified.py`): 2 modelli originali, maschile e femminile, costruiti sulle mesh
+  dell'atlante. Sono schematici, non da scansione, con licenza CC BY-SA 4.0. Lo spostamento di 20 legamenti e 9 cartilagini
+  della laringe in un altro sistema non aggiunge geometria e non cambia licenze.
+* **Ossa dell'anca e midollo osseo rosso dell'anca femminili dedicati** (`tools/parts_female_pelvis.py`): 4 oggetti
+  nuovi in `build-data/raw_zz_fem_pelvis` — `Hip bone (female).l/.r` e `Red bone marrow of hip bone (female).l/.r`, tutti
+  `body` femminile. Le ossa dell'anca femminili derivano dalle mesh `Hip bone.l/.r` di Z-Anatomy (CC BY-SA 4.0, attribuzione
+  Z-Anatomy in scheda e `source` «za») con deformazione morbida gaussiana schematica; i midolli derivano dai modelli
+  schematici originali del midollo dell'anca del progetto Atlante (`raw_torace`, CC BY-SA 4.0, costruiti su Z-Anatomy) con la
+  stessa deformazione dell'osso e riproiezione interna alla corticale. Le regole in
+  `data/curated/corrections/zz_female_pelvis.json` marcano `body` maschile i 4 corrispondenti modelli condivisi preesistenti
+  (senza cancellarli: restano nell'anca del corpo maschile). Nessuna geometria del modello «3d-vh-f-pelvis» dello Human
+  Reference Atlas è stata usata nel pack: nessun DOI HRA aggiuntivo. Modelli schematici, non da scansione e non rivisti da
+  un anatomista; licenza CC BY-SA 4.0. Il midollo osseo rosso resta un unico gruppo condiviso (senza lato, `body` nullo) che
+  comprende anche i due midolli femminili dedicati.
 * **Correzioni dichiarate** (`data/curated/corrections/*.json`): lato, nome, gruppo o eliminazione di oggetti di Z-Anatomy
   sbagliati, doppi o sostituiti, con il motivo di ciascuna.
 * **Suddivisione di oggetti Z-Anatomy in parti separate** (`crates/atlante-pack/src/split.rs`): gli
@@ -86,7 +111,7 @@ Chi ridistribuisce il pack o un'applicazione che lo contiene deve riportare alme
 | **Z-Anatomy** — <https://github.com/Z-Anatomy/Models-of-human-anatomy> | CC BY-SA 4.0 | Modelli 3D e nomi anatomici multilingue: Z-Anatomy, di Gauthier Kervyn. Il progetto si basa su BodyParts3D. Licenza CC BY-SA 4.0. |
 | **BodyParts3D** — <https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html> | CC BY 4.0 (CC BY-SA 2.1 JP secondo Z-Anatomy, vedi nota) | BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International. Per la geometria ricevuta tramite Z-Anatomy, anche: BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan |
 | **Brainder** (Anderson M. Winkler) — <https://brainder.org/research/brain-for-blender/> | CC BY-SA 3.0 | Superfici della corteccia cerebrale (giri e solchi) dei modelli di Z-Anatomy, che le cita come "Brainder": "Brain for Blender" di Anderson M. Winkler (brainder.org), licenza CC BY-SA 3.0 Unported, semplificate e rese simmetriche da Z-Anatomy. |
-| **Human Reference Atlas (HuBMAP)** — <https://humanatlas.io/3d-reference-library> | CC BY 4.0 | Lobi della ghiandola mammaria, dotti e seni galattofori: modello della ghiandola mammaria femminile sinistra di K. Browne e H. Schlehlein, Human Reference Atlas (HuBMAP), CC BY 4.0, <https://doi.org/10.48539/HBM533.BNJL.834>. Geometria modificata. |
+| **Human Reference Atlas (HuBMAP)** — <https://humanatlas.io/3d-reference-library> | CC BY 4.0 | Lobi della ghiandola mammaria, dotti e seni galattofori (modello della mammella sinistra); zone della prostata (periferica, di transizione, centrale) e stroma fibromuscolare della prostata e proporzioni dell'utricolo; allineamento posizionale dei 4 rilievi schematici dei meati ureterici (M/F, sx/dx): segmentazioni del Visible Human di K. Browne e H. Schlehlein, Human Reference Atlas (HuBMAP), CC BY 4.0 — <https://doi.org/10.48539/HBM533.BNJL.834>, <https://doi.org/10.48539/HBM545.CTNV.442>, <https://doi.org/10.48539/HBM722.RMHQ.397>, <https://doi.org/10.48539/HBM595.LMKX.573>. Geometria modificata, riallineata e partizionata sulle mesh dell'atlante. |
 | **Wikidata** — <https://www.wikidata.org> | CC0 1.0 | Fatti su origine, inserzione, innervazione e azione dei muscoli: Wikidata, dominio pubblico (CC0). |
 | **Wikipedia** (it) — <https://it.wikipedia.org> | CC BY-SA 4.0 | Testi introduttivi dagli articoli indicati nelle singole schede. |
 | **Wikipedia (en) via Z-Anatomy** — <https://en.wikipedia.org> | CC BY-SA 3.0 | Brevi descrizioni in inglese tratte dalle definizioni incluse in Z-Anatomy, che le attribuisce a Wikipedia con licenza CC BY-SA 3.0; il collegamento all'articolo originale è indicato in ogni scheda. |
@@ -94,6 +119,8 @@ Chi ridistribuisce il pack o un'applicazione che lo contiene deve riportare alme
 | **Source Serif 4** — <https://github.com/adobe-fonts/source-serif> | SIL OFL 1.1 | Carattere Source Serif 4, Copyright 2014-2023 Adobe, con Reserved Font Name 'Source'. Licenza SIL Open Font License 1.1: non vendibile da solo; le versioni modificate non possono usare il nome riservato. |
 | **Phosphor Icons** — <https://github.com/phosphor-icons/web> | MIT | Icone dell'interfaccia: Phosphor Icons, licenza MIT, incluse tramite il crate egui-phosphor (MIT OR Apache-2.0). Parte dell'applicazione, non dei dati del pack. |
 | **Contenuti originali Atlante** — <https://creativecommons.org/licenses/by-sa/4.0/> | CC BY-SA 4.0 | Schede muscolo, cinesiologia e glossario scritti per il progetto Atlante. Licenza CC BY-SA 4.0. |
+| **Wikipedia (it), descrizioni curate** — <https://it.wikipedia.org> | CC BY-SA 4.0 | 100 descrizioni in italiano tratte da Wikipedia in italiano, adattate; titolo e indirizzo della voce sono nella scheda, alla riga «Fonte». |
+| **Descrizioni bilingui EN+IT (curate Atlante)** — <https://creativecommons.org/licenses/by-sa/4.0/> | CC BY-SA 4.0 | Descrizioni anatomiche originali in inglese e in italiano scritte per il progetto Atlante (data/curated/descriptions_bilingual.json) secondo Terminologia Anatomica (TA2), la gerarchia e i modelli 3D dell'atlante. Le schede che citano fonti bibliografiche indicano i PMID PubMed degli studi anatomici consultati per verificare i fatti (nessun abstract copiato testualmente). Licenza CC BY-SA 4.0. |
 
 I testi delle licenze dei font sono in `assets/fonts/Inter-OFL.txt` e `assets/fonts/SourceSerif4-OFL.txt`.
 
@@ -109,11 +136,16 @@ I testi delle licenze dei font sono in `assets/fonts/Inter-OFL.txt` e `assets/fo
   entrambe le attribuzioni. I reni presi direttamente da BodyParts3D 4.0 (file con intestazione FJ3145/FJ3147,
   FMA7205/FMA7204) ricadono nella licenza attuale, CC BY 4.0. Il pack nel suo insieme resta CC BY-SA 4.0.
 * **Wikipedia.** Le descrizioni inglesi del pack (`desc_en`) vengono dalle definizioni di Z-Anatomy,
-  che le attribuisce a Wikipedia con CC BY-SA 3.0: hanno ora una riga propria (sopra) e la loro
-  `desc_source` dice "CC BY-SA 3.0". La riga "Wikipedia (it), CC BY-SA 4.0" vale solo per gli
+  che le attribuisce a Wikipedia con CC BY-SA 3.0: hanno una riga propria (sopra) e la loro
+  `desc_source_en` dice "CC BY-SA 3.0". La riga "Wikipedia (it), CC BY-SA 4.0" vale solo per gli
   estratti italiani di `data/wikidata/wikipedia_it.json`.
+  Le **100 note** di `data/curated/descriptions_it_wiki.json` vengono da Wikipedia in italiano, che pubblica i testi con
+  licenza CC BY-SA 4.0; sono adattate, e la scheda indica titolo e indirizzo della voce.
 * I testi di Wikipedia incorporati devono mantenere il collegamento all'articolo originale, indicato
   nelle singole schede.
+  Il testo italiano e quello inglese di una stessa scheda hanno ciascuno la propria fonte.
+* **Descrizioni originali (`data/curated/descriptions_bilingual.json`)**: 509 note scritte per Atlante, 407 delle quali
+  anche in inglese, con licenza CC BY-SA 4.0. I PMID indicano gli studi consultati per verificare i fatti.
 * **Encefalo.** Il `License.txt` di Z-Anatomy dice che i modelli "Brainder" e "White matter"
   dell'Università di Washington sono stati usati come riferimento o inclusi, senza indicarne la
   licenza. La pagina di "Brain for Blender" (<https://brainder.org/research/brain-for-blender/>,

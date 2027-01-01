@@ -375,17 +375,14 @@ pub fn run(args: &BuildArgs) -> anyhow::Result<()> {
             .region
             .clone()
             .or_else(|| classify::region_from_tags(&o.regions).map(str::to_string));
-        if s.desc_it.is_none() {
+        if s.desc_en.is_none() {
             if let Some((d, url)) = o
                 .definition
                 .as_deref()
                 .and_then(|d| text::definition_summary(d, DESC_EN_MAX))
             {
                 s.desc_en = Some(text::clean_wiki_artifacts(&d));
-                s.desc_source = Some(match url {
-                    Some(u) => format!("Wikipedia (en) via Z-Anatomy, CC BY-SA 3.0, {u}"),
-                    None => "Wikipedia (en) via Z-Anatomy, CC BY-SA 3.0".into(),
-                });
+                s.desc_source_en = Some(wikipedia_en(url.as_deref()));
             }
         }
         desc_it_count += s.desc_it.is_some() as usize;
@@ -495,13 +492,10 @@ pub fn run(args: &BuildArgs) -> anyhow::Result<()> {
         };
         for s in structures[n_mesh_structures..]
             .iter_mut()
-            .filter(|s| s.key == key && s.desc_it.is_none() && s.desc_en.is_none())
+            .filter(|s| s.key == key && s.desc_en.is_none())
         {
             s.desc_en = Some(text::clean_wiki_artifacts(&d));
-            s.desc_source = Some(match &url {
-                Some(u) => format!("Wikipedia (en) via Z-Anatomy, CC BY-SA 3.0, {u}"),
-                None => "Wikipedia (en) via Z-Anatomy, CC BY-SA 3.0".into(),
-            });
+            s.desc_source_en = Some(wikipedia_en(url.as_deref()));
         }
     }
 
@@ -676,7 +670,7 @@ pub fn run(args: &BuildArgs) -> anyhow::Result<()> {
             structures[i].region = r;
         }
         // Skin, fat and marrow of the whole body belong to no region.
-        if keys::ONE_GROUP.contains(&structures[i].key.as_str()) {
+        if keys::REGIONLESS_WHOLE_BODY.contains(&structures[i].key.as_str()) {
             structures[i].region = None;
         }
     }
@@ -1079,6 +1073,7 @@ impl Names<'_> {
             desc_it: None,
             desc_en: None,
             desc_source: None,
+            desc_source_en: None,
             body: None,
         }
     }
@@ -1138,11 +1133,7 @@ fn get_or_create_group(
     created: &mut BTreeMap<String, usize>,
     depth: usize,
 ) -> usize {
-    let side = if keys::ONE_GROUP.contains(&key) {
-        Side::None
-    } else {
-        structures[child].side
-    };
+    let side = keys::group_side(key, structures[child].side);
     if let Some(&i) = index.get(&(key.to_string(), side)) {
         return i;
     }
@@ -1414,13 +1405,19 @@ pub fn join_report(c: &Content) -> serde_json::Value {
     })
 }
 
-/// Attribution of the descriptions in `data/curated/descriptions.json`.
+/// Attribution of a definition that comes with a Z-Anatomy object.
+fn wikipedia_en(url: Option<&str>) -> String {
+    let source = "Wikipedia (en) via Z-Anatomy, CC BY-SA 3.0";
+    url.map_or(source.into(), |u| format!("{source}, {u}"))
+}
+
+/// Attribution of a curated description that gives no source of its own.
 pub const CURATED_DESC_SOURCE: &str = "Atlante, testo originale (CC BY-SA 4.0)";
 
-/// Sets the curated Italian description on every structure whose key is a
-/// note's key, unless it already has one (e.g. the note on the origin of an
-/// imported model). The English fallback is dropped where a note applies.
-/// Returns a report: applied / kept / unknown keys.
+/// Gives the curated descriptions to every structure with the key of a note
+/// (and its `body`, if the note has one). Each language has its own text and
+/// source: a note fills those without a text, or all it has with `replace`.
+/// Returns a report: applied / kept / unknown keys / keys without that body.
 pub fn apply_descriptions(
     structures: &mut [Structure],
     notes: &[curated::StructureNote],
@@ -1428,28 +1425,43 @@ pub fn apply_descriptions(
     let mut applied = 0usize;
     let mut kept: Vec<String> = Vec::new();
     let mut unknown: Vec<String> = Vec::new();
+    let mut wrong_body: Vec<String> = Vec::new();
     for n in notes {
         let key = normalize_key(&n.key);
-        let text = n.desc_it.trim();
-        let mut found = false;
-        for s in structures.iter_mut().filter(|s| s.key == key) {
-            found = true;
-            if text.is_empty() {
-                continue;
-            }
-            if s.desc_it.as_deref().is_some_and(|d| !d.trim().is_empty()) {
-                if !kept.contains(&key) {
-                    kept.push(key.clone());
-                }
-                continue;
-            }
-            s.desc_it = Some(text.to_string());
-            s.desc_en = None;
-            s.desc_source = Some(CURATED_DESC_SOURCE.into());
-            applied += 1;
+        let texts = [n.desc_it.trim(), n.desc_en.as_deref().unwrap_or("").trim()];
+        if texts.iter().all(|t| t.is_empty()) {
+            continue;
         }
-        if !found {
+        let src = n.source.as_deref().unwrap_or(CURATED_DESC_SOURCE);
+        let (mut known, mut found, mut wrote_any) = (false, false, false);
+        for s in structures.iter_mut().filter(|s| s.key == key) {
+            known = true;
+            // A text on one sex never goes to a structure both bodies share.
+            if n.body.is_some() && s.body != n.body {
+                continue;
+            }
+            found = true;
+            let mut wrote = false;
+            for (text, desc, source) in [
+                (texts[0], &mut s.desc_it, &mut s.desc_source),
+                (texts[1], &mut s.desc_en, &mut s.desc_source_en),
+            ] {
+                let has = desc.as_deref().is_some_and(|d| !d.trim().is_empty());
+                if !text.is_empty() && (n.replace || !has) {
+                    *desc = Some(text.to_string());
+                    *source = Some(src.to_string());
+                    wrote = true;
+                }
+            }
+            applied += wrote as usize;
+            wrote_any |= wrote;
+        }
+        if !known {
             unknown.push(key);
+        } else if !found {
+            wrong_body.push(key);
+        } else if !wrote_any && !kept.contains(&key) {
+            kept.push(key);
         }
     }
     json!({
@@ -1457,6 +1469,7 @@ pub fn apply_descriptions(
         "structures_described": applied,
         "kept_existing_description": kept,
         "keys_without_structure": unknown,
+        "keys_without_body": wrong_body,
     })
 }
 
@@ -1471,6 +1484,26 @@ fn ratio(a: usize, b: usize) -> f64 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Articles with the right title on the wrong subject did get in once: the
+    /// phalanx of the Greek army, the palm tree.
+    #[test]
+    fn curated_notes_are_about_anatomy() {
+        let dir = concat!(env!("CARGO_MANIFEST_DIR"), "/../../data/curated/");
+        for file in ["descriptions_it_wiki.json", "descriptions_bilingual.json"] {
+            let text = std::fs::read_to_string(format!("{dir}{file}")).unwrap();
+            let notes: Vec<curated::StructureNote> = serde_json::from_str(&text).unwrap();
+            assert!(!notes.is_empty());
+            for n in &notes {
+                let src = n.source.as_deref().unwrap_or("");
+                assert!(!src.is_empty(), "{}: no source", n.key);
+                let all = format!("{src} {} {}", n.desc_it, n.desc_en.as_deref().unwrap_or(""));
+                for bad in ["(militare)", "fanteria", "infantry", "Arecaceae"] {
+                    assert!(!all.contains(bad), "{}: {bad}", n.key);
+                }
+            }
+        }
+    }
 
     fn st(id: u32, key: &str, side: Side) -> Structure {
         Structure {
@@ -1488,7 +1521,8 @@ mod tests {
             attachments: Vec::new(),
             desc_it: None,
             desc_en: Some("English".into()),
-            desc_source: Some("Wikipedia".into()),
+            desc_source: None,
+            desc_source_en: Some("Wikipedia".into()),
             body: None,
         }
     }
@@ -1505,14 +1539,17 @@ mod tests {
             curated::StructureNote {
                 key: "Medial meniscus".into(),
                 desc_it: " Fibrocartilagine. ".into(),
+                ..Default::default()
             },
             curated::StructureNote {
                 key: "kidney".into(),
                 desc_it: "Organo.".into(),
+                ..Default::default()
             },
             curated::StructureNote {
                 key: "alar ligament".into(),
                 desc_it: "x".into(),
+                ..Default::default()
             },
         ];
         let r = apply_descriptions(&mut s, &notes);
@@ -1521,10 +1558,67 @@ mod tests {
         assert_eq!(r["keys_without_structure"], json!(["alar ligament"]));
         for m in &s[..2] {
             assert_eq!(m.desc_it.as_deref(), Some("Fibrocartilagine."));
-            assert_eq!(m.desc_en, None);
+            assert_eq!(m.desc_en.as_deref(), Some("English"));
             assert_eq!(m.desc_source.as_deref(), Some(CURATED_DESC_SOURCE));
+            assert_eq!(m.desc_source_en.as_deref(), Some("Wikipedia"));
         }
         assert_eq!(s[2].desc_it.as_deref(), Some("Modello da BodyParts3D"));
+    }
+
+    #[test]
+    fn bilingual_descriptions_replace_and_body_filter() {
+        let mut s = vec![st(0, "hip bone", Side::Left), st(1, "hip bone", Side::Left)];
+        s[0].body = Some(atlante_core::Body::Male);
+        s[1].body = Some(atlante_core::Body::Female);
+        let notes = vec![curated::StructureNote {
+            key: "Hip bone".into(),
+            desc_it: "Anca femminile ricercata.".into(),
+            desc_en: Some("Researched female hip.".into()),
+            replace: true,
+            source: Some("Atlante bilingual research; sources cited".into()),
+            body: Some(atlante_core::Body::Female),
+        }];
+        let r = apply_descriptions(&mut s, &notes);
+        assert_eq!(r["structures_described"], 1);
+        assert_eq!(r["keys_without_structure"], json!([]));
+        assert_eq!(s[0].desc_en.as_deref(), Some("English"));
+        assert_eq!(s[1].desc_it.as_deref(), Some("Anca femminile ricercata."));
+        assert_eq!(s[1].desc_en.as_deref(), Some("Researched female hip."));
+        assert_eq!(
+            s[1].desc_source.as_deref(),
+            Some("Atlante bilingual research; sources cited")
+        );
+        // Replacing one language leaves the other with its text and source.
+        let mut one = notes[0].clone();
+        one.desc_en = None;
+        one.desc_it = "Solo italiano.".into();
+        one.source = Some("altra fonte".into());
+        apply_descriptions(&mut s, &[one.clone()]);
+        assert_eq!(s[1].desc_source.as_deref(), Some("altra fonte"));
+        assert_eq!(s[1].desc_en.as_deref(), Some("Researched female hip."));
+        assert_eq!(
+            s[1].desc_source_en.as_deref(),
+            Some("Atlante bilingual research; sources cited")
+        );
+        // A text on one sex does not reach a structure of both bodies.
+        let mut both = vec![st(0, "hip bone", Side::Left)];
+        let r = apply_descriptions(&mut both, &[one]);
+        assert_eq!(both[0].desc_it, None);
+        assert_eq!(r["keys_without_body"], json!(["hip bone"]));
+        assert_eq!(r["keys_without_structure"], json!([]));
+        // An unknown key is still reported.
+        let r2 = apply_descriptions(
+            &mut s,
+            &[curated::StructureNote {
+                key: "nonexistent structure".into(),
+                desc_it: "x".into(),
+                ..Default::default()
+            }],
+        );
+        assert_eq!(
+            r2["keys_without_structure"],
+            json!(["nonexistent structure"])
+        );
     }
 
     #[test]

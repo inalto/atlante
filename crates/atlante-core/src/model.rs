@@ -245,6 +245,9 @@ pub struct Structure {
     /// Attribution of the description text (source + licence).
     #[serde(default)]
     pub desc_source: Option<String>,
+    /// Attribution of `desc_en`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub desc_source_en: Option<String>,
     /// The only body that has it; `None` = both.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub body: Option<Body>,
@@ -257,6 +260,20 @@ impl Structure {
         match self.side {
             Side::None => self.name_it.clone(),
             s => format!("{} ({})", self.name_it, s.label_it()),
+        }
+    }
+
+    /// English name with side suffix, e.g. "Hip bone (left)".
+    pub fn display_name_en(&self) -> String {
+        let base = if self.name_en.trim().is_empty() {
+            self.name_it.as_str()
+        } else {
+            self.name_en.as_str()
+        };
+        match self.side {
+            Side::None => base.to_string(),
+            Side::Left => format!("{base} (left)"),
+            Side::Right => format!("{base} (right)"),
         }
     }
 }
@@ -761,6 +778,7 @@ pub(crate) mod tests {
             desc_it: None,
             desc_en: None,
             desc_source: None,
+            desc_source_en: None,
             body: None,
         }
     }

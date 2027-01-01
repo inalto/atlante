@@ -380,7 +380,7 @@ class Parts:
         `source`: "own", "za" or a BodyParts3D "FJnnnn, FMAnnnn" text.
         `kw`: name_it, name_la, group, parent, color, material, replaces
         (list; with `both_sides` use names ending in .l), and region, system,
-        tissue, body (overrides). body="female": the part is only in the female
+        tissue, body (overrides); shares_of (see keep_order). body="female": the part is only in the female
         body, and its object is called "<base> (female)", so that it can share
         the base (hence card, names and description) with a male one."""
         if self.only and not any(w.lower() in base.lower() for w in self.only):
@@ -413,6 +413,21 @@ class Parts:
         print("%s%-58s %5.1f s %s" % ("BAD  " if bad else "", name, secs, info), flush=True)
         self.list.append(dict(name=name, base=base, side=side, v=v, f=f, like=like, desc=desc, source=source, kw=kw, info=info, bad=bool(bad)))
 
+    def keep_order(self, v, like):
+        """Gives the last part added, a deformed copy of the object `like` of
+        the main export, the vertices of that object in their own order: it
+        then shows the same secondary tissue (cartilage on a bone). `v`: the
+        moved vertices, in the order of `R.mesh(like)`, which sorts them."""
+        o, v0 = self.R.by[like], np.asarray(self.R.mesh(like)[0], float)
+        a, n = o["offset"], o["vcount"]
+        raw = np.frombuffer(self.R.raw[a:a + n * 12], "<f4").reshape(-1, 3).astype(float) * 1000
+        f = np.frombuffer(self.R.raw[a + n * 24:a + n * 24 + o["tcount"] * 12], "<u4").reshape(-1, 3).astype(int)
+        at = np.array([int(np.argmin(((v0 - q) ** 2).sum(1))) for q in raw])
+        assert np.abs(v0[at] - raw).max() < 0.01 and len(v) == len(v0), "%s: not the vertices of %s" % (self.list[-1]["name"], like)
+        p = self.list[-1]
+        p["v"], p["f"] = np.asarray(v, float)[at], f
+        p["kw"]["shares_of"] = like
+
     def write(self):
         os.makedirs(self.out, exist_ok=True)
         objs, off = [], 0
@@ -426,6 +441,7 @@ class Parts:
                 if src is None:
                     fj, fma = [x.strip() for x in p["source"].rsplit(",", 1)]
                     src = SRC_BP3D % (fj, fma)
+                shares = kw.pop("shares_of", None)
                 over = {k: kw.pop(k) for k in ("region", "system", "tissue", "body") if k in kw}
                 over["desc_it"] = p["desc"] + (" " + NOTE_OWN if own else "")
                 over["desc_source"] = src
@@ -437,6 +453,8 @@ class Parts:
                      "offset": off, "definition": None, "material": like.get("material"), "regions": like.get("regions", []),
                      "note_it": over["desc_it"], "note_source": src, "set": over}
                 o.update(kw)
+                if shares:  # same vertices, in the same order, as this object of the main export
+                    o.update(tissue=self.R.by[shares]["tissue"], materials=self.R.by[shares].get("materials"))
                 objs.append(o)
                 off += len(p["v"]) * 24 + len(p["f"]) * 12
         with open(os.path.join(self.out, "manifest.json"), "w", encoding="utf-8") as fh:

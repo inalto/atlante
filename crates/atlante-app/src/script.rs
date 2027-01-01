@@ -25,14 +25,14 @@
 //! | `tab:<name>` | sistemi, regioni, movimenti, preferiti, quiz, impostazioni, glossario, crediti |
 //! | `fav` | toggle favourite of the selection |
 //! | `menu` | open the context menu of the selection at the viewport centre |
-//! | `theme:dark|light|system`, `textscale:<x>`, `lang:it|la`, `lefthanded:on|off`, `reducemotion:on|off` | settings |
+//! | `theme:dark|light|system`, `textscale:<x>`, `lang:it|la|en`, `desclang:it|en|both`, `lefthanded:on|off`, `reducemotion:on|off` | settings |
 //! | `hover:<key>` | desktop hover highlight |
 //! | `wait:<frames>` | run extra frames before the next command |
 //! | `back` | back navigation |
 //!
 //! Example: `select:biceps brachii;isolate;attachments:on;sheet:full`.
 
-use crate::settings::NameLang;
+use crate::settings::{DescLang, NameLang};
 use crate::state::{BrowseTab, MoreTab, Screen, SheetDetent, StudyTab};
 use crate::theme::ThemePref;
 use atlante_core::System;
@@ -79,6 +79,7 @@ pub enum Cmd {
     Theme(ThemePref),
     TextScale(f32),
     Lang(NameLang),
+    DescLang(DescLang),
     Body(atlante_core::Body),
     LeftHanded(bool),
     ReduceMotion(bool),
@@ -225,10 +226,17 @@ fn parse_one(cmd: &str) -> Result<Cmd, String> {
                 .parse()
                 .map_err(|e| format!("textscale: {e}"))?,
         ),
-        "lang" => Cmd::Lang(match need("it|la")?.to_lowercase().as_str() {
+        "lang" => Cmd::Lang(match need("it|la|en")?.to_lowercase().as_str() {
             "it" => NameLang::It,
             "la" => NameLang::La,
+            "en" => NameLang::En,
             o => return Err(format!("lingua sconosciuta «{o}»")),
+        }),
+        "desclang" => Cmd::DescLang(match need("it|en|both")?.to_lowercase().as_str() {
+            "it" => DescLang::It,
+            "en" => DescLang::En,
+            "both" | "it+en" => DescLang::Both,
+            o => return Err(format!("lingua descrizione sconosciuta «{o}»")),
         }),
         "body" => Cmd::Body(match need("m|f")?.to_lowercase().as_str() {
             "m" | "male" | "maschile" => atlante_core::Body::Male,
@@ -299,6 +307,15 @@ mod tests {
         assert_eq!(v[4], Cmd::Wait(3));
         assert_eq!(v[5], Cmd::View(ViewPreset::Top));
         assert_eq!(v[6], Cmd::Lang(NameLang::La));
+        assert_eq!(parse("lang:en").unwrap(), vec![Cmd::Lang(NameLang::En)]);
+        assert_eq!(
+            parse("desclang:en").unwrap(),
+            vec![Cmd::DescLang(DescLang::En)]
+        );
+        assert_eq!(
+            parse("desclang:both").unwrap(),
+            vec![Cmd::DescLang(DescLang::Both)]
+        );
         assert_eq!(parse("").unwrap(), vec![]);
         assert_eq!(
             parse("select:biceps brachii|r").unwrap(),

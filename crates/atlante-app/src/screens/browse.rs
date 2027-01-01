@@ -414,15 +414,8 @@ fn plural(n: usize, one: &str, many: &str) -> String {
 
 /// Name of a structure without the side, per the name-language setting:
 /// `(primary, secondary)`.
-fn plain_names(app: &AppState, s: &Structure) -> (String, String) {
-    match app.settings.name_lang {
-        NameLang::La if !s.name_la.is_empty() => (s.name_la.clone(), s.name_it.clone()),
-        _ => (s.name_it.clone(), s.name_la.clone()),
-    }
-}
-
 fn latin_second(app: &AppState) -> bool {
-    app.settings.name_lang == NameLang::It
+    matches!(app.settings.name_lang, NameLang::It | NameLang::En)
 }
 
 fn role_title(r: Role) -> &'static str {
@@ -1726,7 +1719,7 @@ fn joint_page(ui: &mut Ui, app: &AppState, j: &atlante_core::Joint, intents: &mu
             for b in &j.bones {
                 match resolve(&content, b, side) {
                     Some(s) => {
-                        let (n, _) = plain_names(app, s);
+                        let (n, _) = app.plain_names(s);
                         let sel = app.selection.contains(&s.id);
                         if widgets::chip(ui, &n, Some(tk.system_color(s.system)), None, sel)
                             .on_hover_text("Seleziona e inquadra")
@@ -1752,7 +1745,7 @@ fn joint_page(ui: &mut Ui, app: &AppState, j: &atlante_core::Joint, intents: &mu
             for k in &j.ligaments {
                 match resolve(&content, k, side) {
                     Some(s) => {
-                        let (n, _) = plain_names(app, s);
+                        let (n, _) = app.plain_names(s);
                         let sel = app.selection.contains(&s.id);
                         if widgets::chip(ui, &n, Some(tk.system_color(s.system)), None, sel)
                             .on_hover_text("Seleziona e inquadra")
@@ -1946,7 +1939,7 @@ fn movement_page(
         for key in keys {
             match resolve(&content, key, side) {
                 Some(s) => {
-                    let (n, second) = plain_names(app, s);
+                    let (n, second) = app.plain_names(s);
                     let mut spec =
                         RowSpec::new(Id::unique(("browse-role", role_title(role), key)), &n);
                     spec.lead = Lead::FillIcon(theme::role_icon(role), c);

@@ -26,6 +26,7 @@
 //! removed once the script language gets quiz actions.
 
 use crate::actions::Action;
+use crate::settings::NameLang;
 use crate::state::{AppState, Screen, SheetDetent, StudyTab};
 use crate::theme::{self, space, TextSize, Tokens, Weight};
 use crate::widgets::{self, ButtonKind, RowSpec};
@@ -42,6 +43,7 @@ use std::collections::HashSet;
 /// Question generation, option selection and scoring. No UI, no egui, no
 /// global state: everything is a function of its arguments.
 pub mod logic {
+    use crate::settings::NameLang;
     use atlante_core::{Content, Side, StructureId, System};
     use std::collections::{HashMap, HashSet};
 
@@ -220,11 +222,13 @@ pub mod logic {
         }
     }
 
-    /// A name in both languages (the display follows the name setting).
+    /// A name in every language (the display follows the name setting).
     #[derive(Debug, Clone, PartialEq, Eq, Default)]
     pub struct Label {
         pub it: String,
         pub la: String,
+        /// Empty for what only exists in Italian (the actions).
+        pub en: String,
     }
 
     impl Label {
@@ -232,15 +236,21 @@ pub mod logic {
             Label {
                 it: it.into(),
                 la: la.into(),
+                en: String::new(),
             }
         }
 
-        /// The Latin name when asked for and available.
-        pub fn text(&self, latin: bool) -> &str {
-            if latin && !self.la.is_empty() {
-                &self.la
-            } else {
-                &self.it
+        pub fn with_en(mut self, en: impl Into<String>) -> Self {
+            self.en = en.into();
+            self
+        }
+
+        /// The name in `lang`, or the Italian one when it has none.
+        pub fn text(&self, lang: NameLang) -> &str {
+            match lang {
+                NameLang::La if !self.la.is_empty() => &self.la,
+                NameLang::En if !self.en.is_empty() => &self.en,
+                _ => &self.it,
             }
         }
     }
@@ -354,7 +364,7 @@ pub mod logic {
                 movements,
                 key,
                 id: s.id,
-                label: Label::new(it, s.name_la.clone()),
+                label: Label::new(it, s.name_la.clone()).with_en(s.name_en.trim()),
                 region,
                 group: card.group_it.trim().to_owned(),
                 actions: card
@@ -831,6 +841,7 @@ pub mod logic {
                 desc_it: None,
                 desc_en: None,
                 desc_source: None,
+                desc_source_en: None,
                 body: None,
             }
         }
@@ -1698,7 +1709,10 @@ fn favourites(ui: &mut Ui, app: &mut AppState, st: &mut Study) {
                     continue;
                 };
                 let (primary, secondary) = app.names(&s);
-                let latin = app.settings.name_lang == crate::settings::NameLang::It;
+                let latin = matches!(
+                    app.settings.name_lang,
+                    crate::settings::NameLang::It | crate::settings::NameLang::En
+                );
                 let dot = tk.system_color(s.system);
                 // The row is the standard list row (>= target height); the
                 // remove button is laid over its right end, centred on it, so
@@ -1761,15 +1775,9 @@ fn favourites(ui: &mut Ui, app: &mut AppState, st: &mut Study) {
 
 fn remove_favourite(app: &mut AppState, st: &mut Study, id: StructureId, name: String) {
     let index = app
-        .favorite_ids()
+        .favorites
         .iter()
-        .position(|&i| i == id)
-        .and_then(|_| {
-            let s = app.content.structure(id)?;
-            app.favorites
-                .iter()
-                .position(|f| f.key.eq_ignore_ascii_case(&s.key) && f.side == s.side)
-        })
+        .position(|f| app.favorite_id(f) == Some(id))
         .unwrap_or(app.favorites.len());
     app.apply(Action::ToggleFavorite(id));
     // The undo bar replaces the generic toast.
@@ -2247,7 +2255,7 @@ fn draw_options(
     q: &logic::Question,
     selected: Option<usize>,
     verified: bool,
-    latin: bool,
+    lang: NameLang,
 ) -> Option<usize> {
     let mut picked = None;
     ui.spacing_mut().item_spacing.y = 0.0;
@@ -2265,8 +2273,8 @@ fn draw_options(
         } else {
             OptState::Idle
         };
-        let is_latin = latin && !o.la.is_empty();
-        if option_row(ui, tk, o.text(latin), is_latin, state, !verified).clicked() {
+        let is_latin = lang == NameLang::La && !o.la.is_empty();
+        if option_row(ui, tk, o.text(lang), is_latin, state, !verified).clicked() {
             picked = Some(i);
         }
         ui.add_space(space::S);
@@ -2275,13 +2283,13 @@ fn draw_options(
 }
 
 /// "Corretto" / "Non proprio: …" with the correct answer.
-fn feedback_card(ui: &mut Ui, tk: &Tokens, q: &logic::Question, ok: bool, latin: bool) {
+fn feedback_card(ui: &mut Ui, tk: &Tokens, q: &logic::Question, ok: bool, lang: NameLang) {
     let (col, ic) = if ok {
         (tk.pal.success, icon::CHECK_CIRCLE)
     } else {
         (tk.pal.danger, icon::X_CIRCLE)
     };
-    let answer = q.answer().text(latin).to_owned();
+    let answer = q.answer().text(lang).to_owned();
     egui::Frame::new()
         .fill(widgets::lerp_color(tk.pal.bg1, col, 0.14))
         .stroke(Stroke::new(1.0, col))
@@ -2333,7 +2341,7 @@ fn feedback_card(ui: &mut Ui, tk: &Tokens, q: &logic::Question, ok: bool, latin:
 }
 
 fn question(ui: &mut Ui, app: &mut AppState, st: &mut Study, tk: &Tokens) {
-    let latin = app.settings.name_lang == crate::settings::NameLang::La;
+    let lang = app.settings.name_lang;
     // The 3D scene of type (a) is set once per question.
     if let Some(run) = st.run.as_mut() {
         if run.kind == QuizKind::Highlight && run.scene_for != Some(run.index) {
@@ -2422,13 +2430,13 @@ fn question(ui: &mut Ui, app: &mut AppState, st: &mut Study, tk: &Tokens) {
                     ui.add_space(space::S);
                     ui.add(
                         egui::Label::new(
-                            egui::RichText::new(s.text(latin))
+                            egui::RichText::new(s.text(lang))
                                 .font(tk.title_font(TextSize::Headline))
                                 .color(tk.pal.text),
                         )
                         .wrap(),
                     );
-                    if !latin && !s.la.is_empty() {
+                    if lang != NameLang::La && !s.la.is_empty() {
                         widgets::latin_label(ui, &s.la, TextSize::BodyLarge);
                     }
                 }
@@ -2437,7 +2445,7 @@ fn question(ui: &mut Ui, app: &mut AppState, st: &mut Study, tk: &Tokens) {
                     widgets::caption(ui, &format!("Movimento: {}", q.movement));
                     ui.add_space(space::XS);
                     for a in &q.agonists {
-                        role_line(ui, tk, Role::Agonist, a.text(latin));
+                        role_line(ui, tk, Role::Agonist, a.text(lang));
                     }
                 }
             });
@@ -2451,7 +2459,7 @@ fn question(ui: &mut Ui, app: &mut AppState, st: &mut Study, tk: &Tokens) {
     let mut next = false;
     if verified {
         let ok = run.selected == Some(q.correct);
-        feedback_card(ui, tk, &q, ok, latin);
+        feedback_card(ui, tk, &q, ok, lang);
         ui.add_space(space::M);
         let w = ui.available_width();
         let label = if idx + 1 == total {
@@ -2467,7 +2475,7 @@ fn question(ui: &mut Ui, app: &mut AppState, st: &mut Study, tk: &Tokens) {
         ui.add_space(space::M);
         widgets::section_header(ui, "Le risposte");
     }
-    if let Some(i) = draw_options(ui, tk, &q, run.selected, verified, latin) {
+    if let Some(i) = draw_options(ui, tk, &q, run.selected, verified, lang) {
         run.selected = Some(i);
     }
     if !verified {
@@ -2509,7 +2517,7 @@ fn question(ui: &mut Ui, app: &mut AppState, st: &mut Study, tk: &Tokens) {
 }
 
 fn results(ui: &mut Ui, app: &mut AppState, st: &mut Study, tk: &Tokens) {
-    let latin = app.settings.name_lang == crate::settings::NameLang::La;
+    let lang = app.settings.name_lang;
     let Some(run) = st.run.as_ref() else {
         return;
     };
@@ -2569,16 +2577,16 @@ fn results(ui: &mut Ui, app: &mut AppState, st: &mut Study, tk: &Tokens) {
         widgets::section_header(ui, &format!("Da rivedere ({})", missed.len()));
         for &i in &missed {
             let q = &run.questions[i];
-            let answer = q.answer().text(latin);
+            let answer = q.answer().text(lang);
             let given = run.answers[i]
                 .and_then(|a| q.options.get(a))
-                .map(|o| o.text(latin).to_owned());
+                .map(|o| o.text(lang).to_owned());
             let (title, sub) = match q.kind {
                 QuizKind::Highlight => (answer.to_owned(), given),
                 QuizKind::Action => (
                     q.subject
                         .as_ref()
-                        .map_or(String::new(), |s| s.text(latin).to_owned()),
+                        .map_or(String::new(), |s| s.text(lang).to_owned()),
                     Some(format!("Azione: {answer}")),
                 ),
                 QuizKind::Antagonist => (format!("{} — antagonista: {answer}", q.movement), given),

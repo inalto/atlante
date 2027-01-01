@@ -718,7 +718,10 @@ pub fn card<R>(ui: &mut Ui, add: impl FnOnce(&mut Ui) -> R) -> R {
 pub fn structure_row(ui: &mut Ui, app: &AppState, s: &Structure, selected: bool) -> Response {
     let (primary, secondary) = app.names(s);
     let tk = t(ui);
-    let latin_second = app.settings.name_lang == crate::settings::NameLang::It;
+    let latin_second = matches!(
+        app.settings.name_lang,
+        crate::settings::NameLang::It | crate::settings::NameLang::En
+    );
     list_row(
         ui,
         RowSpec {

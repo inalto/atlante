@@ -944,7 +944,23 @@ impl AppState {
                 (p, s.name_it.clone())
             }
             NameLang::La => (s.display_name_it(), String::new()),
+            NameLang::En => (s.display_name_en(), self.plain_names(s).1),
         }
+    }
+
+    /// The same without the side, for lists that show a structure once.
+    pub fn plain_names(&self, s: &Structure) -> (String, String) {
+        let (first, second) = match self.settings.name_lang {
+            NameLang::La if !s.name_la.is_empty() => (&s.name_la, &s.name_it),
+            NameLang::En if !s.name_en.trim().is_empty() => (&s.name_en, &s.name_la),
+            _ => (&s.name_it, &s.name_la),
+        };
+        let second = if second.eq_ignore_ascii_case(first) {
+            String::new()
+        } else {
+            second.clone()
+        };
+        (first.clone(), second)
     }
 
     /// Mesh structures that stand for `id` (itself and/or its descendants).
@@ -1069,26 +1085,35 @@ impl AppState {
     }
 
     pub fn is_favorite(&self, id: StructureId) -> bool {
-        self.content.structure(id).is_some_and(|s| {
-            self.favorites
-                .iter()
-                .any(|f| f.key.eq_ignore_ascii_case(&s.key) && f.side == s.side)
-        })
+        self.favorites
+            .iter()
+            .any(|f| self.favorite_id(f) == Some(id))
+    }
+
+    /// The structure a favourite stands for. One saved on the left or right
+    /// group of an older pack is the side-less group of this one.
+    pub fn favorite_id(&self, f: &FavoriteRef) -> Option<StructureId> {
+        self.content
+            .structure_by_key_side(&f.key, f.side)
+            .map(|s| s.id)
     }
 
     /// Favourites resolved to structures of this pack (missing ones skipped).
     pub fn favorite_ids(&self) -> Vec<StructureId> {
-        self.favorites
-            .iter()
-            .filter_map(|f| self.content.structure_by_key_side(&f.key, f.side))
-            .map(|s| s.id)
-            .collect()
+        let mut ids = Vec::new();
+        for id in self.favorites.iter().filter_map(|f| self.favorite_id(f)) {
+            if !ids.contains(&id) {
+                ids.push(id);
+            }
+        }
+        ids
     }
 
     /// Resolves a structure from a key typed in a script or deep link:
     /// exact key (optionally with a `|l` / `|r` side suffix), else a
     /// substring of the key / Italian / English name. Prefers whole
-    /// structures with geometry, then the subject's left side.
+    /// structures with geometry, then an unpaired (side-less) structure,
+    /// then the subject's left side.
     pub fn find_structure(&self, query: &str) -> Option<StructureId> {
         let (key, side) = match query.rsplit_once('|') {
             Some((k, "l")) => (k, Some(Side::Left)),
@@ -1117,8 +1142,8 @@ impl AppState {
         let shortest = v.iter().map(|s| s.key.len()).min()?;
         v.retain(|s| s.key.len() == shortest);
         v.sort_by_key(|s| match side {
-            Some(want) => (s.side != want) as u8,
-            None => (s.side != Side::Left) as u8,
+            Some(want) => ((s.side != want) as u8, 0u8),
+            None => ((s.side != Side::None) as u8, (s.side != Side::Left) as u8),
         });
         v.first().map(|s| s.id)
     }
@@ -1172,6 +1197,7 @@ pub(crate) mod tests {
             desc_it: None,
             desc_en: None,
             desc_source: None,
+            desc_source_en: None,
             body: None,
         }
     }
@@ -1393,6 +1419,65 @@ pub(crate) mod tests {
         assert_eq!(a.find_structure("biceps brachii|r"), Some(StructureId(8)));
         assert_eq!(a.find_structure("bicipite"), Some(StructureId(1)));
         assert_eq!(a.find_structure("nonexistent"), None);
+        // Side-less structure of one key beats left/right copies when no side is asked.
+        let mut c2 = content();
+        c2.structures.push(st(
+            50,
+            "paired organ",
+            "Organo pari sx",
+            System::Organi,
+            Side::Left,
+        ));
+        c2.structures.push(st(
+            51,
+            "paired organ",
+            "Organo pari dx",
+            System::Organi,
+            Side::Right,
+        ));
+        c2.structures.push(st(
+            52,
+            "paired organ",
+            "Organo intero",
+            System::Organi,
+            Side::None,
+        ));
+        c2.structures.push(st(
+            53,
+            "single organ",
+            "Organo unico",
+            System::Organi,
+            Side::None,
+        ));
+        let c2 = Arc::new(c2);
+        let idx2 = Arc::new(SearchIndex::build(&c2));
+        let a2 = AppState::new(c2, idx2, Persisted::default());
+        assert_eq!(a2.find_structure("paired organ"), Some(StructureId(52)));
+        assert_eq!(a2.find_structure("paired organ|l"), Some(StructureId(50)));
+        // Favourites saved when the organ had a left and a right group.
+        let mut a2 = a2;
+        for side in [Side::Left, Side::Right] {
+            a2.favorites.push(FavoriteRef {
+                key: "single organ".into(),
+                side,
+            });
+        }
+        assert_eq!(a2.favorite_ids(), vec![StructureId(53)]);
+        assert!(a2.is_favorite(StructureId(53)));
+        a2.apply(crate::actions::Action::ToggleFavorite(StructureId(53)));
+        assert!(a2.favorites.is_empty());
+        // English names: no Latin line when it says the same thing.
+        a2.settings.name_lang = NameLang::En;
+        let mut s = a2.content.structure(StructureId(53)).unwrap().clone();
+        s.name_en = "Larynx".into();
+        s.name_la = "larynx".into();
+        assert_eq!(a2.names(&s), ("Larynx".into(), String::new()));
+        s.name_la = "Os".into();
+        s.side = Side::Left;
+        assert_eq!(a2.names(&s), ("Larynx (left)".into(), "Os".into()));
+        assert_eq!(a2.plain_names(&s), ("Larynx".into(), "Os".into()));
+        // L/R-only keys still resolve to the subject's left.
+        assert_eq!(a.find_structure("humerus"), Some(StructureId(0)));
         let t = a.mesh_targets(StructureId(1));
         assert!(t.contains(&StructureId(2)) && t.contains(&StructureId(3)));
         // A head without patches uses its parent's family.
