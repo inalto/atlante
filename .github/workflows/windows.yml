@@ -1,0 +1,133 @@
+# Compila Atlante per Windows su un computer di GitHub e, su richiesta, lo firma con SignPath Foundation.
+# Si avvia a mano: scheda Actions > Windows > Run workflow. Non pubblica nulla: i pacchetti restano fra gli artefatti.
+# Configurazione e uso: docs/firma-windows.md.
+name: Windows
+
+on:
+  workflow_dispatch:
+    inputs:
+      firma:
+        description: Firma
+        type: choice
+        default: nessuna
+        options: [nessuna, test-signing, release-signing]
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  pacchetti:
+    runs-on: windows-2025
+    timeout-minutes: 240
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      FIRMA: ${{ inputs.firma }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Strumenti
+        run: |
+          rustup update stable --no-self-update
+          rustup default stable
+          choco install innosetup --no-progress -y
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { throw 'Inno Setup 6 non trovato' }
+
+      - name: Versione
+        id: versione
+        run: |
+          $v = (Select-String -Path crates/atlante-app/Cargo.toml -Pattern '^version = "(.+)"').Matches[0].Groups[1].Value
+          "numero=$v" >> $env:GITHUB_OUTPUT
+
+      # Senza --locked: Cargo.lock elenca anche crate locali che non sono nel repository, e cargo deve poterli togliere.
+      - name: Test
+        run: cargo test --release -p atlante-core -p atlante-pack
+
+      - name: Compilazione
+        run: |
+          cargo build --release -p atlante-app --bin atlante
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          New-Item -ItemType Directory -Force programma | Out-Null
+          Copy-Item target/release/atlante.exe programma/atlante.exe
+
+      # Il programma si firma prima di metterlo nell'installer, poi si firma l'installer: due richieste da approvare.
+      - name: Programma da firmare
+        id: programma
+        if: inputs.firma != 'nessuna'
+        uses: actions/upload-artifact@v7
+        with:
+          name: programma-non-firmato
+          path: programma/atlante.exe
+          if-no-files-found: error
+
+      - name: Firma del programma
+        if: inputs.firma != 'nessuna'
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: atlante
+          signing-policy-slug: ${{ inputs.firma }}
+          artifact-configuration-slug: programma
+          github-artifact-id: ${{ steps.programma.outputs.artifact-id }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 5400
+          output-artifact-directory: firmati/programma
+          parameters: |
+            version: ${{ toJSON(steps.versione.outputs.numero) }}
+
+      - name: Zip e installer
+        run: |
+          $exe = if ($env:FIRMA -eq 'nessuna') { 'programma/atlante.exe' } else { 'firmati/programma/atlante.exe' }
+          tools/build-desktop.ps1 -Eseguibile $exe
+
+      - name: Installer da firmare
+        id: installer
+        if: inputs.firma != 'nessuna'
+        uses: actions/upload-artifact@v7
+        with:
+          name: installer-non-firmato
+          path: dist-open/*-setup.exe
+          if-no-files-found: error
+
+      - name: Firma dell'installer
+        if: inputs.firma != 'nessuna'
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: atlante
+          signing-policy-slug: ${{ inputs.firma }}
+          artifact-configuration-slug: installer
+          github-artifact-id: ${{ steps.installer.outputs.artifact-id }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 5400
+          output-artifact-directory: firmati/installer
+          parameters: |
+            version: ${{ toJSON(steps.versione.outputs.numero) }}
+
+      - name: Installer firmato al posto dell'originale
+        if: inputs.firma != 'nessuna'
+        run: |
+          $f = Get-Item firmati/installer/*-setup.exe
+          Copy-Item $f dist-open -Force
+          $somma = (Get-FileHash $f -Algorithm SHA256).Hash.ToLower()
+          [IO.File]::WriteAllText("$PWD/dist-open/$($f.Name).sha256", "$somma  $($f.Name)`n")
+
+      - name: Controllo delle firme
+        run: |
+          $file = @(Get-Item dist-open/windows-x86_64/atlante.exe) + @(Get-Item dist-open/*-setup.exe)
+          $file | ForEach-Object { $s = Get-AuthenticodeSignature $_; "$($_.Name): $($s.Status) $($s.SignerCertificate.Subject)" }
+          # Il certificato di prova non e' riconosciuto da Windows: si pretende la validita' solo per le versioni vere.
+          if ($env:FIRMA -eq 'release-signing' -and ($file | Where-Object { (Get-AuthenticodeSignature $_).Status -ne 'Valid' })) { throw 'Firma non valida' }
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: atlante-${{ steps.versione.outputs.numero }}-windows-${{ inputs.firma }}
+          path: |
+            dist-open/*.zip
+            dist-open/*-setup.exe
+            dist-open/*.sha256
+          if-no-files-found: error

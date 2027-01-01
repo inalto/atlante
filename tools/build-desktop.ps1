@@ -5,20 +5,24 @@
   atlante-<versione>-windows-<arch>.zip        la stessa cartella, da estrarre
   atlante-<versione>-windows-<arch>-setup.exe  installer (solo x86_64, serve Inno Setup 6)
   e una somma .sha256 per ciascun pacchetto.
+.PARAMETER Eseguibile
+  Usa questo atlante.exe gia' pronto (per esempio firmato) invece di compilarlo.
 #>
-param([string]$Target = '')
+param([string]$Target = '', [string]$Eseguibile = '')
 
 $ErrorActionPreference = 'Stop'
 $Radice = Split-Path -Parent $PSScriptRoot
+if ($Eseguibile) { $Eseguibile = (Resolve-Path $Eseguibile).Path }
 Set-Location $Radice
 
-if (-not (Get-Command cargo -ErrorAction SilentlyContinue)) { Write-Host 'Errore: cargo non trovato. Installa Rust da https://rustup.rs' -ForegroundColor Red; exit 1 }
+if (-not $Eseguibile -and -not (Get-Command cargo -ErrorAction SilentlyContinue)) { Write-Host 'Errore: cargo non trovato. Installa Rust da https://rustup.rs' -ForegroundColor Red; exit 1 }
 if (-not (Test-Path 'assets/atlante.pack')) { Write-Host 'Errore: assets/atlante.pack mancante (vedi README.md, "Ricostruire il pack").' -ForegroundColor Red; exit 1 }
 
 $arch = if ($Target) { ($Target -split '-')[0] } else { $env:PROCESSOR_ARCHITECTURE.ToLower().Replace('amd64', 'x86_64') }
-if ($Target) { & cargo build --release -p atlante-app --bin atlante --target $Target; $bin = "target/$Target/release/atlante.exe" }
+if ($Eseguibile) { $bin = $Eseguibile }
+elseif ($Target) { & cargo build --release -p atlante-app --bin atlante --target $Target; $bin = "target/$Target/release/atlante.exe" }
 else { & cargo build --release -p atlante-app --bin atlante; $bin = 'target/release/atlante.exe' }
-if ($LASTEXITCODE -ne 0) { Write-Host 'Errore: cargo build non riuscito.' -ForegroundColor Red; exit 1 }
+if (-not $Eseguibile -and $LASTEXITCODE -ne 0) { Write-Host 'Errore: cargo build non riuscito.' -ForegroundColor Red; exit 1 }
 
 $out = Join-Path 'dist-open' "windows-$arch"
 if (Test-Path $out) { Remove-Item $out -Recurse -Force }

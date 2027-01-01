@@ -9,7 +9,8 @@ L'installer (`packaging/windows/atlante.iss`) installa in `%LOCALAPPDATA%\Progra
 aggiunge Atlante al menu Start e all'elenco delle app. Una versione nuova si installa sopra la vecchia e le preferenze restano.
 Se Atlante è aperto chiede di chiuderlo. Opzioni utili: `/VERYSILENT` e `/ALLUSERS` (per tutti gli utenti, da amministratore).
 
-L'installer e l'eseguibile non sono firmati: Windows può mostrare un avviso di SmartScreen.
+L'installer e l'eseguibile non sono firmati: Windows può mostrare un avviso di SmartScreen. Per firmarli con SignPath
+Foundation: [istruzioni](../docs/firma-windows.md). `-Eseguibile <file>` crea i pacchetti da un `atlante.exe` già pronto.
 
 ## Linux
 

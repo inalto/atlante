@@ -184,6 +184,11 @@ su iOS nel registro del dispositivo tramite NSLog); `ATLANTE_LOG=info` lo abilit
 `ATLANTE_CONFIG_DIR=<cartella>` sposta il file delle preferenze (`atlante-preferenze.json`), utile per test e
 installazioni portatili.
 
+## Code signing policy
+
+Le versioni per Windows non sono ancora firmate. È in preparazione la domanda a SignPath Foundation: regole di firma, ruoli e
+privacy sono in [docs/code-signing-policy.md](docs/code-signing-policy.md), i passaggi in [docs/firma-windows.md](docs/firma-windows.md).
+
 ## Modalità screenshot
 
 Rende una vista fuori schermo con lo stesso percorso di disegno dell'app e scrive un PNG (utile per i test visivi):

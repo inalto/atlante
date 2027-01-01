@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Configurazione SignPath «installer»: si incolla nel progetto su signpath.io. Lo zip e' quello in cui GitHub mette ogni artefatto. -->
+<artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
+  <parameters>
+    <parameter name="version" required="true" />
+  </parameters>
+  <zip-file>
+    <pe-file path="atlante-${version}-windows-x86_64-setup.exe" product-name="Atlante" product-version="${version}">
+      <authenticode-sign description="Atlante" description-url="https://inalto.github.io/atlante/" />
+    </pe-file>
+  </zip-file>
+</artifact-configuration>
