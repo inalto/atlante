@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlante: anatomia e cinesiologia in 3D</title>
+<meta name="description" content="Atlante 3D gratuito di anatomia umana, muscoli e cinesiologia, in italiano, per Windows, Linux e macOS. Codice aperto e dati con licenza aperta.">
+<meta property="og:title" content="Atlante: anatomia e cinesiologia in 3D">
+<meta property="og:description" content="Scegli un movimento e vedi quali muscoli lavorano e quali si oppongono. Gratuito, per Windows, Linux e macOS.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://inalto.github.io/atlante/img/scheda.jpg">
+<link rel="icon" href="img/atlante-icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(font/Inter-Regular.ttf)}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(font/Inter-SemiBold.ttf)}
+@font-face{font-family:"Source Serif 4";font-weight:600;font-display:swap;src:url(font/SourceSerif4-Semibold.ttf)}
+:root{
+  color-scheme:light;
+  --lastra:#bfc7ce; --lastra-chiara:#dfe4e8; --inchiostro:#16222a; --testo:#33424c;
+  --petrolio:#075e69; --notte:#16222a; --notte-testo:#c3ced5;
+  --agonista:#a31f19; --sinergista:#5f4700; --antagonista:#1f4c96;
+  --bordo:#9fabb4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--testo);font:400 1.0625rem/1.6 Inter,system-ui,sans-serif}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;color:var(--inchiostro);line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.2rem,1.5rem + 2.5vw,3.4rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.7rem,1.3rem + 1.5vw,2.5rem);letter-spacing:-.012em}
+h3{font-size:1.0625rem;font-weight:600;color:var(--inchiostro);margin:0}
+p{margin:0;text-wrap:pretty}
+a{color:var(--petrolio);text-underline-offset:.18em}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--petrolio);outline-offset:3px;border-radius:4px}
+.riga{width:min(100% - 2.5rem,76rem);margin-inline:auto}
+.salta{position:absolute;left:-999px}
+.salta:focus{left:1rem;top:1rem;background:#fff;padding:.6rem 1rem;z-index:9}
+
+.bottone{display:inline-block;background:var(--petrolio);color:#fff;font-weight:600;text-decoration:none;padding:.8rem 1.35rem;border-radius:.6rem}
+.bottone:hover{background:#054a53}
+
+/* Apertura: lo stesso fondo del visore dell'app */
+.apertura{background:var(--lastra);overflow:hidden}
+.testata{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem clamp(1rem,3vw,1.75rem);padding-block:1.1rem}
+.marchio{display:flex;align-items:center;gap:.6rem;font:600 1.25rem "Source Serif 4",Georgia,serif;color:var(--inchiostro);text-decoration:none;margin-right:auto}
+.marchio img{width:2rem;height:2rem}
+.testata a:not(.marchio){color:var(--inchiostro);font-size:1rem;padding-block:.35rem}
+.palco{display:grid;grid-template-columns:minmax(0,31rem) minmax(0,1fr);gap:2rem;align-items:center;min-height:min(44rem,86vh)}
+.palco .parole{padding-block:2rem 3rem;position:relative;z-index:1}
+.palco .parole>p{margin-top:1.1rem;color:var(--inchiostro)}
+.scelta{border:0;padding:0;margin:1.75rem 0 0;display:flex;flex-wrap:wrap;gap:.5rem}
+.scelta legend{font-weight:600;color:var(--inchiostro);margin-bottom:.6rem;padding:0}
+.scelta label{position:relative;cursor:pointer}
+.scelta input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.scelta span{display:block;padding:.5rem .9rem;border-radius:.55rem;border:1px solid #8794a0;background:#e9edf0;color:var(--inchiostro);font-size:1rem}
+.scelta label:hover span{background:#fff}
+.scelta input:checked+span{background:var(--inchiostro);border-color:var(--inchiostro);color:#fff}
+.scelta input:focus-visible+span{outline:3px solid var(--petrolio);outline-offset:2px}
+.ruoli{margin:1.4rem 0 1.9rem;display:grid;gap:.65rem;min-height:11.5rem;align-content:start}
+.ruoli div{display:grid;grid-template-columns:1.4rem 1fr;column-gap:.5rem}
+.ruoli dt{display:contents;font-weight:600}
+.ruoli svg{width:1rem;height:1rem;margin-top:.33rem}
+.ruoli dd{grid-column:2;margin:0;color:var(--inchiostro)}
+.ag{color:var(--agonista)}.si{color:var(--sinergista)}.an{color:var(--antagonista)}
+.figura{align-self:stretch;position:relative;min-height:30rem;margin:0}
+.figura img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 22%,#000 82%,transparent),linear-gradient(transparent,#000 10%,#000 86%,transparent);-webkit-mask-composite:source-in;
+  mask:linear-gradient(90deg,transparent,#000 22%,#000 82%,transparent),linear-gradient(transparent,#000 10%,#000 86%,transparent);mask-composite:intersect;
+  transition:opacity .18s}
+.figura img.cambio{opacity:0}
+
+.sezione{padding-block:clamp(4rem,3rem + 4vw,7rem)}
+.coppia{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(1.75rem,4vw,4rem);align-items:center}
+.coppia p{margin-top:1rem;max-width:34rem}
+.coppia.inversa{grid-template-columns:minmax(0,8fr) minmax(0,5fr)}
+.schermo{border:1px solid var(--bordo);border-radius:.7rem;overflow:hidden}
+.notte{background:var(--notte);color:var(--notte-testo)}
+.notte h2{color:#fff}
+.notte .testi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem 4rem;align-items:end;margin-bottom:2.5rem}
+.notte .due{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.notte .schermo{border-color:#3a4a55}
+.notte figure{margin:0}
+.notte figcaption{margin-top:.7rem}
+
+.scarica{background:var(--lastra-chiara)}
+.scarica ul{list-style:none;padding:0;margin:2.25rem 0 0;border-top:1px solid var(--bordo)}
+.scarica li{display:grid;grid-template-columns:9rem minmax(0,1fr) auto;gap:.5rem 2rem;align-items:center;padding-block:1.25rem;border-bottom:1px solid var(--bordo)}
+.scarica .nota{margin-top:1.5rem;max-width:44rem}
+.limiti{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:1.5rem clamp(1.75rem,4vw,4rem)}
+.limiti ul{margin:0;padding:0;list-style:none;display:grid;gap:1.4rem}
+.limiti li p{max-width:42rem;margin-top:.2rem}
+footer{border-top:1px solid var(--bordo);padding-block:2.5rem 3rem}
+footer .riga{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem 4rem;align-items:start}
+footer p+p{margin-top:.8rem}
+footer p{max-width:44rem}
+footer img{width:11rem}
+
+@media (max-width:56rem){
+  .palco,.coppia,.coppia.inversa,.limiti,.notte .testi,footer .riga{grid-template-columns:minmax(0,1fr)}
+  .palco{display:flex;flex-direction:column;align-items:stretch;gap:0;min-height:0;padding-block:1.25rem 3rem}
+  .palco .parole{display:contents}
+  .figura{order:1;min-height:0;height:min(32rem,92vw);width:min(100%,30rem);align-self:center;flex:none}
+  .scelta{order:2;margin-top:.5rem}
+  .ruoli{order:3;min-height:0;margin-bottom:1.5rem}
+  .palco .bottone{order:4;align-self:flex-start}
+  .coppia.inversa .schermo{order:2}
+}
+@media (max-width:40rem){
+  .notte .due{grid-template-columns:1fr}
+  .scarica li{grid-template-columns:1fr}
+  .scarica .bottone{justify-self:start}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.figura img{transition:none}}
+</style>
+</head>
+<body>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+
+<div class="apertura">
+  <header class="riga testata">
+    <a class="marchio" href="./"><img src="img/atlante-icon.svg" alt="" width="32" height="32">Atlante</a>
+    <a href="https://github.com/inalto/atlante/wiki">Guida</a>
+    <a href="https://github.com/inalto/atlante">GitHub</a>
+    <a href="#scarica">Scarica</a>
+  </header>
+
+  <main id="contenuto" class="riga palco">
+    <div class="parole">
+      <h1>Vedi quali muscoli lavorano e quali si oppongono</h1>
+      <p>Atlante è un atlante 3D gratuito di anatomia umana, muscoli e cinesiologia, in italiano. Scegli un movimento per vedere chi fa cosa.</p>
+
+      <fieldset class="scelta">
+        <legend>Movimento</legend>
+        <label><input type="radio" name="movimento" value="gomito" checked><span>Flettere il gomito</span></label>
+        <label><input type="radio" name="movimento" value="ginocchio"><span>Estendere il ginocchio</span></label>
+        <label><input type="radio" name="movimento" value="anca"><span>Estendere l'anca</span></label>
+        <label><input type="radio" name="movimento" value="caviglia"><span>Alzarsi sulle punte</span></label>
+      </fieldset>
+
+      <dl class="ruoli" aria-live="polite">
+        <div class="ag"><dt><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/></svg>Agonisti</dt><dd id="ag">Bicipite brachiale, brachiale, brachioradiale</dd></div>
+        <div class="si" id="riga-si"><dt><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg>Sinergisti</dt><dd id="si">Pronatore rotondo, estensore radiale lungo del carpo</dd></div>
+        <div class="an"><dt><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2.4"/></svg>Antagonisti</dt><dd id="an">Tricipite brachiale, anconeo</dd></div>
+      </dl>
+
+      <a class="bottone" href="#scarica">Scarica Atlante 0.3.0</a>
+    </div>
+    <figure class="figura"><img id="figura" src="img/gomito.jpg" width="1020" height="1165" alt="Braccio sinistro visto da davanti: agonisti della flessione in rosso, sinergisti in giallo, antagonisti in blu, su uno scheletro trasparente."></figure>
+  </main>
+</div>
+
+<section class="sezione">
+  <div class="riga coppia">
+    <div>
+      <h2>La scheda e il muscolo, fianco a fianco</h2>
+      <p>Selezioni un muscolo e leggi origine, inserzione, azione, innervazione e vascolarizzazione mentre lo ruoti. Con un interruttore diventa trasparente e mostra dove si attacca alle ossa.</p>
+      <p>Le schede di questo tipo sono 233. I nomi sono in italiano e in latino.</p>
+    </div>
+    <div class="schermo"><img src="img/scheda.jpg" width="1440" height="900" loading="lazy" alt="Atlante con il bicipite brachiale selezionato e la sua scheda a destra."></div>
+  </div>
+</section>
+
+<section class="sezione notte">
+  <div class="riga">
+    <div class="testi">
+      <h2>Dalla superficie a ciò che sta sotto</h2>
+      <p>Togli i muscoli uno strato alla volta, isola un organo o sfuma tutto il resto. Le strutture sono 4452: ossa, muscoli, legamenti, nervi, vasi, linfatici, organi e cute.</p>
+    </div>
+    <div class="due">
+      <figure><div class="schermo"><img src="img/encefalo.jpg" width="1440" height="900" loading="lazy" alt="Encefalo isolato, visto da sinistra, con l'elenco delle sue parti."></div><figcaption>Encefalo isolato, con le sue parti</figcaption></figure>
+      <figure><div class="schermo"><img src="img/cuore.jpg" width="1440" height="900" loading="lazy" alt="Cuore isolato, visto da davanti, con l'elenco dei lembi valvolari."></div><figcaption>Cuore isolato, con i lembi delle valvole</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sezione">
+  <div class="riga coppia inversa">
+    <div class="schermo"><img src="img/quiz.jpg" width="1440" height="900" loading="lazy" alt="Schermata Studio con la scelta di livello, tipo di quiz, regione e numero di domande."></div>
+    <div>
+      <h2>Mettiti alla prova</h2>
+      <p>Riconosci il muscolo evidenziato, indovina la sua azione o trova l'antagonista. Scegli tre livelli di difficoltà, la regione e 10 o 20 domande. Alla fine vedi che cosa ripassare.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sezione scarica" id="scarica">
+  <div class="riga">
+    <h2>Scarica Atlante 0.3.0</h2>
+    <ul>
+      <li><h3>Windows</h3><p>64 bit, con DirectX 12 o Vulkan. Il programma non è firmato e Windows può mostrare un avviso.</p><a class="bottone" href="https://github.com/inalto/atlante/releases/download/v0.3.0/atlante-0.3.0-windows-x86_64.zip">Scarica per Windows (95 MB)</a></li>
+      <li><h3>macOS</h3><p>macOS 11 o successivo, Apple Silicon e Intel. Firmato e notarizzato da Apple.</p><a class="bottone" href="https://github.com/inalto/atlante/releases/download/v0.3.0/atlante-0.3.0-macos-universal.zip">Scarica per macOS (115 MB)</a></li>
+      <li><h3>Linux</h3><p>x86_64 con glibc 2.34 o successiva e driver Vulkan o OpenGL.</p><a class="bottone" href="https://github.com/inalto/atlante/releases/download/v0.3.0/atlante-0.3.0-linux-x86_64.tar.gz">Scarica per Linux (98 MB)</a></li>
+    </ul>
+    <p class="nota">I passi per ogni sistema sono nella <a href="https://github.com/inalto/atlante/wiki/Installazione">guida all'installazione</a>. Somme di controllo e novità sono nella <a href="https://github.com/inalto/atlante/releases/tag/v0.3.0">pagina della versione</a>.</p>
+  </div>
+</section>
+
+<section class="sezione">
+  <div class="riga limiti">
+    <h2>Che cosa sapere prima di studiarci</h2>
+    <ul>
+      <li><h3>Il corpo femminile è provvisorio</h3><p>Ha organi interni, perineo, vasi e mammella propri, ma scheletro e muscoli sono quelli del corpo maschile. Nessun anatomista lo ha rivisto.</p></li>
+      <li><h3>Molte parti sono schematiche</h3><p>Seguono l'anatomia tipica descritta dalle fonti, non una scansione. La scheda di ciascuna lo dice.</p></li>
+      <li><h3>Alcune descrizioni mancano</h3><p>1648 strutture hanno solo un testo in inglese e 658 non ne hanno ancora uno.</p></li>
+      <li><h3>È uno strumento di studio</h3><p>Non è un dispositivo medico e non serve per diagnosi o cure. L'elenco completo è nei <a href="https://github.com/inalto/atlante/wiki/Limiti-noti">limiti noti</a>.</p></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="riga">
+    <div>
+      <p>Il codice è libero, con licenza <a href="https://github.com/inalto/atlante/blob/main/LICENSE">GNU GPL 3 o successiva</a>. I dati anatomici sono <a href="https://github.com/inalto/atlante/blob/main/LICENSE-DATA.md">CC BY-SA 4.0</a> e vengono da Z-Anatomy, BodyParts3D, Human Reference Atlas, Brain for Blender, Wikidata e Wikipedia. Anche le schermate e le viste 3D di questa pagina sono CC BY-SA 4.0; il logo Martini Multimedia è escluso.</p>
+      <p>© 2026 Martini Multimedia s.a.s.</p>
+    </div>
+    <a href="https://martini-multimedia.net"><img src="img/martini-multimedia.svg" alt="Martini Multimedia" loading="lazy"></a>
+  </div>
+</footer>
+
+<script>
+const movimenti={
+  gomito:{ag:"Bicipite brachiale, brachiale, brachioradiale",si:"Pronatore rotondo, estensore radiale lungo del carpo",an:"Tricipite brachiale, anconeo",alt:"Braccio sinistro visto da davanti"},
+  ginocchio:{ag:"Retto femorale, vasto laterale, vasto mediale, vasto intermedio",si:"",an:"Bicipite femorale, semitendinoso, semimembranoso, gastrocnemio",alt:"Coscia e gamba sinistre viste da davanti"},
+  anca:{ag:"Grande gluteo, bicipite femorale, semitendinoso, semimembranoso",si:"Grande adduttore",an:"Grande psoas, iliaco, retto femorale",alt:"Anca e coscia sinistra viste da dietro"},
+  caviglia:{ag:"Gastrocnemio, soleo",si:"Plantare, tibiale posteriore, peronieri lungo e breve, flessori lunghi delle dita e dell'alluce",an:"Tibiale anteriore, estensori lunghi delle dita e dell'alluce, peroniero anteriore",alt:"Polpaccio sinistro visto da dietro"}
+};
+const img=document.getElementById("figura"),campo=id=>document.getElementById(id);
+let ultimo="gomito";
+function mostra(nome){
+  const m=movimenti[nome]; ultimo=nome;
+  campo("ag").textContent=m.ag; campo("si").textContent=m.si||"Nessuno indicato"; campo("an").textContent=m.an;
+  const nuova=new Image(); nuova.src=`img/${nome}.jpg`; img.classList.add("cambio");
+  const fine=()=>{ if(ultimo!==nome) return; img.src=nuova.src; img.alt=`${m.alt}: agonisti in rosso${m.si?", sinergisti in giallo":""}, antagonisti in blu, su uno scheletro trasparente.`; img.classList.remove("cambio"); };
+  setTimeout(()=>nuova.decode().then(fine,fine),180);
+}
+document.querySelectorAll('input[name="movimento"]').forEach(r=>{ r.addEventListener("change",()=>mostra(r.value)); if(r.checked&&r.value!=="gomito") mostra(r.value); });
+</script>
+</body>
+</html>
