@@ -18,8 +18,10 @@ pub mod app;
 #[cfg(test)]
 mod behaviour_tests;
 pub mod desktop;
+pub mod i18n;
 pub mod layout;
 pub mod platform;
+pub mod report;
 pub mod screens;
 pub mod script;
 pub mod settings;
@@ -209,7 +211,7 @@ fn run_windowed(d: DesktopArgs) -> Result<(), String> {
         },
     )?;
     let event_loop =
-        winit::event_loop::EventLoop::new().map_err(|e| format!("ciclo eventi: {e}"))?;
+        winit::event_loop::EventLoop::new().map_err(|e| i18n::tf("ciclo eventi: {}", &[&e]))?;
     platform::run_event_loop(event_loop, platform::Platform::new(app, d.msaa))
 }
 
@@ -235,7 +237,7 @@ pub fn android_main(android: winit::platform::android::activity::AndroidApp) {
         let event_loop = winit::event_loop::EventLoop::builder()
             .with_android_app(android.clone())
             .build()
-            .map_err(|e| format!("ciclo eventi: {e}"))?;
+            .map_err(|e| i18n::tf("ciclo eventi: {}", &[&e]))?;
         platform::run_event_loop(
             event_loop,
             platform::Platform::new(app, None).with_android(android),
@@ -256,7 +258,7 @@ pub extern "C" fn atlante_ios_main() -> i32 {
         let (pack, _) = app::open_pack(None)?;
         let app = app::App::new(pack, app::AppOptions::default())?;
         let event_loop =
-            winit::event_loop::EventLoop::new().map_err(|e| format!("ciclo eventi: {e}"))?;
+            winit::event_loop::EventLoop::new().map_err(|e| i18n::tf("ciclo eventi: {}", &[&e]))?;
         platform::run_event_loop(event_loop, platform::Platform::new(app, None))
     })();
     match result {

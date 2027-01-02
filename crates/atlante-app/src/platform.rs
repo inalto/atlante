@@ -3,6 +3,7 @@
 //! input and on-demand redraw.
 
 use crate::app::{default_msaa, App, Gpu};
+use crate::i18n::{t, tf};
 use crate::update::Status;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
@@ -91,7 +92,7 @@ impl Platform {
                 let w = Arc::new(
                     event_loop
                         .create_window(attrs)
-                        .map_err(|e| format!("creazione della finestra: {e}"))?,
+                        .map_err(|e| tf("creazione della finestra: {}", &[&e]))?,
                 );
                 self.window = Some(w.clone());
                 w
@@ -107,7 +108,7 @@ impl Platform {
             .clone();
         let surface = instance
             .create_surface(window.clone())
-            .map_err(|e| format!("superficie wgpu: {e}"))?;
+            .map_err(|e| tf("superficie wgpu: {}", &[&e]))?;
         if self.adapter.is_none() {
             let adapter =
                 pollster::block_on(instance.request_adapter(&wgpu::RequestAdapterOptions {
@@ -116,14 +117,15 @@ impl Platform {
                     compatible_surface: Some(&surface),
                     apply_limit_buckets: false,
                 }))
-                .map_err(|e| format!("nessun adattatore grafico: {e}"))?;
+                .map_err(|e| tf("nessun adattatore grafico: {}", &[&e]))?;
             let info = adapter.get_info();
             log::info!("adattatore: {} ({:?})", info.name, info.backend);
             self.adapter = Some(adapter);
         }
         let adapter = self.adapter.as_ref().expect("adapter set above");
         let caps = surface.get_capabilities(adapter);
-        let format = pick_format(&caps.formats).ok_or("la superficie non offre formati")?;
+        let format =
+            pick_format(&caps.formats).ok_or_else(|| t("la superficie non offre formati"))?;
         if self.gpu.as_ref().is_some_and(|g| g.format != format) {
             self.gpu = None;
         }
@@ -136,7 +138,7 @@ impl Platform {
                     required_limits: limits,
                     ..Default::default()
                 }))
-                .map_err(|e| format!("dispositivo grafico: {e}"))?;
+                .map_err(|e| tf("dispositivo grafico: {}", &[&e]))?;
             self.gpu = Some(Gpu::new(device, queue, format, self.msaa));
         }
         let size = window.inner_size();
@@ -361,5 +363,5 @@ pub fn run_event_loop(event_loop: EventLoop<()>, mut platform: Platform) -> Resu
     event_loop.set_control_flow(ControlFlow::Wait);
     event_loop
         .run_app(&mut platform)
-        .map_err(|e| format!("ciclo eventi: {e}"))
+        .map_err(|e| tf("ciclo eventi: {}", &[&e]))
 }

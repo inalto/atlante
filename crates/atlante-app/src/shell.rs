@@ -2,6 +2,7 @@
 //! current size class, and hosts the screens.
 
 use crate::actions::Action;
+use crate::i18n::{t, tf};
 use crate::layout::{self, dim, LayoutInput, ShellLayout, SizeClass};
 use crate::screens::{self, Host, HostKind};
 use crate::state::{AppState, Screen, SheetDetent};
@@ -208,14 +209,14 @@ pub fn ui(
     viewport::context_menu(&ctx, app);
     viewport::keyboard(&ctx, app);
     crate::update::overlay(&ctx, app, &lay);
-    if let Some(t) = app.ui.toast.clone() {
-        let left = t.until - app.time;
+    if let Some(toast) = app.ui.toast.clone() {
+        let left = toast.until - app.time;
         if left <= 0.0 {
             app.ui.toast = None;
         } else {
             let opacity = (left / 0.25).min(1.0) as f32;
             let area = layout::toast_area(&lay, space::M);
-            widgets::toast(&ctx, area, &t.text, opacity);
+            widgets::toast(&ctx, area, &toast.text, opacity);
             ctx.request_repaint_after(std::time::Duration::from_millis(50));
         }
     }
@@ -258,7 +259,7 @@ fn compact_sheet(ui: &mut Ui, app: &mut AppState, shell: &mut ShellState, lay: &
         ui,
         handle,
         ui.scope_id().with("sheet-handle"),
-        "Trascina o tocca per cambiare l'altezza",
+        t("Trascina o tocca per cambiare l'altezza"),
     );
     let body = lay.sheet_body;
     if resp.drag_started() {
@@ -301,7 +302,7 @@ fn compact_sheet(ui: &mut Ui, app: &mut AppState, shell: &mut ShellState, lay: &
 /// Purely visual, never intercepts input.
 fn gesture_hint(ui: &mut Ui, viewport: Rect) {
     let tk = theme::tokens(ui.ctx());
-    let text = "Clic: seleziona  ·  trascina: ruota  ·  tasto destro: sposta  ·  rotella: zoom  ·  F inquadra  ·  I isola";
+    let text = t("Clic: seleziona  ·  trascina: ruota  ·  tasto destro: sposta  ·  rotella: zoom  ·  F inquadra  ·  I isola");
     let lead = 28.0 * tk.icon_scale();
     // Leave the left part of the row to the view-preset buttons.
     let room = viewport.width() - 440.0 - space::M;
@@ -374,7 +375,7 @@ fn bottom_bar(ui: &mut Ui, app: &mut AppState, bar: Rect, safe: Rect) {
             pos2(row.left() + i as f32 * w, row.top()),
             vec2(w, row.height()),
         );
-        if widgets::nav_item(ui, r, s.icon(), s.label_it(), app.screen == *s).clicked() {
+        if widgets::nav_item(ui, r, s.icon(), t(s.label_it()), app.screen == *s).clicked() {
             app.apply(Action::Navigate(*s));
         }
     }
@@ -413,7 +414,7 @@ fn nav_rail(ui: &mut Ui, app: &mut AppState, rail: Rect, safe: Rect, class: Size
     let x0 = rail.right() - class.rail_width();
     for s in Screen::ALL {
         let r = Rect::from_min_size(pos2(x0, y), vec2(class.rail_width(), item_h));
-        if widgets::nav_item(ui, r, s.icon(), s.label_it(), app.screen == s).clicked() {
+        if widgets::nav_item(ui, r, s.icon(), t(s.label_it()), app.screen == s).clicked() {
             app.apply(Action::Navigate(s));
         }
         y += item_h + if compact { 0.0 } else { space::XS };
@@ -448,7 +449,7 @@ fn loading_screen(ui: &mut Ui, l: Loading) {
     p.text(
         pos2(c.x, c.y - 6.0),
         Align2::CENTER_CENTER,
-        "Anatomia umana, muscoli e cinesiologia",
+        t("Anatomia umana, muscoli e cinesiologia"),
         tk.font(TextSize::Body, Weight::Regular),
         tk.pal.text2,
     );
@@ -463,16 +464,16 @@ fn loading_screen(ui: &mut Ui, l: Loading) {
     p.text(
         pos2(c.x, bar.bottom() + space::M),
         Align2::CENTER_TOP,
-        format!(
+        tf(
             "Caricamento del modello… {} %",
-            (l.progress * 100.0).round() as u32
+            &[&((l.progress * 100.0).round() as u32)],
         ),
         tk.font(TextSize::Caption, Weight::Medium),
         tk.pal.text2,
     );
     // Wrapped and centred: one line on wide screens, two on phones.
     let mut job = egui::text::LayoutJob::simple(
-        "Dati aperti: Z-Anatomy, BodyParts3D, Wikidata. Licenza CC BY-SA 4.0.".to_owned(),
+        t("Dati aperti: Z-Anatomy, BodyParts3D, Wikidata. Licenza CC BY-SA 4.0.").to_owned(),
         tk.font(TextSize::Caption, Weight::Regular),
         tk.pal.text3,
         (safe.width() - 2.0 * space::L).max(120.0),

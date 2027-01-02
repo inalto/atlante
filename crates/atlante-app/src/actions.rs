@@ -5,7 +5,8 @@
 //! app.queue(Action::Navigate(Screen::Explore));  // after this frame's UI
 //! ```
 
-use crate::settings::{DescLang, FavoriteRef, NameLang};
+use crate::i18n::{t, tf, Lang};
+use crate::settings::FavoriteRef;
 use crate::state::{
     AppState, ContextMenu, HistoryEntry, MovementView, Screen, SheetDetent, VisOverride,
 };
@@ -90,8 +91,7 @@ pub enum Action {
     SetTextScale(f32),
     SetReduceMotion(bool),
     SetLeftHanded(bool),
-    SetNameLang(NameLang),
-    SetDescLang(DescLang),
+    SetLang(Lang),
     /// Male or female body.
     SetBody(atlante_core::Body),
     /// `None` = automatic. Applied live: the app rebuilds the scene in the
@@ -143,6 +143,11 @@ impl AppState {
             self.apply(a);
         }
         true
+    }
+
+    /// Why an action on the selection does nothing in the view.
+    fn toast_no_model(&mut self) {
+        self.toast(t(NO_MODEL_TOAST));
     }
 
     /// The reducer.
@@ -211,7 +216,7 @@ impl AppState {
                 if self.selection.is_empty() {
                     self.frame_visible(None);
                 } else if !self.selection_has_model() {
-                    self.toast(NO_MODEL_TOAST);
+                    self.toast_no_model();
                 } else {
                     let t = self.selection_targets();
                     self.focus_on(&t, FOCUS_CONTEXT);
@@ -223,7 +228,7 @@ impl AppState {
                 self.reveal_pending = false;
                 let t = self.shown_targets();
                 if !t.is_empty() && !self.selection_has_model() {
-                    self.toast(NO_MODEL_TOAST);
+                    self.toast_no_model();
                 } else if !t.is_empty() {
                     self.movement = None;
                     self.vis.push_undo();
@@ -235,7 +240,7 @@ impl AppState {
                 self.reveal_pending = false;
                 let t = self.selection_targets();
                 if !t.is_empty() && !self.selection_has_model() {
-                    self.toast(NO_MODEL_TOAST);
+                    self.toast_no_model();
                 } else if !t.is_empty() {
                     self.movement = None;
                     self.vis.push_undo();
@@ -248,7 +253,7 @@ impl AppState {
                 self.reveal_pending = false;
                 let t = self.shown_targets();
                 if !t.is_empty() && !self.selection_has_model() {
-                    self.toast(NO_MODEL_TOAST);
+                    self.toast_no_model();
                 } else if !t.is_empty() {
                     self.movement = None;
                     self.vis.push_undo();
@@ -268,7 +273,7 @@ impl AppState {
                 if self.movement.take().is_some() || self.vis.undo() {
                     self.touch_scene();
                 } else {
-                    self.toast("Niente da annullare");
+                    self.toast(t("Niente da annullare"));
                 }
             }
             A::ToggleSystem(s) => {
@@ -300,14 +305,14 @@ impl AppState {
             A::PeelLayer => {
                 let n = self.vis.peel().saturating_add(1);
                 if n > self.vis.max_layer() {
-                    self.toast("Sei già allo strato più profondo");
+                    self.toast(t("Sei già allo strato più profondo"));
                 } else {
                     self.apply(A::SetLayer(n));
                 }
             }
             A::RestoreLayer => {
                 if self.vis.peel() == 0 {
-                    self.toast("Tutti gli strati sono già visibili");
+                    self.toast(t("Tutti gli strati sono già visibili"));
                 } else {
                     self.apply(A::SetLayer(self.vis.peel() - 1));
                 }
@@ -320,7 +325,7 @@ impl AppState {
                 if self.attachments != on {
                     self.attachments = on;
                     if on && !self.selection.is_empty() && !self.selection_has_attachments() {
-                        self.toast("Nessuna inserzione disponibile per questa struttura");
+                        self.toast(t("Nessuna inserzione disponibile per questa struttura"));
                     }
                     self.touch_scene();
                 }
@@ -348,10 +353,10 @@ impl AppState {
                         .cloned()
                         .collect();
                     self.favorites = keep;
-                    self.toast("Rimosso dai preferiti");
+                    self.toast(t("Rimosso dai preferiti"));
                 } else {
                     self.favorites.push(r);
-                    self.toast("Aggiunto ai preferiti");
+                    self.toast(t("Aggiunto ai preferiti"));
                 }
                 self.persist_dirty = true;
             }
@@ -386,8 +391,7 @@ impl AppState {
             A::SetTextScale(x) => self.set_setting(|s| s.text_scale = x),
             A::SetReduceMotion(b) => self.set_setting(|s| s.reduce_motion = b),
             A::SetLeftHanded(b) => self.set_setting(|s| s.left_handed = b),
-            A::SetNameLang(l) => self.set_setting(|s| s.name_lang = l),
-            A::SetDescLang(l) => self.set_setting(|s| s.desc_lang = l),
+            A::SetLang(l) => self.set_lang(l),
             A::SetBody(b) => self.set_body(b),
             A::SetLod(l) => self.set_setting(|s| s.lod = l),
             A::SetRealistic(r) => {
@@ -456,8 +460,11 @@ impl AppState {
         self.vis.push_undo();
         self.vis.reveal(targets);
         let msg = match off {
-            Some(sys) => format!("{} spento: mostro solo questa struttura", sys.name_it()),
-            None => "Era nascosta: ora è visibile".to_owned(),
+            Some(sys) => tf(
+                "{} spento: mostro solo questa struttura",
+                &[&t(sys.name_it())],
+            ),
+            None => t("Era nascosta: ora è visibile").to_owned(),
         };
         self.toast(msg);
         self.touch_scene();
@@ -560,9 +567,9 @@ impl AppState {
         self.vis.set_auto_ghost(&ghost);
         let n = ghost.len();
         let msg = if n == 1 {
-            "Sfumata la struttura che la copriva".to_owned()
+            t("Sfumata la struttura che la copriva").to_owned()
         } else {
-            format!("Sfumate {n} strutture che la coprivano")
+            tf("Sfumate {} strutture che la coprivano", &[&n])
         };
         // Keep a message set in the same frame (e.g. "Nervi spento: …").
         let text = match &self.ui.toast {
@@ -719,11 +726,11 @@ impl AppState {
     fn show_movement(&mut self, joint_id: &str, movement_id: &str) {
         let content = self.content.clone();
         let Some(joint) = content.joint(joint_id) else {
-            self.toast("Movimento non trovato");
+            self.toast(t("Movimento non trovato"));
             return;
         };
         let Some(mv) = joint.movements.iter().find(|m| m.id == movement_id) else {
-            self.toast("Movimento non trovato");
+            self.toast(t("Movimento non trovato"));
             return;
         };
         // Side: the side of the current selection, else the subject's left.

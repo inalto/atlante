@@ -4,6 +4,8 @@
 //! * `muscles_<area>.json` — array of [`MuscleCard`]
 //! * `kinesiology.json` — [`KinesiologyFile`] `{ joints, glossary }`
 //! * `credits.json` — array of [`Credit`]
+//! * `english/*.json` (optional) — Italian text → English text, for the texts
+//!   of the three files above
 //! * `descriptions.json` — array of [`StructureNote`] (Italian descriptions
 //!   of structures without a muscle card; entries may also carry `desc_en`)
 //! * `descriptions_it_wiki.json` (optional) — Italian texts from Wikipedia
@@ -16,6 +18,7 @@
 use crate::model::{Body, Content, Credit, GlossaryEntry, Joint, MuscleCard};
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
 #[derive(Debug, thiserror::Error)]
@@ -74,6 +77,7 @@ pub struct CuratedData {
     pub muscles: Vec<MuscleCard>,
     pub kinesiology: KinesiologyFile,
     pub credits: Vec<Credit>,
+    pub english: BTreeMap<String, String>,
     /// Applied to the structures by the packer (not part of [`Content`]).
     pub descriptions: Vec<StructureNote>,
 }
@@ -86,6 +90,7 @@ impl CuratedData {
         content.joints = self.kinesiology.joints;
         content.glossary = self.kinesiology.glossary;
         content.credits = self.credits;
+        content.english = self.english;
     }
 }
 
@@ -184,10 +189,24 @@ pub fn load_dir(dir: impl AsRef<Path>) -> Result<CuratedData, CuratedError> {
             descriptions.extend(load_descriptions(&extra_path)?);
         }
     }
+    let mut english = BTreeMap::new();
+    let en_dir = dir.join("english");
+    if en_dir.is_dir() {
+        let mut files: Vec<PathBuf> = std::fs::read_dir(&en_dir)
+            .map_err(io)?
+            .filter_map(|e| e.ok().map(|e| e.path()))
+            .filter(|p| p.extension().is_some_and(|x| x == "json"))
+            .collect();
+        files.sort();
+        for f in files {
+            english.extend(read_json::<BTreeMap<String, String>>(&f)?);
+        }
+    }
     Ok(CuratedData {
         muscles,
         kinesiology,
         credits,
+        english,
         descriptions,
     })
 }

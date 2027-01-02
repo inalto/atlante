@@ -4,6 +4,7 @@
 //! the app's internal data path, iOS = `$HOME/Documents`. Every failure is
 //! logged and ignored (the app then runs with defaults / without saving).
 
+use crate::i18n::Lang;
 use crate::theme::ThemePref;
 use atlante_core::{Body, Side};
 use serde::{Deserialize, Serialize};
@@ -11,52 +12,6 @@ use std::path::{Path, PathBuf};
 
 /// File name inside the storage directory.
 pub const FILE_NAME: &str = "atlante-preferenze.json";
-
-/// Which name is shown first (Impostazioni → Lingua dei nomi).
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
-#[serde(rename_all = "lowercase")]
-pub enum NameLang {
-    /// Italian first, Latin as subtitle.
-    #[default]
-    It,
-    /// Latin (TA2) first, Italian as subtitle.
-    La,
-    /// English first, Latin (TA2) as subtitle.
-    En,
-}
-
-impl NameLang {
-    pub fn label_it(self) -> &'static str {
-        match self {
-            NameLang::It => "Italiano",
-            NameLang::La => "Latino",
-            NameLang::En => "English",
-        }
-    }
-}
-
-/// Language(s) of the structure description (Impostazioni → Descrizioni, or card switch).
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
-#[serde(rename_all = "lowercase")]
-pub enum DescLang {
-    /// Italian description (falls back to English when Italian is absent).
-    #[default]
-    It,
-    /// English description (falls back to Italian when English is absent).
-    En,
-    /// Both Italian and English shown together (whichever exist).
-    Both,
-}
-
-impl DescLang {
-    pub fn label_it(self) -> &'static str {
-        match self {
-            DescLang::It => "Italiano",
-            DescLang::En => "English",
-            DescLang::Both => "IT + EN",
-        }
-    }
-}
 
 /// Persistent user settings. Unknown / missing fields fall back to defaults.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -68,9 +23,9 @@ pub struct Settings {
     pub reduce_motion: bool,
     /// Mirrors the floating controls to the left edge.
     pub left_handed: bool,
-    pub name_lang: NameLang,
-    /// Preferred description language(s) for the structure card.
-    pub desc_lang: DescLang,
+    /// Language of the whole app (`name_lang` up to 0.4).
+    #[serde(alias = "name_lang")]
+    pub lang: Lang,
     /// Which of the two bodies is shown.
     pub body: Body,
     /// Level of detail override (0 = full, 1 = light); `None` = automatic
@@ -96,8 +51,7 @@ impl Default for Settings {
             text_scale: 1.0,
             reduce_motion: false,
             left_handed: false,
-            name_lang: NameLang::It,
-            desc_lang: DescLang::It,
+            lang: Lang::It,
             body: Body::Male,
             lod: None,
             realistic: None,
@@ -270,8 +224,7 @@ mod tests {
                 text_scale: 1.5,
                 reduce_motion: true,
                 left_handed: true,
-                name_lang: NameLang::La,
-                desc_lang: DescLang::Both,
+                lang: Lang::En,
                 body: Body::Female,
                 lod: Some(1),
                 realistic: Some(false),
@@ -306,10 +259,11 @@ mod tests {
         assert_eq!(p.settings.lod, Some(1));
         assert_eq!(p.settings.theme, ThemePref::System);
         assert!(p.favorites.is_empty());
-        // Settings saved by 0.3, before the description language.
-        let old = Persisted::from_json(r#"{"settings":{"name_lang":"la"}}"#).unwrap();
-        assert_eq!(old.settings.name_lang, NameLang::La);
-        assert_eq!(old.settings.desc_lang, DescLang::It);
+        // Up to 0.4 names and descriptions had a language each.
+        let old = |json| Persisted::from_json(json).unwrap().settings.lang;
+        assert_eq!(old(r#"{"settings":{"name_lang":"la"}}"#), Lang::It);
+        let en = r#"{"settings":{"name_lang":"en","desc_lang":"both"}}"#;
+        assert_eq!(old(en), Lang::En);
         assert!(Persisted::from_json("not json").is_none());
     }
 

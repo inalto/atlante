@@ -4,9 +4,9 @@ Atlante è un atlante 3D di **anatomia umana, muscoli e cinesiologia**, scritto 
 Windows, Linux, macOS, Android e iOS. È un progetto originale che usa **solo dati con licenza aperta**:
 si può ruotare e ingrandire il corpo, selezionare le strutture, isolarle o sfumarle, togliere
 gli strati uno alla volta e vedere i movimenti articolari con i ruoli di agonisti, sinergisti e antagonisti.
-L'interfaccia è in italiano e si adatta a telefono, tablet e desktop.
+L'interfaccia è in italiano o in inglese, sempre con il nome latino accanto, e si adatta a telefono, tablet e desktop.
 
-Stato: **versione 0.4.1, in sviluppo**. Aggiunge un installer per Windows alla 0.4.0, le cui novità principali sono le descrizioni per tutte le strutture, i nomi in inglese, le zone della prostata e le ossa dell'anca del corpo femminile (provvisorio, vedi Limiti noti). Tutte le schermate (Esplora, Cerca, Sfoglia, Studio con preferiti e quiz,
+Stato: **versione 0.5.0, in sviluppo**. Una sola lingua per tutta l'applicazione (italiano o inglese) con il nome latino sempre visibile, copia di nome e descrizione negli appunti, pagina per segnalazioni e correzioni, vasi linfatici superficiali riportati sotto la pelle. Il corpo femminile è provvisorio (vedi Limiti noti). Tutte le schermate (Esplora, Cerca, Sfoglia, Studio con preferiti e quiz,
 Altro con impostazioni, glossario e crediti) funzionano su desktop; le piattaforme mobili non sono ancora
 state compilate (vedi la tabella di verifica).
 
@@ -202,7 +202,7 @@ Comandi dello script (`nome[:argomento]`): `select`, `open`, `hover`, `focus`, `
 `isolate`, `hide`, `ghost`, `showall`, `undo`, `attachments:on|off`, `peel`, `unpeel`, `layer:<n>`, `system:<nome>:on|off`,
 `movement:<articolazione>/<movimento>`, `movement:off`, `sheet:peek|half|full`, `panel:open|closed`, `layers:open|closed`,
 `screen:<nome>`, `search:<testo>`, `tab:<nome>`, `fav`, `menu`, `back`, `wait:<frame>`, `theme`, `textscale`,
-`lang:it|la|en`, `desclang:it|en|both` (`it+en` come sinonimo di `both`), `body:m|f`,
+`lang:it|en`, `body:m|f`,
 `lefthanded`, `reducemotion`, `add:<chiave>`, `zoom:<x>`, `orbit:<destra>,<su>`. Per `select`, `open` e `hover` si può
 aggiungere il lato alla chiave (`hip bone|l` o `|r`). In caso di errore il processo termina con codice diverso da zero.
 `--loading` cattura la schermata di caricamento a circa il 40 %. Ganci per i test visivi (variabili d'ambiente,
@@ -228,18 +228,40 @@ Le texture in `assets/textures/` sono disegnate da zero da uno script e incorpor
 python tools/make_textures.py [--only bone]
 ```
 
-### Lingua dei nomi e delle descrizioni
+### Lingua
 
-In `Altro › Impostazioni` si scelgono separatamente la lingua dei nomi (*Italiano*, *Latino*, *English*) e quella delle
-descrizioni (*Italiano*, *English*, *IT + EN*). Menu, pulsanti e schede dei muscoli restano in italiano.
+`Altro › Impostazioni › Lingua` vale per tutta l'applicazione: menu, pulsanti, nomi, schede dei muscoli, movimenti, glossario,
+quiz e descrizioni, in *Italiano* o *English*. Il nome latino compare sotto quello della lingua scelta.
 
-* I nomi scelti valgono per scheda, Cerca, Sfoglia, Preferiti, movimenti e quiz. Chi non ha il nome latino mostra l'italiano.
 * Se una descrizione manca nella lingua scelta compare nell'altra, e il titolo lo dice. Ogni testo ha la propria riga «Fonte».
+* Frasi dell'interfaccia: in italiano nel codice, dentro `t("…")` o `tf("…", …)`; l'inglese è in
+  `crates/atlante-app/lang/en/*.json`. Un test fallisce se una frase non ha la traduzione.
+* Testi clinici (schede, articolazioni, movimenti, glossario): italiano in `data/curated/*.json`, inglese in
+  `data/curated/english/*.json`, con la frase italiana come chiave. Chi cambia una frase italiana deve cambiare anche la chiave.
+* Nomi latini aggiunti dal progetto: `data/curated/corrections/zz_latino.json`; ogni regola dice se il termine è ufficiale
+  (TA2 o TA98) o solo descrittivo.
 * Il packer parte dalle definizioni inglesi di Z-Anatomy e applica, nell'ordine, `descriptions.json` (111 note),
   `descriptions_it_wiki.json` (100) e `descriptions_bilingual.json` (509). Una nota riempie solo le lingue senza testo; con
   `replace` sostituisce quelli esistenti. Con `body` vale per un solo corpo.
 
+### Copia e segnalazioni
+
+Nella scheda di ogni struttura «Copia nome e descrizione» mette negli appunti nome, nome latino, dati del muscolo, descrizione e
+fonte. «Segnala un errore» apre nel browser una nuova segnalazione su <https://github.com/inalto/atlante/issues>, già compilata
+con struttura, corpo e versione; l'app non invia nulla da sola. La stessa pagina si raggiunge da
+`Altro › Impostazioni › Segnalazioni e correzioni`.
+
 ## Stato della verifica
+
+**2 gennaio 2027, versione 0.5.0** (Windows 11 x86_64): pack con 4463 strutture, 52,1 MB, 0 problemi di validazione; 229 test
+superati, 0 falliti; `clippy` senza avvisi.
+
+* **Vasi linfatici superficiali degli arti**: uscivano dalla pelle fino a 12,5 mm (gamba) e 7,8 mm (braccio). Ora 221
+  strutture linfatiche su 222 sono tutte sotto la pelle nei due corpi; in quella dell'arto inferiore destro lo 0,6 % dei punti
+  sporge al massimo di 0,2 mm. In cambio, dove la pelle quasi tocca l'osso, sfiorano la tibia fino a circa 2 mm.
+* **Inglese**: 2024 testi clinici su 2024 tradotti e riletti con un controllo automatico indipendente, **non da un anatomista
+  né da un madrelingua**. Nessuna struttura è più senza nome latino: degli 82 nomi aggiunti 29 sono ufficiali, 53 descrittivi.
+* **Non provati** a mano il tasto di copia e l'apertura del browser; il testo copiato e l'indirizzo sono coperti dai test.
 
 **1 gennaio 2027, versione 0.4.1** (Windows 11 x86_64): stessi dati della 0.4.0; 220 test superati, 0 falliti; `clippy`
 senza avvisi. Installer provato in modalità silenziosa: installazione, aggiornamento da una versione precedente, rifiuto con
@@ -336,7 +358,10 @@ Limiti noti:
   superiore e arcata pubica sono quasi quelle maschili. Muscoli, legamenti e zone di inserzione restano quelli comuni, quindi
   alcuni muscoli toccano di più l'ala iliaca; selezionando il medio gluteo di lato, l'osso si sfuma da solo.
 * **Lingua delle descrizioni**: 1619 strutture hanno il testo in italiano e in inglese, 1586 solo in italiano, 1258 solo in
-  inglese. A 164 strutture manca il nome latino.
+  inglese: queste compaiono nell'altra lingua, con un avviso nel titolo.
+* **Strutture fuori dalla pelle**: il nervo trasverso del collo (fino a 7 mm), il grande auricolare (5 mm) e l'arteria discendente
+  del ginocchio (8 mm) affiorano in parte.
+* **Classificazione di alcune parti del cervello**:
   Alcuni giri e solchi della corteccia cerebrale, lobuli cerebellari e radici o canali nervosi e liquorali precedentemente senza
   descrizione appartengono al sistema `Nervi` perché nel ramo di gerarchia dell'atlante ereditano il sistema di
   *Cervello*/*Cervelletto*/*Tronco encefalico*: le loro descrizioni ne descrivono correttamente la natura anatomica

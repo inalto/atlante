@@ -144,7 +144,7 @@ dependencies = [
 
 [[package]]
 name = "atlante-app"
-version = "0.4.1"
+version = "0.5.0"
 dependencies = [
  "atlante-core",
  "atlante-render",
@@ -166,7 +166,7 @@ dependencies = [
 
 [[package]]
 name = "atlante-core"
-version = "0.4.1"
+version = "0.5.0"
 dependencies = [
  "glam 0.34.3",
  "lz4_flex",
@@ -177,7 +177,7 @@ dependencies = [
 
 [[package]]
 name = "atlante-pack"
-version = "0.4.1"
+version = "0.5.0"
 dependencies = [
  "anyhow",
  "atlante-core",
@@ -189,7 +189,7 @@ dependencies = [
 
 [[package]]
 name = "atlante-render"
-version = "0.4.1"
+version = "0.5.0"
 dependencies = [
  "atlante-core",
  "bytemuck",

@@ -9,6 +9,7 @@
 //! tests and the screenshot mode never do.
 
 use crate::actions::Action;
+use crate::i18n::{t, tf};
 use crate::layout::{self, ShellLayout};
 use crate::state::AppState;
 use crate::theme::{self, space, TextSize};
@@ -211,11 +212,11 @@ fn download_button(ui: &mut egui::Ui, url: &str, width: Option<f32>) {
     let b = widgets::action_button(
         ui,
         icon::DOWNLOAD_SIMPLE,
-        "Scarica",
+        t("Scarica"),
         ButtonKind::Filled,
         width,
     );
-    if b.on_hover_text("Apre la pagina della release nel browser")
+    if b.on_hover_text(t("Apre la pagina della release nel browser"))
         .clicked()
     {
         ui.ctx().open_url(egui::OpenUrl::new_tab(url));
@@ -244,7 +245,7 @@ pub fn overlay(ctx: &egui::Context, app: &mut AppState, lay: &ShellLayout) {
                 let tk = theme::tokens(ui.ctx());
                 ui.add(
                     Label::new(
-                        RichText::new(format!("È disponibile Atlante {}", r.version))
+                        RichText::new(tf("È disponibile Atlante {}", &[&r.version]))
                             .font(tk.title_font(TextSize::Headline))
                             .color(tk.pal.text),
                     )
@@ -252,15 +253,15 @@ pub fn overlay(ctx: &egui::Context, app: &mut AppState, lay: &ShellLayout) {
                 );
                 widgets::caption(
                     ui,
-                    &format!(
+                    &tf(
                         "Stai usando la versione {}. Il download si apre nel browser.",
-                        Version::current()
+                        &[&Version::current()],
                     ),
                 );
                 ui.add_space(space::S);
                 widgets::wrap_row(ui, |ui| {
                     download_button(ui, &r.url, None);
-                    if widgets::action_button(ui, "", "Più tardi", ButtonKind::Ghost, None)
+                    if widgets::action_button(ui, "", t("Più tardi"), ButtonKind::Ghost, None)
                         .clicked()
                     {
                         app.updates.later = true;
@@ -268,7 +269,7 @@ pub fn overlay(ctx: &egui::Context, app: &mut AppState, lay: &ShellLayout) {
                     if widgets::action_button(
                         ui,
                         "",
-                        "Salta questa versione",
+                        t("Salta questa versione"),
                         ButtonKind::Ghost,
                         None,
                     )
@@ -284,16 +285,16 @@ pub fn overlay(ctx: &egui::Context, app: &mut AppState, lay: &ShellLayout) {
 /// What the last check found, in words.
 pub fn status_text(s: &Status) -> String {
     match s {
-        Status::Idle => "Non ancora controllato in questa sessione.".into(),
-        Status::Checking => "Controllo in corso…".into(),
-        Status::UpToDate => "Hai la versione più recente.".into(),
-        Status::Available(r) => format!("È disponibile la versione {}.", r.version),
+        Status::Idle => t("Non ancora controllato in questa sessione.").into(),
+        Status::Checking => t("Controllo in corso…").into(),
+        Status::UpToDate => t("Hai la versione più recente.").into(),
+        Status::Available(r) => tf("È disponibile la versione {}.", &[&r.version]),
         Status::Failed(Failure::Network) => {
-            "Controllo non riuscito: verifica la connessione e riprova.".into()
+            t("Controllo non riuscito: verifica la connessione e riprova.").into()
         }
-        Status::Failed(Failure::NoRelease) => "Non risultano versioni pubblicate.".into(),
+        Status::Failed(Failure::NoRelease) => t("Non risultano versioni pubblicate.").into(),
         Status::Failed(Failure::Answer) => {
-            "Controllo non riuscito: risposta non riconosciuta.".into()
+            t("Controllo non riuscito: risposta non riconosciuta.").into()
         }
     }
 }
@@ -303,8 +304,10 @@ pub fn settings_card(ui: &mut egui::Ui, app: &mut AppState) {
     let mut on = app.settings.check_updates;
     if widgets::switch_row(
         ui,
-        "Cerca aggiornamenti all'avvio",
-        Some("Chiede a GitHub qual è l'ultima versione pubblicata. Non invia dati personali."),
+        t("Cerca aggiornamenti all'avvio"),
+        Some(t(
+            "Chiede a GitHub qual è l'ultima versione pubblicata. Non invia dati personali.",
+        )),
         &mut on,
     ) {
         app.apply(Action::SetCheckUpdates(on));
@@ -319,7 +322,7 @@ pub fn settings_card(ui: &mut egui::Ui, app: &mut AppState) {
     let again = widgets::action_button(
         ui,
         icon::ARROWS_CLOCKWISE,
-        "Controlla ora",
+        t("Controlla ora"),
         ButtonKind::Ghost,
         Some(ui.available_width()),
     );

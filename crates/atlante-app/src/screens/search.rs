@@ -11,8 +11,8 @@
 //! effects on the app go through `Action`s.
 
 use crate::actions::Action;
+use crate::i18n::{t, tf, Lang};
 use crate::screens::{host, HostKind};
-use crate::settings::NameLang;
 use crate::state::{AppState, Screen};
 use crate::theme::{self, radius, space, TextSize, Tokens, Weight};
 use crate::widgets::{self, ButtonKind};
@@ -78,7 +78,7 @@ struct CacheKey {
     query: String,
     filter: Option<System>,
     expanded: Option<usize>,
-    name_lang: NameLang,
+    lang: Lang,
 }
 
 #[derive(Default)]
@@ -141,27 +141,26 @@ fn structure_row(
     let c = &app.content;
     let s = c.structure(id)?;
     let (title, sub) = app.plain_names(s);
-    let sub_latin = app.settings.name_lang != NameLang::La;
-    let mut parts: Vec<String> = vec![s.system.name_it().to_owned()];
+    let mut parts: Vec<String> = vec![t(s.system.name_it()).to_owned()];
     if let Some(r) = s.region.as_deref().filter(|r| !r.is_empty()) {
-        parts.push(capitalize(r));
+        parts.push(t(&capitalize(r)).to_owned());
     }
     let siblings = c.structures_by_key(&s.key);
     let has_l = siblings.iter().any(|x| x.side == Side::Left);
     let has_r = siblings.iter().any(|x| x.side == Side::Right);
     if has_l && has_r {
-        parts.push("Destra e sinistra".into());
+        parts.push(t("Destra e sinistra").into());
     } else if s.side != Side::None {
-        parts.push(capitalize(s.side.label_it()));
+        parts.push(capitalize(t(s.side.label_it())));
     }
     if let Some((f, label)) = field {
         let explains = match f {
             MatchField::NameEn | MatchField::Group => true,
-            MatchField::NameIt => app.settings.name_lang == NameLang::En,
+            MatchField::NameIt => app.settings.lang == Lang::En,
             _ => false,
         };
         if explains && !label.is_empty() {
-            parts.push(format!("«{label}»"));
+            parts.push(tf("«{}»", &[&label]));
         }
     }
     Some(Row {
@@ -169,7 +168,7 @@ fn structure_row(
         system: Some(s.system),
         title,
         sub,
-        sub_latin,
+        sub_latin: true,
         meta: widgets::meta_join(&parts),
         indent: false,
     })
@@ -180,7 +179,7 @@ fn movement_row(app: &AppState, joint: usize, movement: usize, indent: bool) -> 
     let m = j.movements.get(movement)?;
     let mut meta = Vec::new();
     if !m.plane_it.is_empty() {
-        meta.push(format!("Piano {}", m.plane_it.to_lowercase()));
+        meta.push(tf("Piano {}", &[&m.plane_it.to_lowercase()]));
     }
     if !m.rom_it.is_empty() {
         meta.push(m.rom_it.clone());
@@ -208,9 +207,9 @@ fn joint_row(app: &AppState, joint: usize) -> Option<Row> {
         meta.push(capitalize(&j.type_it));
     }
     meta.push(match n {
-        0 => "Nessun movimento".to_owned(),
-        1 => "1 movimento".to_owned(),
-        n => format!("{n} movimenti"),
+        0 => t("Nessun movimento").to_owned(),
+        1 => t("1 movimento").to_owned(),
+        n => tf("{} movimenti", &[&n]),
     });
     Some(Row {
         kind: Kind::Joint(joint),
@@ -324,7 +323,7 @@ fn build_starters(app: &AppState) -> Vec<Row> {
     for term in STARTERS {
         let Some(h) = app
             .search
-            .search(term, 6)
+            .search(t(term), 6)
             .into_iter()
             .find(|h| !matches!(h.target, SearchTarget::Joint(_)))
         else {
@@ -506,7 +505,7 @@ fn query_row(ui: &mut egui::Ui, tk: &Tokens, text: &str) -> egui::Response {
         tk.icon_font(16.0),
         tk.pal.text3,
     );
-    resp.on_hover_text("Usa questa ricerca")
+    resp.on_hover_text(t("Usa questa ricerca"))
         .on_hover_cursor(egui::CursorIcon::PointingHand)
 }
 
@@ -559,7 +558,7 @@ fn search_field(
             let resp = ui.add(
                 egui::TextEdit::singleline(&mut app.ui.search_query)
                     .id(id)
-                    .hint_text("Cerca muscoli, ossa, movimenti…")
+                    .hint_text(t("Cerca muscoli, ossa, movimenti…"))
                     .font(tk.font(
                         if host(ui.ctx()).width < 340.0 {
                             TextSize::Body
@@ -579,8 +578,14 @@ fn search_field(
                 resp.request_focus();
             }
             if !app.ui.search_query.is_empty()
-                && widgets::icon_button(ui, icon::X, "Cancella ricerca", ButtonKind::Ghost, false)
-                    .clicked()
+                && widgets::icon_button(
+                    ui,
+                    icon::X,
+                    t("Cancella ricerca"),
+                    ButtonKind::Ghost,
+                    false,
+                )
+                .clicked()
             {
                 app.ui.search_query.clear();
                 resp.request_focus();
@@ -606,14 +611,14 @@ fn run(ui: &mut egui::Ui, app: &mut AppState, st: &mut SearchState) {
     let opening = app.time - st.last_time > REOPEN_GAP;
     st.last_time = app.time;
 
-    widgets::screen_title(ui, "Cerca");
+    widgets::screen_title(ui, t("Cerca"));
 
     // Results are rebuilt only when their inputs change.
     let key = CacheKey {
         query: app.ui.search_query.trim().to_owned(),
         filter: st.filter,
         expanded: st.expanded_joint,
-        name_lang: app.settings.name_lang,
+        lang: app.settings.lang,
     };
     if st.key.as_ref() != Some(&key) {
         let query_changed = st
@@ -668,12 +673,12 @@ fn run(ui: &mut egui::Ui, app: &mut AppState, st: &mut SearchState) {
     // System filter chips.
     ui.add_space(space::S);
     let mut chips = |ui: &mut egui::Ui| {
-        if widgets::chip(ui, "Tutto", None, None, st.filter.is_none()).clicked() {
+        if widgets::chip(ui, t("Tutto"), None, None, st.filter.is_none()).clicked() {
             st.filter = None;
         }
         for sys in System::ALL {
             let on = st.filter == Some(sys);
-            if widgets::chip(ui, sys.name_it(), Some(tk.system_color(sys)), None, on).clicked() {
+            if widgets::chip(ui, t(sys.name_it()), Some(tk.system_color(sys)), None, on).clicked() {
                 st.filter = if on { None } else { Some(sys) };
             }
         }
@@ -716,7 +721,7 @@ fn run(ui: &mut egui::Ui, app: &mut AppState, st: &mut SearchState) {
             } else {
                 let mut idx = 0usize;
                 for g in &st.groups {
-                    group_header(ui, &tk, g.title, g.rows.len() + g.more);
+                    group_header(ui, &tk, t(g.title), g.rows.len() + g.more);
                     for row in &g.rows {
                         let hl = show_highlight && idx == highlight;
                         let resp = result_row(ui, &tk, row, hl);
@@ -731,13 +736,16 @@ fn run(ui: &mut egui::Ui, app: &mut AppState, st: &mut SearchState) {
                     }
                     if g.more > 0 {
                         ui.add_space(space::XS);
-                        widgets::caption(
-                            ui,
-                            &format!(
+                        let more = if g.more == 1 {
+                            t("Un altro risultato: scrivi di più per restringere la ricerca.")
+                                .to_owned()
+                        } else {
+                            tf(
                                 "Altri {} risultati: scrivi di più per restringere la ricerca.",
-                                g.more
-                            ),
-                        );
+                                &[&g.more],
+                            )
+                        };
+                        widgets::caption(ui, &more);
                     }
                 }
                 other_body_hint(ui, app, st, &query);
@@ -771,15 +779,15 @@ fn other_body_hint(ui: &mut egui::Ui, app: &mut AppState, st: &mut SearchState, 
     }
     let other = app.settings.body.other();
     ui.add_space(space::M);
-    widgets::caption(
-        ui,
-        &format!(
-            "Altri {n} risultati nel corpo {}.",
-            other.name_it().to_lowercase()
-        ),
-    );
+    let body = t(other.name_it()).to_lowercase();
+    let more = if n == 1 {
+        tf("Un altro risultato nel corpo {}.", &[&body])
+    } else {
+        tf("Altri {} risultati nel corpo {}.", &[&n, &body])
+    };
+    widgets::caption(ui, &more);
     ui.add_space(space::S);
-    let label = format!("Passa al corpo {}", other.name_it().to_lowercase());
+    let label = tf("Passa al corpo {}", &[&body]);
     if widgets::action_button(ui, "", &label, widgets::ButtonKind::Tonal, None).clicked() {
         app.queue(crate::actions::Action::SetBody(other));
     }
@@ -791,20 +799,20 @@ fn no_results(ui: &mut egui::Ui, st: &mut SearchState, query: &str) {
         widgets::empty_state(
             ui,
             icon::MAGNIFYING_GLASS_MINUS,
-            "Nessuna struttura",
-            "Prova con un altro sistema.",
+            t("Nessuna struttura"),
+            t("Prova con un altro sistema."),
         );
         return;
     }
     widgets::empty_state(
         ui,
         icon::MAGNIFYING_GLASS_MINUS,
-        &format!("Nessun risultato per «{query}»."),
-        "Prova con il nome latino.",
+        &tf("Nessun risultato per «{}».", &[&query]),
+        t("Prova con il nome latino."),
     );
     if st.filter.is_some() {
         ui.vertical_centered(|ui| {
-            if widgets::action_button(ui, icon::X, "Togli il filtro", ButtonKind::Tonal, None)
+            if widgets::action_button(ui, icon::X, t("Togli il filtro"), ButtonKind::Tonal, None)
                 .clicked()
             {
                 st.filter = None;
@@ -824,12 +832,12 @@ fn empty_query_view(
         ui.add_space(space::S);
         ui.horizontal(|ui| {
             ui.label(
-                RichText::new("Ricerche recenti")
+                RichText::new(t("Ricerche recenti"))
                     .font(tk.font(TextSize::Caption, Weight::SemiBold))
                     .color(tk.pal.text3),
             );
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                if widgets::action_button(ui, icon::TRASH, "Cancella", ButtonKind::Ghost, None)
+                if widgets::action_button(ui, icon::TRASH, t("Cancella"), ButtonKind::Ghost, None)
                     .clicked()
                 {
                     st.recent.clear();
@@ -842,7 +850,7 @@ fn empty_query_view(
             }
         }
     }
-    widgets::section_header(ui, "Per cominciare");
+    widgets::section_header(ui, t("Per cominciare"));
     ui.add_space(space::XS);
     if let Some(rows) = &st.starters {
         for row in rows {
@@ -852,7 +860,7 @@ fn empty_query_view(
         }
     }
     ui.add_space(space::L);
-    widgets::caption(ui, "Scrivi il nome italiano, latino o inglese di una struttura, di un movimento o di un’articolazione.");
+    widgets::caption(ui, t("Scrivi il nome italiano, latino o inglese di una struttura, di un movimento o di un’articolazione."));
     ui.add_space(space::L);
 }
 
@@ -891,5 +899,65 @@ fn open_row(app: &mut AppState, st: &mut SearchState, row: &Row, kind: HostKind)
                 Some(j)
             };
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::i18n;
+
+    /// Every starting point finds its structure or movement in both languages.
+    #[test]
+    fn starters_find_something_in_both_languages() {
+        let path =
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../assets/atlante.pack");
+        let Some(mut c) = atlante_core::Pack::read_file(&path)
+            .ok()
+            .and_then(|p| p.content().ok())
+        else {
+            return; // no pack built
+        };
+        let wanted = [
+            "biceps brachii",
+            "deltoid",
+            "femur",
+            "gluteus maximus",
+            "heart",
+            "elbow_flexion",
+        ];
+        for lang in Lang::ALL {
+            i18n::set(lang);
+            if lang == Lang::En {
+                // The names of the movement, also in a pack without English.
+                for (it, en) in [
+                    ("Flessione", "Flexion"),
+                    (
+                        "Gomito (articolazioni omero-ulnare e omero-radiale)",
+                        "Elbow (humero-ulnar and humeroradial joints)",
+                    ),
+                ] {
+                    c.english.entry(it.into()).or_insert_with(|| en.into());
+                }
+                c = c.in_english();
+            }
+            let index = atlante_core::SearchIndex::build(&c);
+            for (term, want) in STARTERS.into_iter().zip(wanted) {
+                let hits = index.search(t(term), 6);
+                let hit = hits
+                    .iter()
+                    .find(|h| !matches!(h.target, SearchTarget::Joint(_)))
+                    .unwrap_or_else(|| panic!("{}: no hit", t(term)));
+                let found = match hit.target {
+                    SearchTarget::Structure(id) => c.structure(id).unwrap().key.to_lowercase(),
+                    SearchTarget::Movement { joint, movement } => {
+                        c.joints[joint].movements[movement].id.clone()
+                    }
+                    SearchTarget::Joint(_) => unreachable!(),
+                };
+                assert!(found.starts_with(want), "{}: {found}", t(term));
+            }
+        }
+        i18n::set(Lang::It);
     }
 }

@@ -26,7 +26,7 @@
 //! removed once the script language gets quiz actions.
 
 use crate::actions::Action;
-use crate::settings::NameLang;
+use crate::i18n::{t, tf, Lang};
 use crate::state::{AppState, Screen, SheetDetent, StudyTab};
 use crate::theme::{self, space, TextSize, Tokens, Weight};
 use crate::widgets::{self, ButtonKind, RowSpec};
@@ -43,7 +43,7 @@ use std::collections::HashSet;
 /// Question generation, option selection and scoring. No UI, no egui, no
 /// global state: everything is a function of its arguments.
 pub mod logic {
-    use crate::settings::NameLang;
+    use crate::i18n::Lang;
     use atlante_core::{Content, Side, StructureId, System};
     use std::collections::{HashMap, HashSet};
 
@@ -227,7 +227,7 @@ pub mod logic {
     pub struct Label {
         pub it: String,
         pub la: String,
-        /// Empty for what only exists in Italian (the actions).
+        /// Empty for the actions, whose `it` already follows the content.
         pub en: String,
     }
 
@@ -246,10 +246,9 @@ pub mod logic {
         }
 
         /// The name in `lang`, or the Italian one when it has none.
-        pub fn text(&self, lang: NameLang) -> &str {
+        pub fn text(&self, lang: Lang) -> &str {
             match lang {
-                NameLang::La if !self.la.is_empty() => &self.la,
-                NameLang::En if !self.en.is_empty() => &self.en,
+                Lang::En if !self.en.is_empty() => &self.en,
                 _ => &self.it,
             }
         }
@@ -1641,13 +1640,13 @@ fn level_setting(l: Level) -> u8 {
 }
 
 fn header(ui: &mut Ui, app: &mut AppState) {
-    widgets::screen_title(ui, "Studio");
+    widgets::screen_title(ui, t("Studio"));
     let tabs = [StudyTab::Preferiti, StudyTab::Quiz];
     let mut i = tabs
         .iter()
         .position(|t| *t == app.ui.study_tab)
         .unwrap_or(0);
-    if widgets::segmented(ui, &mut i, &["Preferiti", "Quiz"]) {
+    if widgets::segmented(ui, &mut i, &[t("Preferiti"), t("Quiz")]) {
         app.ui.study_tab = tabs[i];
     }
     ui.add_space(space::S);
@@ -1677,14 +1676,14 @@ fn favourites(ui: &mut Ui, app: &mut AppState, st: &mut Study) {
                 widgets::empty_state(
                     ui,
                     icon::STAR,
-                    "Non hai ancora preferiti.",
-                    "Apri la scheda di una struttura e tocca la stella per tenerla qui, a portata di mano.",
+                    t("Non hai ancora preferiti."),
+                    t("Apri la scheda di una struttura e tocca la stella per tenerla qui, a portata di mano."),
                 );
                 ui.vertical_centered(|ui| {
                     if widgets::action_button(
                         ui,
                         icon::PERSON_SIMPLE,
-                        "Vai a Esplora",
+                        t("Vai a Esplora"),
                         ButtonKind::Tonal,
                         None,
                     )
@@ -1698,9 +1697,9 @@ fn favourites(ui: &mut Ui, app: &mut AppState, st: &mut Study) {
             widgets::section_header(
                 ui,
                 &if ids.len() == 1 {
-                    "1 preferito".to_string()
+                    t("1 preferito").to_owned()
                 } else {
-                    format!("{} preferiti", ids.len())
+                    tf("{} preferiti", &[&ids.len()])
                 },
             );
             let btn = widgets::target(ui);
@@ -1709,10 +1708,6 @@ fn favourites(ui: &mut Ui, app: &mut AppState, st: &mut Study) {
                     continue;
                 };
                 let (primary, secondary) = app.names(&s);
-                let latin = matches!(
-                    app.settings.name_lang,
-                    crate::settings::NameLang::It | crate::settings::NameLang::En
-                );
                 let dot = tk.system_color(s.system);
                 // The row is the standard list row (>= target height); the
                 // remove button is laid over its right end, centred on it, so
@@ -1737,7 +1732,7 @@ fn favourites(ui: &mut Ui, app: &mut AppState, st: &mut Study) {
                                         icon_color: None,
                                         title: &primary,
                                         subtitle: (!secondary.is_empty()).then_some(secondary.as_str()),
-                                        subtitle_latin: latin,
+                                        subtitle_latin: true,
                                         trailing: None,
                                         selected: app.selection.contains(&id),
                                     },
@@ -1756,7 +1751,7 @@ fn favourites(ui: &mut Ui, app: &mut AppState, st: &mut Study) {
                         ui,
                         btn_rect,
                         icon::TRASH,
-                        "Rimuovi dai preferiti",
+                        t("Rimuovi dai preferiti"),
                         ButtonKind::Ghost,
                         false,
                     )
@@ -1803,12 +1798,12 @@ fn undo_bar(ui: &mut Ui, app: &mut AppState, st: &mut Study, tk: &Tokens) {
         .inner_margin(egui::Margin::same(space::M as i8))
         .show(ui, |ui| {
             ui.set_width(ui.available_width());
-            widgets::body_text(ui, &format!("«{name}» rimosso dai preferiti."));
+            widgets::body_text(ui, &tf("«{}» rimosso dai preferiti.", &[&name]));
             ui.add_space(space::XS);
             if widgets::action_button(
                 ui,
                 icon::ARROW_COUNTER_CLOCKWISE,
-                "Annulla",
+                t("Annulla"),
                 ButtonKind::Tonal,
                 None,
             )
@@ -1871,7 +1866,9 @@ fn kind_hint(k: QuizKind) -> &'static str {
 fn start_card(ui: &mut Ui, app: &mut AppState, st: &mut Study, tk: &Tokens) {
     let content = app.content.clone();
     let level = st.level;
-    let regions = logic::regions(pool(st, app), level);
+    let mut regions = logic::regions(pool(st, app), level);
+    // Alphabetical as shown.
+    regions.sort_by(|a, b| t(&a.0).cmp(t(&b.0)));
     // The filter may name a region of another pack, or one the level hides.
     if st
         .region
@@ -1880,16 +1877,16 @@ fn start_card(ui: &mut Ui, app: &mut AppState, st: &mut Study, tk: &Tokens) {
     {
         st.region = None;
     }
-    widgets::section_header(ui, "Livello");
+    widgets::section_header(ui, t("Livello"));
     let mut li = Level::ALL.iter().position(|l| *l == st.level).unwrap_or(0);
-    let level_labels: Vec<&str> = Level::ALL.iter().map(|l| l.label()).collect();
+    let level_labels: Vec<&str> = Level::ALL.iter().map(|l| t(l.label())).collect();
     if widgets::segmented(ui, &mut li, &level_labels) {
         st.level = Level::ALL[li];
     }
     ui.add_space(space::XS);
-    widgets::caption(ui, st.level.hint());
+    widgets::caption(ui, t(st.level.hint()));
 
-    widgets::section_header(ui, "Tipo di quiz");
+    widgets::section_header(ui, t("Tipo di quiz"));
     for k in QuizKind::ALL {
         let r = widgets::list_row(
             ui,
@@ -1901,8 +1898,8 @@ fn start_card(ui: &mut Ui, app: &mut AppState, st: &mut Study, tk: &Tokens) {
                 } else {
                     tk.pal.text2
                 }),
-                title: k.prompt(),
-                subtitle: Some(kind_hint(k)),
+                title: t(k.prompt()),
+                subtitle: Some(t(kind_hint(k))),
                 subtitle_latin: false,
                 trailing: (st.kind == k).then_some(icon::CHECK),
                 selected: st.kind == k,
@@ -1913,22 +1910,22 @@ fn start_card(ui: &mut Ui, app: &mut AppState, st: &mut Study, tk: &Tokens) {
         }
     }
 
-    widgets::section_header(ui, "Regione");
+    widgets::section_header(ui, t("Regione"));
     widgets::wrap_row(ui, |ui| {
-        if widgets::chip(ui, "Tutte", None, None, st.region.is_none()).clicked() {
+        if widgets::chip(ui, t("Tutte"), None, None, st.region.is_none()).clicked() {
             st.region = None;
         }
         for (name, _) in &regions {
             let on = st.region.as_deref() == Some(name.as_str());
-            if widgets::chip(ui, name, None, None, on).clicked() {
+            if widgets::chip(ui, t(name), None, None, on).clicked() {
                 st.region = if on { None } else { Some(name.clone()) };
             }
         }
     });
 
-    widgets::section_header(ui, "Numero di domande");
+    widgets::section_header(ui, t("Numero di domande"));
     let mut li = st.len_idx.min(LENGTHS.len() - 1);
-    let labels: Vec<String> = LENGTHS.iter().map(|n| format!("{n} domande")).collect();
+    let labels: Vec<String> = LENGTHS.iter().map(|n| tf("{} domande", &[n])).collect();
     let label_refs: Vec<&str> = labels.iter().map(String::as_str).collect();
     if widgets::segmented(ui, &mut li, &label_refs) {
         st.len_idx = li;
@@ -1942,14 +1939,20 @@ fn start_card(ui: &mut Ui, app: &mut AppState, st: &mut Study, tk: &Tokens) {
     ui.add_space(space::S);
     let n = avail.min(st.len());
     if avail == 0 {
-        widgets::caption(ui, "Nessuna domanda disponibile con questo filtro.");
+        widgets::caption(ui, t("Nessuna domanda disponibile con questo filtro."));
     } else if avail < st.len() {
         widgets::caption(
             ui,
-            &format!("Con questo filtro ci sono solo {avail} domande: le userò tutte."),
+            &tf(
+                "Con questo filtro ci sono solo {} domande: le userò tutte.",
+                &[&avail],
+            ),
         );
     } else {
-        widgets::caption(ui, &format!("{n} domande scelte tra {avail} disponibili."));
+        widgets::caption(
+            ui,
+            &tf("{} domande scelte tra {} disponibili.", &[&n, &avail]),
+        );
     }
     ui.add_space(space::M);
     ui.add_enabled_ui(avail > 0, |ui| {
@@ -1957,7 +1960,7 @@ fn start_card(ui: &mut Ui, app: &mut AppState, st: &mut Study, tk: &Tokens) {
         if widgets::action_button(
             ui,
             icon::PLAY,
-            "Inizia il quiz",
+            t("Inizia il quiz"),
             ButtonKind::Filled,
             Some(w),
         )
@@ -1971,7 +1974,7 @@ fn start_card(ui: &mut Ui, app: &mut AppState, st: &mut Study, tk: &Tokens) {
     ui.add_space(space::S);
     widgets::caption(
         ui,
-        "Sono ammessi solo i muscoli che hanno sia la scheda sia il modello 3D.",
+        t("Sono ammessi solo i muscoli che hanno sia la scheda sia il modello 3D."),
     );
 }
 
@@ -2011,7 +2014,7 @@ fn begin_run(app: &mut AppState, st: &mut Study, seed: u64) {
         questions.extend(more);
     }
     if questions.is_empty() {
-        app.toast("Nessuna domanda disponibile con questo filtro.");
+        app.toast(t("Nessuna domanda disponibile con questo filtro."));
         return;
     }
     st.seen.extend(questions.iter().map(|q| q.uid.clone()));
@@ -2097,6 +2100,14 @@ fn restore_scene_of(app: &mut AppState, run: &mut Run) {
     if let Some(cp) = run.saved_vis.take() {
         app.vis.restore(cp);
         app.touch_scene();
+    }
+}
+
+/// Ends a running quiz from outside this screen (change of language), with
+/// the scene as it was before it.
+pub(crate) fn end_quiz(app: &mut AppState) {
+    if let Some(mut r) = app.slots.get::<Study>().run.take() {
+        restore_scene_of(app, &mut r);
     }
 }
 
@@ -2239,7 +2250,7 @@ fn role_line(ui: &mut Ui, tk: &Tokens, role: Role, text: &str) {
         );
         ui.add(
             egui::Label::new(
-                egui::RichText::new(format!("{}: {text}", role.name_it()))
+                egui::RichText::new(format!("{}: {text}", t(role.name_it())))
                     .font(tk.font(TextSize::Body, Weight::Medium))
                     .color(tk.pal.text),
             )
@@ -2255,7 +2266,7 @@ fn draw_options(
     q: &logic::Question,
     selected: Option<usize>,
     verified: bool,
-    lang: NameLang,
+    lang: Lang,
 ) -> Option<usize> {
     let mut picked = None;
     ui.spacing_mut().item_spacing.y = 0.0;
@@ -2273,8 +2284,7 @@ fn draw_options(
         } else {
             OptState::Idle
         };
-        let is_latin = lang == NameLang::La && !o.la.is_empty();
-        if option_row(ui, tk, o.text(lang), is_latin, state, !verified).clicked() {
+        if option_row(ui, tk, o.text(lang), false, state, !verified).clicked() {
             picked = Some(i);
         }
         ui.add_space(space::S);
@@ -2283,7 +2293,7 @@ fn draw_options(
 }
 
 /// "Corretto" / "Non proprio: …" with the correct answer.
-fn feedback_card(ui: &mut Ui, tk: &Tokens, q: &logic::Question, ok: bool, lang: NameLang) {
+fn feedback_card(ui: &mut Ui, tk: &Tokens, q: &logic::Question, ok: bool, lang: Lang) {
     let (col, ic) = if ok {
         (tk.pal.success, icon::CHECK_CIRCLE)
     } else {
@@ -2309,11 +2319,11 @@ fn feedback_card(ui: &mut Ui, tk: &Tokens, q: &logic::Question, ok: bool, lang: 
                 );
                 ui.vertical(|ui| {
                     let head = if ok {
-                        "Corretto".to_owned()
+                        t("Corretto").to_owned()
                     } else if q.kind == QuizKind::Action {
-                        format!("Non proprio: l'azione principale è {answer}.")
+                        tf("Non proprio: l'azione principale è {}.", &[&answer])
                     } else {
-                        format!("Non proprio: la risposta giusta è {answer}.")
+                        tf("Non proprio: la risposta giusta è {}.", &[&answer])
                     };
                     ui.add(
                         egui::Label::new(
@@ -2323,9 +2333,14 @@ fn feedback_card(ui: &mut Ui, tk: &Tokens, q: &logic::Question, ok: bool, lang: 
                         )
                         .wrap(),
                     );
+                    // Empty for the actions, which are not structures.
+                    let latin = &q.answer().la;
+                    if !latin.is_empty() {
+                        widgets::latin_label(ui, latin, TextSize::Body);
+                    }
                     match q.kind {
                         QuizKind::Highlight => {
-                            widgets::caption(ui, "Il muscolo è selezionato nel modello 3D.");
+                            widgets::caption(ui, t("Il muscolo è selezionato nel modello 3D."));
                         }
                         QuizKind::Antagonist => {
                             if ok {
@@ -2341,7 +2356,7 @@ fn feedback_card(ui: &mut Ui, tk: &Tokens, q: &logic::Question, ok: bool, lang: 
 }
 
 fn question(ui: &mut Ui, app: &mut AppState, st: &mut Study, tk: &Tokens) {
-    let lang = app.settings.name_lang;
+    let lang = app.settings.lang;
     // The 3D scene of type (a) is set once per question.
     if let Some(run) = st.run.as_mut() {
         if run.kind == QuizKind::Highlight && run.scene_for != Some(run.index) {
@@ -2365,12 +2380,12 @@ fn question(ui: &mut Ui, app: &mut AppState, st: &mut Study, tk: &Tokens) {
     // ---- progress
     ui.horizontal(|ui| {
         ui.label(
-            egui::RichText::new(format!("Domanda {} di {}", idx + 1, total))
+            egui::RichText::new(tf("Domanda {} di {}", &[&(idx + 1), &total]))
                 .font(tk.font(TextSize::Body, Weight::SemiBold))
                 .color(tk.pal.text2),
         );
         ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-            if widgets::icon_button(ui, icon::X, "Esci dal quiz", ButtonKind::Ghost, false)
+            if widgets::icon_button(ui, icon::X, t("Esci dal quiz"), ButtonKind::Ghost, false)
                 .clicked()
             {
                 exit = true;
@@ -2390,7 +2405,7 @@ fn question(ui: &mut Ui, app: &mut AppState, st: &mut Study, tk: &Tokens) {
                     ui.set_width(w);
                     ui.add(
                         egui::Label::new(
-                            egui::RichText::new(q.kind.prompt())
+                            egui::RichText::new(t(q.kind.prompt()))
                                 .font(tk.font(TextSize::Title, Weight::SemiBold))
                                 .color(tk.pal.text),
                         )
@@ -2399,14 +2414,14 @@ fn question(ui: &mut Ui, app: &mut AppState, st: &mut Study, tk: &Tokens) {
                     if wide {
                         widgets::caption(
                             ui,
-                            "Il muscolo isolato sul modello è quello da riconoscere; il resto è attenuato.",
+                            t("Il muscolo isolato sul modello è quello da riconoscere; il resto è attenuato."),
                         );
                     }
                 });
                 if widgets::icon_button(
                     ui,
                     icon::CROSSHAIR,
-                    "Inquadra di nuovo il muscolo",
+                    t("Inquadra di nuovo il muscolo"),
                     ButtonKind::Tonal,
                     false,
                 )
@@ -2420,7 +2435,7 @@ fn question(ui: &mut Ui, app: &mut AppState, st: &mut Study, tk: &Tokens) {
             widgets::card(ui, |ui| {
                 ui.add(
                     egui::Label::new(
-                        egui::RichText::new(q.kind.prompt())
+                        egui::RichText::new(t(q.kind.prompt()))
                             .font(tk.font(TextSize::Title, Weight::SemiBold))
                             .color(tk.pal.text),
                     )
@@ -2436,13 +2451,13 @@ fn question(ui: &mut Ui, app: &mut AppState, st: &mut Study, tk: &Tokens) {
                         )
                         .wrap(),
                     );
-                    if lang != NameLang::La && !s.la.is_empty() {
+                    if !s.la.is_empty() {
                         widgets::latin_label(ui, &s.la, TextSize::BodyLarge);
                     }
                 }
                 if q.kind == QuizKind::Antagonist {
                     ui.add_space(space::S);
-                    widgets::caption(ui, &format!("Movimento: {}", q.movement));
+                    widgets::caption(ui, &tf("Movimento: {}", &[&q.movement]));
                     ui.add_space(space::XS);
                     for a in &q.agonists {
                         role_line(ui, tk, Role::Agonist, a.text(lang));
@@ -2463,9 +2478,9 @@ fn question(ui: &mut Ui, app: &mut AppState, st: &mut Study, tk: &Tokens) {
         ui.add_space(space::M);
         let w = ui.available_width();
         let label = if idx + 1 == total {
-            "Vedi il risultato"
+            t("Vedi il risultato")
         } else {
-            "Avanti"
+            t("Avanti")
         };
         if widgets::action_button(ui, icon::ARROW_RIGHT, label, ButtonKind::Filled, Some(w))
             .clicked()
@@ -2473,7 +2488,7 @@ fn question(ui: &mut Ui, app: &mut AppState, st: &mut Study, tk: &Tokens) {
             next = true;
         }
         ui.add_space(space::M);
-        widgets::section_header(ui, "Le risposte");
+        widgets::section_header(ui, t("Le risposte"));
     }
     if let Some(i) = draw_options(ui, tk, &q, run.selected, verified, lang) {
         run.selected = Some(i);
@@ -2482,7 +2497,7 @@ fn question(ui: &mut Ui, app: &mut AppState, st: &mut Study, tk: &Tokens) {
         ui.add_space(space::XS);
         ui.add_enabled_ui(run.selected.is_some(), |ui| {
             let w = ui.available_width();
-            if widgets::action_button(ui, icon::CHECK, "Verifica", ButtonKind::Filled, Some(w))
+            if widgets::action_button(ui, icon::CHECK, t("Verifica"), ButtonKind::Filled, Some(w))
                 .clicked()
             {
                 verify = true;
@@ -2517,7 +2532,7 @@ fn question(ui: &mut Ui, app: &mut AppState, st: &mut Study, tk: &Tokens) {
 }
 
 fn results(ui: &mut Ui, app: &mut AppState, st: &mut Study, tk: &Tokens) {
-    let lang = app.settings.name_lang;
+    let lang = app.settings.lang;
     let Some(run) = st.run.as_ref() else {
         return;
     };
@@ -2526,9 +2541,9 @@ fn results(ui: &mut Ui, app: &mut AppState, st: &mut Study, tk: &Tokens) {
     let pct = logic::percent(correct, total);
     let missed = logic::missed(&run.questions, &run.answers);
     let (headline, col) = match pct {
-        90.. => ("Ottimo lavoro!", tk.pal.success),
-        60..=89 => ("Buon risultato.", tk.pal.accent),
-        _ => ("Continua a esercitarti.", tk.pal.selection),
+        90.. => (t("Ottimo lavoro!"), tk.pal.success),
+        60..=89 => (t("Buon risultato."), tk.pal.accent),
+        _ => (t("Continua a esercitarti."), tk.pal.selection),
     };
     let mut retry = false;
     let mut fresh = false;
@@ -2551,20 +2566,26 @@ fn results(ui: &mut Ui, app: &mut AppState, st: &mut Study, tk: &Tokens) {
                     .font(tk.title_font(TextSize::Display))
                     .color(col),
             );
-            widgets::caption(ui, &format!("{pct}% di risposte corrette"));
+            widgets::caption(ui, &tf("{}% di risposte corrette", &[&pct]));
         });
         ui.add_space(space::M);
         progress_bar(ui, tk, correct as f32 / total.max(1) as f32);
         ui.add_space(space::M);
         let w = ui.available_width();
-        if widgets::action_button(ui, icon::REPEAT, "Riprova", ButtonKind::Filled, Some(w))
+        if widgets::action_button(ui, icon::REPEAT, t("Riprova"), ButtonKind::Filled, Some(w))
             .clicked()
         {
             retry = true;
         }
         ui.add_space(space::S);
-        if widgets::action_button(ui, icon::SPARKLE, "Nuovo quiz", ButtonKind::Ghost, Some(w))
-            .clicked()
+        if widgets::action_button(
+            ui,
+            icon::SPARKLE,
+            t("Nuovo quiz"),
+            ButtonKind::Ghost,
+            Some(w),
+        )
+        .clicked()
         {
             fresh = true;
         }
@@ -2572,9 +2593,9 @@ fn results(ui: &mut Ui, app: &mut AppState, st: &mut Study, tk: &Tokens) {
 
     if missed.is_empty() {
         ui.add_space(space::M);
-        widgets::caption(ui, "Nessun errore: tutte le risposte sono corrette.");
+        widgets::caption(ui, t("Nessun errore: tutte le risposte sono corrette."));
     } else {
-        widgets::section_header(ui, &format!("Da rivedere ({})", missed.len()));
+        widgets::section_header(ui, &tf("Da rivedere ({})", &[&missed.len()]));
         for &i in &missed {
             let q = &run.questions[i];
             let answer = q.answer().text(lang);
@@ -2587,14 +2608,26 @@ fn results(ui: &mut Ui, app: &mut AppState, st: &mut Study, tk: &Tokens) {
                     q.subject
                         .as_ref()
                         .map_or(String::new(), |s| s.text(lang).to_owned()),
-                    Some(format!("Azione: {answer}")),
+                    Some(tf("Azione: {}", &[&answer])),
                 ),
-                QuizKind::Antagonist => (format!("{} — antagonista: {answer}", q.movement), given),
+                QuizKind::Antagonist => {
+                    (tf("{} — antagonista: {}", &[&q.movement, &answer]), given)
+                }
             };
             let sub = match (q.kind, sub) {
-                (QuizKind::Action, s) => s,
-                (_, Some(g)) => Some(format!("Hai risposto: {g}")),
-                (_, None) => Some("Senza risposta".to_owned()),
+                (QuizKind::Action, s) => s.unwrap_or_default(),
+                (_, Some(g)) => tf("Hai risposto: {}", &[&g]),
+                (_, None) => t("Senza risposta").to_owned(),
+            };
+            // The Latin name of the muscle the row is about.
+            let latin = match q.kind {
+                QuizKind::Action => q.subject.as_ref().map_or("", |s| s.la.as_str()),
+                _ => q.answer().la.as_str(),
+            };
+            let sub = if latin.is_empty() {
+                sub
+            } else {
+                format!("{latin} · {sub}")
             };
             let r = widgets::list_row(
                 ui,
@@ -2603,7 +2636,7 @@ fn results(ui: &mut Ui, app: &mut AppState, st: &mut Study, tk: &Tokens) {
                     icon: Some(kind_icon(q.kind)),
                     icon_color: Some(tk.pal.danger),
                     title: &title,
-                    subtitle: sub.as_deref(),
+                    subtitle: Some(&sub),
                     subtitle_latin: false,
                     trailing: q.open.map(|_| icon::CARET_RIGHT),
                     selected: false,
@@ -2788,6 +2821,34 @@ mod quiz_scene_tests {
         // The first Undo now undoes the user's own Isola.
         a.apply(Action::Undo);
         assert_eq!(vis_of(&a), initial);
+    }
+
+    #[test]
+    fn changing_language_ends_the_quiz_and_restores_the_scene() {
+        let mut a = crate::state::tests::state();
+        let t = a
+            .content
+            .structures
+            .iter()
+            .find(|s| s.mesh.is_some())
+            .unwrap()
+            .id;
+        let vis_of = |a: &AppState| -> Vec<_> {
+            let all = a.content.structures.iter();
+            all.map(|s| a.effective_visibility(s)).collect()
+        };
+        let (before, depth) = (vis_of(&a), a.vis.undo_depth());
+        let mut st = Study::default();
+        start_run(&mut a, &mut st, 1, QuizKind::Highlight, Vec::new());
+        show_target(&mut a, t);
+        st.run.as_mut().unwrap().scene_for = Some(0);
+        *a.slots.get::<Study>() = st;
+        assert_ne!(vis_of(&a), before);
+        a.apply(Action::SetLang(Lang::En));
+        assert!(a.slots.get::<Study>().run.is_none());
+        assert_eq!(vis_of(&a), before);
+        assert_eq!(a.vis.undo_depth(), depth);
+        crate::i18n::set(Lang::It);
     }
 
     #[test]

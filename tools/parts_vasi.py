@@ -2888,6 +2888,78 @@ def ducts():
             "Sale accanto alla trachea e porta la linfa di polmoni, cuore e mediastino dai linfonodi tracheobronchiali.", parent=par, **dict(kw, region="Torace"))
 
 
+_SKIN = []
+
+
+def skin():
+    """Outer face of the skin: the patches are slabs, and only the faces that
+    look at the open air count. Without hairs and urogenital region: they
+    hide the inner side of the thighs, and the second is of one body only."""
+    if not _SKIN:
+        names = [n for n, o in R.by.items() if "9: Regions of human body" in o["collections"] and o.get("vcount")
+                 and not re.search("hairs|urogenital", n, re.I)]
+        v, f = join(*(R.mesh(n) for n in names))
+        every = BVHTree.FromPolygons(v.tolist(), f.tolist())
+        t = v[f]
+        n = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
+        big = np.linalg.norm(n, axis=1) > 1e-6
+        f, t, n = f[big], t[big], unit(n[big])
+        k = np.arange(48) + .5
+        a, b = np.arccos(1 - k / 24), np.pi * (1 + 5 ** .5) * k
+        rays = [Vector(x) for x in np.c_[np.cos(b) * np.sin(a), np.sin(b) * np.sin(a), np.cos(a)]]
+        air = [sum(every.ray_cast(Vector(c), u)[0] is None for u in rays) >= 1 for c in t.mean(1) + n * .15]
+        s = Surf.__new__(Surf)
+        s.v, s.f = v, f[A(air)]
+        s.b = BVHTree.FromPolygons(v.tolist(), s.f.tolist())
+        _SKIN.append(s)
+    return _SKIN[0]
+
+
+def under_skin(c, r, fascia, gap=.6, best=2.6, least=1.6, rounds=30):
+    """A subcutaneous path between the fascia and the skin: `best` mm deep
+    where there is room; where the two nearly touch the skin wins (`least`).
+    In the groin the female skin folds in beside the labium majus, farther
+    from the middle than the male skin: there the path keeps to its side."""
+    s, ss, x = skin(), [surf(n) for n in fascia], A(c, float)[:, :3]
+    x = resample(x, max(6, int(np.linalg.norm(np.diff(x, axis=0), axis=1).sum() / 3.5)))
+    side_of = lambda z: np.interp(z, [745, 785, 812, 835], [0, 34, 36, 30], left=0, right=0)  # noqa: E731
+
+    def sink(p, deep):
+        q, m, _ = s.near(p)
+        return q - m * deep if (p - q) @ m > -deep else p
+    for k in range(rounds):
+        if k < rounds - 4:  # the last rounds only settle
+            x[1:-1] += .4 * ((x[:-2] + x[2:]) / 2 - x[1:-1])
+        for i in range(len(x)):
+            p = x[i]
+            if 0 < i < len(x) - 1:
+                p = A([max(p[0], side_of(p[2])), p[1], p[2]])
+            p = sink(p, best)
+            for h in ss:
+                q, m, d = h.near(p)
+                if (p - q) @ m < r + gap and d < 12:
+                    p = q + m * (r + gap)
+            x[i] = sink(p, least)
+    # Skin and fascia together leave sharp bends where they nearly touch:
+    # straighten them, the fascia giving way a little and the skin never.
+    around = [A(u) * r * 1.3 for u in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))]
+    for k in range(44):
+        y = x.copy()
+        for _ in range(4 if k < 34 else 1 if k < 38 else 0):
+            y[1:-1] += .5 * ((y[:-2] + y[2:]) / 2 - y[1:-1])
+        for i in range(1, len(x) - 1):
+            for h in ss:
+                q, m, d = h.near(y[i])
+                if (y[i] - q) @ m < r and d < 12:
+                    y[i] += .25 * (q + m * r - y[i])
+            y[i] = sink(y[i], least)
+            if k >= 34:  # not only the middle line: its whole girth
+                for u in around:
+                    y[i] = sink(y[i] + u, .6) - u
+        x = y
+    return x
+
+
 @section
 def lymph_limbs():
     FL = ["Crural fascia.l", "Fascia lata.l"]
@@ -2908,7 +2980,7 @@ def lymph_limbs():
             p = c[:, :3]
             p = np.vstack([p[:-2], end[i % len(end)]])
             c = route(p[::2] if len(p) % 2 else np.vstack([p[::2], p[-1:]]), .6, clear=fascia, gap=.6, step=5, rounds=14, stiff=.4)
-            out.append(bead(c[:, :3], .62, 6, 17))
+            out.append(bead(under_skin(c, .62, fascia), .62, 6, 17))
         return out
 
     IN = centres("Inferior superficial inguinal nodes.l")

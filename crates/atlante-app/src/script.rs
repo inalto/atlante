@@ -25,14 +25,14 @@
 //! | `tab:<name>` | sistemi, regioni, movimenti, preferiti, quiz, impostazioni, glossario, crediti |
 //! | `fav` | toggle favourite of the selection |
 //! | `menu` | open the context menu of the selection at the viewport centre |
-//! | `theme:dark|light|system`, `textscale:<x>`, `lang:it|la|en`, `desclang:it|en|both`, `lefthanded:on|off`, `reducemotion:on|off` | settings |
+//! | `theme:dark|light|system`, `textscale:<x>`, `lang:it|en`, `lefthanded:on|off`, `reducemotion:on|off` | settings |
 //! | `hover:<key>` | desktop hover highlight |
 //! | `wait:<frames>` | run extra frames before the next command |
 //! | `back` | back navigation |
 //!
 //! Example: `select:biceps brachii;isolate;attachments:on;sheet:full`.
 
-use crate::settings::{DescLang, NameLang};
+use crate::i18n::Lang;
 use crate::state::{BrowseTab, MoreTab, Screen, SheetDetent, StudyTab};
 use crate::theme::ThemePref;
 use atlante_core::System;
@@ -78,8 +78,7 @@ pub enum Cmd {
     Menu,
     Theme(ThemePref),
     TextScale(f32),
-    Lang(NameLang),
-    DescLang(DescLang),
+    Lang(Lang),
     Body(atlante_core::Body),
     LeftHanded(bool),
     ReduceMotion(bool),
@@ -226,17 +225,10 @@ fn parse_one(cmd: &str) -> Result<Cmd, String> {
                 .parse()
                 .map_err(|e| format!("textscale: {e}"))?,
         ),
-        "lang" => Cmd::Lang(match need("it|la|en")?.to_lowercase().as_str() {
-            "it" => NameLang::It,
-            "la" => NameLang::La,
-            "en" => NameLang::En,
+        "lang" => Cmd::Lang(match need("it|en")?.to_lowercase().as_str() {
+            "it" => Lang::It,
+            "en" => Lang::En,
             o => return Err(format!("lingua sconosciuta «{o}»")),
-        }),
-        "desclang" => Cmd::DescLang(match need("it|en|both")?.to_lowercase().as_str() {
-            "it" => DescLang::It,
-            "en" => DescLang::En,
-            "both" | "it+en" => DescLang::Both,
-            o => return Err(format!("lingua descrizione sconosciuta «{o}»")),
         }),
         "body" => Cmd::Body(match need("m|f")?.to_lowercase().as_str() {
             "m" | "male" | "maschile" => atlante_core::Body::Male,
@@ -299,23 +291,16 @@ mod tests {
 
     #[test]
     fn parses_settings_and_systems() {
-        let v = parse(" theme:light ; system:nervi:on;system:fasce:off;textscale:1.5;wait:3;;view:top;lang:la").unwrap();
+        let v = parse(" theme:light ; system:nervi:on;system:fasce:off;textscale:1.5;wait:3;;view:top;lang:it").unwrap();
         assert_eq!(v[0], Cmd::Theme(ThemePref::Light));
         assert_eq!(v[1], Cmd::System(System::Nervi, true));
         assert_eq!(v[2], Cmd::Fasciae(false));
         assert_eq!(v[3], Cmd::TextScale(1.5));
         assert_eq!(v[4], Cmd::Wait(3));
         assert_eq!(v[5], Cmd::View(ViewPreset::Top));
-        assert_eq!(v[6], Cmd::Lang(NameLang::La));
-        assert_eq!(parse("lang:en").unwrap(), vec![Cmd::Lang(NameLang::En)]);
-        assert_eq!(
-            parse("desclang:en").unwrap(),
-            vec![Cmd::DescLang(DescLang::En)]
-        );
-        assert_eq!(
-            parse("desclang:both").unwrap(),
-            vec![Cmd::DescLang(DescLang::Both)]
-        );
+        assert_eq!(v[6], Cmd::Lang(Lang::It));
+        assert_eq!(parse("lang:en").unwrap(), vec![Cmd::Lang(Lang::En)]);
+        assert!(parse("lang:la").is_err());
         assert_eq!(parse("").unwrap(), vec![]);
         assert_eq!(
             parse("select:biceps brachii|r").unwrap(),

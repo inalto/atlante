@@ -252,7 +252,7 @@
     "name_it": "Pronatore rotondo",
     "group_it": "Loggia anteriore dell'avambraccio – strato superficiale",
     "origin_it": ["Capo omerale: epicondilo mediale dell'omero (tendine comune dei flessori)", "Capo ulnare: processo coronoideo dell'ulna"],
-    "insertion_it": ["Metà della faccia laterale del radio (tuberosità del pronatore)"],
+    "insertion_it": ["Parte media della faccia laterale del radio (tuberosità del pronatore)"],
     "action_it": ["Pronazione dell'avambraccio", "Debole flessione del gomito"],
     "innervation_it": "Nervo mediano (C6–C7)",
     "blood_it": "Arterie ulnare e radiale (rami muscolari e ricorrenti)",
@@ -317,7 +317,7 @@
     "innervation_it": "Parte laterale (2° e 3° dito): nervo interosseo anteriore, ramo del mediano (C8–T1); parte mediale (4° e 5° dito): nervo ulnare (C8–T1)",
     "blood_it": "Arteria interossea anteriore; arteria ulnare",
     "antagonists": ["extensor digitorum", "extensor indicis", "extensor digiti minimi"],
-    "notes_it": "È l'unico muscolo che flette le interfalangee distali; l'avulsione del suo tendine è nota come dito a maglia (jersey finger)."
+    "notes_it": "È l'unico muscolo che flette le interfalangee distali; l'avulsione del suo tendine è nota come jersey finger."
   },
   {
     "key": "flexor pollicis longus",

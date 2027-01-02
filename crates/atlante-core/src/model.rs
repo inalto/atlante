@@ -2,6 +2,7 @@
 //! (DESIGN.md §6–7) plus lookup helpers.
 
 use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
 use std::fmt;
 
 /// The one join-key normalisation shared by the packer and the app:
@@ -424,9 +425,75 @@ pub struct Content {
     pub glossary: Vec<GlossaryEntry>,
     #[serde(default)]
     pub credits: Vec<Credit>,
+    /// English of the curated Italian texts (muscle cards, joints, glossary,
+    /// credits), by the Italian text.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub english: BTreeMap<String, String>,
 }
 
 impl Content {
+    /// Calls `f` on every curated text written in Italian.
+    fn curated_texts(&mut self, mut f: impl FnMut(&mut String)) {
+        for m in &mut self.muscles {
+            for s in [
+                &mut m.name_it,
+                &mut m.group_it,
+                &mut m.innervation_it,
+                &mut m.blood_it,
+            ] {
+                f(s);
+            }
+            let lists = [&mut m.origin_it, &mut m.insertion_it, &mut m.action_it];
+            lists.into_iter().flatten().for_each(&mut f);
+            m.notes_it.iter_mut().for_each(&mut f);
+        }
+        for j in &mut self.joints {
+            f(&mut j.name_it);
+            f(&mut j.type_it);
+            for m in &mut j.movements {
+                for s in [
+                    &mut m.name_it,
+                    &mut m.plane_it,
+                    &mut m.axis_it,
+                    &mut m.rom_it,
+                    &mut m.note_it,
+                ] {
+                    f(s);
+                }
+            }
+        }
+        for g in &mut self.glossary {
+            f(&mut g.term_it);
+            f(&mut g.def_it);
+        }
+        for c in &mut self.credits {
+            f(&mut c.attribution);
+        }
+    }
+
+    /// The same content with the curated texts in English: the `_it` fields
+    /// then hold English (Italian where a translation is missing).
+    pub fn in_english(&self) -> Content {
+        let mut c = self.clone();
+        c.curated_texts(|s| {
+            if let Some(en) = self.english.get(s.as_str()) {
+                s.clone_from(en);
+            }
+        });
+        c
+    }
+
+    /// Curated Italian texts without an English one.
+    pub fn untranslated(&self) -> Vec<String> {
+        let mut out = std::collections::BTreeSet::new();
+        self.clone().curated_texts(|s| {
+            if !s.trim().is_empty() && !self.english.contains_key(s.as_str()) {
+                out.insert(s.clone());
+            }
+        });
+        out.into_iter().collect()
+    }
+
     /// Whether some structures belong to one body only.
     pub fn has_bodies(&self) -> bool {
         self.structures.iter().any(|s| s.body.is_some())
@@ -944,6 +1011,7 @@ pub(crate) mod tests {
                 term_it: "Agonista".into(),
                 def_it: "Muscolo principale di un movimento.".into(),
             }],
+            english: Default::default(),
             credits: vec![Credit {
                 name: "Z-Anatomy".into(),
                 license: "CC BY-SA 4.0".into(),

@@ -3,7 +3,8 @@
 
 use super::{host, HostKind};
 use crate::actions::Action;
-use crate::settings::DescLang;
+use crate::i18n::{t, tf};
+use crate::report;
 use crate::state::AppState;
 use crate::theme::{self, space, TextSize, Tokens, Weight};
 use crate::widgets::{self, ButtonKind, RowSpec};
@@ -44,7 +45,7 @@ fn empty(ui: &mut Ui, app: &mut AppState) {
             );
             ui.add(
                 egui::Label::new(
-                    RichText::new("Tocca una struttura per vedere la scheda.")
+                    RichText::new(t("Tocca una struttura per vedere la scheda."))
                         .font(tk.font(TextSize::Body, Weight::Medium))
                         .color(tk.pal.text2),
                 )
@@ -53,15 +54,15 @@ fn empty(ui: &mut Ui, app: &mut AppState) {
         });
         return;
     }
-    const TITLE: &str = "Tocca una struttura per vedere la scheda.";
-    const BODY: &str = "Trascina per ruotare il modello, pizzica o usa la rotella per ingrandire. Da Cerca e Sfoglia puoi aprire qualunque struttura.";
+    let title_text = t("Tocca una struttura per vedere la scheda.");
+    let body = t("Trascina per ruotare il modello, pizzica o usa la rotella per ingrandire. Da Cerca e Sfoglia puoi aprire qualunque struttura.");
     if matches!(host(ui.ctx()).kind, HostKind::Sheet | HostKind::SideSheet) {
         // Small hosts: a compact header so the system toggles stay above
         // the fold of the half-height sheet.
         ui.add_space(space::XS);
         let lead = 28.0 * tk.icon_scale();
         let title = ui.painter().layout(
-            TITLE.to_owned(),
+            title_text.to_owned(),
             tk.font(TextSize::BodyLarge, Weight::SemiBold),
             tk.pal.text,
             (ui.available_width() - lead - space::S).max(60.0),
@@ -87,21 +88,21 @@ fn empty(ui: &mut Ui, app: &mut AppState) {
             title,
             tk.pal.text,
         );
-        widgets::body_text(ui, BODY);
+        widgets::body_text(ui, body);
     } else {
-        widgets::empty_state(ui, icon::HAND_TAP, TITLE, BODY);
+        widgets::empty_state(ui, icon::HAND_TAP, title_text, body);
     }
     let tk = theme::tokens(ui.ctx());
-    widgets::section_header(ui, "Sistemi visibili");
+    widgets::section_header(ui, t("Sistemi visibili"));
     let mut toggled = None;
     widgets::wrap_row(ui, |ui| {
         for s in System::ALL {
             let on = app.vis.system_on(s);
-            if widgets::toggle_chip(ui, s.name_it(), tk.system_color(s), on)
+            if widgets::toggle_chip(ui, t(s.name_it()), tk.system_color(s), on)
                 .on_hover_text(if on {
-                    "Nascondi questo sistema"
+                    t("Nascondi questo sistema")
                 } else {
-                    "Mostra questo sistema"
+                    t("Mostra questo sistema")
                 })
                 .clicked()
             {
@@ -132,20 +133,13 @@ fn header(ui: &mut Ui, app: &mut AppState, s: &Structure, tk: &Tokens) {
                 .wrap(),
             );
             if !secondary.is_empty() {
-                if matches!(
-                    app.settings.name_lang,
-                    crate::settings::NameLang::It | crate::settings::NameLang::En
-                ) {
-                    widgets::latin_label(ui, &secondary, TextSize::BodyLarge);
-                } else {
-                    widgets::body_text(ui, &secondary);
-                }
+                widgets::latin_label(ui, &secondary, TextSize::BodyLarge);
             }
         });
         let (star_icon, tip) = if fav {
-            (icon::STAR, "Rimuovi dai preferiti")
+            (icon::STAR, t("Rimuovi dai preferiti"))
         } else {
-            (icon::STAR, "Aggiungi ai preferiti")
+            (icon::STAR, t("Aggiungi ai preferiti"))
         };
         let (rect, resp) = ui.allocate_exact_size(vec2(star_w, star_w), egui::Sense::click());
         let bg = if resp.hovered() {
@@ -177,17 +171,17 @@ fn header(ui: &mut Ui, app: &mut AppState, s: &Structure, tk: &Tokens) {
         widgets::system_chip(ui, s.system);
         if s.side != Side::None {
             let side = match s.side {
-                Side::Left => "Lato sinistro",
-                Side::Right => "Lato destro",
+                Side::Left => t("Lato sinistro"),
+                Side::Right => t("Lato destro"),
                 Side::None => "",
             };
             widgets::static_chip(ui, side, None, Some(icon::ARROWS_LEFT_RIGHT));
         }
         if let Some(r) = &s.region {
-            widgets::static_chip(ui, r, None, Some(icon::MAP_PIN));
+            widgets::static_chip(ui, t(r), None, Some(icon::MAP_PIN));
         }
         if !app.has_model(s.id) {
-            widgets::static_chip(ui, NO_MODEL_BADGE, None, Some(icon::CUBE));
+            widgets::static_chip(ui, t(NO_MODEL_BADGE), None, Some(icon::CUBE));
         }
         if let Some(card) = content.muscle_card_for(s.id) {
             if !card.group_it.is_empty() {
@@ -214,10 +208,10 @@ pub(crate) fn card_actions_available(app: &AppState, id: StructureId) -> bool {
 
 fn actions_grid(ui: &mut Ui, app: &mut AppState) {
     let items: [(&str, &str, Action); 4] = [
-        (icon::SELECTION_FOREGROUND, "Isola", Action::Isolate),
-        (icon::EYE_SLASH, "Nascondi", Action::Hide),
-        (icon::GHOST, "Sfuma le altre", Action::GhostOthers),
-        (icon::FRAME_CORNERS, "Inquadra", Action::Focus),
+        (icon::SELECTION_FOREGROUND, t("Isola"), Action::Isolate),
+        (icon::EYE_SLASH, t("Nascondi"), Action::Hide),
+        (icon::GHOST, t("Sfuma le altre"), Action::GhostOthers),
+        (icon::FRAME_CORNERS, t("Inquadra"), Action::Focus),
     ];
     let avail = ui.available_width();
     let gap = space::S;
@@ -295,7 +289,12 @@ fn detail(ui: &mut Ui, app: &mut AppState, id: StructureId) {
     // Parent ("Parte di").
     if let Some(p) = s.parent.and_then(|p| content.structure(p)) {
         ui.add_space(space::XS);
-        let (pn, _) = app.names(p);
+        let (pn, latin) = app.names(p);
+        let subtitle = if latin.is_empty() {
+            t("Parte di").to_owned()
+        } else {
+            format!("{} · {latin}", t("Parte di"))
+        };
         let r = widgets::list_row(
             ui,
             RowSpec {
@@ -303,7 +302,7 @@ fn detail(ui: &mut Ui, app: &mut AppState, id: StructureId) {
                 icon: Some(icon::ARROW_BEND_LEFT_UP),
                 icon_color: None,
                 title: &pn,
-                subtitle: Some("Parte di"),
+                subtitle: Some(&subtitle),
                 subtitle_latin: false,
                 trailing: Some(icon::CARET_RIGHT),
                 selected: false,
@@ -317,9 +316,9 @@ fn detail(ui: &mut Ui, app: &mut AppState, id: StructureId) {
         ui.add_space(space::XS);
         widgets::caption(
             ui,
-            &format!(
+            &tf(
                 "Altre {} strutture selezionate: le azioni valgono per tutte.",
-                app.selection.len() - 1
+                &[&(app.selection.len() - 1)],
             ),
         );
     }
@@ -328,7 +327,7 @@ fn detail(ui: &mut Ui, app: &mut AppState, id: StructureId) {
         if !app.has_model(id) {
             widgets::caption(
                 ui,
-                "Questa struttura non ha un modello 3D: le azioni valgono per le altre strutture selezionate.",
+                t("Questa struttura non ha un modello 3D: le azioni valgono per le altre strutture selezionate."),
             );
             ui.add_space(space::XS);
         }
@@ -336,7 +335,7 @@ fn detail(ui: &mut Ui, app: &mut AppState, id: StructureId) {
     } else {
         widgets::caption(
             ui,
-            "Questa struttura non è presente nei modelli 3D di Z-Anatomy usati dall'atlante: la scheda c'è, ma non si può inquadrare né isolare nella vista.",
+            t("Questa struttura non è presente nei modelli 3D di Z-Anatomy usati dall'atlante: la scheda c'è, ma non si può inquadrare né isolare nella vista."),
         );
     }
 
@@ -353,21 +352,21 @@ fn detail(ui: &mut Ui, app: &mut AppState, id: StructureId) {
                 attachments_toggle(ui, app, &tk);
             }
             if !card.origin_it.is_empty() {
-                widgets::section_header(ui, "Origine");
+                widgets::section_header(ui, t("Origine"));
                 bullet_list(ui, &card.origin_it, &tk);
             }
             if !card.insertion_it.is_empty() {
-                widgets::section_header(ui, "Inserzione");
+                widgets::section_header(ui, t("Inserzione"));
                 bullet_list(ui, &card.insertion_it, &tk);
             }
             if !card.action_it.is_empty() {
-                widgets::section_header(ui, "Azione");
+                widgets::section_header(ui, t("Azione"));
                 bullet_list(ui, &card.action_it, &tk);
             }
-            field(ui, "Innervazione", &card.innervation_it);
-            field(ui, "Vascolarizzazione", &card.blood_it);
+            field(ui, t("Innervazione"), &card.innervation_it);
+            field(ui, t("Vascolarizzazione"), &card.blood_it);
             if !card.antagonists.is_empty() {
-                widgets::section_header(ui, "Antagonisti");
+                widgets::section_header(ui, t("Antagonisti"));
                 let mut open = None;
                 widgets::wrap_row(ui, |ui| {
                     for key in &card.antagonists {
@@ -376,11 +375,7 @@ fn detail(ui: &mut Ui, app: &mut AppState, id: StructureId) {
                             .or_else(|| content.structure_by_key_side(&normalize_key(key), s.side));
                         match found {
                             Some(a) => {
-                                let (n, _) = app.names(a);
-                                let n = n
-                                    .trim_end_matches(" (lato sinistro)")
-                                    .trim_end_matches(" (lato destro)")
-                                    .to_owned();
+                                let (n, _) = app.plain_names(a);
                                 if widgets::chip(
                                     ui,
                                     &n,
@@ -388,7 +383,7 @@ fn detail(ui: &mut Ui, app: &mut AppState, id: StructureId) {
                                     None,
                                     false,
                                 )
-                                .on_hover_text("Apri la scheda")
+                                .on_hover_text(t("Apri la scheda"))
                                 .clicked()
                                 {
                                     open = Some(a.id);
@@ -405,12 +400,12 @@ fn detail(ui: &mut Ui, app: &mut AppState, id: StructureId) {
                 }
             }
             if let Some(n) = card.notes_it.as_deref().filter(|n| !n.trim().is_empty()) {
-                field(ui, "Note", n);
+                field(ui, t("Note"), n);
             }
             ui.add_space(space::S);
             widgets::caption(
                 ui,
-                "Scheda: contenuti originali Atlante, licenza CC BY-SA 4.0.",
+                t("Scheda: contenuti originali Atlante, licenza CC BY-SA 4.0."),
             );
         });
     } else if app.selection_has_attachments() {
@@ -422,7 +417,7 @@ fn detail(ui: &mut Ui, app: &mut AppState, id: StructureId) {
     let movements = content.movements_for_structure(id);
     if !movements.is_empty() {
         ui.add_space(space::M);
-        widgets::section_header(ui, "Movimenti a cui partecipa");
+        widgets::section_header(ui, t("Movimenti a cui partecipa"));
         let mut show = None;
         for m in &movements {
             let title = format!("{} · {}", m.movement.name_it, m.joint.name_it);
@@ -437,13 +432,13 @@ fn detail(ui: &mut Ui, app: &mut AppState, id: StructureId) {
                     icon: Some(theme::role_icon(m.role)),
                     icon_color: Some(tk.role_color(m.role)),
                     title: &title,
-                    subtitle: Some(m.role.name_it()),
+                    subtitle: Some(t(m.role.name_it())),
                     subtitle_latin: false,
                     trailing: Some(icon::PLAY),
                     selected: active,
                 },
             );
-            if r.on_hover_text("Mostra nel 3D").clicked() {
+            if r.on_hover_text(t("Mostra nel 3D")).clicked() {
                 show = Some((m.joint.id.clone(), m.movement.id.clone()));
             }
         }
@@ -456,17 +451,17 @@ fn detail(ui: &mut Ui, app: &mut AppState, id: StructureId) {
     let joints = content.joints_stabilised_by(id);
     if !joints.is_empty() {
         ui.add_space(space::M);
-        widgets::section_header(ui, "Stabilizza l'articolazione");
+        widgets::section_header(ui, t("Stabilizza l'articolazione"));
         let names: Vec<String> = joints.iter().map(|j| j.name_it.clone()).collect();
         bullet_list(ui, &names, &tk);
-        widgets::caption(ui, "Movimenti e muscoli in Sfoglia › Movimenti.");
+        widgets::caption(ui, t("Movimenti e muscoli in Sfoglia › Movimenti."));
     }
 
     // Parts (heads of a muscle, members of a group).
     let children: Vec<&Structure> = content.children(id).collect();
     if !children.is_empty() {
         ui.add_space(space::M);
-        widgets::section_header(ui, "Parti");
+        widgets::section_header(ui, t("Parti"));
         let mut open = None;
         for c in children.iter().take(60) {
             let sel = app.selection.contains(&c.id);
@@ -475,52 +470,59 @@ fn detail(ui: &mut Ui, app: &mut AppState, id: StructureId) {
             }
         }
         if children.len() > 60 {
-            widgets::caption(ui, &format!("e altre {} parti", children.len() - 60));
+            widgets::caption(ui, &tf("e altre {} parti", &[&(children.len() - 60)]));
         }
         if let Some(c) = open {
             app.apply(Action::OpenStructure(c));
         }
     }
 
-    // Description: Italian, English or both, plus an inline switch when both exist.
-    let it = s
-        .desc_it
-        .as_deref()
-        .map(str::trim)
-        .filter(|d| !d.is_empty());
-    let en = s
-        .desc_en
-        .as_deref()
-        .map(str::trim)
-        .filter(|d| !d.is_empty());
-    if it.is_some() || en.is_some() {
+    // Description in the language of the app (or the other, saying so).
+    if let Some(d) = report::description(app.settings.lang, s) {
         ui.add_space(space::M);
-        if it.is_some() && en.is_some() {
-            let mut idx = match app.settings.desc_lang {
-                DescLang::It => 0,
-                DescLang::En => 1,
-                DescLang::Both => 2,
-            };
-            if widgets::segmented(ui, &mut idx, &["IT", "EN", "IT + EN"]) {
-                let l = match idx {
-                    0 => DescLang::It,
-                    1 => DescLang::En,
-                    _ => DescLang::Both,
-                };
-                app.apply(Action::SetDescLang(l));
-            }
-            ui.add_space(space::S);
-        }
-        for part in description_parts(app.settings.desc_lang, s) {
-            widgets::section_header(ui, part.title);
-            widgets::body_text(ui, part.text);
-            if let Some(src) = part.source {
-                ui.add_space(space::XS);
-                widgets::caption(ui, &format!("Fonte: {src}"));
-            }
-            ui.add_space(space::S);
+        widgets::section_header(ui, d.title);
+        widgets::body_text(ui, d.text);
+        if let Some(src) = d.source {
+            ui.add_space(space::XS);
+            widgets::caption(ui, &tf("Fonte: {}", &[&crate::i18n::source(src)]));
         }
     }
+
+    ui.add_space(space::M);
+    if widgets::action_button(
+        ui,
+        icon::COPY,
+        t("Copia nome e descrizione"),
+        ButtonKind::Tonal,
+        None,
+    )
+    .clicked()
+    {
+        copy(ui, app, s);
+    }
+    ui.add_space(space::S);
+    if widgets::action_button(
+        ui,
+        icon::FLAG,
+        t("Segnala un errore"),
+        ButtonKind::Ghost,
+        None,
+    )
+    .on_hover_text(t(
+        "Apre nel browser la pagina delle segnalazioni, già compilata",
+    ))
+    .clicked()
+    {
+        let url = report::new_report_url(app, Some(s));
+        ui.ctx().open_url(egui::OpenUrl::new_tab(url));
+    }
+    ui.add_space(space::S);
+}
+
+/// Puts names and description of `s` on the clipboard.
+fn copy(ui: &Ui, app: &mut AppState, s: &Structure) {
+    ui.ctx().copy_text(report::clipboard_text(app, s));
+    app.toast(t("Nome e descrizione copiati"));
 }
 
 fn attachments_toggle(ui: &mut Ui, app: &mut AppState, tk: &Tokens) {
@@ -529,11 +531,11 @@ fn attachments_toggle(ui: &mut Ui, app: &mut AppState, tk: &Tokens) {
     ui.add_enabled_ui(available, |ui| {
         if widgets::switch_row(
             ui,
-            "Mostra inserzioni",
+            t("Mostra inserzioni"),
             Some(if available {
-                "Il muscolo diventa trasparente e mostra dove si attacca alle ossa"
+                t("Il muscolo diventa trasparente e mostra dove si attacca alle ossa")
             } else {
-                "Zone non disponibili per questa struttura"
+                t("Zone non disponibili per questa struttura")
             }),
             &mut on,
         ) {
@@ -552,9 +554,9 @@ fn attachments_toggle(ui: &mut Ui, app: &mut AppState, tk: &Tokens) {
                     (v[2] * 255.0) as u8,
                 )
             };
-            widgets::dot(ui, c(o), "Origine");
+            widgets::dot(ui, c(o), t("Origine"));
             ui.add_space(space::M);
-            widgets::dot(ui, c(i), "Inserzione");
+            widgets::dot(ui, c(i), t("Inserzione"));
         });
     }
     let _ = tk;
@@ -581,10 +583,10 @@ fn movement_card(ui: &mut Ui, app: &mut AppState) {
             facts.push(joint.type_it.clone());
         }
         if !mv.plane_it.is_empty() {
-            facts.push(format!("piano {}", mv.plane_it.to_lowercase()));
+            facts.push(tf("piano {}", &[&mv.plane_it.to_lowercase()]));
         }
         if !mv.rom_it.is_empty() {
-            facts.push(format!("escursione {}", mv.rom_it));
+            facts.push(tf("escursione {}", &[&mv.rom_it]));
         }
         if !facts.is_empty() {
             widgets::caption(ui, &widgets::meta_join(&facts));
@@ -601,9 +603,9 @@ fn movement_card(ui: &mut Ui, app: &mut AppState) {
                 continue;
             }
             let title = match role {
-                Role::Agonist => "Agonisti",
-                Role::Synergist => "Sinergisti",
-                Role::Antagonist => "Antagonisti",
+                Role::Agonist => t("Agonisti"),
+                Role::Synergist => t("Sinergisti"),
+                Role::Antagonist => t("Antagonisti"),
             };
             ui.add_space(space::XS);
             widgets::icon_caption(ui, theme::role_icon(role), tk.role_color(role), title, true);
@@ -633,8 +635,14 @@ fn movement_card(ui: &mut Ui, app: &mut AppState) {
             widgets::caption(ui, &mv.note_it);
         }
         ui.add_space(space::S);
-        if widgets::action_button(ui, icon::X, "Chiudi il movimento", ButtonKind::Ghost, None)
-            .clicked()
+        if widgets::action_button(
+            ui,
+            icon::X,
+            t("Chiudi il movimento"),
+            ButtonKind::Ghost,
+            None,
+        )
+        .clicked()
         {
             app.apply(Action::ClearMovement);
         }
@@ -644,74 +652,10 @@ fn movement_card(ui: &mut Ui, app: &mut AppState) {
     });
 }
 
-/// One text of the description, with the source of that text.
-#[derive(Debug, PartialEq)]
-struct DescPart<'a> {
-    title: &'static str,
-    text: &'a str,
-    source: Option<&'a str>,
-}
-
-/// What the description section shows in `lang`: the text in that language,
-/// or the other one, saying so.
-fn description_parts(lang: DescLang, s: &Structure) -> Vec<DescPart<'_>> {
-    fn full(x: &Option<String>) -> Option<&str> {
-        x.as_deref().map(str::trim).filter(|d| !d.is_empty())
-    }
-    let (it, en) = (full(&s.desc_it), full(&s.desc_en));
-    let part = |title, text, source| DescPart {
-        title,
-        text,
-        source,
-    };
-    let it_part = |title, text| part(title, text, full(&s.desc_source));
-    let en_part = |title, text| part(title, text, full(&s.desc_source_en));
-    match (lang, it, en) {
-        (_, None, None) => vec![],
-        (DescLang::Both, Some(i), Some(e)) => vec![
-            it_part("Descrizione in italiano", i),
-            en_part("Descrizione in inglese", e),
-        ],
-        (DescLang::En, _, Some(e)) => vec![en_part("Descrizione in inglese", e)],
-        (DescLang::En, Some(i), None) => vec![it_part("Descrizione (solo in italiano)", i)],
-        (_, Some(i), _) => vec![it_part("Descrizione", i)],
-        (_, None, Some(e)) => vec![en_part("Descrizione (solo in inglese)", e)],
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
 
-    #[test]
-    fn each_description_shows_its_own_source() {
-        let mut s = crate::state::tests::content().structures[0].clone();
-        let show = |l, s: &Structure| -> Vec<(String, Option<String>)> {
-            description_parts(l, s)
-                .iter()
-                .map(|p| (p.text.to_owned(), p.source.map(str::to_owned)))
-                .collect()
-        };
-        let (it, en) = (
-            ("testo".to_owned(), Some("fonte".to_owned())),
-            ("text".to_owned(), Some("source".to_owned())),
-        );
-        s.desc_it = None;
-        s.desc_en = None;
-        assert!(show(DescLang::Both, &s).is_empty());
-        (s.desc_it, s.desc_source) = (Some(it.0.clone()), it.1.clone());
-        for l in [DescLang::It, DescLang::En, DescLang::Both] {
-            assert_eq!(show(l, &s), vec![it.clone()]);
-        }
-        (s.desc_en, s.desc_source_en) = (Some(en.0.clone()), en.1.clone());
-        assert_eq!(show(DescLang::It, &s), vec![it.clone()]);
-        assert_eq!(show(DescLang::En, &s), vec![en.clone()]);
-        assert_eq!(show(DescLang::Both, &s), vec![it, en.clone()]);
-        s.desc_it = Some("  ".into());
-        for l in [DescLang::It, DescLang::En, DescLang::Both] {
-            assert_eq!(show(l, &s), vec![en.clone()]);
-        }
-    }
     use std::sync::Arc;
 
     #[test]

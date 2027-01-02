@@ -12,6 +12,7 @@
 //! | deselect | tap on empty space | `Esc` |
 
 use crate::actions::Action;
+use crate::i18n::{t, tf};
 use crate::layout::{fab_column, ShellLayout, SizeClass};
 use crate::state::AppState;
 use crate::theme::{self, radius, space, TextSize, Weight};
@@ -424,7 +425,7 @@ pub fn controls(ui: &mut Ui, app: &mut AppState, layout: &ShellLayout) {
         let priority = [2usize, 0, 1, 3, 4, 5];
         for (c, r) in priority.iter().map(|&i| &ctls[i]).zip(rects) {
             ui.add_enabled_ui(c.enabled, |ui| {
-                if widgets::icon_button_at(ui, r, c.icon, c.label, ButtonKind::Float, c.active)
+                if widgets::icon_button_at(ui, r, c.icon, t(c.label), ButtonKind::Float, c.active)
                     .clicked()
                 {
                     app.apply(c.action.clone());
@@ -480,7 +481,7 @@ pub fn controls(ui: &mut Ui, app: &mut AppState, layout: &ShellLayout) {
             let c = &ctls[i];
             let r = Rect::from_min_size(pos2(x, bar.top() + 6.0), vec2(b, b));
             ui.add_enabled_ui(c.enabled, |ui| {
-                if widgets::icon_button_at(ui, r, c.icon, c.label, ButtonKind::Ghost, c.active)
+                if widgets::icon_button_at(ui, r, c.icon, t(c.label), ButtonKind::Ghost, c.active)
                     .clicked()
                 {
                     app.apply(c.action.clone());
@@ -494,9 +495,9 @@ pub fn controls(ui: &mut Ui, app: &mut AppState, layout: &ShellLayout) {
         if layout.class == SizeClass::Medium {
             let r = Rect::from_min_size(pos2(x + space::S - 4.0, bar.top() + 6.0), vec2(b, b));
             let label = if app.ui.panel_open {
-                "Chiudi il pannello"
+                t("Chiudi il pannello")
             } else {
-                "Apri il pannello"
+                t("Apri il pannello")
             };
             if widgets::icon_button_at(
                 ui,
@@ -551,8 +552,8 @@ fn presets_row(ui: &mut Ui, app: &mut AppState, layout: &ShellLayout) {
     // nothing and only fitted on wide viewports, so tablet and desktop
     // showed two forms of one control.
     for (p, label) in PRESETS {
-        if widgets::chip(&mut child, label, None, None, false)
-            .on_hover_text(format!("Vista: {label}"))
+        if widgets::chip(&mut child, t(label), None, None, false)
+            .on_hover_text(tf("Vista: {}", &[&t(label)]))
             .clicked()
         {
             app.apply(Action::ViewPreset(p));
@@ -716,9 +717,9 @@ fn movement_legend(ui: &mut Ui, app: &mut AppState, layout: &ShellLayout) {
             c,
         );
         let label = match role {
-            Role::Agonist => "Agonisti",
-            Role::Synergist => "Sinergisti",
-            Role::Antagonist => "Antagonisti",
+            Role::Agonist => t("Agonisti"),
+            Role::Synergist => t("Sinergisti"),
+            Role::Antagonist => t("Antagonisti"),
         };
         let r = p.text(
             pos2(cx + 18.0, cy),
@@ -737,7 +738,7 @@ fn movement_legend(ui: &mut Ui, app: &mut AppState, layout: &ShellLayout) {
         ui,
         close,
         icon::X,
-        "Chiudi il movimento",
+        t("Chiudi il movimento"),
         ButtonKind::Ghost,
         false,
     )
@@ -810,13 +811,13 @@ fn layers_popover(ctx: &Context, app: &mut AppState, layout: &ShellLayout, ancho
 /// Male / female switch (layers panel and settings).
 pub fn body_choice(ui: &mut Ui, app: &mut AppState) {
     let mut i = (app.settings.body == Body::Female) as usize;
-    if widgets::segmented(ui, &mut i, &Body::ALL.map(Body::name_it)) {
+    if widgets::segmented(ui, &mut i, &Body::ALL.map(|b| t(b.name_it()))) {
         app.apply(Action::SetBody(Body::ALL[i]));
     }
     ui.add_space(space::S);
     widgets::caption(
         ui,
-        "Scheletro e muscoli sono in gran parte gli stessi nei due corpi. Cambiano gli organi genitali, le mammelle e le ossa dell'anca.",
+        t("Scheletro e muscoli sono in gran parte gli stessi nei due corpi. Cambiano gli organi genitali, le mammelle e le ossa dell'anca."),
     );
 }
 
@@ -824,7 +825,7 @@ fn layers_content(ui: &mut Ui, app: &mut AppState) {
     let tk = theme::tokens(ui.ctx());
     ui.horizontal(|ui| {
         ui.label(
-            egui::RichText::new("Strati")
+            egui::RichText::new(t("Strati"))
                 .font(tk.font(TextSize::Title, Weight::SemiBold))
                 .color(tk.pal.text),
         );
@@ -839,7 +840,7 @@ fn layers_content(ui: &mut Ui, app: &mut AppState) {
             if widgets::icon_button(
                 ui,
                 icon::MINUS,
-                "Togli uno strato",
+                t("Togli uno strato"),
                 ButtonKind::Tonal,
                 false,
             )
@@ -849,9 +850,9 @@ fn layers_content(ui: &mut Ui, app: &mut AppState) {
             }
         });
         let label = if peel == 0 {
-            "Tutti gli strati".to_owned()
+            t("Tutti gli strati").to_owned()
         } else {
-            format!("Strato {peel} di {max}")
+            tf("Strato {} di {}", &[&peel, &max])
         };
         ui.add_sized(
             vec2(ui.available_width() - 48.0 - space::S, 32.0),
@@ -865,7 +866,7 @@ fn layers_content(ui: &mut Ui, app: &mut AppState) {
             if widgets::icon_button(
                 ui,
                 icon::PLUS,
-                "Rimetti uno strato",
+                t("Rimetti uno strato"),
                 ButtonKind::Tonal,
                 false,
             )
@@ -876,14 +877,14 @@ fn layers_content(ui: &mut Ui, app: &mut AppState) {
         });
     });
     if app.all.has_bodies() {
-        widgets::section_header(ui, "Corpo");
+        widgets::section_header(ui, t("Corpo"));
         body_choice(ui, app);
     }
-    widgets::section_header(ui, "Sistemi");
+    widgets::section_header(ui, t("Sistemi"));
     for s in System::ALL {
         let mut on = app.vis.system_on(s);
         let (rect_before, _) = (ui.cursor(), ());
-        if widgets::switch_row(ui, s.name_it(), None, &mut on) {
+        if widgets::switch_row(ui, t(s.name_it()), None, &mut on) {
             app.apply(Action::SetSystem(s, on));
         }
         // Colour dot in the left margin of the row.
@@ -894,16 +895,16 @@ fn layers_content(ui: &mut Ui, app: &mut AppState) {
     let mut f = app.vis.fasciae_on();
     if widgets::switch_row(
         ui,
-        "Fasce e rivestimenti",
-        Some("Nascosti all'avvio perché coprono muscoli e organi"),
+        t("Fasce e rivestimenti"),
+        Some(t("Nascosti all'avvio perché coprono muscoli e organi")),
         &mut f,
     ) {
         app.apply(Action::SetFasciae(f));
     }
-    widgets::section_header(ui, "Vista");
+    widgets::section_header(ui, t("Vista"));
     widgets::wrap_row(ui, |ui| {
         for (p, label) in PRESETS {
-            if widgets::chip(ui, label, None, Some(icon::CUBE), false).clicked() {
+            if widgets::chip(ui, t(label), None, Some(icon::CUBE), false).clicked() {
                 app.apply(Action::ViewPreset(p));
             }
         }
@@ -920,11 +921,11 @@ pub fn context_menu(ctx: &Context, app: &mut AppState) {
         return;
     };
     let tk = theme::tokens(ctx);
-    let (name, _) = app.names(s);
+    let (name, latin) = app.names(s);
     let fav = app.is_favorite(menu.target);
     let screen = ctx.content_rect();
     let w = 240.0;
-    let h_est = 6.0 * 44.0 + 48.0;
+    let h_est = 6.0 * 44.0 + 72.0;
     let pos = pos2(
         menu.pos
             .x
@@ -936,16 +937,16 @@ pub fn context_menu(ctx: &Context, app: &mut AppState) {
             .max(screen.top() + space::S),
     );
     let items: [(&str, &str, Action); 5] = [
-        (icon::SELECTION_FOREGROUND, "Isola", Action::Isolate),
-        (icon::EYE_SLASH, "Nascondi", Action::Hide),
-        (icon::GHOST, "Sfuma le altre", Action::GhostOthers),
-        (icon::FRAME_CORNERS, "Inquadra", Action::Focus),
+        (icon::SELECTION_FOREGROUND, t("Isola"), Action::Isolate),
+        (icon::EYE_SLASH, t("Nascondi"), Action::Hide),
+        (icon::GHOST, t("Sfuma le altre"), Action::GhostOthers),
+        (icon::FRAME_CORNERS, t("Inquadra"), Action::Focus),
         (
             icon::STAR,
             if fav {
-                "Rimuovi dai preferiti"
+                t("Rimuovi dai preferiti")
             } else {
-                "Aggiungi ai preferiti"
+                t("Aggiungi ai preferiti")
             },
             Action::ToggleFavorite(menu.target),
         ),
@@ -976,6 +977,9 @@ pub fn context_menu(ctx: &Context, app: &mut AppState) {
                         )
                         .wrap(),
                     );
+                    if !latin.is_empty() {
+                        widgets::latin_label(ui, &latin, TextSize::Body);
+                    }
                     ui.add_space(space::XS);
                     ui.spacing_mut().item_spacing.y = 0.0;
                     for (ic, label, a) in items.iter() {

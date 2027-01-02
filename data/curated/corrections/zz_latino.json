@@ -1,0 +1,412 @@
+[
+ {
+  "object": "Posterior transverse collateral sulcus",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (parcella di Destrieux, FreeSurfer)",
+  "name_la": "Sulcus collateralis transversus posterior"
+ },
+ {
+  "object": "Anterior occipital sulcus*",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (parcella di Destrieux, FreeSurfer)",
+  "name_la": "Sulcus occipitalis anterior"
+ },
+ {
+  "object": "Anterior temporal branch",
+  "why": "Termine ufficiale TA98 (rami terminali dell'arteria cerebrale media)",
+  "name_la": "Ramus temporalis anterior"
+ },
+ {
+  "object": "Artery of central sulcus",
+  "why": "Termine ufficiale TA98 (rami terminali dell'arteria cerebrale media)",
+  "name_la": "Arteria sulci centralis"
+ },
+ {
+  "object": "Artery of precentral sulcus",
+  "why": "Termine ufficiale TA98 (rami terminali dell'arteria cerebrale media)",
+  "name_la": "Arteria sulci precentralis"
+ },
+ {
+  "object": "Branch to angular gyrus",
+  "why": "Termine ufficiale TA98 (rami terminali dell'arteria cerebrale media)",
+  "name_la": "Ramus gyri angularis"
+ },
+ {
+  "object": "Cingulate gyrus (Posteroventral part*)",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (parcella di Destrieux, FreeSurfer)",
+  "name_la": "Gyrus cinguli, pars posteroventralis"
+ },
+ {
+  "object": "Cingulate gyrus and sulcus (Middle anterior part)",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (parcella di Destrieux, FreeSurfer)",
+  "name_la": "Gyrus et sulcus cinguli, pars media anterior"
+ },
+ {
+  "object": "Cingulate gyrus and sulcus (Middle posterior part)",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (parcella di Destrieux, FreeSurfer)",
+  "name_la": "Gyrus et sulcus cinguli, pars media posterior"
+ },
+ {
+  "object": "Cingulate gyrus and sulcus (Posterior dorsal part)",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (parcella di Destrieux, FreeSurfer)",
+  "name_la": "Gyrus et sulcus cinguli, pars posterior dorsalis"
+ },
+ {
+  "object": "Cingulate sulcus (Marginal part*)",
+  "why": "Termine ufficiale TA2 5478",
+  "name_la": "Ramus marginalis sulci cinguli"
+ },
+ {
+  "object": "Cruciform part of fibrous sheath of digit of hand",
+  "why": "Termine ufficiale TA2 2586",
+  "name_la": "Pars cruciformis vaginae fibrosae digiti manus"
+ },
+ {
+  "object": "Distal lateral striate branches",
+  "why": "Termine ufficiale TA98 (rami centrali anterolaterali)",
+  "name_la": "Rami distales laterales striati"
+ },
+ {
+  "object": "Proximal lateral striate branches",
+  "why": "Termine ufficiale TA98 (rami centrali anterolaterali)",
+  "name_la": "Rami proximales laterales striati"
+ },
+ {
+  "object": "Inferior occipital gyrus and sulcus*",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (parcella di Destrieux, FreeSurfer)",
+  "name_la": "Gyrus et sulcus occipitalis inferior"
+ },
+ {
+  "object": "Lat_Fis-ant-Horizont",
+  "why": "Termine ufficiale TA2 5449",
+  "name_la": "Ramus anterior sulci lateralis"
+ },
+ {
+  "object": "Lat_Fis-ant-Vertical",
+  "why": "Termine ufficiale TA2 5451",
+  "name_la": "Ramus ascendens sulci lateralis"
+ },
+ {
+  "object": "Lat_Fis-post",
+  "why": "Termine ufficiale TA2 5474",
+  "name_la": "Ramus posterior sulci lateralis"
+ },
+ {
+  "object": "Lateral frontobasal artery",
+  "why": "Termine ufficiale TA98 (rami terminali dell'arteria cerebrale media)",
+  "name_la": "Arteria frontobasalis lateralis"
+ },
+ {
+  "object": "Lateral occipital gyrus (Middle occipital gyrus*)",
+  "why": "Termine ufficiale TA2 5482 al singolare (Gyri occipitales laterales), con il sinonimo fra parentesi",
+  "name_la": "Gyrus occipitalis lateralis (Gyrus occipitalis medius)"
+ },
+ {
+  "object": "Medial occipitotemporal gyrus (Parahippocampal*)",
+  "why": "Termine ufficiale TA2 5501 e 5515",
+  "name_la": "Gyrus occipitotemporalis medialis (Gyrus parahippocampalis)"
+ },
+ {
+  "object": "Middle genicular artery",
+  "why": "Termine ufficiale TA2 4702",
+  "name_la": "Arteria media genus"
+ },
+ {
+  "object": "Occipitotemporal sulcus (Lateral part*)",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (parcella di Destrieux, FreeSurfer)",
+  "name_la": "Sulcus occipitotemporalis, pars lateralis"
+ },
+ {
+  "object": "Orbital gyri (Frontomarginal gyrus and sulcus*)",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (parcella di Destrieux, FreeSurfer)",
+  "name_la": "Gyri orbitales (Gyrus et sulcus frontomarginalis)"
+ },
+ {
+  "object": "Orbital sulci (H-shaped orbital sulci*)",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (parcella di Destrieux, FreeSurfer)",
+  "name_la": "Sulci orbitales (Sulci formae litterae H)"
+ },
+ {
+  "object": "Orbital sulci (Lateral Orbital sulcus*)",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (parcella di Destrieux, FreeSurfer)",
+  "name_la": "Sulci orbitales (Sulcus orbitalis lateralis)"
+ },
+ {
+  "object": "Paracentral gyrus and sulcus*",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (parcella di Destrieux, FreeSurfer)",
+  "name_la": "Gyrus et sulcus paracentralis"
+ },
+ {
+  "object": "Posterior lateral nasal branches of sphenopalatine artery.",
+  "why": "Termine ufficiale TA2 4461",
+  "name_la": "Rami nasales laterales posteriores arteriae sphenopalatinae"
+ },
+ {
+  "object": "Posterior parietal artery",
+  "why": "Termine ufficiale TA98 (rami terminali dell'arteria cerebrale media)",
+  "name_la": "Arteria parietalis posterior"
+ },
+ {
+  "object": "Posterior temporal branch",
+  "why": "Termine ufficiale TA98 (rami terminali dell'arteria cerebrale media)",
+  "name_la": "Ramus temporalis posterior"
+ },
+ {
+  "object": "Precentral sulcus (inferior part)*",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (parcella di Destrieux, FreeSurfer)",
+  "name_la": "Sulcus precentralis, pars inferior"
+ },
+ {
+  "object": "Precentral sulcus (Superior part)*",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (parcella di Destrieux, FreeSurfer)",
+  "name_la": "Sulcus precentralis, pars superior"
+ },
+ {
+  "object": "Prefrontal artery",
+  "why": "Termine ufficiale TA98 (rami terminali dell'arteria cerebrale media)",
+  "name_la": "Arteria prefrontalis"
+ },
+ {
+  "object": "Straight gyrus (Gyrus rectus)",
+  "why": "Termine ufficiale TA2 5462",
+  "name_la": "Gyrus rectus"
+ },
+ {
+  "object": "Sulcus interm_prim-Jensen",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (parcella di Destrieux, FreeSurfer)",
+  "name_la": "Sulcus intermedius primus (Jensen)"
+ },
+ {
+  "object": "Superior temporal gyrus (Lateral part)",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (parcella di Destrieux, FreeSurfer)",
+  "name_la": "Gyrus temporalis superior, pars lateralis"
+ },
+ {
+  "object": "Temporo-occipital branch",
+  "why": "Termine ufficiale TA98 (rami terminali dell'arteria cerebrale media)",
+  "name_la": "Ramus temporooccipitalis"
+ },
+ {
+  "object": "Tendon sheath of extensor digiti minimi manus",
+  "why": "Termine ufficiale TA2 2579",
+  "name_la": "Vagina tendinis extensoris digiti minimi manus"
+ },
+ {
+  "object": "Tendon sheath of extensors carpi radialis",
+  "why": "Termine ufficiale TA2 2578",
+  "name_la": "Vagina tendinum extensorum radialium carpi"
+ },
+ {
+  "object": "Transverse frontopolar gyrus and sulcus*",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (parcella di Destrieux, FreeSurfer)",
+  "name_la": "Gyrus et sulcus frontopolaris transversus"
+ },
+ {
+  "object": "Trochanteric bursa of gluteus medius muscle",
+  "why": "Termine ufficiale TA2 2725 al singolare (Bursae trochantericae musculi glutei medii)",
+  "name_la": "Bursa trochanterica musculi glutei medii"
+ },
+ {
+  "object": "Anterolateral ligament of knee",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura",
+  "name_la": "Ligamentum anterolaterale genus"
+ },
+ {
+  "object": "Articular cartilage of head of femur",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (Cartilago articularis è termine ufficiale)",
+  "name_la": "Cartilago articularis capitis femoris"
+ },
+ {
+  "object": "Articular cartilage of acetabulum",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (Cartilago articularis è termine ufficiale)",
+  "name_la": "Cartilago articularis acetabuli"
+ },
+ {
+  "object": "Articular cartilage of head of humerus",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (Cartilago articularis è termine ufficiale)",
+  "name_la": "Cartilago articularis capitis humeri"
+ },
+ {
+  "object": "Articular cartilage of glenoid cavity",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (Cartilago articularis è termine ufficiale)",
+  "name_la": "Cartilago articularis fossae glenoideae"
+ },
+ {
+  "object": "Articular cartilage of distal end of femur",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (Cartilago articularis è termine ufficiale)",
+  "name_la": "Cartilago articularis extremitatis distalis femoris"
+ },
+ {
+  "object": "Articular cartilage of proximal end of tibia",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (Cartilago articularis è termine ufficiale)",
+  "name_la": "Cartilago articularis extremitatis proximalis tibiae"
+ },
+ {
+  "object": "Articular cartilage of patella",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (Cartilago articularis è termine ufficiale)",
+  "name_la": "Cartilago articularis patellae"
+ },
+ {
+  "object": "Articular cartilage of trochlea of talus",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (Cartilago articularis è termine ufficiale)",
+  "name_la": "Cartilago articularis trochleae tali"
+ },
+ {
+  "object": "Articular cartilage of distal end of tibia",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (Cartilago articularis è termine ufficiale)",
+  "name_la": "Cartilago articularis extremitatis distalis tibiae"
+ },
+ {
+  "object": "Articular cartilage of distal end of humerus",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (Cartilago articularis è termine ufficiale)",
+  "name_la": "Cartilago articularis extremitatis distalis humeri"
+ },
+ {
+  "object": "Articular cartilage of trochlear notch of ulna",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (Cartilago articularis è termine ufficiale)",
+  "name_la": "Cartilago articularis incisurae trochlearis ulnae"
+ },
+ {
+  "object": "Articular cartilage of head of radius",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (Cartilago articularis è termine ufficiale)",
+  "name_la": "Cartilago articularis capitis radii"
+ },
+ {
+  "object": "A1 pulley of index finger",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (le parti anulari della guaina fibrosa, TA2 2585, non sono numerate)",
+  "name_la": "Pars anularis prima vaginae fibrosae indicis"
+ },
+ {
+  "object": "A2 pulley of index finger",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (le parti anulari della guaina fibrosa, TA2 2585, non sono numerate)",
+  "name_la": "Pars anularis secunda vaginae fibrosae indicis"
+ },
+ {
+  "object": "A3 pulley of index finger",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (le parti anulari della guaina fibrosa, TA2 2585, non sono numerate)",
+  "name_la": "Pars anularis tertia vaginae fibrosae indicis"
+ },
+ {
+  "object": "A4 pulley of index finger",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (le parti anulari della guaina fibrosa, TA2 2585, non sono numerate)",
+  "name_la": "Pars anularis quarta vaginae fibrosae indicis"
+ },
+ {
+  "object": "A5 pulley of index finger",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (le parti anulari della guaina fibrosa, TA2 2585, non sono numerate)",
+  "name_la": "Pars anularis quinta vaginae fibrosae indicis"
+ },
+ {
+  "object": "A1 pulley of middle finger",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (le parti anulari della guaina fibrosa, TA2 2585, non sono numerate)",
+  "name_la": "Pars anularis prima vaginae fibrosae digiti medii"
+ },
+ {
+  "object": "A2 pulley of middle finger",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (le parti anulari della guaina fibrosa, TA2 2585, non sono numerate)",
+  "name_la": "Pars anularis secunda vaginae fibrosae digiti medii"
+ },
+ {
+  "object": "A3 pulley of middle finger",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (le parti anulari della guaina fibrosa, TA2 2585, non sono numerate)",
+  "name_la": "Pars anularis tertia vaginae fibrosae digiti medii"
+ },
+ {
+  "object": "A4 pulley of middle finger",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (le parti anulari della guaina fibrosa, TA2 2585, non sono numerate)",
+  "name_la": "Pars anularis quarta vaginae fibrosae digiti medii"
+ },
+ {
+  "object": "A5 pulley of middle finger",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (le parti anulari della guaina fibrosa, TA2 2585, non sono numerate)",
+  "name_la": "Pars anularis quinta vaginae fibrosae digiti medii"
+ },
+ {
+  "object": "A1 pulley of ring finger",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (le parti anulari della guaina fibrosa, TA2 2585, non sono numerate)",
+  "name_la": "Pars anularis prima vaginae fibrosae digiti anularis"
+ },
+ {
+  "object": "A2 pulley of ring finger",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (le parti anulari della guaina fibrosa, TA2 2585, non sono numerate)",
+  "name_la": "Pars anularis secunda vaginae fibrosae digiti anularis"
+ },
+ {
+  "object": "A3 pulley of ring finger",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (le parti anulari della guaina fibrosa, TA2 2585, non sono numerate)",
+  "name_la": "Pars anularis tertia vaginae fibrosae digiti anularis"
+ },
+ {
+  "object": "A4 pulley of ring finger",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (le parti anulari della guaina fibrosa, TA2 2585, non sono numerate)",
+  "name_la": "Pars anularis quarta vaginae fibrosae digiti anularis"
+ },
+ {
+  "object": "A5 pulley of ring finger",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (le parti anulari della guaina fibrosa, TA2 2585, non sono numerate)",
+  "name_la": "Pars anularis quinta vaginae fibrosae digiti anularis"
+ },
+ {
+  "object": "A1 pulley of little finger",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (le parti anulari della guaina fibrosa, TA2 2585, non sono numerate)",
+  "name_la": "Pars anularis prima vaginae fibrosae digiti minimi manus"
+ },
+ {
+  "object": "A2 pulley of little finger",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (le parti anulari della guaina fibrosa, TA2 2585, non sono numerate)",
+  "name_la": "Pars anularis secunda vaginae fibrosae digiti minimi manus"
+ },
+ {
+  "object": "A3 pulley of little finger",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (le parti anulari della guaina fibrosa, TA2 2585, non sono numerate)",
+  "name_la": "Pars anularis tertia vaginae fibrosae digiti minimi manus"
+ },
+ {
+  "object": "A4 pulley of little finger",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (le parti anulari della guaina fibrosa, TA2 2585, non sono numerate)",
+  "name_la": "Pars anularis quarta vaginae fibrosae digiti minimi manus"
+ },
+ {
+  "object": "A5 pulley of little finger",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (le parti anulari della guaina fibrosa, TA2 2585, non sono numerate)",
+  "name_la": "Pars anularis quinta vaginae fibrosae digiti minimi manus"
+ },
+ {
+  "object": "A1 pulley of thumb",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (le parti anulari della guaina fibrosa, TA2 2585, non sono numerate)",
+  "name_la": "Pars anularis prima vaginae fibrosae pollicis"
+ },
+ {
+  "object": "A2 pulley of thumb",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura (le parti anulari della guaina fibrosa, TA2 2585, non sono numerate)",
+  "name_la": "Pars anularis secunda vaginae fibrosae pollicis"
+ },
+ {
+  "object": "Oblique pulley of thumb",
+  "why": "Nome latino descrittivo: nessun termine ufficiale per questa struttura",
+  "name_la": "Pars obliqua vaginae fibrosae pollicis"
+ },
+ {
+  "object": "Fibrous sheath of big toe",
+  "why": "Termine ufficiale TA2 2767 al singolare (Vaginae fibrosae digitorum pedis), con il dito specificato",
+  "name_la": "Vagina fibrosa hallucis"
+ },
+ {
+  "object": "Fibrous sheath of second toe",
+  "why": "Termine ufficiale TA2 2767 al singolare (Vaginae fibrosae digitorum pedis), con il dito specificato",
+  "name_la": "Vagina fibrosa digiti secundi pedis"
+ },
+ {
+  "object": "Fibrous sheath of third toe",
+  "why": "Termine ufficiale TA2 2767 al singolare (Vaginae fibrosae digitorum pedis), con il dito specificato",
+  "name_la": "Vagina fibrosa digiti tertii pedis"
+ },
+ {
+  "object": "Fibrous sheath of fourth toe",
+  "why": "Termine ufficiale TA2 2767 al singolare (Vaginae fibrosae digitorum pedis), con il dito specificato",
+  "name_la": "Vagina fibrosa digiti quarti pedis"
+ },
+ {
+  "object": "Fibrous sheath of little toe",
+  "why": "Termine ufficiale TA2 2767 al singolare (Vaginae fibrosae digitorum pedis), con il dito specificato",
+  "name_la": "Vagina fibrosa digiti minimi pedis"
+ }
+]

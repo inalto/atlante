@@ -52,7 +52,7 @@
 //!   `OpenStructure(id)` (select, frame, show the card, go to Esplora),
 //!   `ShowMovement { joint, movement }`, `ToggleFavorite(id)`,
 //!   `Navigate(screen)`, `SetTheme`, `SetTextScale`, `SetReduceMotion`,
-//!   `SetLeftHanded`, `SetNameLang`, `SetLod`, `SetPickGhosts`,
+//!   `SetLeftHanded`, `SetLang`, `SetLod`, `SetPickGhosts`,
 //!   `SetSystem`, `Toast(text)`.
 //! * **Components**: [`crate::widgets`] (`screen_title`, `segmented`,
 //!   `structure_row`, `list_row`, `section_header`, `card`, `chip`,

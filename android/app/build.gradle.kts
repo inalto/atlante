@@ -11,8 +11,8 @@ android {
         applicationId = "app.atlante.anatomia"
         minSdk = 26
         targetSdk = 35
-        versionCode = 5
-        versionName = "0.4.1"
+        versionCode = 6
+        versionName = "0.5.0"
 
         // Le librerie native sono prodotte da `cargo ndk` in src/main/jniLibs.
         ndk {

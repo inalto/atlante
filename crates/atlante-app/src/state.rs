@@ -2,7 +2,8 @@
 //! [`crate::actions::Action`] and [`AppState::apply`] (see `actions.rs`);
 //! screens read fields directly.
 
-use crate::settings::{FavoriteRef, NameLang, Persisted, Settings};
+use crate::i18n::{self, t, Lang};
+use crate::settings::{FavoriteRef, Persisted, Settings};
 use atlante_core::{Aabb, Body, Content, Role, SearchIndex, Side, Structure, StructureId, System};
 use atlante_render::{is_face_part, Insets, OrbitCamera, Viewport, Visibility};
 use std::any::{Any, TypeId};
@@ -848,9 +849,10 @@ impl AppState {
 
     /// State over the content of a pack, on the body of the settings.
     pub fn open(all: Arc<Content>, persisted: Persisted) -> Self {
-        let body = persisted.settings.body;
+        let Settings { body, lang, .. } = persisted.settings;
+        i18n::set(lang);
         let mut bodies = Default::default();
-        let (content, search) = Self::body_content(&all, &mut bodies, body);
+        let (content, search) = Self::body_content(&all, &mut bodies, body, lang);
         let mut st = Self::new(content, search, persisted);
         st.all = all;
         st.bodies = bodies;
@@ -861,6 +863,7 @@ impl AppState {
         all: &Arc<Content>,
         bodies: &mut [Option<(Arc<Content>, Arc<SearchIndex>)>; 2],
         body: Body,
+        lang: Lang,
     ) -> (Arc<Content>, Arc<SearchIndex>) {
         bodies[(body == Body::Female) as usize]
             .get_or_insert_with(|| {
@@ -868,6 +871,10 @@ impl AppState {
                     Arc::new(all.for_body(body))
                 } else {
                     all.clone()
+                };
+                let c = match lang {
+                    Lang::It => c,
+                    Lang::En => Arc::new(c.in_english()),
                 };
                 let search = Arc::new(SearchIndex::build(&c));
                 (c, search)
@@ -877,7 +884,8 @@ impl AppState {
 
     /// Search index of the body that is not on screen.
     pub fn other_search(&mut self) -> Arc<SearchIndex> {
-        Self::body_content(&self.all, &mut self.bodies, self.settings.body.other()).1
+        let Settings { body, lang, .. } = self.settings;
+        Self::body_content(&self.all, &mut self.bodies, body.other(), lang).1
     }
 
     /// Shows the other body. Selection, visibility and favourites stay for
@@ -886,6 +894,7 @@ impl AppState {
         if body == self.settings.body {
             return;
         }
+        crate::screens::study::end_quiz(self);
         self.slots = Slots::default();
         self.quiz = None;
         self.movement = None;
@@ -893,7 +902,8 @@ impl AppState {
         self.hover = None;
         self.settings.body = body;
         self.persist_dirty = true;
-        let (content, search) = Self::body_content(&self.all, &mut self.bodies, body);
+        let lang = self.settings.lang;
+        let (content, search) = Self::body_content(&self.all, &mut self.bodies, body, lang);
         self.vis = self.vis.carried_to(&content);
         self.content = content;
         self.search = search;
@@ -904,6 +914,23 @@ impl AppState {
                 .retain(|&id| self.content.structure(id).is_some());
         }
         self.touch_scene();
+    }
+
+    /// Puts the whole app in another language. A running quiz ends: its
+    /// questions are written in the old one.
+    pub(crate) fn set_lang(&mut self, lang: Lang) {
+        if lang == self.settings.lang {
+            return;
+        }
+        crate::screens::study::end_quiz(self);
+        i18n::set(lang);
+        self.settings.lang = lang;
+        self.persist_dirty = true;
+        self.slots = Slots::default();
+        self.quiz = None;
+        self.bodies = Default::default();
+        let body = self.settings.body;
+        (self.content, self.search) = Self::body_content(&self.all, &mut self.bodies, body, lang);
     }
 
     /// Queues an action, applied right after the current frame's UI code.
@@ -929,38 +956,25 @@ impl AppState {
         self.selection.first().copied()
     }
 
-    /// `(primary, secondary)` names per the name-language setting.
-    /// Primary carries the side ("(lato sinistro)"); secondary may be empty.
+    /// `(name, Latin name)`: the name in the language of the app, with the
+    /// side ("(lato sinistro)"), and always the Latin one where there is one.
     pub fn names(&self, s: &Structure) -> (String, String) {
-        match self.settings.name_lang {
-            NameLang::It => (s.display_name_it(), s.name_la.clone()),
-            NameLang::La if !s.name_la.is_empty() => {
-                let side = s.side.label_it();
-                let p = if side.is_empty() {
-                    s.name_la.clone()
-                } else {
-                    format!("{} ({side})", s.name_la)
-                };
-                (p, s.name_it.clone())
-            }
-            NameLang::La => (s.display_name_it(), String::new()),
-            NameLang::En => (s.display_name_en(), self.plain_names(s).1),
+        let (name, latin) = self.plain_names(s);
+        let side = t(s.side.label_it());
+        if side.is_empty() {
+            (name, latin)
+        } else {
+            (format!("{name} ({side})"), latin)
         }
     }
 
     /// The same without the side, for lists that show a structure once.
     pub fn plain_names(&self, s: &Structure) -> (String, String) {
-        let (first, second) = match self.settings.name_lang {
-            NameLang::La if !s.name_la.is_empty() => (&s.name_la, &s.name_it),
-            NameLang::En if !s.name_en.trim().is_empty() => (&s.name_en, &s.name_la),
-            _ => (&s.name_it, &s.name_la),
+        let name = match self.settings.lang {
+            Lang::En if !s.name_en.trim().is_empty() => &s.name_en,
+            _ => &s.name_it,
         };
-        let second = if second.eq_ignore_ascii_case(first) {
-            String::new()
-        } else {
-            second.clone()
-        };
-        (first.clone(), second)
+        (name.clone(), s.name_la.clone())
     }
 
     /// Mesh structures that stand for `id` (itself and/or its descendants).
@@ -1466,12 +1480,12 @@ pub(crate) mod tests {
         assert!(a2.is_favorite(StructureId(53)));
         a2.apply(crate::actions::Action::ToggleFavorite(StructureId(53)));
         assert!(a2.favorites.is_empty());
-        // English names: no Latin line when it says the same thing.
-        a2.settings.name_lang = NameLang::En;
+        // English names, and the Latin one even when it says the same.
+        a2.set_lang(Lang::En);
         let mut s = a2.content.structure(StructureId(53)).unwrap().clone();
         s.name_en = "Larynx".into();
         s.name_la = "larynx".into();
-        assert_eq!(a2.names(&s), ("Larynx".into(), String::new()));
+        assert_eq!(a2.names(&s), ("Larynx".into(), "larynx".into()));
         s.name_la = "Os".into();
         s.side = Side::Left;
         assert_eq!(a2.names(&s), ("Larynx (left)".into(), "Os".into()));

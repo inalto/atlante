@@ -1,6 +1,6 @@
 # Code signing policy
 
-Atlante is preparing its application to SignPath Foundation. No Windows release is signed yet; releases up to and including 0.4.1 are unsigned. Once the project is accepted, Windows releases will be signed under this policy.
+Atlante is preparing its application to SignPath Foundation. No Windows release is signed yet; releases up to and including 0.5.0 are unsigned. Once the project is accepted, Windows releases will be signed under this policy.
 
 Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org)
 

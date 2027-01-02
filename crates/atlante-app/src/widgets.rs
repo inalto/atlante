@@ -530,7 +530,12 @@ fn icon_check() -> &'static str {
 /// Non-interactive chip naming a system, with its colour dot.
 pub fn system_chip(ui: &mut Ui, system: System) -> Response {
     let tk = t(ui);
-    static_chip(ui, system.name_it(), Some(tk.system_color(system)), None)
+    static_chip(
+        ui,
+        crate::i18n::t(system.name_it()),
+        Some(tk.system_color(system)),
+        None,
+    )
 }
 
 /// Kinesiology role chip: role icon + colour + text (never colour alone).
@@ -714,14 +719,10 @@ pub fn card<R>(ui: &mut Ui, add: impl FnOnce(&mut Ui) -> R) -> R {
 }
 
 /// List row for a structure: system colour dot, primary name, Latin name
-/// in serif italic, chevron. Respects the name-language setting.
+/// in serif italic, chevron.
 pub fn structure_row(ui: &mut Ui, app: &AppState, s: &Structure, selected: bool) -> Response {
     let (primary, secondary) = app.names(s);
     let tk = t(ui);
-    let latin_second = matches!(
-        app.settings.name_lang,
-        crate::settings::NameLang::It | crate::settings::NameLang::En
-    );
     list_row(
         ui,
         RowSpec {
@@ -730,7 +731,7 @@ pub fn structure_row(ui: &mut Ui, app: &AppState, s: &Structure, selected: bool)
             icon_color: None,
             title: &primary,
             subtitle: (!secondary.is_empty()).then_some(secondary.as_str()),
-            subtitle_latin: latin_second,
+            subtitle_latin: true,
             trailing: Some(egui_phosphor::regular::CARET_RIGHT),
             selected,
         },

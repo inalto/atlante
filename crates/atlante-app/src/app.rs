@@ -3,6 +3,7 @@
 //! windowed loop (`platform.rs`) and the screenshot mode (`shot.rs`) both
 //! drive it through [`App::frame`] and draw with [`Gpu`].
 
+use crate::i18n::{t, tf};
 use crate::settings::{Persisted, Storage};
 use crate::shell::{self, Loading, ShellState};
 use crate::state::{AppState, SceneBounds};
@@ -205,7 +206,7 @@ impl App {
         if want == self.lod {
             if self.reload.take().is_some() {
                 self.state.lod_reload = None;
-                self.state.toast("Qualità 3D invariata");
+                self.state.toast(t("Qualità 3D invariata"));
             }
             return;
         }
@@ -217,7 +218,7 @@ impl App {
             phase: Phase::Loading(Box::new(SceneBuilder::new(&self.state.all, want))),
         });
         self.state.lod_reload = Some(0.0);
-        self.state.toast("Aggiornamento della qualità 3D…");
+        self.state.toast(t("Aggiornamento della qualità 3D…"));
     }
 
     /// One frame of a background reload; swaps the scene in when done.
@@ -240,8 +241,8 @@ impl App {
                 // shows the percentage).
                 let pct = (p * 100.0).round() as u32;
                 self.state.progress_toast(
-                    "Aggiornamento della qualità 3D",
-                    format!("Aggiornamento della qualità 3D… {pct} %"),
+                    t("Aggiornamento della qualità 3D"),
+                    tf("Aggiornamento della qualità 3D… {} %", &[&pct]),
                 );
             }
         }
@@ -267,9 +268,9 @@ impl App {
             self.synced_rev = 0;
             self.state.lod_reload = None;
             self.state.toast(if lod == 0 {
-                "Qualità 3D: alta"
+                t("Qualità 3D: alta")
             } else {
-                "Qualità 3D: leggera"
+                t("Qualità 3D: leggera")
             });
             self.state.touch_scene();
         }

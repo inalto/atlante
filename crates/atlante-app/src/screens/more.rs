@@ -7,7 +7,8 @@
 //! Impostazioni, since the shell's `MoreTab` has only three segments.
 
 use crate::actions::Action;
-use crate::settings::{DescLang, NameLang, Settings};
+use crate::i18n::{t, tf, Lang};
+use crate::settings::Settings;
 use crate::state::{AppState, MoreTab};
 use crate::theme::{self, radius, space, TextSize, ThemePref, Tokens, Weight};
 use crate::widgets;
@@ -108,20 +109,23 @@ fn reflow(text: &str) -> String {
 }
 
 const ORDER_THEMES: [ThemePref; 3] = [ThemePref::Light, ThemePref::Dark, ThemePref::System];
-const ORDER_NAMES: [NameLang; 3] = [NameLang::It, NameLang::La, NameLang::En];
-const ORDER_DESCS: [DescLang; 3] = [DescLang::It, DescLang::En, DescLang::Both];
 
 /// Caption under "Qualità 3D": the change applies live; while the scene is
 /// being rebuilt it says how far along it is.
 fn lod_caption(reload: Option<f32>) -> String {
-    const BASE: &str = "Alta: massimo dettaglio. Leggera: più rapida sui telefoni meno potenti. \
-                        Il cambio si applica subito.";
+    let base = t(
+        "Alta: massimo dettaglio. Leggera: più rapida sui telefoni meno potenti. \
+                        Il cambio si applica subito.",
+    );
     match reload {
-        Some(p) => format!(
-            "{BASE} Aggiornamento in corso: {} %.",
-            (p.clamp(0.0, 1.0) * 100.0).round() as u32
-        ),
-        None => BASE.to_owned(),
+        Some(p) => {
+            let percent = (p.clamp(0.0, 1.0) * 100.0).round() as u32;
+            format!(
+                "{base} {}",
+                tf("Aggiornamento in corso: {} %.", &[&percent])
+            )
+        }
+        None => base.to_owned(),
     }
 }
 
@@ -146,11 +150,11 @@ fn choice<T: Copy + PartialEq>(ui: &mut Ui, current: T, options: &[(T, &str)]) -
 }
 
 pub fn ui(ui: &mut Ui, app: &mut AppState) {
-    widgets::screen_title(ui, "Altro");
+    widgets::screen_title(ui, t("Altro"));
     let tabs = [
-        (MoreTab::Impostazioni, "Impostazioni"),
-        (MoreTab::Glossario, "Glossario"),
-        (MoreTab::Crediti, "Crediti"),
+        (MoreTab::Impostazioni, t("Impostazioni")),
+        (MoreTab::Glossario, t("Glossario")),
+        (MoreTab::Crediti, t("Crediti")),
     ];
     if let Some(tab) = choice(ui, app.ui.more_tab, &tabs) {
         app.ui.more_tab = tab;
@@ -175,26 +179,40 @@ fn settings_tab(ui: &mut Ui, app: &mut AppState, st: &mut MoreState) {
         .show(ui, |ui| {
             ui.set_width(ui.available_width());
 
-            widgets::section_header(ui, "Aspetto");
+            // First, and in both languages: to be found by who reads only one.
+            widgets::section_header(ui, "Lingua · Language");
             widgets::card(ui, |ui| {
-                field_label(ui, "Tema");
+                let options = Lang::ALL.map(|l| (l, l.label()));
+                if let Some(lang) = choice(ui, app.settings.lang, &options) {
+                    app.apply(Action::SetLang(lang));
+                }
                 ui.add_space(space::S);
-                let options = ORDER_THEMES.map(|t| (t, t.label_it()));
+                widgets::caption(
+                    ui,
+                    t("Vale per menu, nomi, schede e descrizioni. Il nome latino è sempre scritto accanto. Se una descrizione manca nella lingua scelta, compare nell'altra."),
+                );
+            });
+
+            widgets::section_header(ui, t("Aspetto"));
+            widgets::card(ui, |ui| {
+                field_label(ui, t("Tema"));
+                ui.add_space(space::S);
+                let options = ORDER_THEMES.map(|p| (p, t(p.label_it())));
                 if let Some(theme) = choice(ui, app.settings.theme, &options) {
                     app.apply(Action::SetTheme(theme));
                 }
             });
 
-            widgets::section_header(ui, "Testo");
+            widgets::section_header(ui, t("Testo"));
             widgets::card(ui, |ui| text_scale(ui, app, st));
 
-            widgets::section_header(ui, "Movimento e comandi");
+            widgets::section_header(ui, t("Movimento e comandi"));
             widgets::card(ui, |ui| {
                 let mut reduce = app.settings.reduce_motion;
                 if widgets::switch_row(
                     ui,
-                    "Riduci animazioni",
-                    Some("Niente scorrimenti animati di fogli e transizioni della camera."),
+                    t("Riduci animazioni"),
+                    Some(t("Niente scorrimenti animati di fogli e transizioni della camera.")),
                     &mut reduce,
                 ) {
                     app.apply(Action::SetReduceMotion(reduce));
@@ -202,8 +220,8 @@ fn settings_tab(ui: &mut Ui, app: &mut AppState, st: &mut MoreState) {
                 let mut left = app.settings.left_handed;
                 if widgets::switch_row(
                     ui,
-                    "Mano sinistra",
-                    Some("Sposta i pulsanti flottanti sul lato sinistro."),
+                    t("Mano sinistra"),
+                    Some(t("Sposta i pulsanti flottanti sul lato sinistro.")),
                     &mut left,
                 ) {
                     app.apply(Action::SetLeftHanded(left));
@@ -211,48 +229,18 @@ fn settings_tab(ui: &mut Ui, app: &mut AppState, st: &mut MoreState) {
             });
 
             if app.all.has_bodies() {
-                widgets::section_header(ui, "Corpo");
+                widgets::section_header(ui, t("Corpo"));
                 widgets::card(ui, |ui| crate::viewport::body_choice(ui, app));
             }
 
-            widgets::section_header(ui, "Nomi");
+            widgets::section_header(ui, t("Grafica 3D"));
             widgets::card(ui, |ui| {
-                field_label(ui, "Lingua dei nomi");
-                ui.add_space(space::S);
-                let options = ORDER_NAMES.map(|l| (l, l.label_it()));
-                if let Some(lang) = choice(ui, app.settings.name_lang, &options) {
-                    app.apply(Action::SetNameLang(lang));
-                }
-                ui.add_space(space::S);
-                widgets::caption(
-                    ui,
-                    "Il nome scelto compare per primo. Sotto c'è quello latino o, se hai scelto il latino, quello italiano. Menu e pulsanti restano in italiano.",
-                );
-            });
-
-            widgets::section_header(ui, "Descrizioni");
-            widgets::card(ui, |ui| {
-                field_label(ui, "Lingua delle descrizioni");
-                ui.add_space(space::S);
-                let options = ORDER_DESCS.map(|l| (l, l.label_it()));
-                if let Some(d) = choice(ui, app.settings.desc_lang, &options) {
-                    app.apply(Action::SetDescLang(d));
-                }
-                ui.add_space(space::S);
-                widgets::caption(
-                    ui,
-                    "Se un testo manca nella lingua scelta, compare nell'altra. Nelle schede che li hanno entrambi puoi cambiare anche da lì.",
-                );
-            });
-
-            widgets::section_header(ui, "Grafica 3D");
-            widgets::card(ui, |ui| {
-                field_label(ui, "Aspetto dei tessuti");
+                field_label(ui, t("Aspetto dei tessuti"));
                 ui.add_space(space::S);
                 let options = [
-                    (None, "Automatico"),
-                    (Some(true), "Realistico"),
-                    (Some(false), "Semplice"),
+                    (None, t("Automatico")),
+                    (Some(true), t("Realistico")),
+                    (Some(false), t("Semplice")),
                 ];
                 if let Some(real) = choice(ui, app.settings.realistic, &options) {
                     app.apply(Action::SetRealistic(real));
@@ -260,15 +248,15 @@ fn settings_tab(ui: &mut Ui, app: &mut AppState, st: &mut MoreState) {
                 ui.add_space(space::S);
                 widgets::caption(
                     ui,
-                    "Realistico: fibre, rilievo e riflessi. Semplice: tinte piatte per sistema, più leggero. Automatico: realistico sul computer, semplice su telefono e tablet.",
+                    t("Realistico: fibre, rilievo e riflessi. Semplice: tinte piatte per sistema, più leggero. Automatico: realistico sul computer, semplice su telefono e tablet."),
                 );
                 ui.add_space(space::M);
-                field_label(ui, "Qualità 3D");
+                field_label(ui, t("Qualità 3D"));
                 ui.add_space(space::S);
                 let options = [
-                    (None, "Automatica"),
-                    (Some(0), "Alta"),
-                    (Some(1), "Leggera"),
+                    (None, t("Automatica")),
+                    (Some(0), t("Alta")),
+                    (Some(1), t("Leggera")),
                 ];
                 if let Some(lod) = choice(ui, app.settings.lod, &options) {
                     app.apply(Action::SetLod(lod));
@@ -278,11 +266,14 @@ fn settings_tab(ui: &mut Ui, app: &mut AppState, st: &mut MoreState) {
             });
 
             if crate::update::SUPPORTED {
-                widgets::section_header(ui, "Aggiornamenti");
+                widgets::section_header(ui, t("Aggiornamenti"));
                 widgets::card(ui, |ui| crate::update::settings_card(ui, app));
             }
 
-            widgets::section_header(ui, "Informazioni");
+            widgets::section_header(ui, t("Segnalazioni e correzioni"));
+            widgets::card(ui, |ui| crate::report::card(ui, app));
+
+            widgets::section_header(ui, t("Informazioni"));
             widgets::card(ui, |ui| {
                 let tk = theme::tokens(ui.ctx());
                 ui.add(
@@ -295,19 +286,19 @@ fn settings_tab(ui: &mut Ui, app: &mut AppState, st: &mut MoreState) {
                 );
                 widgets::caption(
                     ui,
-                    &format!("Versione {}", env!("CARGO_PKG_VERSION")),
+                    &tf("Versione {}", &[&env!("CARGO_PKG_VERSION")]),
                 );
                 ui.add_space(space::S);
                 widgets::caption(
                     ui,
-                    "Atlante di anatomia umana, muscoli e cinesiologia, con dati aperti.",
+                    t("Atlante di anatomia umana, muscoli e cinesiologia, con dati aperti."),
                 );
                 ui.add_space(space::S);
                 widgets::body_text(
                     ui,
-                    "Atlante è uno strumento didattico. Non è un dispositivo medico e \
+                    t("Atlante è uno strumento didattico. Non è un dispositivo medico e \
                      non sostituisce il parere di un medico o di un altro professionista \
-                     sanitario.",
+                     sanitario."),
                 );
                 ui.add_space(space::L);
                 publisher(ui, &tk, st);
@@ -383,7 +374,7 @@ fn text_scale(ui: &mut Ui, app: &mut AppState, st: &mut MoreState) {
     let committed = app.settings.text_scale;
     let mut value = st.scale_drag.unwrap_or(committed);
 
-    field_label(ui, "Dimensione testo");
+    field_label(ui, t("Dimensione testo"));
     ui.add_space(space::XS);
     let resp = ui
         .scope(|ui| {
@@ -399,7 +390,7 @@ fn text_scale(ui: &mut Ui, app: &mut AppState, st: &mut MoreState) {
                     Settings::MIN_TEXT_SCALE..=Settings::MAX_TEXT_SCALE,
                 )
                 .step_by(0.05)
-                .custom_formatter(|v, _| format!("{:.0} %", v * 100.0)),
+                .custom_formatter(|v, _| tf("{} %", &[&(v * 100.0).round()])),
             )
         })
         .inner;
@@ -426,7 +417,7 @@ fn preview(ui: &mut Ui, tk: &Tokens, scale: f32) {
         .inner_margin(Margin::same(space::M as i8))
         .show(ui, |ui| {
             ui.set_width(ui.available_width());
-            widgets::caption(ui, "Anteprima");
+            widgets::caption(ui, t("Anteprima"));
             ui.add_space(space::XS);
             let medium = FontId::new(
                 TextSize::BodyLarge.points() * scale,
@@ -439,7 +430,7 @@ fn preview(ui: &mut Ui, tk: &Tokens, scale: f32) {
             let body = FontId::new(TextSize::Body.points() * scale, FontFamily::Proportional);
             ui.add(
                 Label::new(
-                    RichText::new("Bicipite brachiale")
+                    RichText::new(t("Bicipite brachiale"))
                         .font(medium)
                         .color(tk.pal.text),
                 )
@@ -456,7 +447,7 @@ fn preview(ui: &mut Ui, tk: &Tokens, scale: f32) {
             ui.add_space(space::XS);
             ui.add(
                 Label::new(
-                    RichText::new("Il testo delle schede si adatta alla dimensione scelta.")
+                    RichText::new(t("Il testo delle schede si adatta alla dimensione scelta."))
                         .font(body)
                         .color(tk.pal.text),
                 )
@@ -480,7 +471,7 @@ fn field_label(ui: &mut Ui, text: &str) {
 // --------------------------------------------------------------- glossario
 
 fn glossary_tab(ui: &mut Ui, app: &mut AppState, st: &mut MoreState) {
-    search_field(ui, &mut st.glossary_query, "Cerca un termine");
+    search_field(ui, &mut st.glossary_query, t("Cerca un termine"));
     ui.add_space(space::S);
 
     let content = app.content.clone();
@@ -499,9 +490,9 @@ fn glossary_tab(ui: &mut Ui, app: &mut AppState, st: &mut MoreState) {
     widgets::caption(
         ui,
         &if count == 1 {
-            "1 termine".to_owned()
+            t("1 termine").to_owned()
         } else {
-            format!("{count} termini")
+            tf("{} termini", &[&count])
         },
     );
 
@@ -514,8 +505,8 @@ fn glossary_tab(ui: &mut Ui, app: &mut AppState, st: &mut MoreState) {
                 widgets::empty_state(
                     ui,
                     icon::MAGNIFYING_GLASS,
-                    "Nessun termine trovato",
-                    "Prova con un'altra parola: il filtro ignora gli accenti.",
+                    t("Nessun termine trovato"),
+                    t("Prova con un'altra parola: il filtro ignora gli accenti."),
                 );
                 return;
             }
@@ -599,29 +590,33 @@ fn credits_tab(ui: &mut Ui, app: &mut AppState, st: &mut MoreState) {
         .show(ui, |ui| {
             ui.set_width(ui.available_width());
 
-            widgets::section_header(ui, "Dati aperti");
+            widgets::section_header(ui, t("Dati aperti"));
             widgets::card(ui, |ui| {
                 widgets::body_text(
                     ui,
-                    "Atlante usa solo dati a licenza aperta. Ogni fonte è elencata qui \
+                    t(
+                        "Atlante usa solo dati a licenza aperta. Ogni fonte è elencata qui \
                      con licenza e attribuzione.",
+                    ),
                 );
                 ui.add_space(space::S);
                 widgets::body_text(
                     ui,
-                    "Il pack dei dati anatomici (atlante.pack) è distribuito con licenza \
+                    t(
+                        "Il pack dei dati anatomici (atlante.pack) è distribuito con licenza \
                      CC BY-SA 4.0. Il codice dell'applicazione ha una licenza propria.",
+                    ),
                 );
                 ui.add_space(space::S);
                 widgets::body_text(
                     ui,
-                    "Le descrizioni tratte da Wikipedia sono attribuite in ciascuna scheda.",
+                    t("Le descrizioni tratte da Wikipedia sono attribuite in ciascuna scheda."),
                 );
             });
 
-            widgets::section_header(ui, "Fonti");
+            widgets::section_header(ui, t("Fonti"));
             if content.credits.is_empty() {
-                widgets::caption(ui, "L'elenco delle fonti non è incluso in questa build.");
+                widgets::caption(ui, t("L'elenco delle fonti non è incluso in questa build."));
                 ui.add_space(space::M);
             }
             for c in &content.credits {
@@ -632,26 +627,30 @@ fn credits_tab(ui: &mut Ui, app: &mut AppState, st: &mut MoreState) {
             if !has_phosphor_credit(&content.credits) {
                 credit_card(
                     ui,
-                    "Icone Phosphor",
+                    t("Icone Phosphor"),
                     "MIT",
-                    "Icone Phosphor, © Phosphor Icons, distribuite con licenza MIT.",
+                    t("Icone Phosphor, © Phosphor Icons, distribuite con licenza MIT."),
                     "https://phosphoricons.com",
                 );
             }
 
-            widgets::section_header(ui, "Codice dell'applicazione");
+            widgets::section_header(ui, t("Codice dell'applicazione"));
             widgets::card(ui, |ui| {
                 widgets::body_text(
                     ui,
-                    "Copyright © 2026 Martini Multimedia s.a.s. Atlante è software libero: \
+                    t(
+                        "Copyright © 2026 Martini Multimedia s.a.s. Atlante è software libero: \
                      puoi usarlo, studiarlo, modificarlo e ridistribuirlo secondo la GNU \
                      General Public License, versione 3 o, a tua scelta, successiva.",
+                    ),
                 );
                 ui.add_space(space::S);
                 widgets::body_text(
                     ui,
-                    "È distribuito senza alcuna garanzia, nei limiti consentiti dalla legge. \
+                    t(
+                        "È distribuito senza alcuna garanzia, nei limiti consentiti dalla legge. \
                      Il codice sorgente è pubblico:",
+                    ),
                 );
                 ui.add_space(space::S);
                 link_row(ui, SOURCE_URL);
@@ -659,13 +658,15 @@ fn credits_tab(ui: &mut Ui, app: &mut AppState, st: &mut MoreState) {
             ui.add_space(space::S);
             licence_section(ui, st, LICENCE_APP);
 
-            widgets::section_header(ui, "Licenze dei caratteri");
+            widgets::section_header(ui, t("Licenze dei caratteri"));
             widgets::card(ui, |ui| {
                 widgets::body_text(
                     ui,
-                    "Inter e Source Serif 4 sono distribuiti con licenza SIL Open Font \
+                    t(
+                        "Inter e Source Serif 4 sono distribuiti con licenza SIL Open Font \
                      License 1.1, che consente uso, copia e ridistribuzione con le \
                      condizioni del testo ufficiale.",
+                    ),
                 );
                 ui.add_space(space::S);
                 link_row(ui, "https://openfontlicense.org");
@@ -702,7 +703,7 @@ fn licence_section(ui: &mut Ui, st: &mut MoreState, entries: std::ops::Range<usi
         if scroll_here && i == first {
             ui.scroll_to_cursor(Some(egui::Align::Min));
         }
-        let title = format!("{name}: testo completo della licenza");
+        let title = tf("{}: testo completo della licenza", &[&name]);
         let r = widgets::list_row(
             ui,
             widgets::RowSpec {
@@ -710,7 +711,7 @@ fn licence_section(ui: &mut Ui, st: &mut MoreState, entries: std::ops::Range<usi
                 icon: Some(icon::FILE_TEXT),
                 icon_color: None,
                 title: &title,
-                subtitle: Some(licence),
+                subtitle: Some(t(licence)),
                 subtitle_latin: false,
                 trailing: Some(if open {
                     icon::CARET_UP
@@ -744,6 +745,7 @@ fn licence_section(ui: &mut Ui, st: &mut MoreState, entries: std::ops::Range<usi
 }
 
 fn credit_card(ui: &mut Ui, name: &str, license: &str, attribution: &str, url: &str) {
+    let (name, license) = (&crate::i18n::source(name), &crate::i18n::source(license));
     let tk = theme::tokens(ui.ctx());
     widgets::card(ui, |ui| {
         ui.add(
@@ -754,7 +756,7 @@ fn credit_card(ui: &mut Ui, name: &str, license: &str, attribution: &str, url: &
             )
             .wrap(),
         );
-        widgets::caption(ui, &format!("Dati aperti: {name}, licenza {license}."));
+        widgets::caption(ui, &tf("Dati aperti: {}, licenza {}.", &[name, license]));
         if !attribution.is_empty() {
             ui.add_space(space::XS);
             widgets::body_text(ui, attribution);
