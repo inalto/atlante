@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlante: anatomia e cinesiologia in 3D</title>
-<meta name="description" content="Atlante 3D gratuito di anatomia umana, muscoli e cinesiologia, in italiano, per Windows, Linux e macOS. Codice aperto e dati con licenza aperta.">
+<meta name="description" content="Atlante 3D gratuito di anatomia umana, muscoli e cinesiologia, in italiano e inglese, per Windows, Linux e macOS. Codice aperto e dati con licenza aperta.">
 <meta property="og:title" content="Atlante: anatomia e cinesiologia in 3D">
 <meta property="og:description" content="Scegli un movimento e vedi quali muscoli lavorano e quali si oppongono. Gratuito, per Windows, Linux e macOS.">
 <meta property="og:type" content="website">
@@ -164,7 +164,7 @@ footer img{width:11rem}
   <main id="contenuto" class="riga palco">
     <div class="parole">
       <h1>Vedi quali muscoli lavorano e quali si oppongono</h1>
-      <p>Atlante è un atlante 3D gratuito di anatomia umana, muscoli e cinesiologia, in italiano. Scegli un movimento per vedere chi fa cosa.</p>
+      <p>Atlante è un atlante 3D gratuito di anatomia umana, muscoli e cinesiologia, in italiano e in inglese. Scegli un movimento per vedere chi fa cosa.</p>
 
       <fieldset class="scelta">
         <legend>Movimento</legend>
@@ -180,7 +180,7 @@ footer img{width:11rem}
         <div class="an"><dt><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2.4"/></svg>Antagonisti</dt><dd id="an">Tricipite brachiale, anconeo</dd></div>
       </dl>
 
-      <a class="bottone" href="#scarica">Scarica Atlante 0.4.1</a>
+      <a class="bottone" href="#scarica">Scarica Atlante 0.5.0</a>
     </div>
     <figure class="figura"><img id="figura" src="img/gomito.jpg" width="1020" height="1165" alt="Braccio sinistro visto da davanti: agonisti della flessione in rosso, sinergisti in giallo, antagonisti in blu, su uno scheletro trasparente."></figure>
     <script>if(document.documentElement.dataset.tema==="scuro") document.getElementById("figura").src="img/gomito-scuro.jpg";</script>
@@ -192,7 +192,7 @@ footer img{width:11rem}
     <div>
       <h2>La scheda e il muscolo, fianco a fianco</h2>
       <p>Selezioni un muscolo e leggi origine, inserzione, azione, innervazione e vascolarizzazione mentre lo ruoti. Con un interruttore diventa trasparente e mostra dove si attacca alle ossa.</p>
-      <p>Le schede di questo tipo sono 233. I nomi sono in italiano, latino o inglese.</p>
+      <p>Le schede di questo tipo sono 233. Leggi tutto in italiano o in inglese, con il nome latino sempre accanto, e copi nome e descrizione con un pulsante.</p>
     </div>
     <div class="schermo"><img class="solo-chiaro" src="img/scheda.jpg" width="1440" height="900" loading="lazy" alt="Atlante con il bicipite brachiale selezionato e la sua scheda a destra."><img class="solo-scuro" src="img/scheda-scuro.jpg" width="1440" height="900" loading="lazy" alt="Atlante con il bicipite brachiale selezionato e la sua scheda a destra."></div>
   </div>
@@ -223,13 +223,13 @@ footer img{width:11rem}
 
 <section class="sezione scarica" id="scarica">
   <div class="riga">
-    <h2>Scarica Atlante 0.4.1</h2>
+    <h2>Scarica Atlante 0.5.0</h2>
     <ul>
-      <li><h3>Windows</h3><p>64 bit, con DirectX 12 o Vulkan. Si installa senza permessi di amministratore. Non è firmato e Windows può mostrare un avviso.</p><a class="bottone" href="https://github.com/inalto/atlante/releases/download/v0.4.1/atlante-0.4.1-windows-x86_64-setup.exe">Scarica per Windows (49 MB)</a></li>
-      <li><h3>macOS</h3><p>macOS 11 o successivo, Apple Silicon e Intel. Firmato e notarizzato da Apple.</p><a class="bottone" href="https://github.com/inalto/atlante/releases/download/v0.4.1/atlante-0.4.1-macos-universal.zip">Scarica per macOS (116 MB)</a></li>
-      <li><h3>Linux</h3><p>x86_64 con glibc 2.34 o successiva e driver Vulkan o OpenGL.</p><a class="bottone" href="https://github.com/inalto/atlante/releases/download/v0.4.1/atlante-0.4.1-linux-x86_64.tar.gz">Scarica per Linux (99 MB)</a></li>
+      <li><h3>Windows</h3><p>64 bit, con DirectX 12 o Vulkan. Si installa senza permessi di amministratore. Non è firmato e Windows può mostrare un avviso.</p><a class="bottone" href="https://github.com/inalto/atlante/releases/download/v0.5.0/atlante-0.5.0-windows-x86_64-setup.exe">Scarica per Windows (49 MB)</a></li>
+      <li><h3>macOS</h3><p>macOS 11 o successivo, Apple Silicon e Intel. Firmato e notarizzato da Apple.</p><a class="bottone" href="https://github.com/inalto/atlante/releases/download/v0.5.0/atlante-0.5.0-macos-universal.zip">Scarica per macOS (116 MB)</a></li>
+      <li><h3>Linux</h3><p>x86_64 con glibc 2.34 o successiva e driver Vulkan o OpenGL.</p><a class="bottone" href="https://github.com/inalto/atlante/releases/download/v0.5.0/atlante-0.5.0-linux-x86_64.tar.gz">Scarica per Linux (99 MB)</a></li>
     </ul>
-    <p class="nota">I passi per ogni sistema sono nella <a href="https://github.com/inalto/atlante/wiki/Installazione">guida all'installazione</a>. Somme di controllo e novità sono nella <a href="https://github.com/inalto/atlante/releases/tag/v0.4.1">pagina della versione</a>. Per la firma dei file Windows c'è la <a href="#code-signing-policy" lang="en">code signing policy</a>.</p>
+    <p class="nota">I passi per ogni sistema sono nella <a href="https://github.com/inalto/atlante/wiki/Installazione">guida all'installazione</a>. Somme di controllo e novità sono nella <a href="https://github.com/inalto/atlante/releases/tag/v0.5.0">pagina della versione</a>. Per la firma dei file Windows c'è la <a href="#code-signing-policy" lang="en">code signing policy</a>.</p>
   </div>
 </section>
 
@@ -239,7 +239,7 @@ footer img{width:11rem}
     <ul>
       <li><h3>Il corpo femminile è provvisorio</h3><p>Ha organi interni, perineo, vasi e mammella propri, ma muscoli e quasi tutto lo scheletro sono quelli del corpo maschile. Nessun anatomista lo ha rivisto.</p></li>
       <li><h3>Molte parti sono schematiche</h3><p>Seguono l'anatomia tipica descritta dalle fonti, non una scansione. La scheda di ciascuna lo dice.</p></li>
-      <li><h3>Alcune descrizioni sono solo in inglese</h3><p>Succede per 1258 strutture. Nessun anatomista ha rivisto le parti e i testi aggiunti nella 0.4.0.</p></li>
+      <li><h3>Alcune descrizioni sono solo in inglese</h3><p>Succede per 1258 strutture. Nessun anatomista ha rivisto le parti e i testi aggiunti dalla 0.4.0 in poi. Se trovi un errore, <a href="https://github.com/inalto/atlante/issues">segnalalo su GitHub</a>.</p></li>
       <li><h3>È uno strumento di studio</h3><p>Non è un dispositivo medico e non serve per diagnosi o cure. L'elenco completo è nei <a href="https://github.com/inalto/atlante/wiki/Limiti-noti">limiti noti</a>.</p></li>
     </ul>
   </div>
@@ -249,7 +249,7 @@ footer img{width:11rem}
   <div class="riga limiti">
     <h2 lang="en">Code signing policy</h2>
     <ul>
-      <li><h3>Stato</h3><p>Stiamo preparando la domanda a SignPath Foundation. Le versioni per Windows fino alla 0.4.1 non sono firmate. Se il progetto viene accettato, le successive seguiranno queste regole.</p></li>
+      <li><h3>Stato</h3><p>Stiamo preparando la domanda a SignPath Foundation. Le versioni per Windows fino alla 0.5.0 non sono firmate. Se il progetto viene accettato, le successive seguiranno queste regole.</p></li>
       <li><h3>Firma</h3><p lang="en">Free code signing provided by <a href="https://about.signpath.io">SignPath.io</a>, certificate by <a href="https://signpath.org">SignPath Foundation</a></p></li>
       <li><h3>Ruoli</h3><p>Autore, revisore e approvatore: <a href="https://github.com/inalto">inalto</a>. Ogni richiesta di firma è approvata a mano.</p></li>
       <li><h3>Privacy</h3><p>Atlante non raccoglie dati. All'avvio chiede a GitHub il numero dell'ultima versione; il controllo si può spegnere nelle impostazioni. Il testo completo è nelle <a href="https://github.com/inalto/atlante/blob/main/docs/code-signing-policy.md">regole di firma, in inglese</a>.</p></li>
